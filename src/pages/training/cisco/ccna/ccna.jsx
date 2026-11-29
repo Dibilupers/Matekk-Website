@@ -17,6 +17,7 @@ import MedalIcon from "../../../../assets/Medal.svg";
 import CourseModules from "../../../../components/training/courseModules";
 import TrainingTemplateFooter from "../../../../components/section/TrainingTemplateFooter";
 import TrainingHeroBanner from "../../../../components/section/TrainingHeroBanner";
+import PageSeo from "../../../../components/seo/PageSeo";
 
 // ==================== COMPONENT NAME - CHANGE FOR EACH COURSE ====================
 export default function CCNA() {
@@ -141,6 +142,12 @@ export default function CCNA() {
   ];
 
   return (
+    <>
+    <PageSeo
+      title="CCNA Training for Cainta Learners | MATEKK Academy"
+      description="Prepare for the Cisco CCNA 200-301 v2.0 with face-to-face training at MATEKK's Marikina location or online learning. Ask about schedules and enrollment."
+      path="/training/cisco/ccna/ccna"
+    />
     <main className="flex flex-col h-full mx-[2.063rem] md:mx-16 xl:mx-[7.438rem] scroll-mt-18 space-y-10">
       {/* ==================== HERO BANNER ====================*/}
       <TrainingHeroBanner
@@ -176,6 +183,22 @@ export default function CCNA() {
               and connectivity, AI, and network operations, with a focus on practical 
               hands-on skills and exam readiness.
             </p>
+          </section>
+
+          <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccna-local-training">
+            <h3 id="ccna-local-training">CCNA Training for Cainta and Rizal Learners</h3>
+            <p>
+              MATEKK Cybercore Academy offers face-to-face and online CCNA training. The in-person training address is
+              10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila. Contact us to ask about upcoming batches,
+              schedules, and fees.
+            </p>
+            <Link
+              to="/"
+              state={{ scrollTo: "contact" }}
+              className="w-fit rounded-full bg-[#1775EE] px-5 py-3 text-white transition hover:bg-[#0062E0]"
+            >
+              Ask about CCNA training
+            </Link>
           </section>
 
           {/* ==================== WHAT YOU WILL LEARN ====================*/}
@@ -386,5 +409,6 @@ export default function CCNA() {
         description="Advance your networking career and prepare for the CCNA 200-301 v2.0 certification exam."
       />
     </main>
+    </>
   );
 }

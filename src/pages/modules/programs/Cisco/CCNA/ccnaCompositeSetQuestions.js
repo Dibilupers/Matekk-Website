@@ -2034,6 +2034,36 @@ D 192.168.0.0/24 [90/201728] via 172.16.0.2, 00:00:04, FastEthernet0/0`,
 
 const LEGACY_NATIVE_EXHIBITS = new Map([
 	[711, { removeExhibitLeadIn: true }],
+	[1025, { removeExhibitLeadIn: true }],
+	[701, {
+		prompt: "After configuring a new static route on the CPE, the engineer entered the following commands to verify the configuration. When is the static default route installed into the routing table?",
+		exhibit: `[The original exhibit omits part of the static-route output. The missing commands and configured administrative distance are unavailable.]
+Routing Descriptor Blocks:
+* directly connected, via Ethernet0/1
+    Route metric is 0, traffic share count is 1
+
+CPE# ping 203.0.113.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 203.0.113.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+
+CPE# show ip route
+Gateway of last resort is 198.51.100.1 to network 0.0.0.0
+B* 0.0.0.0/0 [20/0] via 198.51.100.1, 00:02:07
+
+198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C 198.51.100.0/30 is directly connected, Ethernet0/0
+L 198.51.100.2/32 is directly connected, Ethernet0/0
+
+203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C 203.0.113.0/30 is directly connected, Ethernet0/1
+L 203.0.113.2/32 is directly connected, Ethernet0/1`,
+		explanation: "The active eBGP default route has administrative distance 20. A floating static default route with a higher administrative distance is installed when the eBGP route is withdrawn or becomes invalid. The omitted output prevents verification of the static route's exact administrative distance.",
+		hideExhibitImage: true,
+		removeExhibitLeadIn: true,
+		exhibitQuality: "partial",
+	}],
 	[778, {
 		removeExhibitLeadIn: true,
 	}],
@@ -3170,6 +3200,10 @@ export function applyNativeExhibit(question) {
 			promptLegacyIndex = 1130;
 		} else if (/which configuration enables sw2 to establish an lacp etherchannel/i.test(question.prompt)) {
 			promptLegacyIndex = 1138;
+		} else if (/engineer configures interface fa0\/1 on sw1 and sw2[\s\S]*native vlan to be set to a nondefault value/i.test(question.prompt)) {
+			promptLegacyIndex = 1025;
+		} else if (/after configuring a new static route on the cpe[\s\S]*static default route installed into the routing table/i.test(question.prompt)) {
+			promptLegacyIndex = 701;
 		} else if (/engineer must configure gigabitethernet1\/1 to accommodate voice and data traffic/i.test(question.prompt)) {
 			promptLegacyIndex = 382;
 		} else if (/routers r14 and r86 to form an ospfv2 adjacency[\s\S]*central point for exchanging ospf information/i.test(question.prompt)) {
