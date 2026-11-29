@@ -13,7 +13,6 @@ import MedalIcon from "../../../../assets/Medal.svg";
 import CourseModules from "../../../../components/training/courseModules";
 import TrainingTemplateFooter from "../../../../components/section/TrainingTemplateFooter";
 import TrainingHeroBanner from "../../../../components/section/TrainingHeroBanner";
-import PageSeo from "../../../../components/seo/PageSeo";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -483,12 +482,6 @@ export default function CCNPEnterprise() {
   const active = tabData[activeTab];
 
   return (
-    <>
-      <PageSeo
-        title="CCNP Enterprise Training for Cainta | MATEKK Academy"
-        description="Explore Cisco CCNP Enterprise ENCOR, ENARSI, and ENSDWI training with face-to-face sessions at MATEKK's Marikina location or online options. Ask about schedules and enrollment."
-        path="/training/cisco/ccnp/enterprise"
-      />
     <main className="flex flex-col h-full mx-[2.063rem] md:mx-16 lg:mx-16 xl:mx-[7.438rem] scroll-mt-18 space-y-10">
       {/* ==================== HERO BANNER ====================*/}
       <TrainingHeroBanner
@@ -537,10 +530,10 @@ export default function CCNPEnterprise() {
           </section>
 
           <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccnp-local-training">
-            <h3 id="ccnp-local-training">CCNP Enterprise Training for Cainta and Rizal Learners</h3>
+            <h3 id="ccnp-local-training">CCNP Enterprise Training for Cainta and Rizal, Philippines</h3>
             <p>
               MATEKK Cybercore Academy offers face-to-face and online CCNP Enterprise training. The in-person training
-              address is 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila. Contact us to ask about upcoming
+              address is 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila, Philippines. Contact us to ask about upcoming
               batches, schedules, and fees for ENCOR, ENARSI, or ENSDWI.
             </p>
             <Link
@@ -696,6 +689,5 @@ export default function CCNPEnterprise() {
         description="Advance your networking career and prepare for the CCNP Enterprise certification."
       />
     </main>
-    </>
   );
 }

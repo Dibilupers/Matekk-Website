@@ -3,6 +3,7 @@ import { Link, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
+import PageSeo from "../components/seo/PageSeo";
 import ScrollToTop from "../components/scroll/ScrollToTop";
 import OfflineModuleAccess from "../components/OfflineModuleAccess";
 import useHeadingTypeIn from "../utils/useHeadingTypeIn";
@@ -188,6 +189,7 @@ export default function App() {
 
   return (
     <>
+      <PageSeo />
       <CCNAExamTimeNotification />
       {isOnline && !isFullScreenAssessment && !isAccountPendingPage && !isLoginPage && <NavBar />}
       <ScrollToTop />

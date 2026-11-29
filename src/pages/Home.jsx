@@ -786,7 +786,7 @@ export default function Home() {
           <div className="justify-center md:justify-left w-full md:w-md lg:w-fit space-y-1">
             {/* Title */}
             <h3>
-              Why Choose Cybercore
+              Why Choose MATEKK Cybercore
               <span className="text-[#1775EE]"> Technologies?</span>
             </h3>
             {/* Description */}
