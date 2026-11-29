@@ -12,7 +12,7 @@ export default function OrganizationSchema() {
 			"@type": "Organization",
 			name: "MATEKK Cybercore Academy",
 			url: "https://matekkcybercore.com/",
-			email: "info@matekkcybercore.com",
+			email: "matekkcybercore@gmail.com",
 			telephone: "+639771968226",
 			address: {
 				"@type": "PostalAddress",

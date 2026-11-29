@@ -10,7 +10,7 @@ import gallery5 from "../assets/featured-mpc.webp";
 
 import MaamGrace from "../assets/person_holding_laptop.webp";
 import SirMark from "../assets/Founder.webp";
-import CompanyBuilding from "../assets/building.webp";
+import CompanyBuilding from "../assets/building-updated.png";
 import { useState, useEffect, useRef } from "react";
 import FAQ from "../components/FAQ/faq";
 import ContactForm from "../components/contact/Contact.jsx";
