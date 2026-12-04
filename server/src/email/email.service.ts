@@ -72,19 +72,6 @@ export class EmailService {
         });
     }
 
-    async sendInquiryReply(reply: { name: string; email: string; subject: string; message: string }) {
-        await this.callEmailJs(this.getRequiredConfig('EMAILJS_USER_TEMPLATE_ID'), {
-            email: reply.email,
-            name: reply.name,
-            to_name: reply.name,
-            to_email: reply.email,
-            email_title: reply.subject,
-            email_body: reply.message,
-            from_name: 'Matekk Cybercore',
-            sender_name: 'Matekk Cybercore',
-        });
-    }
-
     async sendAdminNotification(applicant: { name: string; email: string }) {
         const frontendUrl = this.getRequiredConfig('FRONTEND_URL');
         const adminEmail = this.getRequiredConfig('ADMIN_EMAIL');

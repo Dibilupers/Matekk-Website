@@ -2,14 +2,12 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { CreateInquirtDto } from './dto/create-inquirt.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CaptchaService } from '../captcha/captcha.service.js';
-import { EmailService } from '../email/email.service.js';
 
 @Injectable()
 export class InquiresService {
     constructor(
         private readonly prisma: PrismaService,
         private readonly captchaService: CaptchaService,
-        private readonly emailService: EmailService,
     ) { }
 
     async create(data: CreateInquirtDto) {
@@ -20,28 +18,6 @@ export class InquiresService {
 
     findAll() {
         return this.prisma.inquires.findMany();
-    }
-
-    async reply(inquiryId: number, subject: string, message: string) {
-        const trimmedSubject = subject.trim();
-        const trimmedMessage = message.trim();
-        if (!trimmedSubject || !trimmedMessage) {
-            throw new BadRequestException('Enter both a subject and a reply message.');
-        }
-
-        const inquiry = await this.prisma.inquires.findUnique({ where: { id: inquiryId } });
-        if (!inquiry) {
-            throw new NotFoundException('Inquiry not found.');
-        }
-
-        await this.emailService.sendInquiryReply({
-            name: inquiry.name,
-            email: inquiry.email,
-            subject: trimmedSubject,
-            message: trimmedMessage,
-        });
-
-        return { inquiryId, recipientEmail: inquiry.email };
     }
 
     async accept(inquiryId: number): Promise<{ inquiryId: number; status: false }> {

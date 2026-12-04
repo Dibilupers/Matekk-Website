@@ -2,7 +2,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CaptchaService } from '../captcha/captcha.service.js';
-import { EmailService } from '../email/email.service.js';
 import { InquiresService } from './inquires.service.js';
 
 describe('InquiresService', () => {
@@ -33,7 +32,6 @@ describe('InquiresService', () => {
       providers: [
         InquiresService,
         { provide: CaptchaService, useValue: { verify: verifyCaptcha } },
-        { provide: EmailService, useValue: { sendInquiryReply: vi.fn() } },
         {
           provide: PrismaService,
           useValue: {
