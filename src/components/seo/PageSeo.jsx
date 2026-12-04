@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const SITE_ORIGIN = "https://matekkcybercore.com";
+const SITE_ORIGIN = "https://www.matekkcybercore.com";
 const DEFAULT_TITLE = "MATEKK Cybercore Academy | ICT Training in the Philippines";
 const DEFAULT_DESCRIPTION = "CCNA, CCNP, CompTIA, Fortinet, Palo Alto, cloud, cybersecurity, data center, ITIL, and PMP training in the Philippines. In-person in Marikina near Cainta, or online.";
 

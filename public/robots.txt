@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://matekkcybercore.com/sitemap.xml
+Sitemap: https://www.matekkcybercore.com/sitemap.xml
