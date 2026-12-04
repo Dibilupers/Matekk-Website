@@ -9,6 +9,7 @@ describe('InquiresController', () => {
     create: vi.fn(),
     findAll: vi.fn(),
     accept: vi.fn(),
+    reply: vi.fn(),
   };
 
   beforeEach(async () => {

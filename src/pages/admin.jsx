@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, Download, Inbox, Pencil, Search, Trash2, UserMinus, Users, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Download, Inbox, Mail, Pencil, Search, Trash2, UserMinus, Users, X } from "lucide-react";
 import API_URL from "../config/api";
 import { useAuth } from "../context/auth-context";
 
@@ -93,6 +93,12 @@ export default function UsersDashboard() {
 	const [approvalError, setApprovalError] = useState("");
 	const [acceptingInquiryId, setAcceptingInquiryId] = useState(null);
 	const [inquiryActionError, setInquiryActionError] = useState("");
+	const [replyInquiry, setReplyInquiry] = useState(null);
+	const [replySubject, setReplySubject] = useState("");
+	const [replyMessage, setReplyMessage] = useState("");
+	const [replySending, setReplySending] = useState(false);
+	const [replyError, setReplyError] = useState("");
+	const [replySentNotice, setReplySentNotice] = useState("");
 	const [sortConfig, setSortConfig] = useState({ key: "name", direction: "asc" });
 	const [activeSection, setActiveSection] = useState("users");
 	const knownInquiryIds = useRef(new Set());
@@ -348,6 +354,38 @@ export default function UsersDashboard() {
 		}
 	}
 
+	function openInquiryReply(inquiry) {
+		setReplyInquiry(inquiry);
+		setReplySubject(/^re:/i.test(inquiry.subject || "") ? inquiry.subject : `Re: ${inquiry.subject || "Your inquiry"}`);
+		setReplyMessage("");
+		setReplyError("");
+		setReplySentNotice("");
+	}
+
+	async function sendInquiryReply(event) {
+		event.preventDefault();
+		if (!replyInquiry) return;
+
+		setReplySending(true);
+		setReplyError("");
+		setReplySentNotice("");
+		try {
+			await fetchAdminJson(`${API_URL}/inquires/${replyInquiry.id}/reply`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ subject: replySubject, message: replyMessage }),
+			});
+			setReplySentNotice(`Reply sent to ${replyInquiry.email}.`);
+			setReplyInquiry(null);
+			setReplySubject("");
+			setReplyMessage("");
+		} catch (error) {
+			setReplyError(error.message || "Unable to send the reply.");
+		} finally {
+			setReplySending(false);
+		}
+	}
+
 	const exportUsers = () => {
 		const csv = ["Name,Email,Role,Status,Enrolled Subject,Last Active", ...userRows.map((user) => [user.name, user.email, user.role, user.status, user.enrolledSubject, user.lastActive].map((value) => `"${value}"`).join(","))].join("\n");
 		const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -586,6 +624,7 @@ export default function UsersDashboard() {
 							{userListTab === "enrollment" ? (
 								<>
 									{(inquiriesError || inquiryActionError) && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{inquiryActionError || inquiriesError}</p>}
+									{replySentNotice && <p role="status" className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{replySentNotice}</p>}
 									<div id="users-list-panel" role="tabpanel" aria-labelledby="pending-enrollment-tab" className="overflow-x-auto border-y border-[#e2e8f0]">
 										<table className="w-full min-w-[760px] border-collapse text-left text-sm">
 											<thead>
@@ -831,7 +870,10 @@ export default function UsersDashboard() {
 																		<td className="px-3 py-3 sm:px-4"><span className={`rounded-full px-2 py-1 ${inquiry.status ? "bg-[#fff0cf] text-[#8b5b00]" : "bg-[#ccefcf] text-[#23752a]"}`}>{inquiry.status ? "Open" : "Resolved"}</span></td>
 																		<td className="whitespace-nowrap px-3 py-3 sm:px-4">{receivedLabel}</td>
 																		<td className="px-3 py-3 sm:px-4">
-																			{isAdmin && inquiry.status && <button type="button" onClick={() => acceptInquiry(inquiry)} disabled={acceptingInquiryId === inquiry.id} className="whitespace-nowrap rounded-lg bg-[#2174fa] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#145fd5] disabled:cursor-wait disabled:opacity-60">{acceptingInquiryId === inquiry.id ? "Accepting..." : inquiry.inquiry_type === "Enrollment Request" ? "Approve & enroll" : "Accept"}</button>}
+													<div className="flex flex-wrap items-center gap-2">
+														{isAdmin && <button type="button" onClick={() => openInquiryReply(inquiry)} className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#2174fa] px-3 py-1.5 text-xs font-semibold text-[#145fd5] transition hover:bg-blue-50"><Mail size={14} />Reply</button>}
+														{isAdmin && inquiry.status && <button type="button" onClick={() => acceptInquiry(inquiry)} disabled={acceptingInquiryId === inquiry.id} className="whitespace-nowrap rounded-lg bg-[#2174fa] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#145fd5] disabled:cursor-wait disabled:opacity-60">{acceptingInquiryId === inquiry.id ? "Accepting..." : inquiry.inquiry_type === "Enrollment Request" ? "Approve & enroll" : "Accept"}</button>}
+													</div>
 																		</td>
 																		<td className="px-3 py-3 sm:px-4">
 																			<button type="button" onClick={() => setExpandedInquiryId(isExpanded ? null : inquiry.id)} aria-expanded={isExpanded} aria-label={`${isExpanded ? "Hide" : "Show"} details for ${inquiry.name}`} className="rounded p-1 text-[#666666] hover:bg-[#eef5ff] hover:text-[#145bb7]"><ChevronDown size={17} className={isExpanded ? "rotate-180" : ""} /></button>
@@ -863,6 +905,23 @@ export default function UsersDashboard() {
 					)}
 				</div>
 			</section>
+			{replyInquiry && (
+				<div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !replySending) setReplyInquiry(null); }}>
+					<section role="dialog" aria-modal="true" aria-labelledby="inquiry-reply-title" className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+						<header className="flex items-start justify-between border-b border-slate-200 px-6 py-5">
+							<div><h2 id="inquiry-reply-title" className="text-xl font-semibold text-slate-900">Reply to inquiry</h2><p className="mt-1 text-sm text-slate-600">This email will be sent to {replyInquiry.name}.</p></div>
+							<button type="button" onClick={() => setReplyInquiry(null)} disabled={replySending} aria-label="Close reply window" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50"><X size={19} /></button>
+						</header>
+						<form onSubmit={sendInquiryReply} className="space-y-4 px-6 py-5">
+							<div><label className="mb-1 block text-sm font-medium text-slate-700">To</label><div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700">{replyInquiry.email}</div></div>
+							<div><label htmlFor="inquiry-reply-subject" className="mb-1 block text-sm font-medium text-slate-700">Subject</label><input id="inquiry-reply-subject" required maxLength={200} value={replySubject} onChange={(event) => setReplySubject(event.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></div>
+							<div><label htmlFor="inquiry-reply-message" className="mb-1 block text-sm font-medium text-slate-700">Message</label><textarea id="inquiry-reply-message" required maxLength={5000} rows={7} value={replyMessage} onChange={(event) => setReplyMessage(event.target.value)} placeholder="Write your reply..." className="w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></div>
+							{replyError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">{replyError}</p>}
+							<div className="flex justify-end gap-3 border-t border-slate-100 pt-4"><button type="button" onClick={() => setReplyInquiry(null)} disabled={replySending} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">Cancel</button><button type="submit" disabled={replySending || !replySubject.trim() || !replyMessage.trim()} className="inline-flex items-center gap-2 rounded-lg bg-[#2174fa] px-4 py-2 text-sm font-semibold text-white hover:bg-[#145fd5] disabled:cursor-not-allowed disabled:opacity-60"><Mail size={16} />{replySending ? "Sending..." : "Send reply"}</button></div>
+						</form>
+					</section>
+				</div>
+			)}
 		</main>
 	);
 }
