@@ -6,7 +6,7 @@ const DEFAULT_TITLE = "MATEKK Cybercore Academy | ICT Training in the Philippine
 const DEFAULT_DESCRIPTION = "CCNA, CCNP, CompTIA, Fortinet, Palo Alto, cloud, cybersecurity, data center, ITIL, and PMP training in the Philippines. In-person in Marikina near Cainta, or online.";
 
 const COURSE_NAMES = {
-	"/training/cisco/ccna/ccna": "Cisco CCNA 200-301",
+	"/training/cisco/ccna/ccna": "CCNA Training (200-301) in Marikina",
 	"/training/cisco/ccna/automation": "Cisco CCNA Automation",
 	"/training/cisco/ccna/cybersecurity": "Cisco CCNA Cybersecurity",
 	"/training/cisco/ccnp/enterprise": "Cisco CCNP Enterprise",
@@ -68,9 +68,11 @@ export default function PageSeo() {
 	const title = courseName
 		? `${courseName} | MATEKK Philippines`
 		: DEFAULT_TITLE;
-	const description = courseName
-		? `Find ${courseName} training with MATEKK Cybercore Academy in the Philippines. Face-to-face sessions are at our Marikina, Metro Manila location near Cainta, or online. Ask about schedules and enrollment.`
-		: DEFAULT_DESCRIPTION;
+	const description = pathname === "/training/cisco/ccna/ccna"
+		? "CCNA training in Marikina, Philippines near Cainta. Prepare for Cisco CCNA 200-301 v2.0 with instructor-led, face-to-face or online classes. Ask about schedules and fees."
+		: courseName
+			? `Find ${courseName} training with MATEKK Cybercore Academy in the Philippines. Face-to-face sessions are at our Marikina, Metro Manila location near Cainta, or online. Ask about schedules and enrollment.`
+			: DEFAULT_DESCRIPTION;
 	const path = pathname;
 
 	useEffect(() => {
