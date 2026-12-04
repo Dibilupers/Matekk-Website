@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, Download, Inbox, Pencil, Search, Trash2, UserMinus, Users, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Download, Inbox, Mail, Pencil, Search, Trash2, UserMinus, Users, X } from "lucide-react";
 import API_URL from "../config/api";
 import { useAuth } from "../context/auth-context";
 
@@ -36,6 +36,12 @@ function getLocalDateTimeValue() {
 	return new Date(Date.now() - new Date().getTimezoneOffset() * 60_000)
 		.toISOString()
 		.slice(0, 16);
+}
+
+function getInquiryReplyHref(inquiry) {
+	const subject = /^re:/i.test(inquiry.subject || "") ? inquiry.subject : `Re: ${inquiry.subject || "Your inquiry"}`;
+	const body = `Hi ${inquiry.name},\n\n\n\n---\nYour inquiry:\n${inquiry.message || ""}`;
+	return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inquiry.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 async function fetchAdminJson(url, options = {}) {
@@ -831,7 +837,10 @@ export default function UsersDashboard() {
 																		<td className="px-3 py-3 sm:px-4"><span className={`rounded-full px-2 py-1 ${inquiry.status ? "bg-[#fff0cf] text-[#8b5b00]" : "bg-[#ccefcf] text-[#23752a]"}`}>{inquiry.status ? "Open" : "Resolved"}</span></td>
 																		<td className="whitespace-nowrap px-3 py-3 sm:px-4">{receivedLabel}</td>
 																		<td className="px-3 py-3 sm:px-4">
-																			{isAdmin && inquiry.status && <button type="button" onClick={() => acceptInquiry(inquiry)} disabled={acceptingInquiryId === inquiry.id} className="whitespace-nowrap rounded-lg bg-[#2174fa] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#145fd5] disabled:cursor-wait disabled:opacity-60">{acceptingInquiryId === inquiry.id ? "Accepting..." : inquiry.inquiry_type === "Enrollment Request" ? "Approve & enroll" : "Accept"}</button>}
+													<div className="flex flex-wrap items-center gap-2">
+													{isAdmin && <a href={getInquiryReplyHref(inquiry)} target="_blank" rel="noreferrer" title="Opens a Gmail draft; review it and press Send there." className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#2174fa] px-3 py-1.5 text-xs font-semibold text-[#145fd5] transition hover:bg-blue-50"><Mail size={14} />Reply in Gmail</a>}
+														{isAdmin && inquiry.status && <button type="button" onClick={() => acceptInquiry(inquiry)} disabled={acceptingInquiryId === inquiry.id} className="whitespace-nowrap rounded-lg bg-[#2174fa] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#145fd5] disabled:cursor-wait disabled:opacity-60">{acceptingInquiryId === inquiry.id ? "Accepting..." : inquiry.inquiry_type === "Enrollment Request" ? "Approve & enroll" : "Accept"}</button>}
+													</div>
 																		</td>
 																		<td className="px-3 py-3 sm:px-4">
 																			<button type="button" onClick={() => setExpandedInquiryId(isExpanded ? null : inquiry.id)} aria-expanded={isExpanded} aria-label={`${isExpanded ? "Hide" : "Show"} details for ${inquiry.name}`} className="rounded p-1 text-[#666666] hover:bg-[#eef5ff] hover:text-[#145bb7]"><ChevronDown size={17} className={isExpanded ? "rotate-180" : ""} /></button>
