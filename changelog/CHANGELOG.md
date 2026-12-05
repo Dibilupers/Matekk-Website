@@ -6,6 +6,18 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `6847e88` - Replace the oversized four-router subnet after-exhibit image
+  with a compact native topology, correct the subnet labels, and suppress
+  stale images across online, bundled, and offline question banks.
+
+Validation before push: targeted ESLint, production build, `git diff --check`,
+and Vite runtime checks for rendering and stale-image suppression across
+question-bank paths.
+
+## 2026-12-05 - main
+
+Commits included in this push:
+
 - `71b5a81` - Resolve live CCNA exhibit mappings across database and legacy
   IDs so native replacements suppress stale images, and trim/center the
   remaining oversized exhibit layouts.
