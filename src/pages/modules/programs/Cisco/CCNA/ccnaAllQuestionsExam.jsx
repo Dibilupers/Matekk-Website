@@ -79,7 +79,7 @@ export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 	const resultSummaryRef = useRef(null);
 	const previouslySubmittedRef = useRef(false);
 	const question = questions[currentIndex];
-	const canSkipQuestion = isAdmin && exhibitsOnly && !isOnline;
+	const canSkipQuestion = isAdmin;
 	const answeredCount = useMemo(
 		() => questions.reduce((count, item, index) => count + Number(isQuestionAnswered(item, answers[index])), 0),
 		[answers, questions],
