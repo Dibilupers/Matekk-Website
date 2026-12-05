@@ -2,6 +2,18 @@
 
 Tracking begins 2026-10-17.
 
+## 2026-12-05 - main
+
+Commits included in this push:
+
+- `71b5a81` - Resolve live CCNA exhibit mappings across database and legacy
+  IDs so native replacements suppress stale images, and trim/center the
+  remaining oversized exhibit layouts.
+
+Validation before push: targeted ESLint, production build, `git diff --check`,
+and a Vite runtime check confirming the mapped native exhibit replaces the
+linked legacy screenshot.
+
 ## 2026-11-23 - main
 
 Commits included in this push:
