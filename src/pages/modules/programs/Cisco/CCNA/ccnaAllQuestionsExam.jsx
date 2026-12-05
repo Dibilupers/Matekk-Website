@@ -44,6 +44,7 @@ function shuffleQuestions(items) {
 
 export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 	const { profile, isOnline } = useAuth();
+	const isAdmin = profile?.role?.trim().toLowerCase() === "admin";
 	const baseStorageKey = profile?.userId === null || profile?.userId === undefined
 		? null
 		: `matekk-ccna-all-questions:${encodeURIComponent(String(profile.userId))}`;
@@ -78,7 +79,7 @@ export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 	const resultSummaryRef = useRef(null);
 	const previouslySubmittedRef = useRef(false);
 	const question = questions[currentIndex];
-	const canSkipQuestion = exhibitsOnly && !isOnline;
+	const canSkipQuestion = isAdmin && exhibitsOnly && !isOnline;
 	const answeredCount = useMemo(
 		() => questions.reduce((count, item, index) => count + Number(isQuestionAnswered(item, answers[index])), 0),
 		[answers, questions],
