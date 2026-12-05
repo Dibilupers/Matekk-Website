@@ -24,7 +24,11 @@ export function getCcnaExhibitImageByLegacyIndex(legacyIndex) {
   return IMAGE_BY_LEGACY_INDEX.get(legacyIndex) ?? null;
 }
 
+export function getCcnaLegacyIndexByBankId(bankId) {
+  return LEGACY_INDEX_BY_BANK_ID.get(Number(bankId));
+}
+
 export function getCcnaExhibitImageByBankId(bankId) {
-  const legacyIndex = LEGACY_INDEX_BY_BANK_ID.get(bankId);
+  const legacyIndex = getCcnaLegacyIndexByBankId(bankId);
   return legacyIndex === undefined ? null : getCcnaExhibitImageByLegacyIndex(legacyIndex);
 }

@@ -268,8 +268,8 @@ const NETWORK_TOPOLOGIES = {
 	},
 	"switch-config-two-column-39": {
 		title: "Switch A and Switch B configuration",
-		viewBox: { x: 0, y: 0, width: 640, height: 320 },
-		fillWidth: true,
+		viewBox: { x: 0, y: 0, width: 640, height: 280 },
+		maxWidth: "max-w-3xl",
 		canvasBackground: "#fff",
 		nodes: [],
 		links: [],
@@ -4182,6 +4182,8 @@ export function ExhibitDiagram({ type, className = "", offlineLayout = false, co
 				aria-label={title}
 				className={expanded
 					? "mx-auto block h-auto w-[1000px]"
+					: topology.maxWidth
+						? `mx-auto block h-auto w-full ${topology.maxWidth}`
 					: topology.fillWidth
 						? "mx-auto block h-auto w-full"
 					: offlineLayout || compact

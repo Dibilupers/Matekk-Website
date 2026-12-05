@@ -10,6 +10,7 @@ import { parseFormattedOptions } from "./ccnaExamQuestionFormatting.js";
 import {
 	getCcnaExhibitImageByBankId,
 	getCcnaExhibitImageByLegacyIndex,
+	getCcnaLegacyIndexByBankId,
 } from "../../../../../utils/ccnaExhibitImages.js";
 import pcIpConfig963ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-963-ipconfig-exhibit.png";
 import hostA1114ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1114-host-a-exhibit.png";
@@ -1387,6 +1388,7 @@ with manager.connect(host='192.168.1.1', port=830,
 		diagram: "switch-config-two-column-39",
 		hideExhibitImage: true,
 	}],
+	[545, { exhibitImageCropTop: true }],
 	[143, {
 		exhibit: `Switch1#show etherchannel summary
 Flags: D - down     P - bundled in port-channel
@@ -3401,8 +3403,10 @@ export function applyNativeExhibit(question) {
 	const matchedLegacyIndex = promptLegacyIndex ?? findLegacyExhibitIndex(question);
 	const legacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
 	const identifiedLegacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
+	const bankIdLegacyIndex = getCcnaLegacyIndexByBankId(question?.bankId);
 	const canUseBankIdExhibit = identifiedLegacyIndex === undefined ||
-		Number(identifiedLegacyIndex) === Number(question?.bankId);
+		Number(identifiedLegacyIndex) === Number(question?.bankId) ||
+		Number(identifiedLegacyIndex) === bankIdLegacyIndex;
 	const topologyExhibit = TOPOLOGY_EXHIBIT_RECREATIONS_BY_LEGACY_INDEX.get(legacyIndex);
 	const promptSpecificExhibit = typeof question?.prompt === "string"
 		? /floating static route on an external eigrp network[\s\S]*destination subnet is the \/29 on the lan interface of r86[\s\S]*command must be executed on r14/i.test(question.prompt)
@@ -3459,6 +3463,7 @@ export function applyNativeExhibit(question) {
 	)?.[1]);
 	const hasRecreatedExhibit = Boolean(hasTerminalTextExhibit || exhibitDiagram || typeof parsedPrompt?.exhibit === "string");
 	const hasLegacySourceImage = Number.isInteger(sourceImageIndex) ||
+		Number(legacyIndex) === bankIdLegacyIndex ||
 		(!question?.exhibitImage && !question?.imageUrl && /^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? ""));
 	const hasMatchingNativeExhibitImage = hasRecreatedExhibit && !databaseExhibitImage && hasLegacySourceImage;
 	const hasMappedTopologyAfterExhibit = Boolean(exhibitDiagram &&
@@ -3506,7 +3511,7 @@ export function applyNativeExhibit(question) {
 		? legacySourceQuestion.answer
 		: undefined;
 	if (!exhibitDiagram && !exhibitImage && !hasNativeTextExhibit && !hideExhibitImage && !hideAfterExhibit &&
-		!removeExhibitLeadIn && !hasQuestionOverride && !recoverTruncatedPrompt) {
+		!removeExhibitLeadIn && !databaseExhibit?.exhibitImageCropTop && !hasQuestionOverride && !recoverTruncatedPrompt) {
 		return legacyIndex !== question?.legacyIndex && legacyIndex !== undefined
 			? { ...question, legacyIndex }
 			: question;
@@ -3550,6 +3555,7 @@ export function applyNativeExhibit(question) {
 		...(suppressInlineExhibit ? { exhibit: undefined } : {}),
 		...(hideAfterExhibit ? { afterExhibit: undefined, hideAfterExhibit: true } : {}),
 		...(exhibitDiagram ? { exhibitDiagram } : {}),
+		...(databaseExhibit?.exhibitImageCropTop ? { exhibitImageCropTop: true } : {}),
 		...(hasNativeTextExhibit ? { exhibit, nativeExhibitText: true } : {}),
 		...(databaseExhibit?.exhibitQuality || builtInQuestion?.exhibitQuality
 			? { exhibitQuality: databaseExhibit?.exhibitQuality ?? builtInQuestion?.exhibitQuality }

@@ -257,11 +257,31 @@ test("redraws Question 39's switch configurations as a two-column exhibit", () =
 	assert.equal(question.exhibit, undefined);
 });
 
+test("crops the whitespace below the legacy SSH exhibit", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 545);
+	const question = applyNativeExhibit(sourceQuestion);
+
+	assert.equal(question.exhibitImageCropTop, true);
+});
+
 test("rebuilds Question 246 as a complete route topology and hides the source image", () => {
 	const question = applyNativeExhibit({ bankId: 246 });
 
 	assert.equal(question.exhibitDiagram, "r14-r86-static-route-172");
 	assert.equal(question.hideExhibitImage, true);
+});
+
+test("uses the mapped native exhibit instead of its old live-exam image", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 72);
+	const question = applyNativeExhibit({
+		...sourceQuestion,
+		bankId: 1109,
+		imageUrl: "questions/ccna-after-exhibit-72.png",
+	});
+
+	assert.equal(question.hideExhibitImage, true);
+	assert.match(question.exhibit, /Po10\(SU\)/);
+	assert.equal(question.exhibitImage, undefined);
 });
 
 test("rebuilds the R14-to-PC10 host-route exhibit for the database and legacy question", () => {
@@ -540,6 +560,19 @@ test("shows Question 1305's recreated exhibit without its duplicate after-exhibi
 	assert.equal(question.exhibit, CCNA_RECREATED_TEXT_EXHIBITS.routingTableComponents);
 	assert.equal(question.afterExhibit, undefined);
 	assert.equal(question.hideAfterExhibit, true);
+});
+
+test("replaces Question 1305's linked legacy screenshot with the text exhibit", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 266);
+	const question = applyNativeExhibit({
+		...sourceQuestion,
+		bankId: 1305,
+		imageUrl: "questions/ccna-after-exhibit-266.png",
+	});
+
+	assert.equal(question.exhibit, CCNA_RECREATED_TEXT_EXHIBITS.routingTableComponents);
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
 });
 
 test("aligns the Question 1305 exhibit markers with their routing-table values", () => {
