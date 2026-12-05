@@ -40,7 +40,7 @@ function getLocalDateTimeValue() {
 
 function getInquiryReplyHref(inquiry) {
 	const subject = /^re:/i.test(inquiry.subject || "") ? inquiry.subject : `Re: ${inquiry.subject || "Your inquiry"}`;
-	const body = `Hi ${inquiry.name},\n\n\n\n---\nYour inquiry:\n${inquiry.message || ""}`;
+	const body = `Hi ${inquiry.name},\n\n\n\n---\nUser's inquiry:\n${inquiry.message || ""}`;
 	return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inquiry.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

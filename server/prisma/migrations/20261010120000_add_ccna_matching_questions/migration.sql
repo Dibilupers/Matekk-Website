@@ -98,7 +98,7 @@ INSERT INTO "Questions" (
     'CCNA', 'IPv4 Addressing', 'Easy',
     'Match each IPv4 address range with its common use.',
     '["127.0.0.0/8","169.254.0.0/16","10.0.0.0/8","224.0.0.0/4"]',
-    '[2,0,1,3]',
+    '[2,3,0,1]',
     '127.0.0.0/8 is loopback, 169.254.0.0/16 is link-local, 10.0.0.0/8 is private, and 224.0.0.0/4 is multicast.',
     'match',
     '["Private address space","IPv4 multicast address space","Loopback address space","Link-local automatic addressing space"]'::jsonb

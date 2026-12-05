@@ -1281,7 +1281,6 @@ DNS Servers: 8.8.8.8`,
 	[736, "qos-ingress-packet-classification"],
 	[749, "four-router-protocol-mesh"],
 	[751, "ipv6-city-lan-r1"],
-	[799, "ipv6-isp-r1-lan"],
 	[808, "r1-r2-primary-backup-lans"],
 	[833, {
 		diagram: "stp-four-switch-user-dns",
@@ -2033,6 +2032,57 @@ D 192.168.0.0/24 [90/201728] via 172.16.0.2, 00:00:04, FastEthernet0/0`,
 ]);
 
 const LEGACY_NATIVE_EXHIBITS = new Map([
+	[717, {
+		diagram: "ntp-router-mesh",
+		exhibit: `Router1(config)#ntp master 7
+Router1(config)#ntp server 209.165.200.226
+Router2(config)#ntp server 209.165.200.225
+Router2(config)#ntp master 7`,
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
+	[531, {
+		diagram: "phone-pc-access-vlan",
+		exhibit: `SW#show running-config
+interface FastEthernet0/1
+ switchport access vlan 15
+end
+
+Data VLAN: 15
+Voice VLAN: 10`,
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
+	[355, {
+		diagram: "switch-config-two-column-39",
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+	}],
+	[662, {
+		diagram: "four-router-host-route",
+		exhibit: `R1#show ip route
+Gateway of last resort is 10.10.10.2 to network 0.0.0.0
+
+S* 0.0.0.0/0 [1/0] via 10.10.10.2
+O 10.10.13.0/25 [110/2] via 10.10.10.2
+S 10.10.13.0/25 [108/0] via 10.10.10.10`,
+		options: [
+			"0.0.0.0/0 [1/0] via 10.10.10.2",
+			"10.10.13.0/25 [110/2] via 10.10.10.6",
+			"10.10.13.0/25 [110/2] via 10.10.10.2",
+			"10.10.13.0/25 [108/0] via 10.10.10.10",
+		],
+		explanation: "R1 selects the static route for 10.10.13.0/25 via 10.10.10.10. Its administrative distance is 108, lower than OSPF's 110. The default route via 10.10.10.2 is less specific and is used only when no more-specific route matches.",
+		hideExhibitImage: true,
+		exhibitQuality: "illustrative",
+	}],
+	[657, {
+		image: getCcnaExhibitImageByLegacyIndex(657),
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
 	[711, { removeExhibitLeadIn: true }],
 	[1025, { removeExhibitLeadIn: true }],
 	[701, {
@@ -2222,7 +2272,7 @@ Wireless LAN adapter Wi-Fi:
 		hideExhibitImage: true,
 		hideAfterExhibit: true,
 		removeExhibitLeadIn: true,
-		exhibitQuality: "partial",
+		exhibitQuality: "source-backed",
 	}],
 	[702, {
 		hideExhibitImage: true,

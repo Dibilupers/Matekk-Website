@@ -181,8 +181,8 @@ export default function CCNA() {
           <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccna-local-training">
             <h3 id="ccna-local-training">CCNA Training in Marikina, Near Cainta and Rizal</h3>
             <p>
-              Looking for CCNA training in the Philippines? MATEKK Cybercore Academy offers instructor-led preparation for the Cisco
-              CCNA 200-301 v2.0 exam, with face-to-face training at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila,
+              Looking for CCNA training in the Philippines or preparing for the Cisco CCNA certification? MATEKK Cybercore Academy offers instructor-led
+              preparation for the CCNA 200-301 v2.0 exam, with face-to-face training at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila,
               and an online option. The location is convenient for learners from Marikina, Cainta, Rizal, and nearby Metro Manila.
             </p>
             <p>
