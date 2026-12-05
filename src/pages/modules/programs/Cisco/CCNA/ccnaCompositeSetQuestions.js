@@ -11,7 +11,6 @@ import {
 	getCcnaExhibitImageByBankId,
 	getCcnaExhibitImageByLegacyIndex,
 } from "../../../../../utils/ccnaExhibitImages.js";
-import jsonObject769ExhibitImg from "../../../../../assets/ccna-exam/ccna-json-object-exhibit-769.svg";
 import pcIpConfig963ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-963-ipconfig-exhibit.png";
 import hostA1114ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1114-host-a-exhibit.png";
 import wlcWpa2Psk1154ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1154-wlc-wpa2.jpg";
@@ -24,6 +23,9 @@ import { CCNA_LEGACY_QUESTIONS } from "./ccnaLegacyQuestions.js";
 const normalizeExhibitLookupPrompt = (prompt) => {
 	const split = splitPromptExhibit(String(prompt ?? ""));
 	return String(split.prompt ?? prompt ?? "")
+		.replace(/(?:â€“|â€”|–|—)/g, "-")
+		.replace(/[“”]/g, '"')
+		.replace(/[‘’]/g, "'")
 		.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
 		.replace(/\s+/g, " ")
 		.trim()
@@ -31,6 +33,9 @@ const normalizeExhibitLookupPrompt = (prompt) => {
 };
 
 const normalizeLegacyQuestionPrompt = (prompt) => String(prompt ?? "")
+	.replace(/(?:â€“|â€”|–|—)/g, "-")
+	.replace(/[“”]/g, '"')
+	.replace(/[‘’]/g, "'")
 	.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
 	.replace(/\s+/g, " ")
 	.trim()
@@ -1058,7 +1063,11 @@ PC4          00:50:79:66:68:44`,
 	}],
 	[452, "etherchannel-three-switch"],
 	[476, "wlan-ap-wlc-network"],
-	[486, "etherchannel-two-switch-hosts"],
+	[486, {
+		hideExhibitImage: true,
+		removeExhibitLeadIn: true,
+		suppressInlineExhibit: true,
+	}],
 	[538, "stp-four-switch-square"],
 	[580, "switch-link-speed-mismatch"],
 	[702, {
@@ -2308,9 +2317,20 @@ Hello 10, Dead 40, Retransmit 5`,
 		exhibitQuality: "illustrative",
 	}],
 	[809, {
+		prompt: "R4 must allow Telnet-only remote access. The local account must receive full privileged EXEC access immediately after login. Configure the enable secret by entering it in plain text while ensuring it is stored securely. Which configuration script meets these requirements?",
+		type: "single",
+		options: [
+			"conf t\nusername test1 password testpass1\nenable password level 1 7 Test123\nline vty 0 15\naccounting exec default\ntransport input all",
+			"conf t\nusername test1 privilege 15 password testpass1\nenable secret level 15 0 Test123\nline vty 0 15\nlogin local\ntransport input telnet",
+			"config t\nusername test1 password testpass1\nenable secret level 1 0 Test123\nline vty 0 15\nlogin authentication\npassword Test123\ntransport input telnet",
+			"config t\nusername test1 password testpass1\nenable password level 15 0 Test123\nline vty 0 15\npassword Test123\ntransport input all",
+		],
+		answer: 1,
+		explanation: "Option B is the only configuration that meets every requirement. The username has privilege level 15, so login grants full access immediately; the VTY lines accept Telnet only; and 'enable secret level 15 0' accepts the secret as plain-text input while storing it securely.",
 		hideExhibitImage: true,
 		hideAfterExhibit: true,
 		removeExhibitLeadIn: true,
+		suppressInlineExhibit: true,
 		exhibitQuality: "partial",
 	}],
 	[1148, {
@@ -2716,7 +2736,7 @@ SW1(config)#
 		hideExhibitImage: true,
 		exhibitQuality: "partial",
 	}],
-	[486, { hideExhibitImage: true }],
+	[486, { hideExhibitImage: true, removeExhibitLeadIn: true, suppressInlineExhibit: true }],
 	[489, {
 		...DATABASE_NATIVE_EXHIBITS.get(172),
 		hideExhibitImage: true,
@@ -2750,7 +2770,12 @@ en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
 		exhibitQuality: "source-backed",
 	}],
 	[769, {
-		image: jsonObject769ExhibitImg,
+		exhibit: `{
+  "hostname": "R1",
+  "interface": "GigabitEthernet0/0",
+  "enabled": true
+}`,
+		hideExhibitImage: true,
 		hideAfterExhibit: true,
 		exhibitQuality: "illustrative",
 	}],
@@ -3218,11 +3243,6 @@ NetBIOS over Tcpip. . . . . : Enabled`,
 	return null;
 }
 
-const DUPLICATE_TERMINAL_SOURCE_IMAGE_LEGACY_INDEXES = new Set([
-	41, 43, 46, 71, 100, 103, 123, 126, 161, 163, 167, 189, 385, 499, 506, 523,
-	655, 701, 712, 729, 782, 798, 808, 816, 860, 909, 991, 1116, 1313,
-]);
-
 const PRESERVE_TOPOLOGY_AFTER_EXHIBIT_LEGACY_INDEXES = new Set([
 	44, 51, 62, 84, 339, 508, 509, 566, 586, 588, 645,
 ]);
@@ -3241,7 +3261,11 @@ export function applyNativeExhibit(question) {
 	const builtInQuestion = getBuiltInQuestionByPrompt(question?.prompt);
 	let promptLegacyIndex;
 	if (typeof question?.prompt === "string") {
-		if (/^\s*What is the issue with the(?: interface)?\s*\??\s*$/i.test(question.prompt) &&
+		if (/local access for r4 must be established/i.test(question.prompt)) {
+			promptLegacyIndex = 809;
+		} else if (/automatic neighbor discovery must be disabled on the r5 gi0\/1 interface/i.test(question.prompt)) {
+			promptLegacyIndex = 486;
+		} else if (/^\s*What is the issue with the(?: interface)?\s*\??\s*$/i.test(question.prompt) &&
 			Array.isArray(question?.options) &&
 			question.options.some((option) => /cable disconnect/i.test(String(option))) &&
 			question.options.some((option) => /duplex mismatch/i.test(String(option)))) {
@@ -3376,6 +3400,9 @@ export function applyNativeExhibit(question) {
 	}
 	const matchedLegacyIndex = promptLegacyIndex ?? findLegacyExhibitIndex(question);
 	const legacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
+	const identifiedLegacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
+	const canUseBankIdExhibit = identifiedLegacyIndex === undefined ||
+		Number(identifiedLegacyIndex) === Number(question?.bankId);
 	const topologyExhibit = TOPOLOGY_EXHIBIT_RECREATIONS_BY_LEGACY_INDEX.get(legacyIndex);
 	const promptSpecificExhibit = typeof question?.prompt === "string"
 		? /floating static route on an external eigrp network[\s\S]*destination subnet is the \/29 on the lan interface of r86[\s\S]*command must be executed on r14/i.test(question.prompt)
@@ -3406,9 +3433,9 @@ export function applyNativeExhibit(question) {
 		(matchedLegacyIndex !== undefined
 			? DATABASE_NATIVE_EXHIBITS.get(matchedLegacyIndex)
 			: undefined) ??
-		CCNA_RECREATED_CANDIDATE_EXHIBITS.get(question?.bankId) ??
+		(canUseBankIdExhibit ? CCNA_RECREATED_CANDIDATE_EXHIBITS.get(question?.bankId) : undefined) ??
 		LEGACY_NATIVE_EXHIBITS.get(legacyIndex) ??
-		DATABASE_NATIVE_EXHIBITS.get(question?.bankId);
+		(canUseBankIdExhibit ? DATABASE_NATIVE_EXHIBITS.get(question?.bankId) : undefined);
 	const databaseExhibit = promptSpecificExhibit ?? (topologyExhibit
 		? {
 			...(currentDatabaseExhibit && typeof currentDatabaseExhibit === "object" ? currentDatabaseExhibit : {}),
@@ -3430,23 +3457,17 @@ export function applyNativeExhibit(question) {
 	const sourceImageIndex = Number(/ccna-exhibit-(\d+)(?:-[^/?#.]*)?\.(?:png|jpe?g|webp|svg)(?:[?#].*)?$/i.exec(
 		String(question?.exhibitImage ?? question?.imageUrl ?? ""),
 	)?.[1]);
-	const hasLegacyIndexedSourceImage = sourceImageIndex === Number(legacyIndex) ||
-		(Number.isInteger(Number(legacyIndex)) &&
-			!question?.exhibitImage &&
-			!question?.imageUrl &&
-			/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? ""));
-	const hasMatchingNativeExhibitImage = (hasTerminalTextExhibit || typeof parsedPrompt?.exhibit === "string") &&
-		!databaseExhibitImage &&
-		hasLegacyIndexedSourceImage;
+	const hasRecreatedExhibit = Boolean(hasTerminalTextExhibit || exhibitDiagram || typeof parsedPrompt?.exhibit === "string");
+	const hasLegacySourceImage = Number.isInteger(sourceImageIndex) ||
+		(!question?.exhibitImage && !question?.imageUrl && /^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? ""));
+	const hasMatchingNativeExhibitImage = hasRecreatedExhibit && !databaseExhibitImage && hasLegacySourceImage;
 	const hasMappedTopologyAfterExhibit = Boolean(exhibitDiagram &&
 		/TOPOLOGY/i.test(question?.afterExhibit?.title ?? "") &&
 		!PRESERVE_TOPOLOGY_AFTER_EXHIBIT_LEGACY_INDEXES.has(legacyIndex));
 	const hideExhibitImage = databaseExhibit?.hideExhibitImage === true ||
 		hasMappedTopologyAfterExhibit ||
 		hasMatchingNativeExhibitImage ||
-		builtInQuestion?.hideExhibitImage === true ||
-		(hasTerminalTextExhibit && DUPLICATE_TERMINAL_SOURCE_IMAGE_LEGACY_INDEXES.has(Number(legacyIndex))) ||
-		(hasTerminalTextExhibit && DUPLICATE_TERMINAL_SOURCE_IMAGE_LEGACY_INDEXES.has(sourceImageIndex));
+		builtInQuestion?.hideExhibitImage === true;
 	const exhibitImage = databaseExhibitImage ?? (!hideExhibitImage && !exhibitDiagram &&
 		/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? "")
 		? getCcnaExhibitImageByLegacyIndex(legacyIndex) ?? getCcnaExhibitImageByBankId(question?.bankId)
@@ -3454,9 +3475,13 @@ export function applyNativeExhibit(question) {
 	const hideAfterExhibit = databaseExhibit?.hideAfterExhibit === true ||
 		hasMappedTopologyAfterExhibit ||
 		builtInQuestion?.hideAfterExhibit === true;
+	const hasVisibleExhibit = Boolean(exhibitDiagram || exhibitImage || hasNativeTextExhibit ||
+		(question?.exhibit && !suppressInlineExhibit) || (!hideAfterExhibit && (question?.afterExhibit?.text || question?.afterExhibit?.imageUrl)) ||
+		typeof parsedPrompt?.exhibit === "string");
 	const removeExhibitLeadIn = databaseExhibit?.removeExhibitLeadIn === true ||
 		builtInQuestion?.removeExhibitLeadIn === true ||
-		typeof parsedPrompt?.exhibit === "string";
+		typeof parsedPrompt?.exhibit === "string" ||
+		(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? "") && !hasVisibleExhibit);
 	const sourcePrompt = legacySourceQuestion && !/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? "")
 		? splitPromptExhibit(legacySourceQuestion.prompt).prompt
 		: undefined;
@@ -3486,7 +3511,7 @@ export function applyNativeExhibit(question) {
 			? { ...question, legacyIndex }
 			: question;
 	}
-	const prompt = typeof databaseExhibit?.prompt === "string"
+	const promptCandidate = typeof databaseExhibit?.prompt === "string"
 		? databaseExhibit.prompt
 		: typeof parsedOptions?.prompt === "string"
 			? parsedOptions.prompt
@@ -3494,9 +3519,10 @@ export function applyNativeExhibit(question) {
 			? sourcePrompt
 		: typeof parsedPrompt?.exhibit === "string"
 			? parsedPrompt.prompt.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
-			: removeExhibitLeadIn && typeof question?.prompt === "string"
-				? question.prompt.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
-				: undefined;
+			: question?.prompt;
+	const prompt = typeof promptCandidate === "string" && removeExhibitLeadIn
+		? promptCandidate.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
+		: promptCandidate;
 
 	return {
 		...question,
@@ -3511,6 +3537,7 @@ export function applyNativeExhibit(question) {
 			: parsedOptions ? { options: Object.values(parsedOptions.options) } : {}),
 		...(Object.prototype.hasOwnProperty.call(questionOverride, "answer") ? { answer: questionOverride.answer } : {}),
 		...(recoveredAnswer !== undefined ? { answer: recoveredAnswer } : {}),
+		...(Object.prototype.hasOwnProperty.call(questionOverride, "explanation") ? { explanation: questionOverride.explanation } : {}),
 		...(Array.isArray(databaseExhibit?.offlineSourceExhibitImages)
 			? { offlineSourceExhibitImages: databaseExhibit.offlineSourceExhibitImages }
 			: {}),

@@ -545,6 +545,9 @@ export function QuestionPrompt({
 }
 
 export function QuestionExhibits({ question, className = "mb-6", compact = false, includeOfflineSourceImages = false }) {
+	const illustrativeExhibitNote = question.exhibitQuality === "illustrative" && question.exhibit
+		? <p className="mb-2 text-xs text-[#74819a]">Illustrative reconstruction; original source image unavailable.</p>
+		: null;
 	const offlineSourceExhibits = includeOfflineSourceImages && Array.isArray(question.offlineSourceExhibitImages)
 		? question.offlineSourceExhibitImages
 			.filter((src) => src !== question.exhibitImage)
@@ -560,6 +563,7 @@ export function QuestionExhibits({ question, className = "mb-6", compact = false
 	if (question.afterExhibit) {
 		const sourceExhibits = (
 			<>
+				{illustrativeExhibitNote}
 				{question.exhibitDiagram && (
 					<ExhibitDiagram type={question.exhibitDiagram} className={className} compact={compact} />
 				)}
@@ -610,6 +614,7 @@ export function QuestionExhibits({ question, className = "mb-6", compact = false
 	return (
 		<>
 			{offlineSourceExhibits}
+			{illustrativeExhibitNote}
 			{question.exhibitDiagram && <ExhibitDiagram type={question.exhibitDiagram} className={className} compact={compact} />}
 			{question.exhibitImage && !question.hideExhibitImage && (
 				includeOfflineSourceImages ? (
