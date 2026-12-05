@@ -1320,7 +1320,12 @@ SW4 · priority 12288 · MAC 0C:00:18:A1:B3:19`,
 	}],
 	[864, "ospf-seven-router-bandwidth"],
 	[895, "r1-r2-link-local-lans"],
-	[934, "four-router-subnet-growth"],
+	[934, {
+		diagram: "four-router-subnet-growth",
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
 	[996, "ospf-multipath-reference-bandwidth"],
 	[1011, {
 		hideExhibitImage: true,
@@ -1351,7 +1356,12 @@ interface FastEthernet0/2
 	}],
 	[1088, "switch-vlan200-two-pcs"],
 	[1099, { diagram: "stp-four-switch-ring", hideExhibitImage: true }],
-	[1119, "four-router-subnet-growth"],
+	[1119, {
+		diagram: "four-router-subnet-growth",
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
 	[1125, "three-router-pc-routing"],
 	[1167, { diagram: "ospf-four-router-broadcast", hideExhibitImage: true }],
 	[1194, { diagram: "vlan-switch-web-server", hideExhibitImage: true }],
@@ -3404,15 +3414,34 @@ export function applyNativeExhibit(question) {
 	const legacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
 	const identifiedLegacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
 	const bankIdLegacyIndex = getCcnaLegacyIndexByBankId(question?.bankId);
+	const expectedBankLegacyIndex = bankIdLegacyIndex ?? question?.bankId;
 	const canUseBankIdExhibit = identifiedLegacyIndex === undefined ||
-		Number(identifiedLegacyIndex) === Number(question?.bankId) ||
-		Number(identifiedLegacyIndex) === bankIdLegacyIndex;
+		Number(identifiedLegacyIndex) === Number(expectedBankLegacyIndex);
 	const topologyExhibit = TOPOLOGY_EXHIBIT_RECREATIONS_BY_LEGACY_INDEX.get(legacyIndex);
 	const promptSpecificExhibit = typeof question?.prompt === "string"
 		? /floating static route on an external eigrp network[\s\S]*destination subnet is the \/29 on the lan interface of r86[\s\S]*command must be executed on r14/i.test(question.prompt)
 			? TOPOLOGY_EXHIBIT_RECREATIONS_BY_LEGACY_INDEX.get(824)
 			: /wlan to connect with the 172\.16\.10\.0\/24 network on vlan 20[\s\S]*limit the number of devices[\s\S]*userwl ssid to 125/i.test(question.prompt)
 				? LEGACY_NATIVE_EXHIBITS.get(794)
+				: /clients on the wlan are required to use 802\.11r/i.test(question.prompt)
+					? {
+						diagram: "wlc-80211r-fast-transition-679",
+						hideExhibitImage: true,
+						exhibitQuality: "source-backed",
+					}
+					: /users will be using a preconfigured secret key and ssid[\s\S]*aaa server must not be used for the user authentication method/i.test(question.prompt)
+						? {
+							diagram: "wlc-psk-sha2-source-1304",
+							hideExhibitImage: true,
+							exhibitQuality: "source-backed",
+						}
+						: /must add a subnet for a new office that will add 20 users[\s\S]*minimize wasting addresses/i.test(question.prompt)
+							? {
+								diagram: "four-router-subnet-growth",
+								hideExhibitImage: true,
+								hideAfterExhibit: true,
+								exhibitQuality: "source-backed",
+							}
 				: null
 		: null;
 	const legacySourceQuestion = matchedLegacyIndex !== undefined
@@ -3434,9 +3463,6 @@ export function applyNativeExhibit(question) {
 	const currentDatabaseExhibit = (matchedLegacyIndex !== undefined
 		? LEGACY_NATIVE_EXHIBITS.get(matchedLegacyIndex)
 		: undefined) ??
-		(matchedLegacyIndex !== undefined
-			? DATABASE_NATIVE_EXHIBITS.get(matchedLegacyIndex)
-			: undefined) ??
 		(canUseBankIdExhibit ? CCNA_RECREATED_CANDIDATE_EXHIBITS.get(question?.bankId) : undefined) ??
 		LEGACY_NATIVE_EXHIBITS.get(legacyIndex) ??
 		(canUseBankIdExhibit ? DATABASE_NATIVE_EXHIBITS.get(question?.bankId) : undefined);

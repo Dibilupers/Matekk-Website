@@ -3088,11 +3088,11 @@ const NETWORK_TOPOLOGIES = {
 	},
 	"four-router-subnet-growth": {
 		title: "Four-router subnet-allocation chain",
-		note: "Existing /28 and /16 subnets lead to a new /27 office LAN sized for 20 hosts.",
+		note: "Routers 1–3 use existing /28 subnets; Router 4 represents the new 20-user office.",
 		nodes: [
-			{ id: "r1", kind: "router", name: "Router 1", x: 170, y: 250, details: ["10.0.225.0/28"] },
-			{ id: "r2", kind: "router", name: "Router 2", x: 400, y: 250, details: ["10.0.225.16/28"] },
-			{ id: "r3", kind: "router", name: "Router 3", x: 640, y: 250, details: ["10.0.225.64/28"] },
+			{ id: "r1", kind: "router", name: "Router 1", x: 170, y: 250, details: ["10.10.225.0/28"] },
+			{ id: "r2", kind: "router", name: "Router 2", x: 400, y: 250, details: ["10.10.225.16/28"] },
+			{ id: "r3", kind: "router", name: "Router 3", x: 640, y: 250, details: ["10.10.225.64/28"] },
 			{ id: "r4", kind: "router", name: "Router 4", x: 880, y: 250, details: ["20 hosts"] },
 		],
 		links: [
@@ -3757,6 +3757,34 @@ const WLC_EXHIBITS = {
 	"wlc-security-tab": { title: "WLC Security settings", variant: "security" },
 	"wlc-security-tab-legacy": { title: "WLC Security settings", variant: "security-legacy" },
 	"wlc-my-wlan-layer2": { title: "WLC WLAN Layer 2 settings", variant: "my-wlan" },
+	"wlc-80211r-fast-transition-679": {
+		title: "WLC Layer 2 Security settings",
+		nestedOnly: true,
+		nestedTab: "Layer 2",
+		singleColumn: true,
+		sections: [
+			{ title: "Layer 2 Security", settings: [
+				{ label: "Layer 2 Security", value: "WPA+WPA2" },
+				{ label: "MAC Filtering", checked: false },
+			] },
+			{ title: "Fast Transition", settings: [
+				{ label: "Fast Transition", value: "Adaptive" },
+				{ label: "Over the DS", checked: true },
+				{ label: "Reassociation Timeout", value: "20 Seconds" },
+			] },
+			{ title: "WPA+WPA2 Parameters", settings: [
+				{ label: "WPA Policy", checked: false },
+				{ label: "WPA2 Policy", checked: true },
+				{ label: "WPA2 Encryption", checked: true, value: "AES   TKIP   CCMP256   GCMP128   GCMP256" },
+				{ label: "OSEN Policy", checked: false },
+			] },
+			{ title: "Authentication Key Management", settings: [
+				{ label: "802.1X", checked: true, value: "Enable" },
+				{ label: "CCKM", checked: false, value: "Enable" },
+				{ label: "PSK", checked: false, value: "Enable" },
+			] },
+		],
+	},
 	"wlc-psk-layer2": { title: "WLC PSK Layer 2 settings", variant: "psk" },
 	"wlc-advanced-tab": { title: "WLC Advanced settings", variant: "advanced" },
 	"candidate-wlc-260": candidateWlc("802.11r fast transition", "Security", [
@@ -3781,6 +3809,35 @@ const WLC_EXHIBITS = {
 				{ label: "PSK", checked: true, value: "Enable" },
 				{ label: "FT 802.1X", checked: false, value: "Enable" },
 				{ label: "FT PSK", checked: false, value: "Enable" },
+			] },
+		],
+	},
+	"wlc-psk-sha2-source-1304": {
+		title: "WLC Security settings",
+		activeTab: "Security",
+		compact: true,
+		singleColumn: true,
+		sections: [
+			{ settings: [
+				{ label: "Security Type", value: "Personal" },
+				{ label: "MAC Filtering", checked: false, value: "Enabled" },
+			] },
+			{ title: "WPA2+WPA3 Parameters", settings: [
+				{ label: "WPA2 Policy", checked: true },
+				{ label: "WPA3 Policy", checked: false },
+				{ label: "Encryption Cipher", checked: false, value: "CCMP128 (AES)" },
+			] },
+			{ title: "Fast Transition", settings: [
+				{ label: "Fast Transition", value: "Disable" },
+			] },
+			{ title: "Protected Management Frame", settings: [
+				{ label: "PMF", value: "Disable" },
+			] },
+			{ title: "Authentication Key Management", settings: [
+				{ label: "PSK Format", value: "ASCII" },
+				{ label: "Pre-Shared Key", value: "••••••" },
+				{ label: "PSK", checked: false, value: "Enabled" },
+				{ label: "PSK-SHA2", checked: false, value: "Enabled" },
 			] },
 		],
 	},
@@ -4008,7 +4065,7 @@ function WlcSettingsPanel({ variant, expanded, config }) {
 			<div
 				role="group"
 				aria-label="Recreated Cisco Wireless LAN Controller configuration exhibit"
-				className={`mx-auto w-full overflow-hidden border border-[#c5ccd3] bg-[#f8f7f8] text-left font-sans text-xs text-[#262a2e] shadow-sm ${expanded ? "min-w-[52rem] max-w-5xl" : "max-w-3xl"}`}
+				className={`mx-auto w-full overflow-hidden border border-[#c5ccd3] bg-[#f8f7f8] text-left font-sans text-xs text-[#262a2e] shadow-sm ${expanded ? "min-w-[52rem] max-w-5xl" : config.compact ? "max-w-md" : "max-w-3xl"}`}
 			>
 				{config.nestedOnly
 					? <WlcTabs active={config.nestedTab} nested />

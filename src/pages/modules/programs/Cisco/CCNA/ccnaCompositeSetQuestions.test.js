@@ -472,6 +472,56 @@ test("uses the Router1/Router2 NTP exhibit for the matching question prompt", ()
 	assert.equal(question.hideExhibitImage, true);
 });
 
+test("does not apply a bank-ID exhibit when its source question index does not match", () => {
+	const wirelessQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 396);
+	const linkQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 714);
+	const mappedWirelessQuestion = applyNativeExhibit({ ...wirelessQuestion, bankId: 396 });
+	const mappedLinkQuestion = applyNativeExhibit({ ...linkQuestion, bankId: 396 });
+
+	assert.equal(mappedWirelessQuestion.exhibitDiagram, undefined);
+	assert.equal(mappedWirelessQuestion.exhibitImage, undefined);
+	assert.deepEqual(mappedWirelessQuestion.answer, [0, 1, 2, 3, 4]);
+	assert.equal(mappedLinkQuestion.exhibitDiagram, "r1-r2-point-to-point");
+	assert.equal(mappedLinkQuestion.hideExhibitImage, true);
+});
+
+test("recreates the 802.11r WLC exhibit and hides its source screenshot", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 679);
+	const question = applyNativeExhibit({ ...sourceQuestion, bankId: 361 });
+
+	assert.equal(question.exhibitDiagram, "wlc-80211r-fast-transition-679");
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.answer, 2);
+});
+
+test("recreates the PSK-SHA2 WLC exhibit and hides its source screenshot", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 1304);
+	const question = applyNativeExhibit({ ...sourceQuestion, bankId: 1015 });
+
+	assert.equal(question.exhibitDiagram, "wlc-psk-sha2-source-1304");
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.answer, 0);
+});
+
+test("recreates the 20-user subnet exhibit and hides its oversized after-exhibit image", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 82);
+	for (const bankId of [934, 1119]) {
+		const question = applyNativeExhibit({
+			...sourceQuestion,
+			bankId,
+			afterExhibit: { title: "FOUR-ROUTER SUBNET-ALLOCATION CHAIN", imageUrl: "stale-subnet-exhibit.png" },
+		});
+
+		assert.equal(question.exhibitDiagram, "four-router-subnet-growth");
+		assert.equal(question.hideExhibitImage, true);
+		assert.equal(question.hideAfterExhibit, true);
+		assert.equal(question.afterExhibit, undefined);
+		assert.equal(question.answer, 3);
+	}
+});
+
 test("rebuilds Question 273 as separate WAN networks and hides the source image", () => {
 	const question = applyNativeExhibit({ bankId: 273 });
 
