@@ -1,22 +1,5 @@
 import { splitPromptExhibit } from "../../../../../../utils/splitPromptExhibit.js";
-
-const q2Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q2.png", import.meta.url).href;
-const q4Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q4.png", import.meta.url).href;
-const q6Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q6.png", import.meta.url).href;
-const q15Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q15.png", import.meta.url).href;
-const q16Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q16.png", import.meta.url).href;
-const q17Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q17.png", import.meta.url).href;
-const q20Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q20.png", import.meta.url).href;
-const q25Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q25.png", import.meta.url).href;
-const q26Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q26.png", import.meta.url).href;
-const q27Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q27.png", import.meta.url).href;
-const q33Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q33.png", import.meta.url).href;
-const q56Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q56.png", import.meta.url).href;
-const q69Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q69.png", import.meta.url).href;
-const q73Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q73.png", import.meta.url).href;
-const q75Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q75.png", import.meta.url).href;
-const q77Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q77.png", import.meta.url).href;
-const q80Exhibit = new URL("../../../../../../assets/ccnp-encor-part1/q80.png", import.meta.url).href;
+import { ENCOR_PART1_EXHIBITS } from "./encorPart1Exhibits.js";
 
 const rawPart1Questions = [
 	{
@@ -128,10 +111,10 @@ const rawPart1Questions = [
 			"Blank 3"
 		],
 		"choices": [
-			"?dumps?",
+			"\"dumps\"",
 			"data",
-			"separators=(?,?, ?:?)",
-			"?loads?"
+			"separators=(',', ':')",
+			"\"loads\""
 		],
 		"answer": [
 			0,
@@ -273,9 +256,9 @@ const rawPart1Questions = [
 		],
 		"choices": [
 			"event cli pattern",
-			"?enable?",
+			"\"enable\"",
 			"event syslog pattern",
-			"?conf t?",
+			"\"conf t\"",
 			"| append flash",
 			"flash"
 		],
@@ -1336,26 +1319,6 @@ const rawPart1Questions = [
 	}
 ];
 
-const exhibitImages = {
-	2: q2Exhibit,
-	4: q4Exhibit,
-	6: q6Exhibit,
-	15: q15Exhibit,
-	16: q16Exhibit,
-	17: q17Exhibit,
-	20: q20Exhibit,
-	25: q25Exhibit,
-	26: q26Exhibit,
-	27: q27Exhibit,
-	33: q33Exhibit,
-	56: q56Exhibit,
-	69: q69Exhibit,
-	73: q73Exhibit,
-	75: q75Exhibit,
-	77: q77Exhibit,
-	80: q80Exhibit,
-};
-
 const splitExhibitQuestionNumbers = new Set([41,42,53,69,70,73,80]);
 
 export const CCNP_ENCOR_PART1_QUESTIONS = rawPart1Questions.map((question) => {
@@ -1365,6 +1328,6 @@ export const CCNP_ENCOR_PART1_QUESTIONS = rawPart1Questions.map((question) => {
 		if (!split.exhibit) throw new Error(`Could not separate the exhibit for CCNP ENCOR Part 1 question ${question.sourceQuestionNumber}.`);
 		preparedQuestion = { ...question, prompt: split.prompt, exhibit: split.exhibit };
 	}
-	const exhibitImage = exhibitImages[question.sourceQuestionNumber];
-	return exhibitImage ? { ...preparedQuestion, exhibitImage } : preparedQuestion;
+	const exhibit = ENCOR_PART1_EXHIBITS[question.sourceQuestionNumber];
+	return exhibit ? { ...preparedQuestion, ...exhibit } : preparedQuestion;
 });

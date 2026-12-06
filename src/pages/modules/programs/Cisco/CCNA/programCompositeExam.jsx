@@ -16,7 +16,7 @@ import { isAnswerCorrect, isQuestionAnswered, isScoredQuestion, isValidQuestion 
 import { QuestionInput, QuestionPrompt, QuestionReview } from "./ccnaExamQuestionViews";
 import { saveGradebookAssessment } from "../../../../../utils/gradebookApi";
 import { splitPromptExhibit } from "../../../../../utils/splitPromptExhibit";
-import { ExhibitImage, ExhibitText } from "./ccnaExhibit";
+import { ExhibitDiagram, ExhibitImage, ExhibitText } from "./ccnaExhibit";
 import {
 	loadCcnaAllQuestionsBank,
 	loadCcnaQuestionBank,
@@ -29,6 +29,34 @@ import { getOfflineExamSessionKeys } from "../../../../../utils/offlineExamSessi
 
 
 const EXAM_PASS_PERCENTAGE = 80;
+
+function QuestionNativeExhibits({ question, className = "" }) {
+	const diagram = question.exhibitDiagram;
+	return (
+		<>
+			{diagram && (
+				<ExhibitDiagram
+					type={typeof diagram === "string" ? diagram : undefined}
+					topology={typeof diagram === "object" ? diagram : undefined}
+					className={className}
+				/>
+			)}
+			{question.exhibitPanels?.length > 0 && (
+				<div className={`grid items-start gap-4 xl:grid-cols-2 ${className}`}>
+					{question.exhibitPanels.map((text, index) => (
+						<ExhibitText
+							key={`${question.id ?? question.sourceQuestionNumber}-exhibit-${index}`}
+							text={text}
+							className="mb-0 min-w-0"
+						/>
+					))}
+				</div>
+			)}
+			{question.exhibit && <ExhibitText text={question.exhibit} className={className} />}
+		</>
+	);
+}
+
 function createExamSession(exam) {
 	const questions = exam.createQuestions();
 	if (!Array.isArray(questions) || questions.length !== exam.questionCount || !questions.every(isValidQuestion)) {
@@ -86,16 +114,32 @@ function restoreExamSession(exam, sessionStorageKey, offlineStorageKeys = []) {
 		const questions = session.questions.map((question, index) => {
 			const currentBankQuestion = questionBankById.get(question.id);
 			const questionTypeChanged = currentBankQuestion && currentBankQuestion.type !== question.type;
+			const currentBankHasExhibit = currentBankQuestion && (
+				currentBankQuestion.imageUrl ||
+				currentBankQuestion.exhibitImage ||
+				currentBankQuestion.exhibit ||
+				currentBankQuestion.exhibitPanels?.length ||
+				currentBankQuestion.exhibitDiagram
+			);
 			const refreshedQuestion = questionTypeChanged
 				? currentBankQuestion
-				: currentBankQuestion && (currentBankQuestion.imageUrl || currentBankQuestion.exhibitImage)
-					? { ...question, imageUrl: currentBankQuestion.imageUrl, exhibitImage: currentBankQuestion.exhibitImage }
+				: currentBankHasExhibit
+					? {
+						...question,
+						imageUrl: currentBankQuestion.imageUrl,
+						exhibitImage: currentBankQuestion.exhibitImage,
+						exhibit: currentBankQuestion.exhibit,
+						exhibitPanels: currentBankQuestion.exhibitPanels,
+						exhibitDiagram: currentBankQuestion.exhibitDiagram,
+						afterExhibitPrompt: currentBankQuestion.afterExhibitPrompt,
+						hideExhibitImage: currentBankQuestion.hideExhibitImage,
+					}
 					: question;
 			if (questionTypeChanged) {
 				if (answers === session.answers) answers = { ...session.answers };
 				delete answers[index];
 			}
-			return refreshedQuestion.exhibit || refreshedQuestion.exhibitImage
+			return refreshedQuestion.exhibit || refreshedQuestion.exhibitPanels?.length || refreshedQuestion.exhibitDiagram || refreshedQuestion.exhibitImage
 				? refreshedQuestion
 				: { ...refreshedQuestion, ...splitPromptExhibit(refreshedQuestion.prompt) };
 		});
@@ -603,13 +647,15 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 									prompt={question.prompt}
 									imageUrl={question.exhibitImage || question.imageUrl}
 									hideExhibitImage={question.hideExhibitImage}
-									hasSeparateExhibit={Boolean(question.exhibit || ((question.exhibitImage || question.imageUrl) && !question.hideExhibitImage))}
+									hasSeparateExhibit={Boolean(
+										question.exhibit ||
+										question.exhibitPanels?.length ||
+										question.exhibitDiagram ||
+										((question.exhibitImage || question.imageUrl) && !question.hideExhibitImage)
+									)}
 									regularWeight={isCompTIAExam && !isOnline}
 								/>
-								{/* Device output extracted from the question stays separate from its prompt. */}
-								{question.exhibit && (
-									<ExhibitText text={question.exhibit} className="mb-6" />
-								)}
+								<QuestionNativeExhibits question={question} className="mb-6" />
 								{question.afterExhibitPrompt && (
 									<QuestionPrompt prompt={question.afterExhibitPrompt} regularWeight={isCompTIAExam && !isOnline} />
 								)}
@@ -781,9 +827,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 												{item.exhibitImage && !item.hideExhibitImage && (
 													<ExhibitImage src={item.exhibitImage} lazy className="mt-4" imageClassName="max-h-[26rem]" />
 												)}
-												{item.exhibit && (
-													<ExhibitText text={item.exhibit} className="mt-4" />
-												)}
+												<QuestionNativeExhibits question={item} className="mt-4" />
 												{item.afterExhibitPrompt && (
 													<p className="mt-4 whitespace-pre-wrap text-base leading-relaxed text-[#17233d]">{item.afterExhibitPrompt}</p>
 												)}

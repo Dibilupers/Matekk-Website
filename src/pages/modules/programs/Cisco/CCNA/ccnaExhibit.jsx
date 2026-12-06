@@ -4215,14 +4215,14 @@ function WlcSettingsPanel({ variant, expanded, config }) {
 	);
 }
 
-export function ExhibitDiagram({ type, className = "", offlineLayout = false, compact = false }) {
+export function ExhibitDiagram({ type, topology: topologyOverride = null, className = "", offlineLayout = false, compact = false }) {
 	const [openTheme, setOpenTheme] = useState(null);
 	const wrapRef = useRef(null);
-	const topology = NETWORK_TOPOLOGIES[type];
-	const wlcExhibit = WLC_EXHIBITS[type];
+	const topology = topologyOverride ?? (type ? NETWORK_TOPOLOGIES[type] : null);
+	const wlcExhibit = type ? WLC_EXHIBITS[type] : null;
 	if (!topology && !wlcExhibit) return null;
 	const title = topology?.title ?? wlcExhibit?.title ?? "Network topology";
-	const coverageHatchId = `${type}-coverage-hatch`;
+	const coverageHatchId = `${String(type ?? title).replace(/[^a-zA-Z0-9_-]/g, "-")}-coverage-hatch`;
 	const nodes = topology ? new Map(topology.nodes.map((node) => [node.id, node])) : null;
 	const labels = topology ? topologyLabels(topology) : null;
 	const generatedViewBox = topology ? topologyViewBox(topology, labels) : null;
@@ -4262,6 +4262,44 @@ export function ExhibitDiagram({ type, className = "", offlineLayout = false, co
 					height={viewBox.height}
 					fill={topology.canvasBackground ?? "#fff"}
 				/>
+				{topology.zones?.map((zone, index) => (
+					<g key={`zone-${index}`}>
+						{zone.shape === "rect" ? (
+							<rect
+								x={zone.x}
+								y={zone.y}
+								width={zone.width}
+								height={zone.height}
+								rx={zone.rx ?? 0}
+								fill={zone.fill ?? "none"}
+								stroke={zone.stroke ?? "none"}
+								strokeWidth={zone.strokeWidth ?? 1}
+							/>
+						) : (
+							<ellipse
+								cx={zone.x}
+								cy={zone.y}
+								rx={zone.rx}
+								ry={zone.ry}
+								fill={zone.fill ?? "none"}
+								stroke={zone.stroke ?? "none"}
+								strokeWidth={zone.strokeWidth ?? 1}
+							/>
+						)}
+						{zone.label && (
+							<text
+								x={zone.labelX ?? zone.x}
+								y={zone.labelY ?? zone.y}
+								textAnchor={zone.textAnchor ?? "middle"}
+								fontSize={zone.fontSize ?? 14}
+								fontWeight={zone.fontWeight ?? 600}
+								fill={zone.labelColor ?? "#17233d"}
+							>
+								{zone.label}
+							</text>
+						)}
+					</g>
+				))}
 				{topology.broadcastArea && (
 					<ellipse
 						cx={topology.broadcastArea.x}

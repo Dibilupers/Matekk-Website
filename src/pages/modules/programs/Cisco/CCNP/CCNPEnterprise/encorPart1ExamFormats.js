@@ -45,6 +45,7 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
+			questionBank: uniqueQuestions,
 			path: getExamRoute(PROGRAM_KEY, key),
 			createQuestions: () => shuffle(uniqueQuestions).slice(0, count),
 		};

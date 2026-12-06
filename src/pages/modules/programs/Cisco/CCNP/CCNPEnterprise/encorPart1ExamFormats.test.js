@@ -4,7 +4,7 @@ import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { buildCcnpEncorExamFormats } from "./encorPart1ExamFormats.js";
 
-test("ENCOR Part 1 contains all 86 valid questions and every exhibit prompt has an exhibit", () => {
+test("ENCOR Part 1 contains 86 valid questions with native exhibits and no exhibit images", () => {
 	assert.equal(CCNP_ENCOR_PART1_QUESTIONS.length, 86);
 	assert.deepEqual(
 		CCNP_ENCOR_PART1_QUESTIONS.map((question) => question.sourceQuestionNumber),
@@ -12,8 +12,23 @@ test("ENCOR Part 1 contains all 86 valid questions and every exhibit prompt has 
 	);
 	assert.ok(CCNP_ENCOR_PART1_QUESTIONS.every(isValidQuestion));
 	assert.ok(CCNP_ENCOR_PART1_QUESTIONS.every((question) =>
-		!/refer to the exhibit/i.test(question.prompt) || question.exhibit || question.exhibitImage,
+		!/refer to the exhibit/i.test(question.prompt) ||
+			question.exhibit ||
+			question.exhibitPanels?.length ||
+			question.exhibitDiagram,
 	));
+	assert.ok(CCNP_ENCOR_PART1_QUESTIONS.every((question) => !question.exhibitImage && !question.imageUrl));
+
+	const exhibitQuestionNumbers = [2, 4, 6, 15, 16, 17, 20, 25, 26, 27, 33, 56, 69, 73, 75, 77, 80];
+	const exhibitQuestions = CCNP_ENCOR_PART1_QUESTIONS.filter((question) =>
+		exhibitQuestionNumbers.includes(question.sourceQuestionNumber),
+	);
+	assert.deepEqual(exhibitQuestions.map((question) => question.sourceQuestionNumber), exhibitQuestionNumbers);
+	assert.ok(exhibitQuestions.every((question) =>
+		question.exhibit || question.exhibitPanels?.length || question.exhibitDiagram,
+	));
+	assert.equal(exhibitQuestions.filter((question) => question.exhibitDiagram).length, 10);
+	assert.equal(CCNP_ENCOR_PART1_QUESTIONS.find((question) => question.sourceQuestionNumber === 25).exhibitPanels.length, 2);
 });
 
 test("Part 1 only enables formats supported by its unique question count", () => {
@@ -26,6 +41,7 @@ test("Part 1 only enables formats supported by its unique question count", () =>
 	assert.equal(formats.short.questionCount, 50);
 	assert.equal(formats.all_questions.questionCount, 86);
 	assert.equal(formats.all_questions.durationSeconds, null);
+	assert.equal(formats.all_questions.questionBank.length, 86);
 
 	for (const format of Object.values(formats)) {
 		const questions = format.createQuestions();
