@@ -86,6 +86,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 		: courseDetailsPath;
 	const trackCountLabel = `${tracks.length} exam track${tracks.length === 1 ? "" : "s"}`;
 	const concentrationCount = tracks.filter((track) => track.type === "Concentration exam").length;
+	const modulesButton = specialization === "encor"
+		? <Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">View All Modules <ArrowRight size={18} /></Link>
+		: <button type="button" disabled aria-label="View All Modules (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] opacity-45 sm:h-[58px] sm:px-7 sm:text-base">View All Modules <ArrowRight size={18} /></button>;
 
 	return (
 		<main className="program-faceted-page ccnp-program-page ccna-page-enter relative min-h-screen bg-white text-[#071126]">
@@ -108,7 +111,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						<div className="mt-8 flex flex-wrap gap-3">
 							<button type="button" disabled aria-label="Start Exam (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Exam <ArrowRight size={18} /></button>
 							<button type="button" disabled aria-label="Start Quiz (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Quiz <ArrowRight size={18} /></button>
-							<Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">View All Modules <ArrowRight size={18} /></Link>
+							{modulesButton}
 						</div>
 						<div className="mt-8 grid w-full max-w-[680px] grid-cols-3 overflow-hidden rounded-2xl border border-[#c9dfe2] bg-white shadow-[0_8px_24px_rgba(0,91,107,0.12)] sm:mt-11">
 							<Stat value="0/0" label="Quizzes completed" />
