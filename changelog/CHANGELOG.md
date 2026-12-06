@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `7d43d1e` - Added the CCNP Enterprise ENCOR/ENARSI selection modal and
+  specialization-specific dashboards with exam descriptions and focus areas.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
 - `9f88f4e` - Hide source, replacement, and offline exhibit screenshots
   from student-facing CCNA short, medium, long, and All Questions exams while
   preserving native text/diagram exhibits.
