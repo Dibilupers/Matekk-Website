@@ -2,81 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clock, ExternalLink, Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum";
 
-const curriculum = [
-	{
-		number: "1.0",
-		title: "Architecture",
-		description: "Explore enterprise design principles, SD-WAN architecture, and the role of control and data planes.",
-		tutorials: [
-			{ number: "1.1", title: "SD-WAN Architecture Overview", source: "certprepare.com", summary: "Review the components and architecture of Cisco SD-WAN." },
-		],
-	},
-	{
-		number: "2.0",
-		title: "Virtualization",
-		description: "Understand overlay networks, tunneling, and virtualization technologies used in enterprise networks.",
-		tutorials: [
-			{ number: "2.1", title: "GRE Tunnel Tutorial", summary: "Learn how Generic Routing Encapsulation carries network traffic through an IP network." },
-			{ number: "2.2", title: "LISP Tutorial", summary: "Explore the Locator/ID Separation Protocol and its mapping system." },
-			{ number: "2.3", title: "VXLAN Tutorial", summary: "Understand VXLAN overlays and Layer 2 extension across a Layer 3 fabric." },
-			{ number: "2.4", title: "Hypervisor Type 1 and 2 Tutorial", summary: "Compare bare-metal and hosted hypervisors and their networking roles." },
-		],
-	},
-	{
-		number: "3.0",
-		title: "Infrastructure",
-		description: "Build and troubleshoot enterprise infrastructure across routing, switching, and network services.",
-		tutorials: [
-			{ number: "3.1", title: "Point-to-Point Protocol (PPP) Tutorial", summary: "Review PPP operation, link establishment, and authentication." },
-			{ number: "3.2", title: "Gateway Load Balancing Protocol (GLBP) Tutorial", summary: "Learn how GLBP combines gateway redundancy with load balancing." },
-			{ number: "3.3", title: "Border Gateway Protocol (BGP) Tutorial", summary: "Explore BGP neighbors, attributes, and path selection." },
-			{ number: "3.4", title: "OSPF LSA Types Tutorial", summary: "Identify OSPF link-state advertisements and the information each carries." },
-			{ number: "3.5", title: "Network Address Translation (NAT) Tutorial", source: "9tut.com", summary: "Review address translation and common NAT configurations." },
-			{ number: "3.6", title: "Network Time Protocol (NTP) Tutorial", source: "9tut.com", summary: "Learn how NTP synchronizes clocks across network devices." },
-			{ number: "3.7", title: "Hot Standby Router Protocol (HSRP) Tutorial", source: "9tut.com", summary: "Understand active and standby gateway operation with HSRP." },
-			{ number: "3.8", title: "EtherChannel Tutorial", source: "9tut.com", summary: "Bundle physical links for increased bandwidth and link resiliency." },
-		],
-	},
-	{
-		number: "4.0",
-		title: "Network Assurance",
-		description: "Monitor, measure, and troubleshoot enterprise networks using telemetry, automation interfaces, and diagnostic tools.",
-		tutorials: [
-			{ number: "4.1", title: "NETCONF Tutorial", summary: "Explore NETCONF operations and structured network-device management.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" },
-			{ number: "4.2", title: "Configure a CSR1000v with Postman and RESTCONF", summary: "Use Postman and Cisco Sandbox to send RESTCONF requests to a virtual router." },
-			{ number: "4.3", title: "NetFlow Tutorial", summary: "Learn how flow records help analyze network traffic and utilization." },
-			{ number: "4.4", title: "Simple Network Management Protocol (SNMP) Tutorial", source: "9tut.com", summary: "Review SNMP managers, agents, polling, and notifications." },
-			{ number: "4.5", title: "Syslog Tutorial", source: "9tut.com", summary: "Interpret syslog severity and facility values and centralize device logs." },
-		],
-	},
-	{
-		number: "5.0",
-		title: "Security",
-		description: "Apply access controls and infrastructure protections to secure enterprise devices and traffic.",
-		tutorials: [
-			{ number: "5.1", title: "Access List Tutorial", source: "9tut.com", summary: "Review ACL matching, ordering, and traffic filtering." },
-			{ number: "5.2", title: "Control Plane Policing (CoPP) Tutorial", source: "networktut.com", summary: "Learn how CoPP protects the control plane by filtering and rate-limiting traffic." },
-			{ number: "5.3", title: "AAA, TACACS+ and RADIUS Tutorial", source: "9tut.com", summary: "Compare centralized authentication, authorization, and accounting methods." },
-			{ number: "5.4", title: "Media Access Control Security (MACsec) Tutorial", summary: "Understand Layer 2 link encryption and MACsec key agreement." },
-		],
-	},
-	{
-		number: "6.0",
-		title: "Automation",
-		description: "Use Python, APIs, data formats, and event-driven tools to automate enterprise network operations.",
-		tutorials: [
-			{ number: "6.1", title: "Connect Python to GNS3 for Automation in Windows 10", summary: "Set up a Python workflow to interact with a GNS3 lab." },
-			{ number: "6.2", title: "Python for ENCOR", summary: "Practice Python fundamentals relevant to enterprise network automation." },
-			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use event-driven policies to automate Cisco IOS actions." },
-			{ number: "6.4", title: "REST API Tutorial", source: "9tut.com", summary: "Review HTTP methods, API requests, responses, and network use cases." },
-			{ number: "6.5", title: "Puppet Tutorial", source: "9tut.com", summary: "Explore declarative configuration management with Puppet." },
-			{ number: "6.6", title: "Chef Tutorial", source: "9tut.com", summary: "Learn how Chef recipes and cookbooks manage infrastructure configuration." },
-			{ number: "6.7", title: "Ansible Tutorial", source: "9tut.com", summary: "Automate network tasks with inventories, modules, and playbooks." },
-			{ number: "6.8", title: "JSON Tutorial", source: "9tut.com", summary: "Read JSON objects, arrays, and the data structures used by APIs." },
-		],
-	},
-];
+const curriculum = CCNP_ENCOR_CURRICULUM;
 
 const sectionId = (number) => `encor-curriculum-${number.replace(".", "-")}`;
 const recentKey = "matekk-ccnp-encor-recent-tutorial";
