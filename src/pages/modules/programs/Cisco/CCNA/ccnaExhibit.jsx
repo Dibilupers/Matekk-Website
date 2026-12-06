@@ -11,6 +11,7 @@ import {
 	topologyPortLabelParts,
 	topologyPortLabelPositions,
 } from "../../../../../utils/topologyGeometry";
+import { tokenizeExhibitBlankMarkers } from "../../../../../utils/exhibitBlankMarkers";
 
 /* Exam exhibits (router output and pictures). Each one can open full screen, where it starts zoomed
    to fit the screen and can be zoomed by touch: pinch with two fingers, drag with one, double-tap to
@@ -205,6 +206,16 @@ function terminalLabel(text) {
 	return prompt ? `${prompt[1]} — Terminal` : "Exhibit";
 }
 
+function ExhibitCode({ text }) {
+	return (
+		<code>
+			{tokenizeExhibitBlankMarkers(text).map(({ text: part, isBlankMarker }, index) =>
+				isBlankMarker ? <strong key={index} className="font-bold">{part}</strong> : part,
+			)}
+		</code>
+	);
+}
+
 /* Router output / configuration text, shown like a terminal window. */
 export function ExhibitText({ text, className = "" }) {
 	const boxRef = useRef(null);
@@ -226,10 +237,10 @@ export function ExhibitText({ text, className = "" }) {
 	return (
 		<div ref={wrapRef} className={`ccna-term relative left-1/2 w-[min(80rem,calc(100vw_-_2rem))] max-w-none -translate-x-1/2 overflow-hidden rounded-xl shadow-sm lg:left-auto lg:w-full lg:translate-x-0 ${className}`}>
 			<TerminalBar label={label} onExpand={overflows ? () => setOpenTheme(pageTheme(wrapRef.current)) : null} />
-			<pre ref={boxRef} aria-label="Exhibit" className="ccna-term-output max-h-96 overflow-x-hidden overflow-y-auto whitespace-pre-wrap break-words p-4 text-xs leading-5 [overflow-wrap:anywhere] sm:text-[13px]"><code>{text}</code></pre>
+			<pre ref={boxRef} aria-label="Exhibit" className="ccna-term-output max-h-96 overflow-x-hidden overflow-y-auto whitespace-pre-wrap break-words p-4 text-xs leading-5 [overflow-wrap:anywhere] sm:text-[13px]"><ExhibitCode text={text} /></pre>
 			{openTheme && (
 				<ZoomViewer title={label} theme={openTheme} onClose={() => setOpenTheme(null)}>
-					<pre className="ccna-term rounded-lg border-0 p-4 font-mono text-[14px] leading-[1.6] whitespace-pre-wrap break-words [overflow-wrap:anywhere]"><code>{text}</code></pre>
+					<pre className="ccna-term rounded-lg border-0 p-4 font-mono text-[14px] leading-[1.6] whitespace-pre-wrap break-words [overflow-wrap:anywhere]"><ExhibitCode text={text} /></pre>
 				</ZoomViewer>
 			)}
 		</div>
@@ -3980,6 +3991,7 @@ const WLC_EXHIBITS = {
 		{ title: "Layer 2 Security", settings: [{ label: "WPA2 Policy", checked: true }, { label: "MAC Filtering", checked: true }] },
 	]),
 	"candidate-wlc-838": candidateWlc("WPA2 AES preshared key", "Security", [
+		{ title: "Layer 2 Security", settings: [{ label: "Layer 2 Security", value: "WPA+WPA2" }] },
 		{ title: "WPA+WPA2 Parameters", settings: [{ label: "WPA2 Policy", checked: true }, { label: "Encryption", value: "AES (CCMP128)" }] },
 		{ title: "Authentication Key Management", settings: [{ label: "PSK", checked: true, value: "Enable" }] },
 	]),
@@ -4215,14 +4227,14 @@ function WlcSettingsPanel({ variant, expanded, config }) {
 	);
 }
 
-export function ExhibitDiagram({ type, className = "", offlineLayout = false, compact = false }) {
+export function ExhibitDiagram({ type, topology: topologyOverride = null, className = "", offlineLayout = false, compact = false }) {
 	const [openTheme, setOpenTheme] = useState(null);
 	const wrapRef = useRef(null);
-	const topology = NETWORK_TOPOLOGIES[type];
-	const wlcExhibit = WLC_EXHIBITS[type];
+	const topology = topologyOverride ?? (type ? NETWORK_TOPOLOGIES[type] : null);
+	const wlcExhibit = type ? WLC_EXHIBITS[type] : null;
 	if (!topology && !wlcExhibit) return null;
 	const title = topology?.title ?? wlcExhibit?.title ?? "Network topology";
-	const coverageHatchId = `${type}-coverage-hatch`;
+	const coverageHatchId = `${String(type ?? title).replace(/[^a-zA-Z0-9_-]/g, "-")}-coverage-hatch`;
 	const nodes = topology ? new Map(topology.nodes.map((node) => [node.id, node])) : null;
 	const labels = topology ? topologyLabels(topology) : null;
 	const generatedViewBox = topology ? topologyViewBox(topology, labels) : null;
@@ -4262,6 +4274,44 @@ export function ExhibitDiagram({ type, className = "", offlineLayout = false, co
 					height={viewBox.height}
 					fill={topology.canvasBackground ?? "#fff"}
 				/>
+				{topology.zones?.map((zone, index) => (
+					<g key={`zone-${index}`}>
+						{zone.shape === "rect" ? (
+							<rect
+								x={zone.x}
+								y={zone.y}
+								width={zone.width}
+								height={zone.height}
+								rx={zone.rx ?? 0}
+								fill={zone.fill ?? "none"}
+								stroke={zone.stroke ?? "none"}
+								strokeWidth={zone.strokeWidth ?? 1}
+							/>
+						) : (
+							<ellipse
+								cx={zone.x}
+								cy={zone.y}
+								rx={zone.rx}
+								ry={zone.ry}
+								fill={zone.fill ?? "none"}
+								stroke={zone.stroke ?? "none"}
+								strokeWidth={zone.strokeWidth ?? 1}
+							/>
+						)}
+						{zone.label && (
+							<text
+								x={zone.labelX ?? zone.x}
+								y={zone.labelY ?? zone.y}
+								textAnchor={zone.textAnchor ?? "middle"}
+								fontSize={zone.fontSize ?? 14}
+								fontWeight={zone.fontWeight ?? 600}
+								fill={zone.labelColor ?? "#17233d"}
+							>
+								{zone.label}
+							</text>
+						)}
+					</g>
+				))}
 				{topology.broadcastArea && (
 					<ellipse
 						cx={topology.broadcastArea.x}
@@ -4326,7 +4376,7 @@ export function ExhibitDiagram({ type, className = "", offlineLayout = false, co
 	) : null;
 	return (
 		<>
-			<section ref={wrapRef} aria-label={title} className={`mb-4 rounded-2xl border border-[#d9e1ef] bg-[#f7f9fc] ${offlineLayout ? "p-3 sm:p-4" : "p-4 sm:p-5"} shadow-sm ${className}`}>
+			<section ref={wrapRef} aria-label={title} className={`${wlcExhibit ? "ccna-application-exhibit " : ""}mb-4 rounded-2xl border border-[#d9e1ef] bg-[#f7f9fc] ${offlineLayout ? "p-3 sm:p-4" : "p-4 sm:p-5"} shadow-sm ${className}`}>
 				<div className="mb-1 flex items-center justify-between gap-3">
 					<p className="text-xs font-bold uppercase tracking-wide text-[#526584]">{title}</p>
 					<button

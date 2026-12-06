@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, Routes, Route, useLocation } from "react-router-dom";
+import { Link, Navigate, Routes, Route, useLocation, useParams } from "react-router-dom";
 import { X } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
@@ -138,6 +138,7 @@ import CCNAKnowledgeArticle from "../pages/modules/programs/Cisco/CCNA/ccnaKnowl
 import CCNACompositeExam from "../pages/modules/programs/Cisco/CCNA/ccnaCompositeExam";
 import CCNAAllQuestionsExam from "../pages/modules/programs/Cisco/CCNA/ccnaAllQuestionsExam";
 import ProgramCompositeExam from "../pages/modules/programs/Cisco/CCNA/programCompositeExam";
+import { CCNP_ENCOR_EXAM_FORMATS } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/encorPart1ExamFormats";
 import CCNAModuleQuiz from "../pages/modules/programs/Cisco/CCNA/ccnaModuleQuiz";
 import CCNAGradebook from "../pages/modules/programs/Cisco/CCNA/ccnaGradebook";
 import AplusDashboard from "../pages/modules/programs/CompTIA/A+ (Core 1 & 2)/aplusDashboard";
@@ -155,6 +156,7 @@ import NETWORK_PLUS_PROGRAM from "../pages/modules/programs/CompTIA/Network+/net
 import SECURITY_PLUS_PROGRAM from "../pages/modules/programs/CompTIA/Security+/securityPlusProgram";
 import FortiOSBundledOfflineExam from "../pages/modules/programs/Fortinet/FortiOS/offline/FortiOSBundledOfflineExam";
 import { useAuth } from "../context/auth-context";
+import { canAccessEncorLatestAdditionPreview } from "../utils/encorPreviewAccess";
 import {
   readCcnaModuleQuizProgress,
   recordCcnaModuleQuizAttempt,
@@ -175,6 +177,7 @@ export default function App() {
     || location.pathname.startsWith("/modules/programs/ccna-automation/exam/")
     || location.pathname.startsWith("/modules/programs/ccna-cybersecurity/quiz/")
     || location.pathname.startsWith("/modules/programs/ccna-cybersecurity/exam/")
+    || location.pathname.startsWith("/modules/programs/ccnp-encor/exam/")
     || location.pathname.startsWith("/modules/programs/comptia-network-plus/exam/")
     || location.pathname.startsWith("/modules/programs/comptia-security-plus/exam/")
     || location.pathname === "/modules/programs/fortios/exam/all"
@@ -743,6 +746,20 @@ export default function App() {
           }
         />
         <Route
+          path={getExamRoutePattern("ccnp-encor")}
+          element={
+            <ProtectedRoute>
+              <CcnpEncorExamAccess>
+                <ProgramCompositeExam
+                  programKey="ccnp-encor"
+                  examFormats={CCNP_ENCOR_EXAM_FORMATS}
+                  dashboardPath="/modules/programs/ccnp/enterprise/encor"
+                />
+              </CcnpEncorExamAccess>
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/modules/programs/ccna/results"
           element={
             <ProtectedRoute>
@@ -1070,6 +1087,17 @@ function ProtectedRoute({ children }) {
   return isModuleRoute && !isExamRoute
     ? <OfflineModuleAccess isOnline>{children}</OfflineModuleAccess>
     : children;
+}
+
+function CcnpEncorExamAccess({ children }) {
+  const { examKey } = useParams();
+  const { profile } = useAuth();
+
+  if (examKey !== "latest_addition") return children;
+  if (!CCNP_ENCOR_EXAM_FORMATS.latest_addition || !canAccessEncorLatestAdditionPreview(profile)) {
+    return <Navigate to="/modules/programs/ccnp/enterprise/encor" replace />;
+  }
+  return children;
 }
 
 function AdminRoute({ children }) {

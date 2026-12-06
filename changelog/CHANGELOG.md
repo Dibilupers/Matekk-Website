@@ -6,6 +6,60 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `779fb88` - Added an owner-only ENCOR latest-part review preview, kept
+  unfinished exam formats visible but disabled, restored CCNA native exhibits
+  and saved prompts, and highlighted terminal blank markers.
+
+Validation before push: focused CCNA exhibit regressions (5/5), focused
+ENCOR/session/access/route/blank-marker regressions (15/15), targeted ESLint,
+`npm run build`, and `git diff --check` passed. The full CCNA bank-converter
+suite remains red (46/156 passed; 110 failures), primarily from legacy exhibit
+mapping and question-order assertions. VS Code test discovery did not find
+matching test items, and the CCNA composite test cannot be run directly with
+Node because its module graph uses Vite-only imports. The build completed with
+non-fatal chunk warnings.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `6b646dc` - Convert all 12 ENCOR Part 1 drag-and-drop prompts to actual
+  draggable controls, preserve each prompt's source/target direction, and
+  support repeated choices where required.
+
+Validation before push: ENCOR Part 1 tests (4/4), targeted ESLint,
+server-rendered checks for all 12 draggable controls, `npm run build`, and
+`git diff --check` passed. Build reports the existing non-fatal large-chunk
+warning.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `489e585` - Replace all 17 screenshot-based ENCOR Part 1 exhibits with
+  native text/SVG exhibits, correct quoted answer choices, and refresh saved
+  exam sessions from the current question bank.
+
+Validation before push: ENCOR Part 1 tests (3/3), targeted ESLint,
+`npm run build`, and `git diff --check` passed. Build reports the existing
+non-fatal large-chunk warning.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `57f8c5a` - Added the CCNP ENCOR Part 1 bank with 86 unique questions and
+  17 exhibits, plus dedicated exam routes and Short/All Questions formats.
+  Medium and Long remain unavailable until the bank has enough unique questions.
+
+Validation before push: five focused exam and route tests, targeted ESLint,
+`npm run build`, and `git diff --check` passed. Vite emitted a non-fatal
+large-chunk warning.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
 - `c7e1c88` - Kept the View All Modules link disabled on the general CCNP
   Enterprise and ENARSI dashboards, enabling it only for ENCOR.
 
