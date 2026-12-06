@@ -6,7 +6,7 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
-- Pending commit - Hide source, replacement, and offline exhibit screenshots
+- `9f88f4e` - Hide source, replacement, and offline exhibit screenshots
   from student-facing CCNA short, medium, long, and All Questions exams while
   preserving native text/diagram exhibits and administrator review access.
 
