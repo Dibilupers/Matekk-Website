@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
-import { buildCcnpEncorExamFormats } from "./encorPart1ExamFormats.js";
+import {
+	buildCcnpEncorExamFormats,
+	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
+	CCNP_ENCOR_EXAM_FORMATS,
+} from "./encorPart1ExamFormats.js";
 
 test("ENCOR Part 1 contains 86 valid questions with native exhibits and no exhibit images", () => {
 	assert.equal(CCNP_ENCOR_PART1_QUESTIONS.length, 86);
@@ -92,6 +96,18 @@ test("Part 1 only enables formats supported by its unique question count", () =>
 	}
 });
 
+test("shows all format options while only enabling supported formats", () => {
+	assert.deepEqual(
+		CCNP_ENCOR_EXAM_FORMAT_OPTIONS.map((format) => format.key),
+		["short", "medium", "long", "all_questions"],
+	);
+
+	const availableFormats = buildCcnpEncorExamFormats(CCNP_ENCOR_PART1_QUESTIONS);
+	assert.deepEqual(Object.keys(availableFormats), ["short", "all_questions"]);
+	assert.equal(CCNP_ENCOR_EXAM_FORMAT_OPTIONS.find((format) => format.key === "medium").questionCount, 100);
+	assert.equal(CCNP_ENCOR_EXAM_FORMAT_OPTIONS.find((format) => format.key === "long").questionCount, 150);
+});
+
 test("larger formats become available only when enough unique questions exist", () => {
 	const additionalQuestions = Array.from({ length: 64 }, (_, index) => ({
 		id: `ccnp-encor-extra-${index + 1}`,
@@ -108,4 +124,28 @@ test("larger formats become available only when enough unique questions exist", 
 		assert.equal(questions.length, formats[key].questionCount);
 		assert.equal(new Set(questions.map((question) => question.prompt)).size, questions.length);
 	}
+});
+
+test("keeps the newest part in standard exams and isolates it in the review preview", () => {
+	const latestPartQuestions = Array.from({ length: 64 }, (_, index) => ({
+		id: `ccnp-encor-part2-q${index + 1}`,
+		type: "single",
+		prompt: `Additional Part 2 question ${index + 1}`,
+		options: ["Option A", "Option B", "Option C", "Option D"],
+		answer: 0,
+	}));
+	const formats = buildCcnpEncorExamFormats(CCNP_ENCOR_PART1_QUESTIONS, latestPartQuestions);
+
+	assert.equal(formats.all_questions.questionCount, 150);
+	for (const key of ["short", "medium", "long", "all_questions"]) {
+		assert.equal(formats[key].questionBank.length, 150, `${key} includes the newest part in its bank`);
+	}
+	assert.equal(formats.latest_addition.questionCount, latestPartQuestions.length);
+	assert.deepEqual(
+		new Set(formats.latest_addition.questionBank.map((question) => question.id)),
+		new Set(latestPartQuestions.map((question) => question.id)),
+	);
+	assert.equal(formats.latest_addition.isReviewPreview, true);
+	assert.equal(formats.latest_addition.durationSeconds, null);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition, undefined);
 });

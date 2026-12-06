@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, Routes, Route, useLocation } from "react-router-dom";
+import { Link, Navigate, Routes, Route, useLocation, useParams } from "react-router-dom";
 import { X } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
@@ -155,6 +155,7 @@ import NETWORK_PLUS_PROGRAM from "../pages/modules/programs/CompTIA/Network+/net
 import SECURITY_PLUS_PROGRAM from "../pages/modules/programs/CompTIA/Security+/securityPlusProgram";
 import FortiOSBundledOfflineExam from "../pages/modules/programs/Fortinet/FortiOS/offline/FortiOSBundledOfflineExam";
 import { useAuth } from "../context/auth-context";
+import { canAccessEncorLatestAdditionPreview } from "../utils/encorPreviewAccess";
 import {
   readCcnaModuleQuizProgress,
   recordCcnaModuleQuizAttempt,
@@ -746,11 +747,13 @@ export default function App() {
           path={getExamRoutePattern("ccnp-encor")}
           element={
             <ProtectedRoute>
-              <ProgramCompositeExam
-                programKey="ccnp-encor"
-                examFormats={CCNP_ENCOR_EXAM_FORMATS}
-                dashboardPath="/modules/programs/ccnp/enterprise/encor"
-              />
+              <CcnpEncorExamAccess>
+                <ProgramCompositeExam
+                  programKey="ccnp-encor"
+                  examFormats={CCNP_ENCOR_EXAM_FORMATS}
+                  dashboardPath="/modules/programs/ccnp/enterprise/encor"
+                />
+              </CcnpEncorExamAccess>
             </ProtectedRoute>
           }
         />
@@ -1082,6 +1085,17 @@ function ProtectedRoute({ children }) {
   return isModuleRoute && !isExamRoute
     ? <OfflineModuleAccess isOnline>{children}</OfflineModuleAccess>
     : children;
+}
+
+function CcnpEncorExamAccess({ children }) {
+  const { examKey } = useParams();
+  const { profile } = useAuth();
+
+  if (examKey !== "latest_addition") return children;
+  if (!CCNP_ENCOR_EXAM_FORMATS.latest_addition || !canAccessEncorLatestAdditionPreview(profile)) {
+    return <Navigate to="/modules/programs/ccnp/enterprise/encor" replace />;
+  }
+  return children;
 }
 
 function AdminRoute({ children }) {

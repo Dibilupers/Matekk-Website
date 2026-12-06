@@ -1963,6 +1963,16 @@ test("redraws review item 158's WLC Layer 2 and authentication settings", () => 
   assert.match(markup, /ccna-question-294\.png/);
 });
 
+test("keeps WLC application exhibits on a light palette inside dark mode", () => {
+  const markup = renderToStaticMarkup(
+    React.createElement("main", { "data-theme": "dark" },
+      React.createElement(ExhibitDiagram, { type: "wlc-80211r-fast-transition-679" }),
+    ),
+  );
+
+  assert.match(markup, /ccna-application-exhibit/);
+});
+
 test("redraws review item 160's OSPF shared segment and neighbor table", () => {
   const questions = getOfflineReferExhibitQuestionBank();
   const questionIndex = questions.findIndex((entry) => entry.legacyIndex === 616);
@@ -3280,14 +3290,19 @@ test("limits the image cleanup to Refer mode and retains needed OSPF source evid
   assert.match(ospfQuestion.offlineSourceExhibitImages[0], /ccna-question-298\.png$/);
 });
 
-test("pairs question 875 with the verified offline exhibit and corrects Option B masks", () => {
+test("uses a native subnet exhibit for question 875 and corrects Option B masks", () => {
   const questions = getOfflineReferExhibitQuestionBank();
   const questionIndex = questions.findIndex((entry) => entry.legacyIndex === 875);
   const question = questions[questionIndex];
 
   assert.ok(question);
-  assert.equal(questionIndex + 1, 250);
-  assert.match(question.exhibitImage, /ccna-question-875-ip-address-exhibit\.jpg$/);
+  assert.equal(questionIndex + 1, 242);
+  assert.equal(question.exhibitImage, undefined);
+  assert.equal(question.hideExhibitImage, true);
+  assert.match(question.exhibit, /R7 FastEthernet1\/0[\s\S]*10\.88\.31\.64\/26[\s\S]*10\.88\.31\.127/);
+  assert.match(question.exhibit, /R8 FastEthernet0\/0[\s\S]*10\.19\.63\.80\/28[\s\S]*10\.19\.63\.95/);
+  assert.match(question.exhibit, /R9 FastEthernet1\/1[\s\S]*10\.23\.98\.128\/27[\s\S]*10\.23\.98\.159/);
+  assert.equal(question.exhibitQuality, "source-backed");
   assert.equal(question.afterExhibit, undefined);
   assert.equal(question.answer, 1);
   assert.equal(
@@ -3305,6 +3320,49 @@ test("pairs question 875 with the verified offline exhibit and corrects Option B
     ].join("\n"),
   );
   assert.match(question.explanation, /last usable address is 10\.19\.63\.94/);
+});
+
+test("preserves the native exhibit for question 1114 while hiding its source image", () => {
+  const question = getOfflineReferExhibitQuestionBank().find((entry) => entry.legacyIndex === 1114);
+
+  assert.ok(question);
+  assert.equal(question.exhibitImage, undefined);
+  assert.equal(question.hideExhibitImage, true);
+  assert.match(question.exhibit, /Windows host A network settings[\s\S]*Preferred DNS server:\s+192\.168\.1\.254/);
+  assert.equal(question.exhibitQuality, "partial");
+});
+
+test("maps the live WPA2 PSK question to its native WLC exhibit", () => {
+  const question = applyNativeExhibit({
+    bankId: 838,
+    prompt: "Refer to the exhibit. An engineer is creating a secure preshared key based SSID using WPA2 for a wireless network running on 2.4 GHz and 5 GHz. Which two tasks must the engineer perform to complete the process? (Choose two)",
+  });
+  const markup = renderToStaticMarkup(
+    React.createElement(ExhibitDiagram, { type: question.exhibitDiagram }),
+  );
+
+  assert.equal(question.legacyIndex, 1154);
+  assert.equal(question.exhibitDiagram, "candidate-wlc-838");
+  assert.equal(question.hideExhibitImage, true);
+  assert.equal(question.exhibitImage, undefined);
+  assert.equal(question.exhibitQuality, "source-backed");
+  assert.match(question.prompt, /^Refer to the exhibit\./i);
+  assert.match(markup, /ccna-application-exhibit/);
+  assert.match(markup, /Layer 2 Security[\s\S]*WPA\+WPA2/);
+  assert.match(markup, /AES \(CCMP128\)/);
+  assert.match(markup, /PSK[\s\S]*aria-label="Enabled"/);
+});
+
+test("uses the native WLC PSK exhibit for offline question 1154", () => {
+  const question = getOfflineReferExhibitQuestionBank()
+    .find((entry) => entry.legacyIndex === 1154);
+
+  assert.ok(question);
+  assert.equal(question.exhibitDiagram, "candidate-wlc-838");
+  assert.equal(question.exhibitImage, undefined);
+  assert.equal(question.hideExhibitImage, true);
+  assert.equal(question.exhibitQuality, "source-backed");
+  assert.match(question.prompt, /^Refer to the exhibit\./i);
 });
 
 test("pairs root-bridge question 962 with the verified offline exhibit", () => {

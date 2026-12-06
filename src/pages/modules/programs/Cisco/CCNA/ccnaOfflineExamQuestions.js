@@ -1,11 +1,8 @@
 import aclQuestion77ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-77-acl-exhibit.jpg";
 import jsonObject769ExhibitImg from "../../../../../assets/ccna-exam/ccna-json-object-exhibit-769.svg";
-import ipAddressAssignmentExhibitImg from "../../../../../assets/ccna-exam/ccna-question-875-ip-address-exhibit.jpg";
 import pcIpConfig963ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-963-ipconfig-exhibit.png";
 import wlanAdvanced1028ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1028-wlan-advanced-exhibit.png";
-import hostA1114ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1114-host-a-exhibit.png";
 import vlanSwitchTopology1130ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1130-switch-vlan-topology.jpg";
-import wlcWpa2Psk1154ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1154-wlc-wpa2.jpg";
 import stpTopology1167ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1167-stp-topology.jpg";
 import wlcWpa2Aes1170ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1170-wlc-wpa2-aes.jpg";
 import sw11Vlan340ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-340-sw11-vlan.jpg";
@@ -290,9 +287,8 @@ Router2(config)#ntp master 7`,
     offlineSourceExhibitImages: [],
     afterExhibit: undefined,
     exhibitDiagram: undefined,
-    exhibit: undefined,
-    exhibitImage: ipAddressAssignmentExhibitImg,
-    hideExhibitImage: false,
+    exhibitImage: undefined,
+    hideExhibitImage: true,
   }],
   [963, {
     offlineSourceExhibitImages: [],
@@ -314,9 +310,8 @@ Router2(config)#ntp master 7`,
     offlineSourceExhibitImages: [],
     afterExhibit: undefined,
     exhibitDiagram: undefined,
-    exhibit: undefined,
-    exhibitImage: hostA1114ExhibitImg,
-    hideExhibitImage: false,
+    exhibitImage: undefined,
+    hideExhibitImage: true,
   }],
   [1130, {
     offlineSourceExhibitImages: [],
@@ -337,10 +332,10 @@ Router2(config)#ntp master 7`,
   [1154, {
     offlineSourceExhibitImages: [],
     afterExhibit: undefined,
-    exhibitDiagram: undefined,
+    exhibitDiagram: "candidate-wlc-838",
     exhibit: undefined,
-    exhibitImage: wlcWpa2Psk1154ExhibitImg,
-    hideExhibitImage: false,
+    exhibitImage: undefined,
+    hideExhibitImage: true,
   }],
   [1167, {
     offlineSourceExhibitImages: [],

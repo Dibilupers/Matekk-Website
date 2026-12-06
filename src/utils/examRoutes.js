@@ -15,6 +15,9 @@ export function getExamRoute(programKey, examKey) {
 	if (programKey === "fortios-offline" && examKey === "all_questions") {
 		return "/modules/programs/fortios/exam/all";
 	}
+	if (programKey === "ccnp-encor" && examKey === "latest_addition") {
+		return `/modules/programs/${programKey}/exam/${examKey}`;
+	}
 	if (!ROUTABLE_PROGRAMS.has(programKey) || !["short", "medium", "long", "all_questions"].includes(examKey)) {
 		return null;
 	}

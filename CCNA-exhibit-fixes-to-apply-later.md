@@ -1,13 +1,23 @@
 # CCNA Exhibit Fixes
 
-**Status:** Implemented in the CCNA All Questions Exam source. The sequential local-dev-only “Refer to the exhibit” audit is in progress.
+**Status:** Implemented in the CCNA All Questions Exam source. The sequential local-dev-only audit is paused while the user tests and reports issues.
 
 ## Implementation summary
 
 - Corrected the native exhibit diagrams and configuration text described below.
 - Hide raster exhibit screenshots in short, medium, long, and All Questions exam views for all users; retain native text/diagram exhibits.
+- Keep WLC application-style exhibits on their light palette in dark-mode exams without changing the surrounding exam theme.
 - Kept Question 299 and Question 1305 as interactive matching questions, including their unused distractor choices.
 - Updated the bundled offline overrides for Questions 299, 1305, and 1321 to match the online bank behavior.
+
+## Live audit findings — 2026-12-06
+
+- Question 61 (live bank ID 798; legacy index 1114) showed “Refer to the exhibit” without a visible exhibit. Its legacy image-only mapping pointed to a stale image whose IPv4/DNS values contradicted the saved explanation. A partial native text reconstruction already existed under bank ID 798, but the missing bank-ID/legacy-index association and image-only mapping precedence prevented it from being used. Added the association and made native reconstructions take precedence over image-only legacy mappings; the exhibit lead-in remains because the reconstructed exhibit is displayed. The unknown host IP/gateway values remain explicitly unrecovered.
+- The legacy offline override no longer assigns the stale image for index 1114.
+- The earlier live question at position 16 (legacy index 695) was self-contained and needed no exhibit; its unnecessary lead-in is removed.
+- Live question position 16 also identified bank ID 557 / legacy index 875: its local source exhibit supplied all three subnet/interface records. Added them as a source-backed native text exhibit, retained “Refer to the exhibit,” and suppressed the raster in offline and online exam views.
+- Live question position 126 (bank ID 838 / legacy index 1154) had a source WLC screenshot but no selected native exhibit. Mapped it to the existing WLC PSK reconstruction, retained the exhibit lead-in, and replaced the offline raster with the native panel.
+- Validation: targeted ESLint, `git diff --check`, and the production build passed. The direct Node test runner cannot execute this Vite module graph because of extensionless imports and `import.meta.glob`; the focused regression tests are added but could not be run directly.
 
 ## Question 299 — DC-1 and HQ-1 interface addressing
 

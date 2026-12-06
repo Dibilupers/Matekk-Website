@@ -10,6 +10,11 @@ const FORMAT_DETAILS = [
 	{ key: "all_questions", name: "All Questions", durationSeconds: null },
 ];
 
+// Add future part banks here; the newest part is previewed separately for the owner.
+const ADDITIONAL_QUESTION_PARTS = [];
+
+export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
+
 function shuffle(items) {
 	const shuffled = [...items];
 	for (let index = shuffled.length - 1; index > 0; index -= 1) {
@@ -28,8 +33,9 @@ function getUniqueQuestions(questionBank) {
 	).values()];
 }
 
-export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS) {
-	const uniqueQuestions = getUniqueQuestions(questionBank);
+export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
+	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
+	const uniqueQuestions = getUniqueQuestions([...questionBank, ...latestAdditionQuestions]);
 	const formats = {};
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
@@ -39,9 +45,7 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 		formats[key] = {
 			name,
 			programName: PROGRAM_NAME,
-			subtitle: key === "all_questions"
-				? `${count} unique Part 1 questions`
-				: `${count} unique Part 1 questions`,
+			subtitle: `${count} unique questions`,
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
@@ -51,7 +55,28 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 		};
 	}
 
+	if (uniqueLatestAdditionQuestions.length > 0) {
+		formats.latest_addition = {
+			name: "Latest Addition Preview",
+			programName: PROGRAM_NAME,
+			subtitle: `${uniqueLatestAdditionQuestions.length} newest-part questions · review only`,
+			questionCount: uniqueLatestAdditionQuestions.length,
+			durationSeconds: null,
+			sessionKey: "ccnp-encor-latest-addition-preview",
+			questionBank: uniqueLatestAdditionQuestions,
+			path: getExamRoute(PROGRAM_KEY, "latest_addition"),
+			isReviewPreview: true,
+			createQuestions: () => shuffle(uniqueLatestAdditionQuestions),
+		};
+	}
+
 	return formats;
 }
 
-export const CCNP_ENCOR_EXAM_FORMATS = buildCcnpEncorExamFormats();
+const previousPartQuestions = [
+	...CCNP_ENCOR_PART1_QUESTIONS,
+	...ADDITIONAL_QUESTION_PARTS.slice(0, -1).flatMap((part) => part.questions),
+];
+const latestAdditionQuestions = ADDITIONAL_QUESTION_PARTS.at(-1)?.questions ?? [];
+
+export const CCNP_ENCOR_EXAM_FORMATS = buildCcnpEncorExamFormats(previousPartQuestions, latestAdditionQuestions);

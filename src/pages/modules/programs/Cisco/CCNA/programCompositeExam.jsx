@@ -14,6 +14,7 @@ import { createCcnaMockExamAttemptId, saveCcnaMockExamResult } from "../../../..
 import { getCcnaExamSessionKey } from "../../../../../utils/ccnaShortExamSession";
 import { isAnswerCorrect, isQuestionAnswered, isScoredQuestion, isValidQuestion } from "../../../../../utils/ccnaExamGrading";
 import { QuestionInput, QuestionPrompt, QuestionReview } from "./ccnaExamQuestionViews";
+import { refreshSavedExamQuestion } from "../../../../../utils/ccnaExamSession";
 import { saveGradebookAssessment } from "../../../../../utils/gradebookApi";
 import { splitPromptExhibit } from "../../../../../utils/splitPromptExhibit";
 import { ExhibitDiagram, ExhibitImage, ExhibitText } from "./ccnaExhibit";
@@ -113,28 +114,10 @@ function restoreExamSession(exam, sessionStorageKey, offlineStorageKeys = []) {
 		let answers = session.answers;
 		const questions = session.questions.map((question, index) => {
 			const currentBankQuestion = questionBankById.get(question.id);
-			const questionTypeChanged = currentBankQuestion && currentBankQuestion.type !== question.type;
-			const currentBankHasExhibit = currentBankQuestion && (
-				currentBankQuestion.imageUrl ||
-				currentBankQuestion.exhibitImage ||
-				currentBankQuestion.exhibit ||
-				currentBankQuestion.exhibitPanels?.length ||
-				currentBankQuestion.exhibitDiagram
+			const { question: refreshedQuestion, questionTypeChanged } = refreshSavedExamQuestion(
+				question,
+				currentBankQuestion,
 			);
-			const refreshedQuestion = questionTypeChanged
-				? currentBankQuestion
-				: currentBankHasExhibit
-					? {
-						...question,
-						imageUrl: currentBankQuestion.imageUrl,
-						exhibitImage: currentBankQuestion.exhibitImage,
-						exhibit: currentBankQuestion.exhibit,
-						exhibitPanels: currentBankQuestion.exhibitPanels,
-						exhibitDiagram: currentBankQuestion.exhibitDiagram,
-						afterExhibitPrompt: currentBankQuestion.afterExhibitPrompt,
-						hideExhibitImage: currentBankQuestion.hideExhibitImage,
-					}
-					: question;
 			if (questionTypeChanged) {
 				if (answers === session.answers) answers = { ...session.answers };
 				delete answers[index];
@@ -175,7 +158,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 	const isCompTIAExam = theme === "comptia";
 	const plainTextOptions = programKey === "comptia-security-plus";
 	const isFortinetExam = theme === "fortinet";
-	const isPracticeOnlyExam = isFortinetExam && examKey === "all_questions";
+	const isPracticeOnlyExam = (isFortinetExam && examKey === "all_questions") || Boolean(exam.isReviewPreview);
 	const dashboardPath = dashboardPathOverride ?? `/modules/programs/${programKey ?? "ccna"}`;
 	const location = useLocation();
 	const navigate = useNavigate();
@@ -700,7 +683,9 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 									{exam.name} · {programName}
 								</p>
 								<h1 className="mt-5 max-w-xl text-4xl font-extrabold leading-tight tracking-tight text-[#17233d] sm:text-5xl">
-									{examPassed ? (
+									{exam.isReviewPreview ? (
+										<>Review <span className="text-[#005b6b]">complete.</span></>
+									) : examPassed ? (
 										<>Great work, <span className="text-[#005b6b]">keep it up.</span></>
 									) : (
 										<>Not there yet, <span className="text-[#005b6b]">keep going.</span></>
@@ -708,7 +693,9 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 								</h1>
 								<p className="mt-4 max-w-xl leading-7 text-[#64748b]">
 									You got {resultScore} of {resultMaxScore} questions correct{examKey === "short" ? ` across the ${exam.subtitle}` : ""}.
-									{examPassed
+									{exam.isReviewPreview
+										? " This private review is not saved to your gradebook."
+										: examPassed
 										? " You passed this exam."
 										: isViewingSavedResult
 											? ` The passing score is ${EXAM_PASS_PERCENTAGE}%.`
