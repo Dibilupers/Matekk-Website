@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, BookOpen, CircleSlash, CircleUserRound, LayoutGrid, List, Search, X } from "lucide-react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/auth-context";
 import { getProfileDisplayName } from "../utils/profile";
@@ -283,6 +284,7 @@ export default function Blank() {
 	const [enrollmentsError, setEnrollmentsError] = useState("");
 	const [programsError, setProgramsError] = useState("");
 	const [isDpPreviewOpen, setIsDpPreviewOpen] = useState(false);
+	const [isCcnpTrackPickerOpen, setIsCcnpTrackPickerOpen] = useState(false);
 	const profile = sessionProfile;
 	const profileDisplayName = profile ? getProfileDisplayName(profile) : "";
 	const hasProfile = profile !== null;
@@ -337,6 +339,16 @@ export default function Blank() {
 		window.addEventListener("keydown", closeOnEscape);
 		return () => window.removeEventListener("keydown", closeOnEscape);
 	}, [isDpPreviewOpen]);
+
+	useEffect(() => {
+		if (!isCcnpTrackPickerOpen) return undefined;
+
+		const closeOnEscape = (event) => {
+			if (event.key === "Escape") setIsCcnpTrackPickerOpen(false);
+		};
+		window.addEventListener("keydown", closeOnEscape);
+		return () => window.removeEventListener("keydown", closeOnEscape);
+	}, [isCcnpTrackPickerOpen]);
 
 	useEffect(() => {
 		if (!profileDisplayName) return undefined;
@@ -582,9 +594,19 @@ export default function Blank() {
 										<p className="mt-3 text-sm leading-6 text-slate-600">{course.description}</p>
 										</div>
 										{course.isInDatabase && course.path && getProgramPath(course) ? (
-											<Link to={getProgramPath(course)} className={`mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#1775EE] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1262c9] ${programLayout === "list" ? "sm:mt-0 sm:w-48 sm:shrink-0" : ""}`}>
-												View Program <ArrowRight size={16} />
-											</Link>
+											course.name === "CCNP Enterprise" ? (
+												<button
+													type="button"
+													onClick={() => setIsCcnpTrackPickerOpen(true)}
+													className={`mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#1775EE] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1262c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1775EE] ${programLayout === "list" ? "sm:mt-0 sm:w-48 sm:shrink-0" : ""}`}
+												>
+													View Program <ArrowRight size={16} />
+												</button>
+											) : (
+												<Link to={getProgramPath(course)} className={`mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#1775EE] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1262c9] ${programLayout === "list" ? "sm:mt-0 sm:w-48 sm:shrink-0" : ""}`}>
+													View Program <ArrowRight size={16} />
+												</Link>
+											)
 										) : (
 											<div className={`group/program relative mt-5 ${programLayout === "list" ? "sm:mt-0 sm:w-48 sm:shrink-0" : ""}`}>
 												<button
@@ -614,6 +636,62 @@ export default function Blank() {
 					</section>
 				</div>
 			</div>
+			{isCcnpTrackPickerOpen && createPortal(
+				<div
+					className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+					onClick={(event) => {
+						if (event.target === event.currentTarget) setIsCcnpTrackPickerOpen(false);
+					}}
+				>
+					<section
+						role="dialog"
+						aria-modal="true"
+						aria-labelledby="ccnp-track-picker-title"
+						className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/70 bg-white p-6 shadow-2xl sm:p-8"
+					>
+						<button
+							type="button"
+							onClick={() => setIsCcnpTrackPickerOpen(false)}
+							aria-label="Close CCNP Enterprise track selection"
+							className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+						>
+							<X size={20} />
+						</button>
+						<p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1775EE]">CCNP Enterprise</p>
+						<h2 id="ccnp-track-picker-title" className="mt-2 pr-10 text-2xl font-bold text-slate-950 sm:text-3xl">
+							Choose your certification path
+						</h2>
+						<p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
+							Select the core exam or concentration track you want to explore.
+						</p>
+						<div className="mt-6 grid gap-4 sm:grid-cols-2">
+							<Link
+								to="/modules/programs/ccnp/enterprise/encor"
+								className="group rounded-xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-[#1775EE] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1775EE]"
+							>
+								<span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1775EE]">Core exam</span>
+								<strong className="mt-2 block text-xl font-bold text-slate-950">CCNP ENCOR</strong>
+								<span className="mt-1 block text-sm text-slate-500">350-401 · Enterprise Core</span>
+								<span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1775EE] group-hover:text-[#1262c9]">
+									Choose ENCOR <ArrowRight size={16} />
+								</span>
+							</Link>
+							<Link
+								to="/modules/programs/ccnp/enterprise/enarsi"
+								className="group rounded-xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-[#1775EE] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1775EE]"
+							>
+								<span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1775EE]">Specialization · Concentration exam</span>
+								<strong className="mt-2 block text-xl font-bold text-slate-950">CCNP ENARSI</strong>
+								<span className="mt-1 block text-sm text-slate-500">300-410 · Advanced Routing</span>
+								<span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1775EE] group-hover:text-[#1262c9]">
+									Choose ENARSI <ArrowRight size={16} />
+								</span>
+							</Link>
+						</div>
+					</section>
+				</div>,
+				document.body,
+			)}
 			{isDpPreviewOpen && profile.profile_photo && (
 				<div
 					className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 sm:p-8"

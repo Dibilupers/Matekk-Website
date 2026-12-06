@@ -442,6 +442,8 @@ export default function App() {
           }
         />
         <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><CCNPEnterpriseDashboard /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/encor" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="encor" /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/enarsi" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="enarsi" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/security" element={<ProtectedRoute><CCNPSecurityDashboard /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/datacenter" element={<ProtectedRoute><CCNPDataCenterDashboard /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/collaboration" element={<ProtectedRoute><CCNPCollaborationDashboard /></ProtectedRoute>} />

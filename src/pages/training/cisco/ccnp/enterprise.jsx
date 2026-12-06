@@ -14,11 +14,15 @@ import CourseModules from "../../../../components/training/courseModules";
 import TrainingTemplateFooter from "../../../../components/section/TrainingTemplateFooter";
 import TrainingHeroBanner from "../../../../components/section/TrainingHeroBanner";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 // ==================== COMPONENT NAME ====================
 export default function CCNPEnterprise() {
-  const [activeTab, setActiveTab] = useState("ENCOR");
+  const [searchParams] = useSearchParams();
+  const requestedTrack = searchParams.get("track")?.toUpperCase();
+  const [activeTab, setActiveTab] = useState(
+    requestedTrack === "ENARSI" || requestedTrack === "ENSDWI" ? requestedTrack : "ENCOR",
+  );
 
   // ==================== ENCOR MODULES ====================
   const encorModules = [
