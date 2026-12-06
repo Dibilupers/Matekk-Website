@@ -6,6 +6,18 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `57f8c5a` - Added the CCNP ENCOR Part 1 bank with 86 unique questions and
+  17 exhibits, plus dedicated exam routes and Short/All Questions formats.
+  Medium and Long remain unavailable until the bank has enough unique questions.
+
+Validation before push: five focused exam and route tests, targeted ESLint,
+`npm run build`, and `git diff --check` passed. Vite emitted a non-fatal
+large-chunk warning.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
 - `c7e1c88` - Kept the View All Modules link disabled on the general CCNP
   Enterprise and ENARSI dashboards, enabling it only for ENCOR.
 
