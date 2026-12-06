@@ -33,6 +33,7 @@ import CCNPCollaboration from "../pages/training/cisco/ccnp/collaboration";
 import CCNPEnterpriseDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEnterprise";
 import CCNPEncorKnowledgeHub from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorKnowledgeHub";
 import CCNPEncorKnowledgeArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorKnowledgeArticle";
+import CCNPEncorRestconfArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorRestconfArticle";
 import CCNPSecurityDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPSecurity/ccnpSecurity";
 import CCNPDataCenterDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPDataCenter/ccnpDataCenter";
 import CCNPCollaborationDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPCollaboration/ccnpCollaboration";
@@ -449,6 +450,7 @@ export default function App() {
         <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><CCNPEnterpriseDashboard /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub" element={<ProtectedRoute><CCNPEncorKnowledgeHub /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" element={<ProtectedRoute><CCNPEncorKnowledgeArticle /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/restconf-tutorial" element={<ProtectedRoute><CCNPEncorRestconfArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/encor" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="encor" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/enarsi" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="enarsi" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/security" element={<ProtectedRoute><CCNPSecurityDashboard /></ProtectedRoute>} />

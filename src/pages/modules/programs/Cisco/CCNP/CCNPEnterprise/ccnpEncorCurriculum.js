@@ -39,7 +39,7 @@ export const CCNP_ENCOR_CURRICULUM = [
 		description: "Monitor, measure, and troubleshoot enterprise networks using telemetry, automation interfaces, and diagnostic tools.",
 		tutorials: [
 			{ number: "4.1", title: "NETCONF Tutorial", summary: "Explore NETCONF operations and structured network-device management.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" },
-			{ number: "4.2", title: "Configure a CSR1000v with Postman and RESTCONF", summary: "Use Postman and Cisco Sandbox to send RESTCONF requests to a virtual router." },
+			{ number: "4.2", title: "Configure a CSR1000v with Postman and RESTCONF", summary: "Import the IOS-XE collection, configure Postman, and send RESTCONF GET, POST, and DELETE requests to an authorized sandbox.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/restconf-tutorial" },
 			{ number: "4.3", title: "NetFlow Tutorial", summary: "Learn how flow records help analyze network traffic and utilization." },
 			{ number: "4.4", title: "Simple Network Management Protocol (SNMP) Tutorial", source: "9tut.com", summary: "Review SNMP managers, agents, polling, and notifications." },
 			{ number: "4.5", title: "Syslog Tutorial", source: "9tut.com", summary: "Interpret syslog severity and facility values and centralize device logs." },
