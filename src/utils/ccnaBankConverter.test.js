@@ -19,6 +19,7 @@ let getOfflineLegacyQuestionBank;
 let createOfflineLegacyExamQuestions;
 let ExhibitDiagram;
 let QuestionExhibits;
+let QuestionPrompt;
 let getOfflineReferExhibitQuestionBank;
 let ccnaLegacyQuestions;
 let builtInQuestionBank;
@@ -52,7 +53,7 @@ before(async () => {
     getOfflineReferExhibitQuestionBank,
   } = await vite.ssrLoadModule("/src/pages/modules/programs/Cisco/CCNA/ccnaOfflineExamQuestions.js"));
   ({ ExhibitDiagram } = await vite.ssrLoadModule("/src/pages/modules/programs/Cisco/CCNA/ccnaExhibit.jsx"));
-  ({ QuestionExhibits } = await vite.ssrLoadModule("/src/pages/modules/programs/Cisco/CCNA/ccnaExamQuestionViews.jsx"));
+  ({ QuestionExhibits, QuestionPrompt } = await vite.ssrLoadModule("/src/pages/modules/programs/Cisco/CCNA/ccnaExamQuestionViews.jsx"));
   ({ CCNA_LEGACY_QUESTIONS: ccnaLegacyQuestions } = await vite.ssrLoadModule("/src/pages/modules/programs/Cisco/CCNA/ccnaLegacyQuestions.js"));
   ({ CCNA_QUESTION_BANK: builtInQuestionBank } = await vite.ssrLoadModule("/src/pages/modules/programs/Cisco/CCNA/ccnaQuestionBank.jsx"));
   ({ createShortExamQuestions, setDatabaseQuestions, getDatabaseQuestionById } = await vite.ssrLoadModule("/src/pages/modules/programs/Cisco/CCNA/ccnaQuestionBank.jsx"));
@@ -130,6 +131,41 @@ test("uses source exhibit images when live question IDs differ from their legacy
   } finally {
     setDatabaseQuestions([]);
   }
+});
+
+test("CCNA exam exhibit views hide source and replacement screenshots but retain text", () => {
+  const promptMarkup = renderToStaticMarkup(React.createElement(QuestionPrompt, {
+    prompt: "Refer to the exhibit. Which route is selected?",
+    imageUrl: "/source-exhibit.png",
+    hideExhibitImages: true,
+  }));
+  assert.doesNotMatch(promptMarkup, /<img|source-exhibit\.png/);
+  assert.match(promptMarkup, /Refer to the exhibit/);
+
+  const sourceMarkup = renderToStaticMarkup(React.createElement(QuestionExhibits, {
+    question: {
+      exhibitImage: "/source-exhibit.png",
+      offlineSourceExhibitImages: ["/offline-source-exhibit.png"],
+      exhibit: "Native text exhibit",
+    },
+    includeOfflineSourceImages: true,
+    hideExhibitImages: true,
+  }));
+  assert.doesNotMatch(sourceMarkup, /<img|source-exhibit\.png/);
+  assert.match(sourceMarkup, /Native text exhibit/);
+
+  const replacementMarkup = renderToStaticMarkup(React.createElement(QuestionExhibits, {
+    question: {
+      afterExhibit: {
+        imageUrl: "/fixed-exhibit.png",
+        title: "Fixed exhibit",
+        text: "Readable replacement text",
+      },
+    },
+    hideExhibitImages: true,
+  }));
+  assert.doesNotMatch(replacementMarkup, /<img|fixed-exhibit\.png/);
+  assert.match(replacementMarkup, /Readable replacement text/);
 });
 
 test("makes the LACP question self-contained when its source image only repeats the choices", () => {

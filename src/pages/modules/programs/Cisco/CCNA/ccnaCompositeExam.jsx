@@ -98,6 +98,7 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 	const isViewingSavedResult = hasLinkedExamResult &&
 		(!isSubmitted || (typeof linkedExamResult.id === "string" && attemptId !== linkedExamResult.id));
 	const isResultView = isSubmitted || isViewingSavedResult;
+	const hideExamExhibitImages = !isAdmin;
 	const [isRetakeConfirmationOpen, setIsRetakeConfirmationOpen] = useState(false);
 	const [examAttempt, setExamAttempt] = useState(0);
 	const [answerFilter, setAnswerFilter] = useState("all");
@@ -920,13 +921,14 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 									<QuestionPrompt
 										prompt={question.prompt}
 										hideExhibitImage={question.hideExhibitImage}
+										hideExhibitImages={hideExamExhibitImages}
 										offline={isOfflineExam}
 										compactExhibit
-										hasSeparateExhibit={Boolean(question.exhibit || question.exhibitDiagram || question.afterExhibit || (question.exhibitImage && !question.hideExhibitImage))}
+										hasSeparateExhibit={Boolean(question.exhibit || question.exhibitDiagram || question.afterExhibit)}
 									/>
 								)}
 								{question.exhibitDiagram && <ExhibitDiagram type={question.exhibitDiagram} offlineLayout={isOfflineExam} compact />}
-								{question.exhibitImage && !question.hideExhibitImage && (
+								{question.exhibitImage && !question.hideExhibitImage && !hideExamExhibitImages && (
 									<ExhibitImage
 										src={question.exhibitImage}
 										className="mb-6"
@@ -1095,13 +1097,14 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 													<QuestionPrompt
 														prompt={item.prompt}
 														hideExhibitImage={item.hideExhibitImage}
+														hideExhibitImages={hideExamExhibitImages}
 														offline={isOfflineExam}
 														compactExhibit
-														hasSeparateExhibit={Boolean(item.exhibit || item.exhibitDiagram || item.afterExhibit || (item.exhibitImage && !item.hideExhibitImage))}
+														hasSeparateExhibit={Boolean(item.exhibit || item.exhibitDiagram || item.afterExhibit)}
 													/>
 												)}
 								{item.exhibitDiagram && <ExhibitDiagram type={item.exhibitDiagram} className="mt-4" offlineLayout={isOfflineExam} compact />}
-												{item.exhibitImage && !item.hideExhibitImage && (
+												{item.exhibitImage && !item.hideExhibitImage && !hideExamExhibitImages && (
 													<ExhibitImage
 														src={item.exhibitImage}
 														lazy

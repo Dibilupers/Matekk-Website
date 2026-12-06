@@ -45,6 +45,7 @@ function shuffleQuestions(items) {
 export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 	const { profile, isOnline } = useAuth();
 	const isAdmin = profile?.role?.trim().toLowerCase() === "admin";
+	const hideExamExhibitImages = !isAdmin;
 	const baseStorageKey = profile?.userId === null || profile?.userId === undefined
 		? null
 		: `matekk-ccna-all-questions:${encodeURIComponent(String(profile.userId))}`;
@@ -489,12 +490,13 @@ export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 								<QuestionPrompt
 									prompt={question.prompt}
 									hideExhibitImage={question.hideExhibitImage}
+									hideExhibitImages={hideExamExhibitImages}
 									offline={!isOnline}
 									compactExhibit
-									hasSeparateExhibit={Boolean(question.afterExhibit || question.exhibit || (question.exhibitImage && !question.hideExhibitImage) || question.exhibitDiagram || (exhibitsOnly && question.offlineSourceExhibitImages?.length))}
+									hasSeparateExhibit={Boolean(question.afterExhibit || question.exhibit || question.exhibitDiagram)}
 								/>
 							)}
-							<QuestionExhibits question={question} className="mb-6" compact includeOfflineSourceImages={exhibitsOnly} />
+							<QuestionExhibits question={question} className="mb-6" compact includeOfflineSourceImages={exhibitsOnly} hideExhibitImages={hideExamExhibitImages} />
 							<QuestionInput
 								key={currentIndex}
 								question={question}
@@ -650,12 +652,13 @@ export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 								<QuestionPrompt
 									prompt={question.prompt}
 									hideExhibitImage={question.hideExhibitImage}
+									hideExhibitImages={hideExamExhibitImages}
 									offline={!isOnline}
 									compactExhibit
-									hasSeparateExhibit={Boolean(question.afterExhibit || question.exhibit || (question.exhibitImage && !question.hideExhibitImage) || question.exhibitDiagram || (exhibitsOnly && question.offlineSourceExhibitImages?.length))}
+									hasSeparateExhibit={Boolean(question.afterExhibit || question.exhibit || question.exhibitDiagram)}
 								/>
 							)}
-							<QuestionExhibits question={question} className="mb-6" compact includeOfflineSourceImages={exhibitsOnly} />
+							<QuestionExhibits question={question} className="mb-6" compact includeOfflineSourceImages={exhibitsOnly} hideExhibitImages={hideExamExhibitImages} />
 							<QuestionReview question={question} value={answers[currentIndex]} />
 							{question.explanation && <p className="mt-5 rounded-xl bg-[#f5f9f9] px-4 py-3 text-sm leading-6 text-[#596983]"><strong className="text-[#005b6b]">Explanation: </strong>{question.explanation}</p>}
 							<div className={`mt-7 flex flex-wrap gap-3 ${isOnline ? "justify-between" : "justify-end"}`}>

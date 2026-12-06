@@ -2,6 +2,18 @@
 
 Tracking begins 2026-10-17.
 
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- Pending commit - Hide source, replacement, and offline exhibit screenshots
+  from student-facing CCNA short, medium, long, and All Questions exams while
+  preserving native text/diagram exhibits and administrator review access.
+
+Validation before push: focused screenshot-suppression regression, targeted
+ESLint, production build, and `git diff --check` passed. The broader CCNA bank
+converter suite still reports unrelated exhibit-mapping assertion failures.
+
 ## 2026-12-05 - main
 
 Commits included in this push:

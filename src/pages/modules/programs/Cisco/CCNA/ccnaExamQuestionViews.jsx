@@ -461,7 +461,8 @@ export function QuestionPrompt({
 	prompt,
 	imageUrl,
 	hideExhibitImage = false,
-	hasSeparateExhibit = Boolean(imageUrl && !hideExhibitImage),
+	hideExhibitImages = false,
+	hasSeparateExhibit = Boolean(imageUrl && !hideExhibitImage && !hideExhibitImages),
 	offline = false,
 	regularWeight = false,
 	fortiosOffline = false,
@@ -494,7 +495,7 @@ export function QuestionPrompt({
 		return (
 			<div className="mb-5 space-y-4 sm:mb-6">
 				<PromptText text={optionTable.prompt} offline={offline} regularWeight={regularWeight || offline} fortiosOffline={fortiosOffline} />
-				{imageUrl && !hideExhibitImage && <ExhibitImage src={imageUrl} lazy compact={compactExhibit} imageClassName="max-h-[32rem]" />}
+				{imageUrl && !hideExhibitImage && !hideExhibitImages && <ExhibitImage src={imageUrl} lazy compact={compactExhibit} imageClassName="max-h-[32rem]" />}
 				<ExhibitText text={optionTable.exhibit} />
 				{inlineExhibit && <ExhibitText text={inlineExhibit.exhibit} />}
 			</div>
@@ -528,7 +529,7 @@ export function QuestionPrompt({
 	return (
 		<div className="mb-5 space-y-4 sm:mb-6">
 			<PromptText text={promptText} offline={offline} regularWeight={regularWeight || offline} fortiosOffline={fortiosOffline} />
-			{imageUrl && !hideExhibitImage && <ExhibitImage src={imageUrl} lazy compact={compactExhibit} imageClassName="max-h-[32rem]" />}
+			{imageUrl && !hideExhibitImage && !hideExhibitImages && <ExhibitImage src={imageUrl} lazy compact={compactExhibit} imageClassName="max-h-[32rem]" />}
 			{exhibit && (
 				<section aria-label={exhibitTitle} className="ccna-prompt-exhibit overflow-hidden rounded-xl border border-[#d9e1ef] bg-[#f7f9fc]">
 					<p className="ccna-prompt-exhibit-title border-b border-[#d9e1ef] px-4 py-2 text-xs font-bold uppercase tracking-wide text-[#526584]">
@@ -544,11 +545,17 @@ export function QuestionPrompt({
 	);
 }
 
-export function QuestionExhibits({ question, className = "mb-6", compact = false, includeOfflineSourceImages = false }) {
+export function QuestionExhibits({
+	question,
+	className = "mb-6",
+	compact = false,
+	includeOfflineSourceImages = false,
+	hideExhibitImages = false,
+}) {
 	const illustrativeExhibitNote = question.exhibitQuality === "illustrative" && question.exhibit
 		? <p className="mb-2 text-xs text-[#74819a]">Illustrative reconstruction; original source image unavailable.</p>
 		: null;
-	const offlineSourceExhibits = includeOfflineSourceImages && Array.isArray(question.offlineSourceExhibitImages)
+	const offlineSourceExhibits = !hideExhibitImages && includeOfflineSourceImages && Array.isArray(question.offlineSourceExhibitImages)
 		? question.offlineSourceExhibitImages
 			.filter((src) => src !== question.exhibitImage)
 			.map((src, index) => (
@@ -570,7 +577,7 @@ export function QuestionExhibits({ question, className = "mb-6", compact = false
 				{question.exhibit && <ExhibitText text={question.exhibit} className={className} />}
 			</>
 		);
-		if (question.afterExhibit.imageUrl) {
+		if (question.afterExhibit.imageUrl && !hideExhibitImages) {
 			return (
 				<>
 					{offlineSourceExhibits}
@@ -616,7 +623,7 @@ export function QuestionExhibits({ question, className = "mb-6", compact = false
 			{offlineSourceExhibits}
 			{illustrativeExhibitNote}
 			{question.exhibitDiagram && <ExhibitDiagram type={question.exhibitDiagram} className={className} compact={compact} />}
-			{question.exhibitImage && !question.hideExhibitImage && (
+			{question.exhibitImage && !question.hideExhibitImage && !hideExhibitImages && (
 				includeOfflineSourceImages ? (
 					<figure className={className}>
 						<figcaption className="mb-2 text-xs font-semibold text-[#596983]">Offline exhibit image</figcaption>
