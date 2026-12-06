@@ -2,6 +2,7 @@ const ROUTABLE_PROGRAMS = new Set([
 	"ccna",
 	"ccna-automation",
 	"ccna-cybersecurity",
+	"ccnp-encor",
 	"comptia-network-plus",
 	"comptia-security-plus",
 	"fortinet-fortios",

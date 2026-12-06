@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, FileQuestion, X } from "lucide-react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import CCNPEnterpriseBadge from "../../../../../../assets/CCNPEnterprise.webp";
 import { useAuth } from "../../../../../../context/auth-context";
+import { CCNP_ENCOR_EXAM_FORMATS } from "./encorPart1ExamFormats";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
 import ScoreRotationCard from "../../../ScoreRotationCard";
 
@@ -71,8 +72,20 @@ function Stat({ value, label, className = "" }) {
 
 export default function CCNPEnterpriseDashboard({ specialization }) {
 	const { isOnline } = useAuth();
+	const navigate = useNavigate();
 	const [activeTrackIndex, setActiveTrackIndex] = useState(0);
 	const [isResultsNoticeOpen, setIsResultsNoticeOpen] = useState(true);
+	const [isExamPickerOpen, setIsExamPickerOpen] = useState(false);
+	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
+	const isEncorDashboard = specialization === "encor";
+	useEffect(() => {
+		if (!isExamPickerOpen) return undefined;
+		function closeOnEscape(event) {
+			if (event.key === "Escape") setIsExamPickerOpen(false);
+		}
+		window.addEventListener("keydown", closeOnEscape);
+		return () => window.removeEventListener("keydown", closeOnEscape);
+	}, [isExamPickerOpen]);
 	const selectedSpecialization = specializations[specialization];
 	const tracks = selectedSpecialization ? [selectedSpecialization.track] : enterpriseTracks;
 	const focusAreas = selectedSpecialization ? selectedSpecialization.focusAreas : enterpriseFocusAreas;
@@ -109,7 +122,19 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						</h1>
 						<p className="mt-6 max-w-[555px] text-base leading-[1.8] text-[#66738d] sm:text-lg">{description}</p>
 						<div className="mt-8 flex flex-wrap gap-3">
-							<button type="button" disabled aria-label="Start Exam (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Exam <ArrowRight size={18} /></button>
+							<button
+								type="button"
+								disabled={!isEncorDashboard}
+								aria-label={isEncorDashboard ? "Start CCNP ENCOR Exam" : "Start Exam (coming soon)"}
+								onClick={() => {
+									if (!isEncorDashboard) return;
+									setSelectedExamFormat(null);
+									setIsExamPickerOpen(true);
+								}}
+								className={`flex h-12 items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white sm:h-[58px] sm:px-7 sm:text-base ${isEncorDashboard ? "transition hover:-translate-y-0.5 hover:bg-[#004653]" : "cursor-not-allowed opacity-45"}`}
+							>
+								Start Exam <ArrowRight size={18} />
+							</button>
 							<button type="button" disabled aria-label="Start Quiz (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Quiz <ArrowRight size={18} /></button>
 							{modulesButton}
 						</div>
@@ -175,6 +200,76 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 					</aside>
 				</div>
 			</section>
+			{isEncorDashboard && isExamPickerOpen && createPortal(
+				<div
+					className="fixed inset-0 z-[100] flex items-center justify-center overflow-x-hidden overflow-y-auto bg-[#071126]/55 p-2 backdrop-blur-sm sm:p-4"
+					onMouseDown={(event) => {
+						if (event.target === event.currentTarget) setIsExamPickerOpen(false);
+					}}
+				>
+					<section
+						role="dialog"
+						aria-modal="true"
+						aria-labelledby="ccnp-encor-exam-picker-title"
+						className="my-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-3xl overflow-y-auto rounded-3xl bg-white p-4 shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:w-full sm:p-8"
+					>
+						<header className="flex items-start justify-between gap-4">
+							<div>
+								<p className="text-sm font-semibold text-[#005b6b]">CCNP ENCOR practice</p>
+								<h2 id="ccnp-encor-exam-picker-title" className="mt-1 text-xl font-bold text-[#071126] sm:text-2xl">Choose an exam format</h2>
+							</div>
+							<button
+								type="button"
+								onClick={() => setIsExamPickerOpen(false)}
+								aria-label="Close exam selection"
+								className="rounded-full p-2 text-[#71819b] transition hover:bg-[#f0f7f7] hover:text-[#005b6b]"
+							>
+								<X size={20} />
+							</button>
+						</header>
+						<p className="mt-3 text-sm leading-6 text-[#71819b]">
+							Choose from {CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} questions in Part 1. Longer timed formats will appear when the bank contains enough unique questions.
+						</p>
+						<div className="mt-6 grid gap-3 sm:grid-cols-2">
+							{Object.entries(CCNP_ENCOR_EXAM_FORMATS).map(([key, format]) => {
+								const isSelected = selectedExamFormat === key;
+								const duration = format.durationSeconds === null
+									? "No time limit"
+									: `${Math.round(format.durationSeconds / 60)} minutes`;
+								return (
+									<button
+										key={key}
+										type="button"
+										aria-pressed={isSelected}
+										onClick={() => setSelectedExamFormat(key)}
+										className={`min-w-0 rounded-2xl border p-4 text-left transition-colors sm:p-5 ${isSelected ? "border-[#005b6b] bg-[#eaf3f4] text-[#005b6b]" : "border-[#d6e5e7] text-[#263654] hover:border-[#a9cdd2]"}`}
+									>
+										<span className="block text-lg font-bold">{format.name}</span>
+										<span className="mt-3 block text-3xl font-extrabold">{format.questionCount}</span>
+										<span className="block text-sm font-medium text-[#71819b]">unique questions</span>
+										<span className="mt-4 block text-sm font-semibold">{duration}</span>
+									</button>
+								);
+							})}
+						</div>
+						<div className="mt-5 flex justify-end rounded-xl bg-[#f5f9f9] p-4">
+							<button
+								type="button"
+								disabled={!selectedExamFormat}
+								onClick={() => {
+									const exam = CCNP_ENCOR_EXAM_FORMATS[selectedExamFormat];
+									setIsExamPickerOpen(false);
+									navigate(exam.path);
+								}}
+								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-50"
+							>
+								{selectedExamFormat ? `Start ${CCNP_ENCOR_EXAM_FORMATS[selectedExamFormat].name}` : "Choose a format"}
+							</button>
+						</div>
+					</section>
+				</div>,
+				document.body,
+			)}
 		</main>
 	);
 }

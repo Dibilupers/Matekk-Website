@@ -137,6 +137,7 @@ import CCNAKnowledgeArticle from "../pages/modules/programs/Cisco/CCNA/ccnaKnowl
 import CCNACompositeExam from "../pages/modules/programs/Cisco/CCNA/ccnaCompositeExam";
 import CCNAAllQuestionsExam from "../pages/modules/programs/Cisco/CCNA/ccnaAllQuestionsExam";
 import ProgramCompositeExam from "../pages/modules/programs/Cisco/CCNA/programCompositeExam";
+import { CCNP_ENCOR_EXAM_FORMATS } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/encorPart1ExamFormats";
 import CCNAModuleQuiz from "../pages/modules/programs/Cisco/CCNA/ccnaModuleQuiz";
 import CCNAGradebook from "../pages/modules/programs/Cisco/CCNA/ccnaGradebook";
 import AplusDashboard from "../pages/modules/programs/CompTIA/A+ (Core 1 & 2)/aplusDashboard";
@@ -174,6 +175,7 @@ export default function App() {
     || location.pathname.startsWith("/modules/programs/ccna-automation/exam/")
     || location.pathname.startsWith("/modules/programs/ccna-cybersecurity/quiz/")
     || location.pathname.startsWith("/modules/programs/ccna-cybersecurity/exam/")
+    || location.pathname.startsWith("/modules/programs/ccnp-encor/exam/")
     || location.pathname.startsWith("/modules/programs/comptia-network-plus/exam/")
     || location.pathname.startsWith("/modules/programs/comptia-security-plus/exam/")
     || location.pathname === "/modules/programs/fortios/exam/all"
@@ -737,6 +739,18 @@ export default function App() {
           element={
             <ProtectedRoute>
               <ProgramCompositeExam programKey="ccna-cybersecurity" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={getExamRoutePattern("ccnp-encor")}
+          element={
+            <ProtectedRoute>
+              <ProgramCompositeExam
+                programKey="ccnp-encor"
+                examFormats={CCNP_ENCOR_EXAM_FORMATS}
+                dashboardPath="/modules/programs/ccnp/enterprise/encor"
+              />
             </ProtectedRoute>
           }
         />

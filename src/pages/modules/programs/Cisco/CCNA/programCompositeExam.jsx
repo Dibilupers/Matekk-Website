@@ -124,7 +124,7 @@ function formatTime(totalSeconds) {
 	return `${minutes}:${seconds}`;
 }
 
-function CCNACompositeExamPage({ examKey = "short", programKey = null, examFormats = null, theme = "ccna", omitSessionQuestionImages = false, persistOfflineSession = false }) {
+function CCNACompositeExamPage({ examKey = "short", programKey = null, examFormats = null, theme = "ccna", dashboardPath: dashboardPathOverride = null, omitSessionQuestionImages = false, persistOfflineSession = false }) {
 	const exam = examFormats?.[examKey] ?? (programKey ? getProgramExamFormats(programKey)?.[examKey] : CCNA_EXAMS[examKey]);
 	if (!exam) throw new Error(`No exam is configured for ${programKey ?? "CCNA"} format "${examKey}".`);
 	const programName = exam.programName ?? "CCNA";
@@ -132,7 +132,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 	const plainTextOptions = programKey === "comptia-security-plus";
 	const isFortinetExam = theme === "fortinet";
 	const isPracticeOnlyExam = isFortinetExam && examKey === "all_questions";
-	const dashboardPath = `/modules/programs/${programKey ?? "ccna"}`;
+	const dashboardPath = dashboardPathOverride ?? `/modules/programs/${programKey ?? "ccna"}`;
 	const location = useLocation();
 	const navigate = useNavigate();
 	const shouldShowExamResult = location.state?.showExamResult === true;
@@ -910,7 +910,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 
 // CCNA Automation and Cybersecurity exams draw from the CCNA database bank and its offline cache.
 // The regular CCNA exam retains its built-in fallback when the database bank cannot be reached.
-export default function CCNACompositeExam({ programKey = null, examFormats = null, theme = "ccna", ...props }) {
+export default function CCNACompositeExam({ programKey = null, examFormats = null, theme = "ccna", dashboardPath = null, ...props }) {
 	const routeParams = useParams();
 	const examKey = props.examKey ?? routeParams.examKey ?? "short";
 	const resolvedProgramKey = programKey ?? (
@@ -984,7 +984,7 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 		return () => { active = false; };
 	}, [isCcnaSpecialtyExam, isOnline, isProgramExam, loadAttempt, resolvedProgramKey]);
 
-	if (!hasValidExam) return <Navigate to={`/modules/programs/${resolvedProgramKey ?? "ccna"}`} replace />;
+	if (!hasValidExam) return <Navigate to={dashboardPath ?? `/modules/programs/${resolvedProgramKey ?? "ccna"}`} replace />;
 	if (status === "error") {
 		return (
 			<main className="flex min-h-screen items-center justify-center bg-[#f5f9f9] px-4 text-[#17233d]">
@@ -1013,5 +1013,5 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 			</main>
 		);
 	}
-	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} examKey={examKey} programKey={resolvedProgramKey} examFormats={isCcnaSpecialtyExam ? programExamFormats : examFormats} theme={theme} />;
+	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} dashboardPath={dashboardPath} examKey={examKey} programKey={resolvedProgramKey} examFormats={isCcnaSpecialtyExam ? programExamFormats : examFormats} theme={theme} />;
 }
