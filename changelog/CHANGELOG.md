@@ -6,6 +6,18 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `7ed03ff` - Added all 83 CCNP ENCOR Part 2 questions and native exhibits,
+  including drag-and-drop interactions, and integrated the bank into standard
+  exam formats and the owner-only latest-addition preview.
+
+Validation before push: focused ENCOR exam-format tests (64/64), targeted
+ESLint, `npm run build`, and `git diff --check` passed. Vite emitted a
+non-fatal large-chunk advisory.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
 - `779fb88` - Added an owner-only ENCOR latest-part review preview, kept
   unfinished exam formats visible but disabled, restored CCNA native exhibits
   and saved prompts, and highlighted terminal blank markers.
