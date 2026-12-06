@@ -6,6 +6,23 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `779fb88` - Added an owner-only ENCOR latest-part review preview, kept
+  unfinished exam formats visible but disabled, restored CCNA native exhibits
+  and saved prompts, and highlighted terminal blank markers.
+
+Validation before push: focused CCNA exhibit regressions (5/5), focused
+ENCOR/session/access/route/blank-marker regressions (15/15), targeted ESLint,
+`npm run build`, and `git diff --check` passed. The full CCNA bank-converter
+suite remains red (46/156 passed; 110 failures), primarily from legacy exhibit
+mapping and question-order assertions. VS Code test discovery did not find
+matching test items, and the CCNA composite test cannot be run directly with
+Node because its module graph uses Vite-only imports. The build completed with
+non-fatal chunk warnings.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
 - `6b646dc` - Convert all 12 ENCOR Part 1 drag-and-drop prompts to actual
   draggable controls, preserve each prompt's source/target direction, and
   support repeated choices where required.
