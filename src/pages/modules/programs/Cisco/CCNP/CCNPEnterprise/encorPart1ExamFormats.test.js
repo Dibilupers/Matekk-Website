@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
+import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
@@ -147,5 +148,650 @@ test("keeps the newest part in standard exams and isolates it in the review prev
 	);
 	assert.equal(formats.latest_addition.isReviewPreview, true);
 	assert.equal(formats.latest_addition.durationSeconds, null);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition, undefined);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, CCNP_ENCOR_PART2_QUESTIONS.length);
+	assert.deepEqual(
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.map((question) => question.id),
+		CCNP_ENCOR_PART2_QUESTIONS.map((question) => question.id),
+	);
+});
+
+test("Part 2 question 1 is valid, in standard exams, and isolated in the preview", () => {
+	const [question] = CCNP_ENCOR_PART2_QUESTIONS;
+
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.sourceQuestionNumber, 1);
+	assert.equal(question.prompt, "Which technology does REST-API security use?");
+	assert.deepEqual(question.options, [
+		"HTTP and SSH",
+		"built-in protocols known as Web Services Security",
+		"combination of XML encryption and signatures",
+		"HTTPS and SSL",
+	]);
+	assert.equal(question.answer, 3);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 167);
+	assert.ok(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.some((entry) => entry.id === question.id));
+	assert.deepEqual(
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.map((entry) => entry.id),
+		CCNP_ENCOR_PART2_QUESTIONS.map((entry) => entry.id),
+	);
+});
+
+test("Part 2 questions 2 and 3 preserve their source options and answer keys", () => {
+	const [vtyQuestion, netconfQuestion] = CCNP_ENCOR_PART2_QUESTIONS.slice(1);
+
+	assert.equal(CCNP_ENCOR_PART2_QUESTIONS.length, 83);
+	assert.ok(CCNP_ENCOR_PART2_QUESTIONS.every(isValidQuestion));
+	assert.equal(vtyQuestion.sourceQuestionNumber, 2);
+	assert.equal(vtyQuestion.answer, 1);
+	assert.match(vtyQuestion.options[1], /transport input ssh/);
+	assert.equal(netconfQuestion.sourceQuestionNumber, 3);
+	assert.equal(netconfQuestion.answer, 0);
+	assert.deepEqual(netconfQuestion.options, [
+		"in an XML tree format",
+		"as strict data structures defined by RFC 6020",
+		"in an HTML format",
+		"as modules within a tree",
+	]);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 83);
+});
+
+test("Part 2 question 4 preserves its HSRP topology and router configurations without source images", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 4);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.prompt, /R2 can take over as the primary router/);
+	assert.ok(question.exhibitDiagram.nodes.some((node) => node.name === "Wide Area Network"));
+	assert.equal(question.exhibitDiagram.links.length, 6);
+	assert.equal(question.exhibitPanels.length, 2);
+	assert.match(question.exhibitPanels[0], /standby 100 track 26/);
+	assert.match(question.exhibitPanels[1], /ip address 10\.10\.10\.3 255\.255\.255\.0/);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.imageUrl, undefined);
+});
+
+test("Part 2 question 5 keeps the NETCONF script as a native exhibit", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 5);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.match(question.prompt, /retrieve the running configuration/);
+	assert.match(question.exhibit, /port=22/);
+	assert.match(question.exhibit, /get_config\('running'\)/);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 11 preserves the NTP master configuration and authoritative-server answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 11);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /ntp master/);
+	assert.match(question.exhibit, /ntp source loopback 0/);
+	assert.match(question.options[question.answer], /even if it is not synchronized/);
+});
+
+test("Part 2 question 10 identifies virtual-switch connectivity", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 10);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.equal(question.options[question.answer], "connectivity between virtual machines");
+	assert.ok(question.exhibitDiagram.zones.some((zone) => zone.label === "Physical Host"));
+});
+
+test("Part 2 question 9 preserves the NAT mapping exhibit and inside-local answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 9);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /ip nat inside source static 10\.10\.10\.10 10\.0\.3\.10/);
+	assert.deepEqual(question.options, [
+		"outside global",
+		"inside global",
+		"outside local",
+		"inside local",
+	]);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 12 preserves the NAT pool exhaustion exhibit and cause", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 12);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.exhibit, /total addresses 2, allocated 2 \(100%\), misses 7/);
+	assert.match(question.exhibit, /Address allocation failed for 10\.0\.3\.1/);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 13 preserves both OSPF and EIGRP differences", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 13);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "multi");
+	assert.deepEqual(question.answer, [0, 1]);
+	assert.match(question.options[0], /equal-cost load balancing/);
+	assert.match(question.options[1], /maximum of 255 hops/);
+});
+
+test("Part 2 question 14 preserves the EEM applet and manual-trigger answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 14);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /event manager applet script_1/);
+	assert.match(question.options[3], /event none sync yes/);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 15 identifies stateful switchover", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 15);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.match(question.options[question.answer], /failed RP while maintaining connectivity/);
+});
+
+test("Part 2 question 16 preserves the RSPAN configuration and disabled-port behavior", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 16);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.exhibit, /destination remote vlan 222/);
+	assert.match(question.options[question.answer], /inactive state/);
+});
+
+test("Part 2 question 17 checks RADIUS then local authorization and denies on failure", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 17);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.equal(question.options[question.answer], "aaa authorization exec default group radius local");
+});
+
+test("Part 2 question 18 identifies the southbound API's network-device interface", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 18);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.options[question.answer], /controller and the network devices/);
+});
+
+test("Part 2 question 19 preserves the NETCONF script and XML-filter answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 19);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.exhibit, /m\.get_config\('running'\)\.data_xml/);
+	assert.match(question.options[question.answer], /XML filter/);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 20 identifies both next-generation firewall features", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 20);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "multi");
+	assert.deepEqual(question.answer, [1, 3]);
+	assert.deepEqual(question.answer.map((index) => question.options[index]), [
+		"deep packet inspection",
+		"application awareness",
+	]);
+});
+
+test("Part 2 question 21 describes a Type 2 hypervisor", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 21);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.options[question.answer], /installed on an operating system/);
+});
+
+test("Part 2 question 22 preserves the CoPP output and ACL classification answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 22);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /deny tcp host 10\.0\.0\.5 any eq 22/);
+	assert.match(question.exhibit, /class-default/);
+	assert.match(question.options[question.answer], /always allowed/);
+});
+
+test("Part 2 question 23 identifies YANG as a data-modeling language", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 23);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.equal(question.options[question.answer], "to model data for NETCONF");
+});
+
+test("Part 2 question 24 identifies the SD-WAN controller's VPN-route function", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 24);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 2);
+	assert.match(question.options[question.answer], /aggregation and distribution of VPN routing information/);
+});
+
+test("Part 2 question 25 preserves the flexible NetFlow command sets and marked answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 25);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.match(question.options[question.answer], /cache timeout inactive 20/);
+	assert.match(question.options[question.answer], /cache type immediate/);
+});
+
+test("Part 2 question 26 preserves the SSH show-command script and unformatted-output answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 26);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /client\.exec_command/);
+	assert.match(question.exhibit, /show ip bgp 192\.168\.10\.100 bestpath\\n/);
+	assert.match(question.options[question.answer], /unformatted way/);
+});
+
+test("Part 2 question 27 preserves the ERSPAN source configuration and destination fix", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 27);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.exhibit, /origin ip address 10\.10\.0\.1/);
+	assert.match(question.options[question.answer], /ip address 10\.10\.0\.1/);
+});
+
+test("Part 2 question 28 checks local authentication before TACACS+", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 28);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /default local group tacacs\+/);
+	assert.match(question.options[question.answer], /local database is checked first/);
+});
+
+test("Part 2 question 29 preserves the CoPP verification output and marked result", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 29);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.exhibit, /Service-policy input:CISCO/);
+	assert.match(question.exhibit, /Match:access-group 120/);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 30 identifies the SD-Access border-node function", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 30);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.options[question.answer], /connectivity to traditional layer 3 networks/);
+});
+
+test("Part 2 question 31 preserves all three Catalyst Center discovery methods", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 31);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "multi");
+	assert.deepEqual(question.answer, [0, 1, 5]);
+	assert.deepEqual(question.answer.map((index) => question.options[index]), [
+		"CDP",
+		"LLDP",
+		"a specified range of IP addresses",
+	]);
+});
+
+test("Part 2 question 32 identifies EIGRP and OSPF's shared neighbor discovery", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 32);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.match(question.options[question.answer], /use hello packets to discover neighbors/);
+});
+
+test("Part 2 question 33 identifies complete mediation", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 33);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.equal(question.options[question.answer], "Complete mediation");
+});
+
+test("Part 2 question 34 identifies the RIB-to-FIB population relationship", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 34);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.equal(question.options[question.answer], "The FIB is populated based on RIB content");
+});
+
+test("Part 2 question 35 preserves the TTL packet exhibit and both source answers", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 35);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "multi");
+	assert.deepEqual(question.answer, [1, 3]);
+	assert.match(question.exhibit, /Time to live: 2/);
+	assert.match(question.exhibit, /No response seen/);
+});
+
+test("Part 2 question 36 identifies HSRP group reinitialization after version change", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 36);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.options[question.answer], /virtual MAC address has changed/);
+});
+
+test("Part 2 question 37 identifies VXLAN multitenant segments", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 37);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.equal(question.options[question.answer], "It supports multitenant segments.");
+});
+
+test("Part 2 question 38 identifies the IP ToS field for QoS classification", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 38);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.equal(question.options[question.answer], "the ToS field in the Layer 3 header");
+});
+
+test("Part 2 question 39 identifies the Template Editor's parameterized configurations", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 39);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 2);
+	assert.match(question.options[question.answer], /parameterized elements or variables/);
+});
+
+test("Part 2 question 40 identifies the TrustSec security group tag", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 40);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 2);
+	assert.match(question.options[question.answer], /security group tag number/);
+});
+
+test("Part 2 question 41 identifies VTEP encapsulation", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 41);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.equal(question.options[question.answer], "to encapsulate the tunnel");
+});
+
+test("Part 2 question 42 identifies overlay virtual-network isolation", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 42);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.options[question.answer], /isolation among the virtual networks/);
+});
+
+test("Part 2 question 43 identifies both QoS traffic descriptors", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 43);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "multi");
+	assert.deepEqual(question.answer, [0, 2]);
+	assert.deepEqual(question.answer.map((index) => question.options[index]), ["MPLS EXP bits", "DSCP"]);
+});
+
+test("Part 2 question 44 uses drag-and-drop to classify configuration tools", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 44);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "drag_drop");
+	assert.deepEqual(question.items, ["Puppet", "SaltStack", "Ansible"]);
+	assert.deepEqual(question.choices, ["Agent-based", "Agentless"]);
+	assert.deepEqual(question.answer, [0, 0, 1]);
+	assert.equal(question.dragDropAllowChoiceReuse, true);
+});
+
+test("Part 2 question 45 identifies a Type 1 hypervisor", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 45);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.match(question.options[question.answer], /directly on a physical server/);
+});
+
+test("Part 2 question 46 preserves the NETCONF schema output and command", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 46);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /<rpc-reply>/);
+	assert.match(question.options[question.answer], /show netconf schema/);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 47 preserves the source data and valid JSON answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 47);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.match(question.exhibit, /Favorite foods are:[\s\S]*Onions/);
+	assert.match(question.options[question.answer], /"Age": 75/);
+	assert.match(question.options[question.answer], /"Alive": true/);
+});
+
+test("Part 2 question 48 preserves the certificate enrollment sequence", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 48);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.options[question.answer], /crypto pki trustpoint Core-Switch/);
+	assert.match(question.options[question.answer], /crypto pki enroll Core-Switch/);
+});
+
+test("Part 2 question 49 identifies BFD's dynamic-routing convergence role", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 49);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.options[question.answer], /dynamic routing protocols/);
+});
+
+test("Part 2 question 50 identifies both BFD failure-detection benefits", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 50);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "multi");
+	assert.deepEqual(question.answer, [1, 2]);
+	assert.deepEqual(question.answer.map((index) => question.options[index]), [
+		"BFD speeds up routing convergence time.",
+		"BFD provides path failure detection in less than a second.",
+	]);
+});
+
+test("Part 2 question 51 preserves the person data and nested JSON arrays", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 51);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.match(question.exhibit, /Person#1:[\s\S]*Person#2:/);
+	assert.match(question.options[question.answer], /'Hobbies': \['Running', 'Video games'\]/);
+});
+
+test("Part 2 question 52 preserves the BGP topology and MED answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 52);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.ok(question.exhibitDiagram.zones.some((zone) => zone.label === "AS 100"));
+	assert.equal(question.exhibitPanels.length, 5);
+	assert.match(question.exhibitPanels[4], /209\.165\.201\.0\/27/);
+	assert.match(question.options[question.answer], /MED to 1/);
+});
+
+test("Part 2 question 53 uses drag-and-drop for orchestration tool characteristics", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 53);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "drag_drop");
+	assert.deepEqual(question.items, [
+		"utilizes a push model",
+		"primary/secondary architecture",
+		"utilizes a pull model",
+		"multimaster architecture",
+	]);
+	assert.deepEqual(question.choices, ["Ansible", "Puppet"]);
+	assert.deepEqual(question.answer, [0, 0, 1, 1]);
+});
+
+test("Part 2 question 54 identifies Catalyst Center's location-based hierarchy", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 54);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.equal(question.options[question.answer], "by location");
+});
+
+test("Part 2 question 55 preserves the valid nested JSON option", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 55);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 2);
+	assert.match(question.options[question.answer], /"switch":\{"name":"dist1"/);
+});
+
+test("Part 2 question 56 identifies next-generation firewall malware protection", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 56);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 0);
+	assert.equal(question.options[question.answer], "malware protection");
+});
+
+test("Part 2 question 57 preserves its RESTCONF exhibit and 204 response answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 57);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.match(question.exhibit, /interface-Loopback100$/);
+	assert.equal(question.options[question.answer], "Interface loopback 100 is removed from the configuration.");
+});
+
+test("Part 2 questions 58 through 61 preserve their source answers and formats", () => {
+	const questions = CCNP_ENCOR_PART2_QUESTIONS.filter((question) =>
+		[58, 59, 60, 61].includes(question.sourceQuestionNumber),
+	);
+
+	assert.equal(questions.length, 4);
+	assert.ok(questions.every(isValidQuestion));
+	assert.deepEqual(questions.map((question) => question.answer), [3, 3, [0, 4], 1]);
+	assert.equal(questions[2].type, "multi");
+	assert.match(questions[1].options[3], /"frames"/);
+});
+
+test("Part 2 questions 62 through 83 preserve their source answers, exhibits, and interactions", () => {
+	const questions = CCNP_ENCOR_PART2_QUESTIONS.filter((question) =>
+		question.sourceQuestionNumber >= 62 && question.sourceQuestionNumber <= 83,
+	);
+
+	assert.equal(questions.length, 22);
+	assert.ok(questions.every(isValidQuestion));
+	assert.deepEqual(
+		questions.map((question) => question.answer),
+		[2, 2, 3, 2, 3, 1, 1, 0, 0, 0, 0, 0, 3, [0, 1, 2, 3], 2, 2, 2, 2, 2, 2, 2, 2],
+	);
+	assert.equal(questions.find((question) => question.sourceQuestionNumber === 75).type, "drag_drop");
+	assert.ok(questions.find((question) => question.sourceQuestionNumber === 62).exhibitDiagram);
+	assert.ok(questions.find((question) => question.sourceQuestionNumber === 78).exhibitPanels.length);
+	assert.ok(questions.find((question) => question.sourceQuestionNumber === 79).exhibitDiagram);
+	assert.ok(questions.find((question) => question.sourceQuestionNumber === 80).exhibitPanels.length);
+	assert.ok(questions.find((question) => question.sourceQuestionNumber === 81).exhibit);
+	assert.ok(questions.find((question) => question.sourceQuestionNumber === 82).exhibitDiagram);
+});
+
+test("Part 2 question 8 keeps its Python JSON-RPC exhibit and response answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 8);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 3);
+	assert.match(question.exhibit, /"method": "cli"/);
+	assert.match(question.exhibit, /cmd": "show clock"/);
+	assert.match(question.options[3], /result'\]\['body'\]\['simple_time'/);
+	assert.equal(question.exhibitQuality, "partial");
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 7 preserves its prefix exhibit and logging answer", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 7);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.answer, 1);
+	assert.match(question.exhibit, /10\.0\.32\.0\/24[\s\S]*10\.0\.39\.0\/24/);
+	assert.match(question.options[1], /0\.0\.7\.255 log/);
+	assert.equal(question.exhibitImage, undefined);
+});
+
+test("Part 2 question 6 preserves its HSRP output and both source answers", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 6);
+
+	assert.ok(question);
+	assert.ok(isValidQuestion(question));
+	assert.equal(question.type, "multi");
+	assert.deepEqual(question.answer, [1, 4]);
+	assert.match(question.exhibit, /Virtual IP address is 10\.1\.1\.1/);
+	assert.match(question.exhibit, /Hello time 3 sec, hold time 10 sec/);
+	assert.match(question.exhibit, /Priority 100 \(default 100\)/);
+	assert.equal(question.exhibitImage, undefined);
 });

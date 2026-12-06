@@ -1,5 +1,6 @@
 import { getExamRoute } from "../../../../../../utils/examRoutes.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
+import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 
 const PROGRAM_KEY = "ccnp-encor";
 const PROGRAM_NAME = "CCNP ENCOR";
@@ -11,7 +12,9 @@ const FORMAT_DETAILS = [
 ];
 
 // Add future part banks here; the newest part is previewed separately for the owner.
-const ADDITIONAL_QUESTION_PARTS = [];
+const ADDITIONAL_QUESTION_PARTS = [
+	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS },
+];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
 
