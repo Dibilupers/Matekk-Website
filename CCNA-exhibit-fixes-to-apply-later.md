@@ -5,6 +5,7 @@
 ## Implementation summary
 
 - Corrected the native exhibit diagrams and configuration text described below.
+- Hide raster exhibit screenshots in short, medium, long, and All Questions exam views for all users; retain native text/diagram exhibits.
 - Kept Question 299 and Question 1305 as interactive matching questions, including their unused distractor choices.
 - Updated the bundled offline overrides for Questions 299, 1305, and 1321 to match the online bank behavior.
 

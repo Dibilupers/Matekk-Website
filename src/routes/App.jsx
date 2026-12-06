@@ -3,6 +3,7 @@ import { Link, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
+import PageSeo from "../components/seo/PageSeo";
 import ScrollToTop from "../components/scroll/ScrollToTop";
 import OfflineModuleAccess from "../components/OfflineModuleAccess";
 import useHeadingTypeIn from "../utils/useHeadingTypeIn";
@@ -189,6 +190,7 @@ export default function App() {
 
   return (
     <>
+      <PageSeo />
       <CCNAExamTimeNotification />
       {isOnline && !isFullScreenAssessment && !isAccountPendingPage && !isLoginPage && <NavBar />}
       <ScrollToTop />
@@ -442,6 +444,8 @@ export default function App() {
         />
         <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><CCNPEnterpriseDashboard /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub" element={<ProtectedRoute><CCNPEncorKnowledgeHub /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/encor" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="encor" /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/enarsi" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="enarsi" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/security" element={<ProtectedRoute><CCNPSecurityDashboard /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/datacenter" element={<ProtectedRoute><CCNPDataCenterDashboard /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/collaboration" element={<ProtectedRoute><CCNPCollaborationDashboard /></ProtectedRoute>} />

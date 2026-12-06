@@ -10,8 +10,8 @@ import { parseFormattedOptions } from "./ccnaExamQuestionFormatting.js";
 import {
 	getCcnaExhibitImageByBankId,
 	getCcnaExhibitImageByLegacyIndex,
+	getCcnaLegacyIndexByBankId,
 } from "../../../../../utils/ccnaExhibitImages.js";
-import jsonObject769ExhibitImg from "../../../../../assets/ccna-exam/ccna-json-object-exhibit-769.svg";
 import pcIpConfig963ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-963-ipconfig-exhibit.png";
 import hostA1114ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1114-host-a-exhibit.png";
 import wlcWpa2Psk1154ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1154-wlc-wpa2.jpg";
@@ -24,6 +24,9 @@ import { CCNA_LEGACY_QUESTIONS } from "./ccnaLegacyQuestions.js";
 const normalizeExhibitLookupPrompt = (prompt) => {
 	const split = splitPromptExhibit(String(prompt ?? ""));
 	return String(split.prompt ?? prompt ?? "")
+		.replace(/(?:â€“|â€”|–|—)/g, "-")
+		.replace(/[“”]/g, '"')
+		.replace(/[‘’]/g, "'")
 		.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
 		.replace(/\s+/g, " ")
 		.trim()
@@ -31,6 +34,9 @@ const normalizeExhibitLookupPrompt = (prompt) => {
 };
 
 const normalizeLegacyQuestionPrompt = (prompt) => String(prompt ?? "")
+	.replace(/(?:â€“|â€”|–|—)/g, "-")
+	.replace(/[“”]/g, '"')
+	.replace(/[‘’]/g, "'")
 	.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
 	.replace(/\s+/g, " ")
 	.trim()
@@ -1058,7 +1064,11 @@ PC4          00:50:79:66:68:44`,
 	}],
 	[452, "etherchannel-three-switch"],
 	[476, "wlan-ap-wlc-network"],
-	[486, "etherchannel-two-switch-hosts"],
+	[486, {
+		hideExhibitImage: true,
+		removeExhibitLeadIn: true,
+		suppressInlineExhibit: true,
+	}],
 	[538, "stp-four-switch-square"],
 	[580, "switch-link-speed-mismatch"],
 	[702, {
@@ -1281,7 +1291,6 @@ DNS Servers: 8.8.8.8`,
 	[736, "qos-ingress-packet-classification"],
 	[749, "four-router-protocol-mesh"],
 	[751, "ipv6-city-lan-r1"],
-	[799, "ipv6-isp-r1-lan"],
 	[808, "r1-r2-primary-backup-lans"],
 	[833, {
 		diagram: "stp-four-switch-user-dns",
@@ -1311,7 +1320,12 @@ SW4 · priority 12288 · MAC 0C:00:18:A1:B3:19`,
 	}],
 	[864, "ospf-seven-router-bandwidth"],
 	[895, "r1-r2-link-local-lans"],
-	[934, "four-router-subnet-growth"],
+	[934, {
+		diagram: "four-router-subnet-growth",
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
 	[996, "ospf-multipath-reference-bandwidth"],
 	[1011, {
 		hideExhibitImage: true,
@@ -1342,7 +1356,12 @@ interface FastEthernet0/2
 	}],
 	[1088, "switch-vlan200-two-pcs"],
 	[1099, { diagram: "stp-four-switch-ring", hideExhibitImage: true }],
-	[1119, "four-router-subnet-growth"],
+	[1119, {
+		diagram: "four-router-subnet-growth",
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
 	[1125, "three-router-pc-routing"],
 	[1167, { diagram: "ospf-four-router-broadcast", hideExhibitImage: true }],
 	[1194, { diagram: "vlan-switch-web-server", hideExhibitImage: true }],
@@ -1379,6 +1398,7 @@ with manager.connect(host='192.168.1.1', port=830,
 		diagram: "switch-config-two-column-39",
 		hideExhibitImage: true,
 	}],
+	[545, { exhibitImageCropTop: true }],
 	[143, {
 		exhibit: `Switch1#show etherchannel summary
 Flags: D - down     P - bundled in port-channel
@@ -2033,6 +2053,91 @@ D 192.168.0.0/24 [90/201728] via 172.16.0.2, 00:00:04, FastEthernet0/0`,
 ]);
 
 const LEGACY_NATIVE_EXHIBITS = new Map([
+	[717, {
+		diagram: "ntp-router-mesh",
+		exhibit: `Router1(config)#ntp master 7
+Router1(config)#ntp server 209.165.200.226
+Router2(config)#ntp server 209.165.200.225
+Router2(config)#ntp master 7`,
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
+	[531, {
+		diagram: "phone-pc-access-vlan",
+		exhibit: `SW#show running-config
+interface FastEthernet0/1
+ switchport access vlan 15
+end
+
+Data VLAN: 15
+Voice VLAN: 10`,
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
+	[355, {
+		diagram: "switch-config-two-column-39",
+		hideExhibitImage: true,
+		hideAfterExhibit: true,
+	}],
+	[662, {
+		diagram: "four-router-host-route",
+		exhibit: `R1#show ip route
+Gateway of last resort is 10.10.10.2 to network 0.0.0.0
+
+S* 0.0.0.0/0 [1/0] via 10.10.10.2
+O 10.10.13.0/25 [110/2] via 10.10.10.2
+S 10.10.13.0/25 [108/0] via 10.10.10.10`,
+		options: [
+			"0.0.0.0/0 [1/0] via 10.10.10.2",
+			"10.10.13.0/25 [110/2] via 10.10.10.6",
+			"10.10.13.0/25 [110/2] via 10.10.10.2",
+			"10.10.13.0/25 [108/0] via 10.10.10.10",
+		],
+		explanation: "R1 selects the static route for 10.10.13.0/25 via 10.10.10.10. Its administrative distance is 108, lower than OSPF's 110. The default route via 10.10.10.2 is less specific and is used only when no more-specific route matches.",
+		hideExhibitImage: true,
+		exhibitQuality: "illustrative",
+	}],
+	[657, {
+		image: getCcnaExhibitImageByLegacyIndex(657),
+		hideAfterExhibit: true,
+		exhibitQuality: "source-backed",
+	}],
+	[711, { removeExhibitLeadIn: true }],
+	[1025, { removeExhibitLeadIn: true }],
+	[701, {
+		prompt: "After configuring a new static route on the CPE, the engineer entered the following commands to verify the configuration. When is the static default route installed into the routing table?",
+		exhibit: `[The original exhibit omits part of the static-route output. The missing commands and configured administrative distance are unavailable.]
+Routing Descriptor Blocks:
+* directly connected, via Ethernet0/1
+    Route metric is 0, traffic share count is 1
+
+CPE# ping 203.0.113.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 203.0.113.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+
+CPE# show ip route
+Gateway of last resort is 198.51.100.1 to network 0.0.0.0
+B* 0.0.0.0/0 [20/0] via 198.51.100.1, 00:02:07
+
+198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C 198.51.100.0/30 is directly connected, Ethernet0/0
+L 198.51.100.2/32 is directly connected, Ethernet0/0
+
+203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C 203.0.113.0/30 is directly connected, Ethernet0/1
+L 203.0.113.2/32 is directly connected, Ethernet0/1`,
+		explanation: "The active eBGP default route has administrative distance 20. A floating static default route with a higher administrative distance is installed when the eBGP route is withdrawn or becomes invalid. The omitted output prevents verification of the static route's exact administrative distance.",
+		hideExhibitImage: true,
+		removeExhibitLeadIn: true,
+		exhibitQuality: "partial",
+	}],
+	[778, {
+		removeExhibitLeadIn: true,
+	}],
 	[382, {
 		diagram: "voice-data-vlan300-400",
 		hideExhibitImage: true,
@@ -2188,7 +2293,7 @@ Wireless LAN adapter Wi-Fi:
 		hideExhibitImage: true,
 		hideAfterExhibit: true,
 		removeExhibitLeadIn: true,
-		exhibitQuality: "partial",
+		exhibitQuality: "source-backed",
 	}],
 	[702, {
 		hideExhibitImage: true,
@@ -2224,16 +2329,24 @@ Hello 10, Dead 40, Retransmit 5`,
 		exhibitQuality: "illustrative",
 	}],
 	[809, {
+		prompt: "R4 must allow Telnet-only remote access. The local account must receive full privileged EXEC access immediately after login. Configure the enable secret by entering it in plain text while ensuring it is stored securely. Which configuration script meets these requirements?",
+		type: "single",
+		options: [
+			"conf t\nusername test1 password testpass1\nenable password level 1 7 Test123\nline vty 0 15\naccounting exec default\ntransport input all",
+			"conf t\nusername test1 privilege 15 password testpass1\nenable secret level 15 0 Test123\nline vty 0 15\nlogin local\ntransport input telnet",
+			"config t\nusername test1 password testpass1\nenable secret level 1 0 Test123\nline vty 0 15\nlogin authentication\npassword Test123\ntransport input telnet",
+			"config t\nusername test1 password testpass1\nenable password level 15 0 Test123\nline vty 0 15\npassword Test123\ntransport input all",
+		],
+		answer: 1,
+		explanation: "Option B is the only configuration that meets every requirement. The username has privilege level 15, so login grants full access immediately; the VTY lines accept Telnet only; and 'enable secret level 15 0' accepts the secret as plain-text input while storing it securely.",
 		hideExhibitImage: true,
 		hideAfterExhibit: true,
 		removeExhibitLeadIn: true,
+		suppressInlineExhibit: true,
 		exhibitQuality: "partial",
 	}],
 	[1148, {
-		hideExhibitImage: true,
-		hideAfterExhibit: true,
-		removeExhibitLeadIn: true,
-		exhibitQuality: "partial",
+		exhibitQuality: "source-backed",
 	}],
 	[1060, {
 		prompt: "What does the host do when using the IPv4 Preferred function?",
@@ -2565,11 +2678,7 @@ LAN prefix: 2001:DB8:D955:1008::/64`,
 		exhibitQuality: "illustrative",
 	}],
 	[1148, {
-		...DATABASE_NATIVE_EXHIBITS.get(1148),
-		hideExhibitImage: true,
-		hideAfterExhibit: true,
-		removeExhibitLeadIn: true,
-		exhibitQuality: "partial",
+		exhibitQuality: "source-backed",
 	}],
 	[1159, {
 		prompt: "A network engineer started to change default settings on SW1 to allow remote access and has entered the following in the configuration mode:\n\nWhich set of commands are needed to allow only SSH access and hide passwords in the running configuration?",
@@ -2639,7 +2748,7 @@ SW1(config)#
 		hideExhibitImage: true,
 		exhibitQuality: "partial",
 	}],
-	[486, { hideExhibitImage: true }],
+	[486, { hideExhibitImage: true, removeExhibitLeadIn: true, suppressInlineExhibit: true }],
 	[489, {
 		...DATABASE_NATIVE_EXHIBITS.get(172),
 		hideExhibitImage: true,
@@ -2673,7 +2782,12 @@ en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
 		exhibitQuality: "source-backed",
 	}],
 	[769, {
-		image: jsonObject769ExhibitImg,
+		exhibit: `{
+  "hostname": "R1",
+  "interface": "GigabitEthernet0/0",
+  "enabled": true
+}`,
+		hideExhibitImage: true,
 		hideAfterExhibit: true,
 		exhibitQuality: "illustrative",
 	}],
@@ -2699,6 +2813,7 @@ Extended IP access list Services
 		exhibitQuality: "source-backed",
 	}],
 	[1152, { diagram: "host-internet-connectivity-1152", hideExhibitImage: true, hideAfterExhibit: true, exhibitQuality: "source-backed" }],
+	[1151, { removeExhibitLeadIn: true }],
 	[1112, {
 		prompt: "VoIP is being implemented in the network using VLAN ID 73 and named ‘VoIP’. Each user needs a Cisco IP phone at their desk. Switchport e0/0 has been configured as an access port in the data VLAN. Cisco Discovery Protocol is enabled globally. Which command sequence completed the configuration?",
 		exhibit: `SW_1#show vlan
@@ -3085,10 +3200,7 @@ NetBIOS over Tcpip. . . . . : Enabled`,
 	}
 	if (/all routers in the network are configured correctly/i.test(prompt)) {
 		return {
-			hideExhibitImage: true,
-			hideAfterExhibit: true,
-			removeExhibitLeadIn: true,
-			exhibitQuality: "partial",
+			exhibitQuality: "source-backed",
 		};
 	}
 	const builtInQuestion = BUILT_IN_QUESTION_BY_PROMPT.get(normalizePrompt(prompt));
@@ -3143,11 +3255,6 @@ NetBIOS over Tcpip. . . . . : Enabled`,
 	return null;
 }
 
-const DUPLICATE_TERMINAL_SOURCE_IMAGE_LEGACY_INDEXES = new Set([
-	41, 43, 46, 100, 103, 123, 126, 161, 163, 167, 189, 385, 499, 506, 523,
-	655, 701, 712, 729, 782, 798, 808, 816, 860, 909, 991, 1116, 1313,
-]);
-
 const PRESERVE_TOPOLOGY_AFTER_EXHIBIT_LEGACY_INDEXES = new Set([
 	44, 51, 62, 84, 339, 508, 509, 566, 586, 588, 645,
 ]);
@@ -3166,10 +3273,23 @@ export function applyNativeExhibit(question) {
 	const builtInQuestion = getBuiltInQuestionByPrompt(question?.prompt);
 	let promptLegacyIndex;
 	if (typeof question?.prompt === "string") {
-		if (/engineer configured the vlans on the new accsw2 switch[\s\S]*full connectivity between the two switches and for server1/i.test(question.prompt)) {
+		if (/local access for r4 must be established/i.test(question.prompt)) {
+			promptLegacyIndex = 809;
+		} else if (/automatic neighbor discovery must be disabled on the r5 gi0\/1 interface/i.test(question.prompt)) {
+			promptLegacyIndex = 486;
+		} else if (/^\s*What is the issue with the(?: interface)?\s*\??\s*$/i.test(question.prompt) &&
+			Array.isArray(question?.options) &&
+			question.options.some((option) => /cable disconnect/i.test(String(option))) &&
+			question.options.some((option) => /duplex mismatch/i.test(String(option)))) {
+			promptLegacyIndex = 1086;
+		} else if (/engineer configured the vlans on the new accsw2 switch[\s\S]*full connectivity between the two switches and for server1/i.test(question.prompt)) {
 			promptLegacyIndex = 1130;
 		} else if (/which configuration enables sw2 to establish an lacp etherchannel/i.test(question.prompt)) {
 			promptLegacyIndex = 1138;
+		} else if (/engineer configures interface fa0\/1 on sw1 and sw2[\s\S]*native vlan to be set to a nondefault value/i.test(question.prompt)) {
+			promptLegacyIndex = 1025;
+		} else if (/after configuring a new static route on the cpe[\s\S]*static default route installed into the routing table/i.test(question.prompt)) {
+			promptLegacyIndex = 701;
 		} else if (/engineer must configure gigabitethernet1\/1 to accommodate voice and data traffic/i.test(question.prompt)) {
 			promptLegacyIndex = 382;
 		} else if (/routers r14 and r86 to form an ospfv2 adjacency[\s\S]*central point for exchanging ospf information/i.test(question.prompt)) {
@@ -3262,6 +3382,10 @@ export function applyNativeExhibit(question) {
 		} else if (/which switch becomes the root of the spanning tree for vlan 110/i.test(question.prompt) &&
 			/switch 1[\s\S]*32778[\s\S]*switch 4[\s\S]*64000/i.test(question.prompt)) {
 			promptLegacyIndex = 339;
+		} else if (/which set of commands must be applied to the two switches to configure an lacp layer 2 etherchannel/i.test(question.prompt)) {
+			promptLegacyIndex = 1016;
+		} else if (/ip subnet must be configured on each router[\s\S]*provides enough addresses for the number of assigned hosts[\s\S]*no more than 10% growth/i.test(question.prompt)) {
+			promptLegacyIndex = 519;
 		} else if (/the dhcp server and clients are connected to the same switch[\s\S]*clients on vlan 1/i.test(question.prompt)) {
 			promptLegacyIndex = 491;
 		} else if (/attempted arp spoofing attack[\s\S]*port-channel1[\s\S]*choose two/i.test(question.prompt)) {
@@ -3288,12 +3412,36 @@ export function applyNativeExhibit(question) {
 	}
 	const matchedLegacyIndex = promptLegacyIndex ?? findLegacyExhibitIndex(question);
 	const legacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
+	const identifiedLegacyIndex = matchedLegacyIndex ?? question?.legacyIndex;
+	const bankIdLegacyIndex = getCcnaLegacyIndexByBankId(question?.bankId);
+	const expectedBankLegacyIndex = bankIdLegacyIndex ?? question?.bankId;
+	const canUseBankIdExhibit = identifiedLegacyIndex === undefined ||
+		Number(identifiedLegacyIndex) === Number(expectedBankLegacyIndex);
 	const topologyExhibit = TOPOLOGY_EXHIBIT_RECREATIONS_BY_LEGACY_INDEX.get(legacyIndex);
 	const promptSpecificExhibit = typeof question?.prompt === "string"
 		? /floating static route on an external eigrp network[\s\S]*destination subnet is the \/29 on the lan interface of r86[\s\S]*command must be executed on r14/i.test(question.prompt)
 			? TOPOLOGY_EXHIBIT_RECREATIONS_BY_LEGACY_INDEX.get(824)
 			: /wlan to connect with the 172\.16\.10\.0\/24 network on vlan 20[\s\S]*limit the number of devices[\s\S]*userwl ssid to 125/i.test(question.prompt)
 				? LEGACY_NATIVE_EXHIBITS.get(794)
+				: /clients on the wlan are required to use 802\.11r/i.test(question.prompt)
+					? {
+						diagram: "wlc-80211r-fast-transition-679",
+						hideExhibitImage: true,
+						exhibitQuality: "source-backed",
+					}
+					: /users will be using a preconfigured secret key and ssid[\s\S]*aaa server must not be used for the user authentication method/i.test(question.prompt)
+						? {
+							diagram: "wlc-psk-sha2-source-1304",
+							hideExhibitImage: true,
+							exhibitQuality: "source-backed",
+						}
+						: /must add a subnet for a new office that will add 20 users[\s\S]*minimize wasting addresses/i.test(question.prompt)
+							? {
+								diagram: "four-router-subnet-growth",
+								hideExhibitImage: true,
+								hideAfterExhibit: true,
+								exhibitQuality: "source-backed",
+							}
 				: null
 		: null;
 	const legacySourceQuestion = matchedLegacyIndex !== undefined
@@ -3303,7 +3451,7 @@ export function applyNativeExhibit(question) {
 		? splitPromptExhibit(question.prompt)
 		: null;
 	const hasPlaceholderOptions = Array.isArray(question?.options) && question.options.length > 1 &&
-		question.options.every((option, index) => String(option).trim().toLowerCase() === `option ${String.fromCharCode(65 + index).toLowerCase()}`);
+		question.options.every((option) => /^Option [A-H]$/i.test(String(option).trim()));
 	const needsOptionRecovery = !Array.isArray(question?.options) || question.options.length < 2 || hasPlaceholderOptions;
 	const parsedOptions = needsOptionRecovery && typeof question?.prompt === "string"
 		? parseFormattedOptions(question.prompt) ??
@@ -3315,9 +3463,9 @@ export function applyNativeExhibit(question) {
 	const currentDatabaseExhibit = (matchedLegacyIndex !== undefined
 		? LEGACY_NATIVE_EXHIBITS.get(matchedLegacyIndex)
 		: undefined) ??
-		CCNA_RECREATED_CANDIDATE_EXHIBITS.get(question?.bankId) ??
+		(canUseBankIdExhibit ? CCNA_RECREATED_CANDIDATE_EXHIBITS.get(question?.bankId) : undefined) ??
 		LEGACY_NATIVE_EXHIBITS.get(legacyIndex) ??
-		DATABASE_NATIVE_EXHIBITS.get(question?.bankId);
+		(canUseBankIdExhibit ? DATABASE_NATIVE_EXHIBITS.get(question?.bankId) : undefined);
 	const databaseExhibit = promptSpecificExhibit ?? (topologyExhibit
 		? {
 			...(currentDatabaseExhibit && typeof currentDatabaseExhibit === "object" ? currentDatabaseExhibit : {}),
@@ -3333,18 +3481,24 @@ export function applyNativeExhibit(question) {
 		? undefined
 		: (typeof databaseExhibit === "object" ? databaseExhibit.exhibit : undefined) ?? parsedPrompt?.exhibit;
 	const hasNativeTextExhibit = typeof exhibit === "string";
-	const hasTerminalTextExhibit = hasNativeTextExhibit || typeof question?.exhibit === "string";
-	const sourceImageIndex = Number(/ccna-exhibit-(\d+)\.png(?:[?#].*)?$/i.exec(
+	const hasTerminalTextExhibit = hasNativeTextExhibit ||
+		typeof question?.exhibit === "string" ||
+		typeof builtInQuestion?.exhibit === "string";
+	const sourceImageIndex = Number(/ccna-exhibit-(\d+)(?:-[^/?#.]*)?\.(?:png|jpe?g|webp|svg)(?:[?#].*)?$/i.exec(
 		String(question?.exhibitImage ?? question?.imageUrl ?? ""),
 	)?.[1]);
+	const hasRecreatedExhibit = Boolean(hasTerminalTextExhibit || exhibitDiagram || typeof parsedPrompt?.exhibit === "string");
+	const hasLegacySourceImage = Number.isInteger(sourceImageIndex) ||
+		Number(legacyIndex) === bankIdLegacyIndex ||
+		(!question?.exhibitImage && !question?.imageUrl && /^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? ""));
+	const hasMatchingNativeExhibitImage = hasRecreatedExhibit && !databaseExhibitImage && hasLegacySourceImage;
 	const hasMappedTopologyAfterExhibit = Boolean(exhibitDiagram &&
 		/TOPOLOGY/i.test(question?.afterExhibit?.title ?? "") &&
 		!PRESERVE_TOPOLOGY_AFTER_EXHIBIT_LEGACY_INDEXES.has(legacyIndex));
 	const hideExhibitImage = databaseExhibit?.hideExhibitImage === true ||
 		hasMappedTopologyAfterExhibit ||
-		builtInQuestion?.hideExhibitImage === true ||
-		(hasTerminalTextExhibit && DUPLICATE_TERMINAL_SOURCE_IMAGE_LEGACY_INDEXES.has(Number(legacyIndex))) ||
-		(hasTerminalTextExhibit && DUPLICATE_TERMINAL_SOURCE_IMAGE_LEGACY_INDEXES.has(sourceImageIndex));
+		hasMatchingNativeExhibitImage ||
+		builtInQuestion?.hideExhibitImage === true;
 	const exhibitImage = databaseExhibitImage ?? (!hideExhibitImage && !exhibitDiagram &&
 		/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? "")
 		? getCcnaExhibitImageByLegacyIndex(legacyIndex) ?? getCcnaExhibitImageByBankId(question?.bankId)
@@ -3352,9 +3506,13 @@ export function applyNativeExhibit(question) {
 	const hideAfterExhibit = databaseExhibit?.hideAfterExhibit === true ||
 		hasMappedTopologyAfterExhibit ||
 		builtInQuestion?.hideAfterExhibit === true;
+	const hasVisibleExhibit = Boolean(exhibitDiagram || exhibitImage || hasNativeTextExhibit ||
+		(question?.exhibit && !suppressInlineExhibit) || (!hideAfterExhibit && (question?.afterExhibit?.text || question?.afterExhibit?.imageUrl)) ||
+		typeof parsedPrompt?.exhibit === "string");
 	const removeExhibitLeadIn = databaseExhibit?.removeExhibitLeadIn === true ||
 		builtInQuestion?.removeExhibitLeadIn === true ||
-		typeof parsedPrompt?.exhibit === "string";
+		typeof parsedPrompt?.exhibit === "string" ||
+		(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? "") && !hasVisibleExhibit);
 	const sourcePrompt = legacySourceQuestion && !/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\b/i.test(question?.prompt ?? "")
 		? splitPromptExhibit(legacySourceQuestion.prompt).prompt
 		: undefined;
@@ -3379,12 +3537,12 @@ export function applyNativeExhibit(question) {
 		? legacySourceQuestion.answer
 		: undefined;
 	if (!exhibitDiagram && !exhibitImage && !hasNativeTextExhibit && !hideExhibitImage && !hideAfterExhibit &&
-		!removeExhibitLeadIn && !hasQuestionOverride && !recoverTruncatedPrompt) {
+		!removeExhibitLeadIn && !databaseExhibit?.exhibitImageCropTop && !hasQuestionOverride && !recoverTruncatedPrompt) {
 		return legacyIndex !== question?.legacyIndex && legacyIndex !== undefined
 			? { ...question, legacyIndex }
 			: question;
 	}
-	const prompt = typeof databaseExhibit?.prompt === "string"
+	const promptCandidate = typeof databaseExhibit?.prompt === "string"
 		? databaseExhibit.prompt
 		: typeof parsedOptions?.prompt === "string"
 			? parsedOptions.prompt
@@ -3392,9 +3550,10 @@ export function applyNativeExhibit(question) {
 			? sourcePrompt
 		: typeof parsedPrompt?.exhibit === "string"
 			? parsedPrompt.prompt.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
-			: removeExhibitLeadIn && typeof question?.prompt === "string"
-				? question.prompt.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
-				: undefined;
+			: question?.prompt;
+	const prompt = typeof promptCandidate === "string" && removeExhibitLeadIn
+		? promptCandidate.replace(/^\s*Refer\s+(?:to\s+)?(?:the\s+)?exhibits?\.?\s*/i, "")
+		: promptCandidate;
 
 	return {
 		...question,
@@ -3409,6 +3568,7 @@ export function applyNativeExhibit(question) {
 			: parsedOptions ? { options: Object.values(parsedOptions.options) } : {}),
 		...(Object.prototype.hasOwnProperty.call(questionOverride, "answer") ? { answer: questionOverride.answer } : {}),
 		...(recoveredAnswer !== undefined ? { answer: recoveredAnswer } : {}),
+		...(Object.prototype.hasOwnProperty.call(questionOverride, "explanation") ? { explanation: questionOverride.explanation } : {}),
 		...(Array.isArray(databaseExhibit?.offlineSourceExhibitImages)
 			? { offlineSourceExhibitImages: databaseExhibit.offlineSourceExhibitImages }
 			: {}),
@@ -3421,6 +3581,7 @@ export function applyNativeExhibit(question) {
 		...(suppressInlineExhibit ? { exhibit: undefined } : {}),
 		...(hideAfterExhibit ? { afterExhibit: undefined, hideAfterExhibit: true } : {}),
 		...(exhibitDiagram ? { exhibitDiagram } : {}),
+		...(databaseExhibit?.exhibitImageCropTop ? { exhibitImageCropTop: true } : {}),
 		...(hasNativeTextExhibit ? { exhibit, nativeExhibitText: true } : {}),
 		...(databaseExhibit?.exhibitQuality || builtInQuestion?.exhibitQuality
 			? { exhibitQuality: databaseExhibit?.exhibitQuality ?? builtInQuestion?.exhibitQuality }

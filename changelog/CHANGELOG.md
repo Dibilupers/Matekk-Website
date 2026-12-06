@@ -2,6 +2,72 @@
 
 Tracking begins 2026-10-17.
 
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `8f4351f` - Added the CCNP ENCOR Knowledge Hub with searchable modules,
+  responsive jump navigation, tutorial resources, and a dashboard entry point.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `7d43d1e` - Added the CCNP Enterprise ENCOR/ENARSI selection modal and
+  specialization-specific dashboards with exam descriptions and focus areas.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `9f88f4e` - Hide source, replacement, and offline exhibit screenshots
+  from student-facing CCNA short, medium, long, and All Questions exams while
+  preserving native text/diagram exhibits.
+
+Validation before push: focused screenshot-suppression regression, targeted
+ESLint, production build, and `git diff --check` passed. The broader CCNA bank
+converter suite still reports unrelated exhibit-mapping assertion failures.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `50b569b` - Also hide raster exhibit screenshots from administrators
+  inside CCNA exam views, including All Questions exams.
+
+Validation before push: focused screenshot-suppression regression, targeted
+ESLint, `npm run build`, and `git diff --check` passed.
+
+## 2026-12-05 - main
+
+Commits included in this push:
+
+- `6847e88` - Replace the oversized four-router subnet after-exhibit image
+  with a compact native topology, correct the subnet labels, and suppress
+  stale images across online, bundled, and offline question banks.
+
+Validation before push: targeted ESLint, production build, `git diff --check`,
+and Vite runtime checks for rendering and stale-image suppression across
+question-bank paths.
+
+## 2026-12-05 - main
+
+Commits included in this push:
+
+- `71b5a81` - Resolve live CCNA exhibit mappings across database and legacy
+  IDs so native replacements suppress stale images, and trim/center the
+  remaining oversized exhibit layouts.
+
+Validation before push: targeted ESLint, production build, `git diff --check`,
+and a Vite runtime check confirming the mapped native exhibit replaces the
+linked legacy screenshot.
+
 ## 2026-11-23 - main
 
 Commits included in this push:

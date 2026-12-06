@@ -14,10 +14,15 @@ import CourseModules from "../../../../components/training/courseModules";
 import TrainingTemplateFooter from "../../../../components/section/TrainingTemplateFooter";
 import TrainingHeroBanner from "../../../../components/section/TrainingHeroBanner";
 import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 
 // ==================== COMPONENT NAME ====================
 export default function CCNPEnterprise() {
-  const [activeTab, setActiveTab] = useState("ENCOR");
+  const [searchParams] = useSearchParams();
+  const requestedTrack = searchParams.get("track")?.toUpperCase();
+  const [activeTab, setActiveTab] = useState(
+    requestedTrack === "ENARSI" || requestedTrack === "ENSDWI" ? requestedTrack : "ENCOR",
+  );
 
   // ==================== ENCOR MODULES ====================
   const encorModules = [
@@ -526,6 +531,22 @@ export default function CCNPEnterprise() {
               About This <span className="text-[#1775EE]">Course</span>
             </h3>
             <p>{active.about}</p>
+          </section>
+
+          <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccnp-local-training">
+            <h3 id="ccnp-local-training">CCNP Enterprise Training for Cainta and Rizal, Philippines</h3>
+            <p>
+              MATEKK Cybercore Academy offers face-to-face and online CCNP Enterprise training. The in-person training
+              address is 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila, Philippines. Contact us to ask about upcoming
+              batches, schedules, and fees for ENCOR, ENARSI, or ENSDWI.
+            </p>
+            <Link
+              to="/"
+              state={{ scrollTo: "contact" }}
+              className="w-fit rounded-full bg-[#1775EE] px-5 py-3 text-white transition hover:bg-[#0062E0]"
+            >
+              Ask about CCNP Enterprise training
+            </Link>
           </section>
 
           {/* What You Will Learn */}

@@ -7,13 +7,58 @@ import { useAuth } from "../../../../../../context/auth-context";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
 import ScoreRotationCard from "../../../ScoreRotationCard";
 
-const tracks = [
+const enterpriseTracks = [
 	{ code: "350-401 ENCOR", name: "Enterprise Core", type: "Core exam", summary: "Implement and operate enterprise network core technologies." },
 	{ code: "300-410 ENARSI", name: "Advanced Routing and Services", type: "Concentration exam", summary: "Configure and troubleshoot advanced routing and enterprise services." },
 	{ code: "300-415 ENSDWI", name: "SD-WAN Solutions", type: "Concentration exam", summary: "Design, deploy, and manage Cisco Catalyst SD-WAN." },
 ];
-const focusAreas = ["Enterprise infrastructure", "Advanced routing", "SD-WAN"];
+const enterpriseFocusAreas = ["Enterprise infrastructure", "Advanced routing", "SD-WAN"];
 const courseDetailsPath = "/training/cisco/ccnp/enterprise#services";
+const specializations = {
+	encor: {
+		title: "CCNP ENCOR",
+		description: "Build core enterprise networking skills across architecture, infrastructure, network assurance, security, and automation.",
+		bannerText: "core enterprise networking.",
+		whatItIs: "The mandatory core exam for CCNP Enterprise and the qualifying exam for the CCIE Enterprise Infrastructure track.",
+		focusAreas: [
+			"Dual-stack architecture (IPv4/IPv6)",
+			"Virtualization, campus, and data center architecture",
+			"Switching: STP, RSTP, and MSTP",
+			"Basic OSPF and BGP routing",
+			"Network services and security",
+			"Automation: Python, JSON, and Ansible",
+			"Software-defined networking: LISP, VXLAN, SD-Access, and SD-WAN",
+		],
+		track: {
+			code: "350-401 ENCOR",
+			name: "Enterprise Core",
+			type: "Core exam",
+			summary: "Implement and operate enterprise network core technologies across architecture, infrastructure, assurance, security, and automation.",
+		},
+		courseDetailsPath: "/training/cisco/ccnp/enterprise?track=ENCOR#services",
+	},
+	enarsi: {
+		title: "CCNP ENARSI",
+		description: "Develop advanced routing and services skills for implementing and troubleshooting enterprise networks.",
+		bannerText: "advanced routing and enterprise services.",
+		whatItIs: "One of several CCNP Enterprise concentration options, focusing heavily on advanced Layer 3 routing and troubleshooting.",
+		focusAreas: [
+			"Advanced Layer 3 routing and troubleshooting",
+			"EIGRP, OSPF, and BGP",
+			"Route redistribution",
+			"Policy-based routing (PBR)",
+			"VPN services: GRE, DMVPN, and IPsec",
+			"Infrastructure security and services",
+		],
+		track: {
+			code: "300-410 ENARSI",
+			name: "Advanced Routing and Services",
+			type: "Concentration exam",
+			summary: "Configure and troubleshoot advanced routing, VPNs, infrastructure services, and enterprise connectivity.",
+		},
+		courseDetailsPath: "/training/cisco/ccnp/enterprise?track=ENARSI#services",
+	},
+};
 
 function Stat({ value, label, className = "" }) {
 	return (
@@ -24,10 +69,22 @@ function Stat({ value, label, className = "" }) {
 	);
 }
 
-export default function CCNPEnterpriseDashboard() {
+export default function CCNPEnterpriseDashboard({ specialization }) {
 	const { isOnline } = useAuth();
 	const [activeTrackIndex, setActiveTrackIndex] = useState(0);
 	const [isResultsNoticeOpen, setIsResultsNoticeOpen] = useState(true);
+	const selectedSpecialization = specializations[specialization];
+	const tracks = selectedSpecialization ? [selectedSpecialization.track] : enterpriseTracks;
+	const focusAreas = selectedSpecialization ? selectedSpecialization.focusAreas : enterpriseFocusAreas;
+	const programTitle = selectedSpecialization ? selectedSpecialization.title : "CCNP Enterprise";
+	const description = selectedSpecialization
+		? selectedSpecialization.description
+		: "Build advanced enterprise networking skills across core technologies, routing, and SD-WAN.";
+	const bannerText = selectedSpecialization ? selectedSpecialization.bannerText : "enterprise infrastructure.";
+	const selectedCourseDetailsPath = selectedSpecialization
+		? selectedSpecialization.courseDetailsPath
+		: courseDetailsPath;
+	const trackCountLabel = `${tracks.length} exam track${tracks.length === 1 ? "" : "s"}`;
 	const concentrationCount = tracks.filter((track) => track.type === "Concentration exam").length;
 
 	return (
@@ -42,12 +99,12 @@ export default function CCNPEnterpriseDashboard() {
 				<div className="grid min-w-0 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
 					<div>
 						<div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c9dfe2] bg-[#f0f7f7] px-4 py-2 text-sm font-semibold text-[#005b6b]">
-							<span className="h-2 w-2 rounded-full bg-[#c6283d]" /> CCNP Enterprise · Certification learning path
+							<span className="h-2 w-2 rounded-full bg-[#c6283d]" /> {programTitle} · Certification learning path
 						</div>
 						<h1 className="max-w-[700px] text-[2rem] font-bold leading-[1.12] tracking-[-1px] sm:text-6xl sm:leading-[1.08] lg:text-[3.25rem] xl:text-[3.7rem]">
-							Continue your path to <span className="text-[#005b6b]">CCNP Enterprise<br className="hidden sm:block" /><span className="text-[#c6283d]">Certification.</span></span>
+							Continue your path to <span className="text-[#005b6b]">{programTitle}<br className="hidden sm:block" />{" "}<span className="text-[#c6283d]">Certification.</span></span>
 						</h1>
-						<p className="mt-6 max-w-[555px] text-base leading-[1.8] text-[#66738d] sm:text-lg">Build advanced enterprise networking skills across core technologies, routing, and SD-WAN.</p>
+						<p className="mt-6 max-w-[555px] text-base leading-[1.8] text-[#66738d] sm:text-lg">{description}</p>
 						<div className="mt-8 flex flex-wrap gap-3">
 							<button type="button" disabled aria-label="Start Exam (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Exam <ArrowRight size={18} /></button>
 							<button type="button" disabled aria-label="Start Quiz (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Quiz <ArrowRight size={18} /></button>
@@ -62,29 +119,35 @@ export default function CCNPEnterpriseDashboard() {
 					<div className="relative mx-auto flex h-[320px] w-full max-w-[440px] items-center justify-center sm:h-[380px] sm:max-w-[470px]">
 						<div aria-hidden="true" className="ccna-logo-circle absolute h-[270px] w-[270px] rounded-full bg-[#e4f0f1] sm:h-[356px] sm:w-[356px]" />
 						<div aria-hidden="true" className="absolute h-[250px] w-[250px] rounded-full border border-[#c6283d]/20 sm:h-[330px] sm:w-[330px]" />
-						<img src={CCNPEnterpriseBadge} alt="CCNP Enterprise certification badge" className="relative z-10 h-[210px] w-[210px] object-contain transition-transform duration-300 hover:scale-105 sm:h-[270px] sm:w-[270px]" />
+						<img src={CCNPEnterpriseBadge} alt={`${programTitle} certification badge`} className="relative z-10 h-[210px] w-[210px] object-contain transition-transform duration-300 hover:scale-105 sm:h-[270px] sm:w-[270px]" />
 						<ScoreRotationCard quizScore={null} examScore={null} accentClassName="text-[#b42335]" />
 						<button type="button" onClick={() => setIsResultsNoticeOpen((open) => !open)} aria-label={isResultsNoticeOpen ? "Close results reminder" : "Open results reminder"} aria-expanded={isResultsNoticeOpen} className="absolute right-[12%] top-[2%] z-30 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#005b6b] shadow-[0_8px_20px_rgba(15,35,75,0.1)] transition hover:text-[#b42335]">
 							<FileQuestion size={21} />
 						</button>
 						{isResultsNoticeOpen && <div className="absolute bottom-0 right-0 z-30 flex w-[210px] flex-col rounded-2xl border border-[#e4eaf5] bg-white p-3 shadow-[0_14px_28px_rgba(15,35,75,0.1)] sm:right-[-2%] sm:w-[275px] sm:p-4">
 							<button type="button" onClick={() => setIsResultsNoticeOpen(false)} aria-label="Close results reminder" className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64708a] hover:bg-[#fff4f3] hover:text-[#b42335]"><X size={16} /></button>
-							<strong className="pr-7 text-sm text-[#005b6b]">CCNP Enterprise updates</strong>
+							<strong className="pr-7 text-sm text-[#005b6b]">{programTitle} updates</strong>
 							<p className="mt-2 text-sm leading-snug text-[#64708a]">Your quiz and exam results will appear here when they become available.</p>
-							<span className="mt-2 text-xs text-[#7c89a1]">{tracks.length} exam tracks · Coming soon</span>
+							<span className="mt-2 text-xs text-[#7c89a1]">{trackCountLabel} · Coming soon</span>
 						</div>}
 					</div>
 				</div>
 			</ProgramBackgroundParticles>
 			<div className="border-y border-[#c6283d]/10 bg-[#f0f7f7] px-6 py-10 text-center sm:py-12">
-				<p className="text-xl font-bold tracking-tight text-[#071126] sm:text-[28px]">Build advanced skills in <span className="text-[#005b6b]">enterprise infrastructure.</span></p>
+				<p className="text-xl font-bold tracking-tight text-[#071126] sm:text-[28px]">
+					Build {selectedSpecialization ? "your skills in" : "advanced skills in"} <span className="text-[#005b6b]">{bannerText}</span>
+				</p>
 			</div>
 			<section id="course-tracks" className="scroll-mt-8 bg-[#f5f9f9]">
 				<div className="mx-auto grid max-w-[1440px] gap-8 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,1fr)_353px] lg:px-14 lg:py-14">
 					<div>
 						<div className="mb-6 flex flex-wrap items-center justify-between gap-2">
 							<h2 className="text-xl font-bold sm:text-[21px]">Course modules</h2>
-							<span className="text-sm text-[#7c89a1]">{tracks.length} exam tracks · 1 core · {concentrationCount} concentration</span>
+							<span className="text-sm text-[#7c89a1]">
+								{selectedSpecialization
+									? `${trackCountLabel} · ${tracks[0].type}`
+									: `${trackCountLabel} · 1 core · ${concentrationCount} concentration`}
+							</span>
 						</div>
 						<div className="space-y-3">{tracks.map((track, index) => {
 							const isActive = activeTrackIndex === index;
@@ -94,7 +157,7 @@ export default function CCNPEnterpriseDashboard() {
 									<span className="min-w-0 flex-1"><strong className="block text-base text-[#111a2d] sm:text-[17px]">{track.name}</strong><span className="mt-1 block text-sm text-[#8a96aa]">{track.code} · {track.type}</span></span>
 									{isActive ? <Check className="shrink-0 text-[#c6283d]" size={19} /> : <ChevronRight className="shrink-0 text-[#91a0b9]" size={19} />}
 								</button>
-								{isActive && <div className="border-t border-[#e2ecec] px-6 pb-5 pt-4 sm:pl-[91px]"><p className="text-sm leading-6 text-[#66738d]">{track.summary}</p><Link to={courseDetailsPath} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#005b6b] hover:text-[#b42335]"><BookOpen size={16} /> Explore course content <ArrowRight size={15} /></Link></div>}
+								{isActive && <div className="border-t border-[#e2ecec] px-6 pb-5 pt-4 sm:pl-[91px]"><p className="text-sm leading-6 text-[#66738d]">{selectedSpecialization ? <><strong className="text-[#111a2d]">What it is: </strong>{selectedSpecialization.whatItIs}</> : track.summary}</p><Link to={selectedCourseDetailsPath} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#005b6b] hover:text-[#b42335]"><BookOpen size={16} /> Explore course content <ArrowRight size={15} /></Link></div>}
 							</article>;
 						})}</div>
 					</div>
@@ -102,8 +165,8 @@ export default function CCNPEnterpriseDashboard() {
 						<div className="rounded-[18px] border border-[#d6e5e7] bg-white p-6">
 							<div className="mb-4 flex items-center gap-3"><BookOpen className="text-[#005b6b]" size={21} /><h2 className="text-xl font-bold">Learning focus</h2></div>
 							<ul className="space-y-3">{focusAreas.map((area) => <li key={area} className="flex items-center gap-3 text-sm font-medium text-[#334454]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e8f3f4] text-[#005b6b]"><Check size={17} /></span>{area}</li>)}</ul>
-							<p className="mt-5 border-t border-[#e2ecec] pt-4 text-xs text-[#7c89a1]">{tracks.length} exam tracks · Self-paced course details</p>
-							<Link to={courseDetailsPath} className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white shadow-[0_10px_20px_rgba(0,91,107,0.16)] transition hover:-translate-y-0.5 hover:bg-[#004653]">View Course Details <ArrowRight size={17} /></Link>
+							<p className="mt-5 border-t border-[#e2ecec] pt-4 text-xs text-[#7c89a1]">{trackCountLabel} · Self-paced course details</p>
+							<Link to={selectedCourseDetailsPath} className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white shadow-[0_10px_20px_rgba(0,91,107,0.16)] transition hover:-translate-y-0.5 hover:bg-[#004653]">View Course Details <ArrowRight size={17} /></Link>
 						</div>
 						<div className="overflow-hidden rounded-[18px] border border-[#d6e5e7] bg-white p-3"><img src={CCNPEnterpriseBadge} alt="" aria-hidden="true" className="mx-auto h-44 w-full object-contain" /><p className="pb-2 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#7c89a1]">Cisco certification path</p></div>
 					</aside>

@@ -7,14 +7,14 @@ import gallery2 from "../assets/featured-slsu.webp";
 import gallery3 from "../assets/solutionsGallery3.webp";
 import gallery4 from "../assets/featured-ideas-workshop.webp";
 import gallery5 from "../assets/featured-mpc.webp";
-import gallery6 from "../assets/featured-extra/hands-on-fiber-connectors.webp";
 
 import MaamGrace from "../assets/person_holding_laptop.webp";
 import SirMark from "../assets/Founder.webp";
-import CompanyBuilding from "../assets/building.webp";
+import CompanyBuilding from "../assets/building-updated.png";
 import { useState, useEffect, useRef } from "react";
 import FAQ from "../components/FAQ/faq";
 import ContactForm from "../components/contact/Contact.jsx";
+import OrganizationSchema from "../components/seo/OrganizationSchema";
 import address from "../assets/location.svg";
 import phone from "../assets/phone.svg";
 import email from "../assets/email.svg";
@@ -340,14 +340,6 @@ export default function Home() {
       link: "/",
       linkState: { scrollTo: "partners" },
     },
-    {
-      id: 6,
-      src: gallery6,
-      alt: "Participants terminating fiber optic connectors during a hands-on workshop",
-      title: "Hands-On Fiber Optic Workshop",
-      desc: "Participants learning to terminate and test fiber optic connectors, the same skills behind our optical fiber network solutions.",
-      link: "/solutions/ict/insi/opticalfiber",
-    },
   ];
 
   const ITEMS_PER_ROW = 3; // change to 2 or 4 if needed
@@ -362,6 +354,7 @@ export default function Home() {
 
   return (
     <main>
+      <OrganizationSchema />
       {submissionMessage && (
         <div
           role="status"
@@ -793,8 +786,8 @@ export default function Home() {
           <div className="justify-center md:justify-left w-full md:w-md lg:w-fit space-y-1">
             {/* Title */}
             <h3>
-              Why Choose Matekk
-              <span className="text-[#1775EE]"> ICT Services?</span>
+              Why Choose MATEKK Cybercore
+              <span className="text-[#1775EE]"> Technologies?</span>
             </h3>
             {/* Description */}
             <p>

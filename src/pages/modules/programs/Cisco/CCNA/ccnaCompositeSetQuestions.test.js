@@ -257,11 +257,31 @@ test("redraws Question 39's switch configurations as a two-column exhibit", () =
 	assert.equal(question.exhibit, undefined);
 });
 
+test("crops the whitespace below the legacy SSH exhibit", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 545);
+	const question = applyNativeExhibit(sourceQuestion);
+
+	assert.equal(question.exhibitImageCropTop, true);
+});
+
 test("rebuilds Question 246 as a complete route topology and hides the source image", () => {
 	const question = applyNativeExhibit({ bankId: 246 });
 
 	assert.equal(question.exhibitDiagram, "r14-r86-static-route-172");
 	assert.equal(question.hideExhibitImage, true);
+});
+
+test("uses the mapped native exhibit instead of its old live-exam image", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 72);
+	const question = applyNativeExhibit({
+		...sourceQuestion,
+		bankId: 1109,
+		imageUrl: "questions/ccna-after-exhibit-72.png",
+	});
+
+	assert.equal(question.hideExhibitImage, true);
+	assert.match(question.exhibit, /Po10\(SU\)/);
+	assert.equal(question.exhibitImage, undefined);
 });
 
 test("rebuilds the R14-to-PC10 host-route exhibit for the database and legacy question", () => {
@@ -452,6 +472,56 @@ test("uses the Router1/Router2 NTP exhibit for the matching question prompt", ()
 	assert.equal(question.hideExhibitImage, true);
 });
 
+test("does not apply a bank-ID exhibit when its source question index does not match", () => {
+	const wirelessQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 396);
+	const linkQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 714);
+	const mappedWirelessQuestion = applyNativeExhibit({ ...wirelessQuestion, bankId: 396 });
+	const mappedLinkQuestion = applyNativeExhibit({ ...linkQuestion, bankId: 396 });
+
+	assert.equal(mappedWirelessQuestion.exhibitDiagram, undefined);
+	assert.equal(mappedWirelessQuestion.exhibitImage, undefined);
+	assert.deepEqual(mappedWirelessQuestion.answer, [0, 1, 2, 3, 4]);
+	assert.equal(mappedLinkQuestion.exhibitDiagram, "r1-r2-point-to-point");
+	assert.equal(mappedLinkQuestion.hideExhibitImage, true);
+});
+
+test("recreates the 802.11r WLC exhibit and hides its source screenshot", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 679);
+	const question = applyNativeExhibit({ ...sourceQuestion, bankId: 361 });
+
+	assert.equal(question.exhibitDiagram, "wlc-80211r-fast-transition-679");
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.answer, 2);
+});
+
+test("recreates the PSK-SHA2 WLC exhibit and hides its source screenshot", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 1304);
+	const question = applyNativeExhibit({ ...sourceQuestion, bankId: 1015 });
+
+	assert.equal(question.exhibitDiagram, "wlc-psk-sha2-source-1304");
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.answer, 0);
+});
+
+test("recreates the 20-user subnet exhibit and hides its oversized after-exhibit image", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find(({ legacyIndex }) => legacyIndex === 82);
+	for (const bankId of [934, 1119]) {
+		const question = applyNativeExhibit({
+			...sourceQuestion,
+			bankId,
+			afterExhibit: { title: "FOUR-ROUTER SUBNET-ALLOCATION CHAIN", imageUrl: "stale-subnet-exhibit.png" },
+		});
+
+		assert.equal(question.exhibitDiagram, "four-router-subnet-growth");
+		assert.equal(question.hideExhibitImage, true);
+		assert.equal(question.hideAfterExhibit, true);
+		assert.equal(question.afterExhibit, undefined);
+		assert.equal(question.answer, 3);
+	}
+});
+
 test("rebuilds Question 273 as separate WAN networks and hides the source image", () => {
 	const question = applyNativeExhibit({ bankId: 273 });
 
@@ -540,6 +610,19 @@ test("shows Question 1305's recreated exhibit without its duplicate after-exhibi
 	assert.equal(question.exhibit, CCNA_RECREATED_TEXT_EXHIBITS.routingTableComponents);
 	assert.equal(question.afterExhibit, undefined);
 	assert.equal(question.hideAfterExhibit, true);
+});
+
+test("replaces Question 1305's linked legacy screenshot with the text exhibit", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 266);
+	const question = applyNativeExhibit({
+		...sourceQuestion,
+		bankId: 1305,
+		imageUrl: "questions/ccna-after-exhibit-266.png",
+	});
+
+	assert.equal(question.exhibit, CCNA_RECREATED_TEXT_EXHIBITS.routingTableComponents);
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
 });
 
 test("aligns the Question 1305 exhibit markers with their routing-table values", () => {

@@ -63,6 +63,7 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 	const linkedExamResult = location.state?.examResult;
 	const shouldStartNewAttempt = location.state?.retakeExam === true;
 	const { profile, isOnline } = useAuth();
+	const isAdmin = profile?.role?.trim().toLowerCase() === "admin";
 	const [isOfflineExam, setIsOfflineExam] = useState(() => !isOnline);
 	const userId = profile?.userId;
 	const sessionOwnerIdRef = useRef(userId);
@@ -97,6 +98,7 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 	const isViewingSavedResult = hasLinkedExamResult &&
 		(!isSubmitted || (typeof linkedExamResult.id === "string" && attemptId !== linkedExamResult.id));
 	const isResultView = isSubmitted || isViewingSavedResult;
+	const hideExamExhibitImages = true;
 	const [isRetakeConfirmationOpen, setIsRetakeConfirmationOpen] = useState(false);
 	const [examAttempt, setExamAttempt] = useState(0);
 	const [answerFilter, setAnswerFilter] = useState("all");
@@ -782,12 +784,12 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 		card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 	}, [currentIndex]);
 
-	function goToQuestion(index) {
+	function goToQuestion(index, { skipUnanswered = false } = {}) {
 		if (index < 0 || index >= questions.length) return;
 		if (
 			index < currentIndex ||
 			index > currentIndex + 1 ||
-			(index > currentIndex && !isQuestionAnswered(questions[currentIndex], answers[currentIndex]))
+			(index > currentIndex && !isQuestionAnswered(questions[currentIndex], answers[currentIndex]) && !(skipUnanswered && isAdmin))
 		) return;
 
 		if (index > currentIndex && isQuestionAnswered(questions[currentIndex], answers[currentIndex])) {
@@ -919,13 +921,14 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 									<QuestionPrompt
 										prompt={question.prompt}
 										hideExhibitImage={question.hideExhibitImage}
+										hideExhibitImages={hideExamExhibitImages}
 										offline={isOfflineExam}
 										compactExhibit
-										hasSeparateExhibit={Boolean(question.exhibit || question.exhibitDiagram || question.afterExhibit || (question.exhibitImage && !question.hideExhibitImage))}
+										hasSeparateExhibit={Boolean(question.exhibit || question.exhibitDiagram || question.afterExhibit)}
 									/>
 								)}
 								{question.exhibitDiagram && <ExhibitDiagram type={question.exhibitDiagram} offlineLayout={isOfflineExam} compact />}
-								{question.exhibitImage && !question.hideExhibitImage && (
+								{question.exhibitImage && !question.hideExhibitImage && !hideExamExhibitImages && (
 									<ExhibitImage
 										src={question.exhibitImage}
 										className="mb-6"
@@ -947,6 +950,15 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 									disabled={Boolean(lockedQuestions[currentIndex])}
 								/>
 								<div className="mt-6 flex justify-end gap-3">
+									{isAdmin && currentIndex < questions.length - 1 && (
+										<button
+											type="button"
+											onClick={() => goToQuestion(currentIndex + 1, { skipUnanswered: true })}
+											className="inline-flex items-center gap-2 rounded-full border border-[#c9dfe2] bg-white px-6 py-3 font-semibold text-[#005b6b] transition hover:bg-[#e8f3f4]"
+										>
+											Skip question <ArrowRight size={18} />
+										</button>
+									)}
 									<button
 										type="button"
 										onClick={() => currentIndex === questions.length - 1 ? submitExam() : goToQuestion(currentIndex + 1)}
@@ -1085,13 +1097,14 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 													<QuestionPrompt
 														prompt={item.prompt}
 														hideExhibitImage={item.hideExhibitImage}
+														hideExhibitImages={hideExamExhibitImages}
 														offline={isOfflineExam}
 														compactExhibit
-														hasSeparateExhibit={Boolean(item.exhibit || item.exhibitDiagram || item.afterExhibit || (item.exhibitImage && !item.hideExhibitImage))}
+														hasSeparateExhibit={Boolean(item.exhibit || item.exhibitDiagram || item.afterExhibit)}
 													/>
 												)}
 								{item.exhibitDiagram && <ExhibitDiagram type={item.exhibitDiagram} className="mt-4" offlineLayout={isOfflineExam} compact />}
-												{item.exhibitImage && !item.hideExhibitImage && (
+												{item.exhibitImage && !item.hideExhibitImage && !hideExamExhibitImages && (
 													<ExhibitImage
 														src={item.exhibitImage}
 														lazy

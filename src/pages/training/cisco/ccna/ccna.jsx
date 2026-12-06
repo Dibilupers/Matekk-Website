@@ -178,6 +178,28 @@ export default function CCNA() {
             </p>
           </section>
 
+          <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccna-local-training">
+            <h3 id="ccna-local-training">CCNA Training in Marikina, Near Cainta and Rizal</h3>
+            <p>
+              Looking for CCNA training in the Philippines or preparing for the Cisco CCNA certification? MATEKK Cybercore Academy offers instructor-led
+              preparation for the CCNA 200-301 v2.0 exam, with face-to-face training at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila,
+              and an online option. The location is convenient for learners from Marikina, Cainta, Rizal, and nearby Metro Manila.
+            </p>
+            <p>
+              Training covers network fundamentals, switching and network access, IP connectivity and services, security, automation,
+              and network operations, with guided instruction and hands-on practice. We are open Saturday and Sunday, generally from
+              10 a.m. to 6 p.m.; scheduled activities may run until 8 p.m. Contact us for the next batch, exact schedule, training format,
+              and current fees.
+            </p>
+            <Link
+              to="/"
+              state={{ scrollTo: "contact" }}
+              className="w-fit rounded-full bg-[#1775EE] px-5 py-3 text-white transition hover:bg-[#0062E0]"
+            >
+              Ask about CCNA training
+            </Link>
+          </section>
+
           {/* ==================== WHAT YOU WILL LEARN ====================*/}
           <section className="flex flex-col gap-y-5">
             {/* What You Will Learn Section - Title */}
@@ -309,11 +331,11 @@ export default function CCNA() {
               </div>
               <div className="flex justify-start gap-2">
                 <p>Days:</p>
-                <p>Monday-Sunday</p>
+                <p>Saturday-Sunday</p>
               </div>
               <div className="flex justify-start gap-2">
                 <span>Time:</span>
-                <span>10:00 AM – 6:00 PM</span>
+                <span>10:00 AM – 6:00 PM; scheduled activities may extend to 8:00 PM</span>
               </div>
             </div>
           </div>
@@ -378,6 +400,33 @@ export default function CCNA() {
           </div>
         </aside>
       </div>
+
+      <section className="flex flex-col gap-5" aria-labelledby="ccna-training-faq">
+        <h3 id="ccna-training-faq">CCNA Training FAQs</h3>
+        <div className="grid gap-5 md:grid-cols-2">
+          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
+            <h4 className="mb-2 font-semibold">Where is the in-person CCNA training held?</h4>
+            <p>
+              Training is held at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila. The academy is near Cainta and
+              serves learners from Rizal and nearby Metro Manila. An online training option is also available.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
+            <h4 className="mb-2 font-semibold">What does the Cisco CCNA 200-301 v2.0 course cover?</h4>
+            <p>
+              The course follows the CCNA exam topics, including network fundamentals, network access, IP connectivity, network
+              services, security, automation, and network operations. The page also links to a free browser-based router practice lab.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5 md:col-span-2">
+            <h4 className="mb-2 font-semibold">How can I get the next batch schedule and course fees?</h4>
+            <p>
+              Batch dates and fees can vary. Contact MATEKK Cybercore Academy for the current CCNA schedule, training format, and fees
+              before enrolling.
+            </p>
+          </article>
+        </div>
+      </section>
 
       {/* ==================== CALL TO ACTION BANNER - UPDATE IMAGE ====================*/}
       <TrainingTemplateFooter

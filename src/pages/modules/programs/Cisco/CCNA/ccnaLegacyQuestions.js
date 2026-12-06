@@ -10617,12 +10617,13 @@ export const CCNA_LEGACY_QUESTIONS = [
     "legacyNumber": 72,
     "prompt": "Refer to the exhibit.\n\nWhich router or router group are NTP clients?",
     "options": [
-      "R1, R2, and R3",
+      "R1 and R2",
       "R1",
-      "R2 and R3\nD R1, R3, and R4"
+      "R2 and R3",
+      "R1, R3, and R4"
     ],
     "answer": 0,
-    "explanation": "To configure the NTP client on a Cisco device we use the ntp server {ip-address} command in global configuration."
+    "explanation": "The `ntp server` command configures a router to synchronize as an NTP client. The exhibit shows that command on both R1 and R2, so the correct answer is R1 and R2."
   },
   {
     "legacyIndex": 718,
