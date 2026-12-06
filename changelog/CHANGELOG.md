@@ -8,6 +8,8 @@ Commits included in this push:
 
 - `8f4351f` - Added the CCNP ENCOR Knowledge Hub with searchable modules,
   responsive jump navigation, tutorial resources, and a dashboard entry point.
+- `0a4ef51` - Integrated the latest `origin/main` history while preserving the
+  CCNP ENCOR hub and the ENCOR/ENARSI specialization routes.
 
 Validation before push: targeted ESLint, `npm run build`, and
 `git diff --check` passed.
