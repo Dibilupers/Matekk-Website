@@ -45,7 +45,7 @@ function shuffleQuestions(items) {
 export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 	const { profile, isOnline } = useAuth();
 	const isAdmin = profile?.role?.trim().toLowerCase() === "admin";
-	const hideExamExhibitImages = !isAdmin;
+	const hideExamExhibitImages = true;
 	const baseStorageKey = profile?.userId === null || profile?.userId === undefined
 		? null
 		: `matekk-ccna-all-questions:${encodeURIComponent(String(profile.userId))}`;

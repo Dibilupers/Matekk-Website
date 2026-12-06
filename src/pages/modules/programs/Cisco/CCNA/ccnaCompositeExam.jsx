@@ -98,7 +98,7 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 	const isViewingSavedResult = hasLinkedExamResult &&
 		(!isSubmitted || (typeof linkedExamResult.id === "string" && attemptId !== linkedExamResult.id));
 	const isResultView = isSubmitted || isViewingSavedResult;
-	const hideExamExhibitImages = !isAdmin;
+	const hideExamExhibitImages = true;
 	const [isRetakeConfirmationOpen, setIsRetakeConfirmationOpen] = useState(false);
 	const [examAttempt, setExamAttempt] = useState(0);
 	const [answerFilter, setAnswerFilter] = useState("all");
