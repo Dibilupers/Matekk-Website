@@ -8,11 +8,21 @@ Commits included in this push:
 
 - `9f88f4e` - Hide source, replacement, and offline exhibit screenshots
   from student-facing CCNA short, medium, long, and All Questions exams while
-  preserving native text/diagram exhibits and administrator review access.
+  preserving native text/diagram exhibits.
 
 Validation before push: focused screenshot-suppression regression, targeted
 ESLint, production build, and `git diff --check` passed. The broader CCNA bank
 converter suite still reports unrelated exhibit-mapping assertion failures.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `50b569b` - Also hide raster exhibit screenshots from administrators
+  inside CCNA exam views, including All Questions exams.
+
+Validation before push: focused screenshot-suppression regression, targeted
+ESLint, `npm run build`, and `git diff --check` passed.
 
 ## 2026-12-05 - main
 
