@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `c7e1c88` - Kept the View All Modules link disabled on the general CCNP
+  Enterprise and ENARSI dashboards, enabling it only for ENCOR.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
 - `8f4351f` - Added the CCNP ENCOR Knowledge Hub with searchable modules,
   responsive jump navigation, tutorial resources, and a dashboard entry point.
 - `0a4ef51` - Integrated the latest `origin/main` history while preserving the
