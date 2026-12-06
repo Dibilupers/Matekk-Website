@@ -6,6 +6,19 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `6b646dc` - Convert all 12 ENCOR Part 1 drag-and-drop prompts to actual
+  draggable controls, preserve each prompt's source/target direction, and
+  support repeated choices where required.
+
+Validation before push: ENCOR Part 1 tests (4/4), targeted ESLint,
+server-rendered checks for all 12 draggable controls, `npm run build`, and
+`git diff --check` passed. Build reports the existing non-fatal large-chunk
+warning.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
 - `489e585` - Replace all 17 screenshot-based ENCOR Part 1 exhibits with
   native text/SVG exhibits, correct quoted answer choices, and refresh saved
   exam sessions from the current question bank.
