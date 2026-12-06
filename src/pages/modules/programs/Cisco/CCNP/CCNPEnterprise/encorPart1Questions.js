@@ -22,7 +22,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 2,
 		"id": "ccnp-encor-part1-q2",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the code snippets from the bottom onto the blanks in the code to construct a request that \nconfigures a deny rule on an access list.",
 		"items": [
 			"Blank 1",
@@ -78,7 +78,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 5,
 		"id": "ccnp-encor-part1-q5",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the Cisco SD-Access solution areas from the left onto the protocols they use on the right.",
 		"items": [
 			"Fabric Security Policy",
@@ -98,12 +98,13 @@ const rawPart1Questions = [
 			2,
 			3
 		],
-		"matchStyle": "assign"
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": false
 	},
 	{
 		"sourceQuestionNumber": 6,
 		"id": "ccnp-encor-part1-q6",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the code snippets from the bottom onto the blanks in the script to convert a Python object \ninto a compact JSON object by removing space characters. Not all options are used.",
 		"items": [
 			"Blank 1",
@@ -247,7 +248,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 16,
 		"id": "ccnp-encor-part1-q16",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the snippets onto the blanks within the code to create an EEM script that adds an entry to a \nlocally stored text file with a timestamp when a configuration change is made. Not all options are used.",
 		"items": [
 			"Blank 1",
@@ -447,7 +448,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 30,
 		"id": "ccnp-encor-part1-q30",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the LISP components from the left onto the function they perform on the right. Not all options \nare used.",
 		"items": [
 			"accepts LISP encapsulated map requests",
@@ -472,7 +473,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 31,
 		"id": "ccnp-encor-part1-q31",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the characteristics from the left onto the correct places on the right.",
 		"items": [
 			"used to build IP routing tables",
@@ -489,7 +490,9 @@ const rawPart1Questions = [
 			0,
 			0,
 			1
-		]
+		],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true
 	},
 	{
 		"sourceQuestionNumber": 32,
@@ -507,7 +510,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 33,
 		"id": "ccnp-encor-part1-q33",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the snippets onto the blanks within the code to construct a script that advertises the network \nprefix 192.168.5.0/24 into a BGP session. Not all options are used.",
 		"items": [
 			"Blank 1",
@@ -656,7 +659,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 43,
 		"id": "ccnp-encor-part1-q43",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the automation characteristics from the left onto the corresponding tools on the right.",
 		"items": [
 			"all functions are performed over SSH",
@@ -673,7 +676,9 @@ const rawPart1Questions = [
 			0,
 			0,
 			1
-		]
+		],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true
 	},
 	{
 		"sourceQuestionNumber": 44,
@@ -734,7 +739,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 48,
 		"id": "ccnp-encor-part1-q48",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "An engineer is working with the Cisco Catalyst Center API. Drag and drop the methods from the left onto the \nactions that they are used for on the right.",
 		"items": [
 			"remove an element using the API",
@@ -753,8 +758,7 @@ const rawPart1Questions = [
 			1,
 			2,
 			3
-		],
-		"matchStyle": "assign"
+		]
 	},
 	{
 		"sourceQuestionNumber": 49,
@@ -772,7 +776,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 50,
 		"id": "ccnp-encor-part1-q50",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the characteristic from the left onto the orchestration tools that they describe on the right.",
 		"items": [
 			"uses playbooks",
@@ -789,7 +793,9 @@ const rawPart1Questions = [
 			0,
 			1,
 			1
-		]
+		],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true
 	},
 	{
 		"sourceQuestionNumber": 51,
@@ -894,7 +900,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 58,
 		"id": "ccnp-encor-part1-q58",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the characteristics from the left onto the routing protocols they describe on the right.",
 		"items": [
 			"It is an Advanced Distance Vector routing protocol",
@@ -915,7 +921,9 @@ const rawPart1Questions = [
 			1,
 			1,
 			1
-		]
+		],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true
 	},
 	{
 		"sourceQuestionNumber": 59,
@@ -1228,7 +1236,7 @@ const rawPart1Questions = [
 	{
 		"sourceQuestionNumber": 81,
 		"id": "ccnp-encor-part1-q81",
-		"type": "match",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the solutions that comprise Cisco Cyber Threat Defense from the left onto the objectives they \naccomplish on the right.",
 		"items": [
 			"detects suspicious web activity",
@@ -1244,8 +1252,7 @@ const rawPart1Questions = [
 			1,
 			0,
 			2
-		],
-		"matchStyle": "assign"
+		]
 	},
 	{
 		"sourceQuestionNumber": 82,

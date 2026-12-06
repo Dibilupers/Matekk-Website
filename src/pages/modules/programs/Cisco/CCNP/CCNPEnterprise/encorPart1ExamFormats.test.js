@@ -31,6 +31,48 @@ test("ENCOR Part 1 contains 86 valid questions with native exhibits and no exhib
 	assert.equal(CCNP_ENCOR_PART1_QUESTIONS.find((question) => question.sourceQuestionNumber === 25).exhibitPanels.length, 2);
 });
 
+test("uses drag-and-drop inputs for every Part 1 drag-and-drop prompt", () => {
+	const expectedQuestionNumbers = [2, 5, 6, 16, 30, 31, 33, 43, 48, 50, 58, 81];
+	const dragDropQuestions = CCNP_ENCOR_PART1_QUESTIONS.filter((question) =>
+		/drag and drop/i.test(question.prompt),
+	);
+
+	assert.deepEqual(
+		dragDropQuestions.map((question) => question.sourceQuestionNumber),
+		expectedQuestionNumbers,
+	);
+	assert.deepEqual(
+		CCNP_ENCOR_PART1_QUESTIONS
+			.filter((question) => question.type === "drag_drop")
+			.map((question) => question.sourceQuestionNumber),
+		expectedQuestionNumbers,
+	);
+	assert.deepEqual(
+		dragDropQuestions
+			.filter((question) => question.dragDropMode === "items-to-choices")
+			.map((question) => question.sourceQuestionNumber),
+		[5, 31, 43, 50, 58],
+	);
+	assert.deepEqual(
+		dragDropQuestions
+			.filter((question) => question.dragDropMode !== "items-to-choices")
+			.map((question) => question.sourceQuestionNumber),
+		[2, 6, 16, 30, 33, 48, 81],
+	);
+	assert.deepEqual(
+		dragDropQuestions
+			.filter((question) => question.dragDropAllowChoiceReuse)
+			.map((question) => question.sourceQuestionNumber),
+		[31, 43, 50, 58],
+	);
+	assert.deepEqual(
+		dragDropQuestions
+			.filter((question) => question.dragDropAllowChoiceReuse === false)
+			.map((question) => question.sourceQuestionNumber),
+		[5],
+	);
+});
+
 test("Part 1 only enables formats supported by its unique question count", () => {
 	const formats = buildCcnpEncorExamFormats([
 		...CCNP_ENCOR_PART1_QUESTIONS,
