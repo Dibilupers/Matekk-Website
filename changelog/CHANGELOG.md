@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `b0faf35` - Added a homepage section with compact CCNA and CCNP ENCOR passer
+  cards and bold certification labels.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `f2a0644` - Clarified the CCNA page's face-to-face and online training options
   and corrected the certification badge alt text.
 
