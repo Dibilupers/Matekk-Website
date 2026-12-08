@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `d536db1` - Added the ENCOR Part 3 question bank, interactive question
+  types, exhibits, and latest-addition review preview.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (67/67),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `8cec09a` - Integrated the current ENCOR Knowledge Hub lessons on `main` and
   reconciled sidebar and route conflicts while preserving 5.2–5.4.
 
