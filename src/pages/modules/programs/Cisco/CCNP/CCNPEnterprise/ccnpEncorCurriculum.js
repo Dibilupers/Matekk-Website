@@ -40,7 +40,7 @@ export const CCNP_ENCOR_CURRICULUM = [
 		tutorials: [
 			{ number: "4.1", title: "NETCONF Tutorial", summary: "Explore NETCONF operations and structured network-device management.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" },
 			{ number: "4.2", title: "Configure a CSR1000v with Postman and RESTCONF", summary: "Import the IOS-XE collection, configure Postman, and send RESTCONF GET, POST, and DELETE requests to an authorized sandbox.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/restconf-tutorial" },
-			{ number: "4.3", title: "NetFlow Tutorial", summary: "Learn how flow records help analyze network traffic and utilization." },
+			{ number: "4.3", title: "NetFlow Tutorial", summary: "Learn how Flexible NetFlow records, exporters, and monitors reveal network traffic and utilization.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/netflow-tutorial" },
 			{ number: "4.4", title: "Simple Network Management Protocol (SNMP) Tutorial", source: "9tut.com", summary: "Review SNMP managers, agents, polling, and notifications." },
 			{ number: "4.5", title: "Syslog Tutorial", source: "9tut.com", summary: "Interpret syslog severity and facility values and centralize device logs." },
 		],
