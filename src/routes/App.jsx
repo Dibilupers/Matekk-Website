@@ -249,7 +249,14 @@ export default function App() {
 
         {/* Cisco */}
         <Route path="/training/cisco/ccna/ccna" element={<CCNA />} />
-        <Route path="/training/cisco/ccna/practice-lab" element={<CCNAPracticeLab />} />
+        <Route
+          path="/training/cisco/ccna/practice-lab"
+          element={(
+            <ProtectedRoute>
+              <CCNAPracticeLab />
+            </ProtectedRoute>
+          )}
+        />
         <Route
           path="/training/cisco/ccna/automation"
           element={<CCNAAutomation />}
@@ -1036,7 +1043,8 @@ function OfflineModulesPage() {
 
 function ProtectedRoute({ children }) {
   const { profile, isAuthenticated, isLoading, isOnline } = useAuth();
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const isModuleRoute = /^\/modules\/programs(?:\/|$)/.test(pathname);
   const isExamRoute = /(?:^|\/)exam(?:\/|$)/.test(pathname);
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
@@ -1080,7 +1088,7 @@ function ProtectedRoute({ children }) {
   }
 
   if (!isAuthenticated && !canAccessOfflineModule) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
   if (isAuthenticated && profile.active_status === false) {
     return <Navigate to="/account-pending" replace />;
