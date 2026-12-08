@@ -6,7 +6,7 @@ const DEFAULT_TITLE = "MATEKK Cybercore Academy | ICT Training in the Philippine
 const DEFAULT_DESCRIPTION = "CCNA, CCNP, CompTIA, Fortinet, Palo Alto, cloud, cybersecurity, data center, ITIL, and PMP training in the Philippines. In-person in Marikina near Cainta, or online.";
 
 const COURSE_NAMES = {
-	"/training/cisco/ccna/ccna": "CCNA Training Philippines | Certification Prep in Marikina",
+	"/training/cisco/ccna/ccna": "CCNA Certification Training Philippines",
 	"/training/cisco/ccna/automation": "Cisco CCNA Automation",
 	"/training/cisco/ccna/cybersecurity": "Cisco CCNA Cybersecurity",
 	"/training/cisco/ccnp/enterprise": "Cisco CCNP Enterprise",
@@ -69,7 +69,7 @@ export default function PageSeo() {
 		? `${courseName} | MATEKK Cybercore Academy`
 		: DEFAULT_TITLE;
 	const description = pathname === "/training/cisco/ccna/ccna"
-		? "CCNA training in the Philippines: instructor-led prep for Cisco CCNA 200-301 v2.0 in Marikina near Cainta. Face-to-face or online; ask about schedules and fees."
+		? "CCNA certification training in the Philippines with hands-on practice on real Cisco equipment in Marikina. Online option available; ask about schedules and fees."
 		: courseName
 			? `Learn ${courseName} with MATEKK Cybercore Academy in Marikina, Philippines. Face-to-face near Cainta or online. Ask about schedules and enrollment.`
 			: DEFAULT_DESCRIPTION;

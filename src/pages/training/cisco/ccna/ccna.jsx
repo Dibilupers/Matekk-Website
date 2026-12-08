@@ -146,7 +146,7 @@ export default function CCNA() {
       <TrainingHeroBanner
         bgImage={ccnaHero}
         category="CISCO"
-        title="CCNA"
+        title="CCNA Certification Training in the Philippines"
         description="Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0 is a 120-minute exam that tests a 
         candidate’s knowledge and skills related to IP routing, switching and network access, network services and security, 
         network infrastructure and connectivity, AI, and network operations and management."
@@ -181,9 +181,10 @@ export default function CCNA() {
           <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccna-local-training">
             <h3 id="ccna-local-training">CCNA Training in Marikina, Near Cainta and Rizal</h3>
             <p>
-              Looking for CCNA training in the Philippines or preparing for the Cisco CCNA certification? MATEKK Cybercore Academy offers instructor-led
-              preparation for the CCNA 200-301 v2.0 exam, with face-to-face training at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila,
-              and an online option. The location is convenient for learners from Marikina, Cainta, Rizal, and nearby Metro Manila.
+              Looking for CCNA certification training in the Philippines? MATEKK Cybercore Academy offers instructor-led
+              preparation for the CCNA 200-301 v2.0 exam, with face-to-face training and hands-on practice using real Cisco equipment
+              at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila. An online training option is also available.
+              The location is convenient for learners from Marikina, Cainta, Rizal, and nearby Metro Manila.
             </p>
             <p>
               Training covers network fundamentals, switching and network access, IP connectivity and services, security, automation,
