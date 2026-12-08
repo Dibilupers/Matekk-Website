@@ -50,7 +50,7 @@ export const CCNP_ENCOR_CURRICULUM = [
 		title: "Security",
 		description: "Apply access controls and infrastructure protections to secure enterprise devices and traffic.",
 		tutorials: [
-			{ number: "5.1", title: "Access List Tutorial", source: "9tut.com", summary: "Review ACL matching, ordering, and traffic filtering." },
+			{ number: "5.1", title: "Access List Tutorial", summary: "Learn standard, extended, and named IPv4 ACLs, wildcard masks, rule order, and interface placement.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/access-list-tutorial" },
 			{ number: "5.2", title: "Control Plane Policing (CoPP) Tutorial", source: "networktut.com", summary: "Learn how CoPP protects the control plane by filtering and rate-limiting traffic." },
 			{ number: "5.3", title: "AAA, TACACS+ and RADIUS Tutorial", source: "9tut.com", summary: "Compare centralized authentication, authorization, and accounting methods." },
 			{ number: "5.4", title: "Media Access Control Security (MACsec) Tutorial", summary: "Understand Layer 2 link encryption and MACsec key agreement." },
