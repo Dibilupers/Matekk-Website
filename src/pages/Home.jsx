@@ -522,7 +522,7 @@ export default function Home() {
               <div className="home_side_icons_container top-45 right-0 lg:right-4">
                 <MessageSquare className="w-4 h-4 lg:w-6 lg:h-6 text-white" />
               </div>
-              <div className="hidden xl:flex absolute bottom-15 left-4 lg:left-10 gap-3 z-20">
+              <div className="hidden xl:flex absolute bottom-8 left-0 lg:left-4 gap-3 z-20">
                 <PasserSpotlight
                   coursePrefix="CCNA Passer"
                   className="flex flex-col justify-center items-center gap-2 bg-[#EBF5FD] rounded-xl shadow-2xl px-3 py-3 w-56"
