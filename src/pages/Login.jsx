@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Facebook, Instagram, Phone } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/auth-context";
 import API_URL from "../config/api";
 import NetworkBackground from "../components/NetworkBackground";
@@ -41,6 +41,14 @@ const loginDescription =
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnLocation = location.state?.from;
+  const postLoginPath = typeof returnLocation?.pathname === "string"
+    && returnLocation.pathname.startsWith("/")
+    && !returnLocation.pathname.startsWith("//")
+    && returnLocation.pathname !== "/login"
+    ? `${returnLocation.pathname}${returnLocation.search ?? ""}${returnLocation.hash ?? ""}`
+    : "/pages/blank";
   const [username, setUsername] = useState("");
   const [pass, setPass] = useState("");
   const [loginOtpRequired, setLoginOtpRequired] = useState(false);
@@ -147,7 +155,7 @@ export default function Login() {
         if (response.ok) {
           const profile = await response.json();
           if (!mounted) return;
-          navigateAfterLogin(profile.active_status === false ? "/account-pending" : "/pages/blank");
+          navigateAfterLogin(profile.active_status === false ? "/account-pending" : postLoginPath);
         }
       } catch {
         if (mounted) setMsg("Unable to verify your existing session.");
@@ -160,7 +168,7 @@ export default function Login() {
     return () => {
       mounted = false;
     };
-  }, [navigate, navigateAfterLogin]);
+  }, [navigate, navigateAfterLogin, postLoginPath]);
 
   useEffect(() => {
     if (!isRegistering) return undefined;
@@ -230,7 +238,7 @@ export default function Login() {
         return;
       }
 
-      navigateAfterLogin(profile.active_status === false ? "/account-pending" : "/pages/blank");
+      navigateAfterLogin(profile.active_status === false ? "/account-pending" : postLoginPath);
     } catch {
       setMsg("Unable to connect to the login server.");
     } finally {

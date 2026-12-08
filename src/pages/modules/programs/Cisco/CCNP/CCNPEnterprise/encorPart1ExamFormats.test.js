@@ -148,14 +148,24 @@ test("keeps the newest part in standard exams and isolates it in the review prev
 	);
 	assert.equal(formats.latest_addition.isReviewPreview, true);
 	assert.equal(formats.latest_addition.durationSeconds, null);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, CCNP_ENCOR_PART2_QUESTIONS.length);
-	assert.deepEqual(
-		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.map((question) => question.id),
-		CCNP_ENCOR_PART2_QUESTIONS.map((question) => question.id),
-	);
 });
 
-test("Part 2 question 1 is valid, in standard exams, and isolated in the preview", () => {
+test("reviewed Part 2 remains in standard exams and is removed from the preview", () => {
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition, undefined);
+	assert.deepEqual(Object.keys(CCNP_ENCOR_EXAM_FORMATS), ["short", "medium", "long", "all_questions"]);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 167);
+
+	for (const format of Object.values(CCNP_ENCOR_EXAM_FORMATS)) {
+		assert.ok(
+			CCNP_ENCOR_PART2_QUESTIONS.every((partQuestion) =>
+				format.questionBank.some((question) => question.id === partQuestion.id),
+			),
+			`${format.name} contains the reviewed Part 2 questions`,
+		);
+	}
+});
+
+test("Part 2 question 1 remains valid and included in standard exams after review", () => {
 	const [question] = CCNP_ENCOR_PART2_QUESTIONS;
 
 	assert.ok(isValidQuestion(question));
@@ -169,11 +179,9 @@ test("Part 2 question 1 is valid, in standard exams, and isolated in the preview
 	]);
 	assert.equal(question.answer, 3);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 167);
-	assert.ok(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.some((entry) => entry.id === question.id));
-	assert.deepEqual(
-		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.map((entry) => entry.id),
-		CCNP_ENCOR_PART2_QUESTIONS.map((entry) => entry.id),
-	);
+	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS).every((format) =>
+		format.questionBank.some((entry) => entry.id === question.id),
+	));
 });
 
 test("Part 2 questions 2 and 3 preserve their source options and answer keys", () => {
@@ -192,7 +200,6 @@ test("Part 2 questions 2 and 3 preserve their source options and answer keys", (
 		"in an HTML format",
 		"as modules within a tree",
 	]);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 83);
 });
 
 test("Part 2 question 4 preserves its HSRP topology and router configurations without source images", () => {

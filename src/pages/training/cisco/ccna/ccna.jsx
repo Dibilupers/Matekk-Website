@@ -15,8 +15,14 @@ import InstitutionalIcon from "../../../../assets/InsitutionalAccount.svg";
 import WorkstationIcon from "../../../../assets/Workstation.svg";
 import MedalIcon from "../../../../assets/Medal.svg";
 import CourseModules from "../../../../components/training/courseModules";
+import TestimonialCard from "../../../../components/cards/TestimonialCard";
+import { testimonials } from "../../../../components/data/testimonials";
 import TrainingTemplateFooter from "../../../../components/section/TrainingTemplateFooter";
 import TrainingHeroBanner from "../../../../components/section/TrainingHeroBanner";
+
+const recentCcnaTestimonials = testimonials
+  .filter(({ course }) => course.startsWith("CCNA Passer"))
+  .slice(0, 3);
 
 // ==================== COMPONENT NAME - CHANGE FOR EACH COURSE ====================
 export default function CCNA() {
@@ -146,11 +152,23 @@ export default function CCNA() {
       <TrainingHeroBanner
         bgImage={ccnaHero}
         category="CISCO"
-        title="CCNA"
-        description="Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0 is a 120-minute exam that tests a 
-        candidate’s knowledge and skills related to IP routing, switching and network access, network services and security, 
-        network infrastructure and connectivity, AI, and network operations and management."
+        title="CCNA Certification Training in the Philippines"
+        description="Instructor-led preparation for the Cisco CCNA 200-301 v2.0 exam, with hands-on practice using real Cisco equipment in Marikina and a separate online training option."
       />
+
+      <section aria-label="CCNA course at a glance" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ["Certification", "Cisco CCNA 200-301 v2.0"],
+          ["Duration", "7 training days"],
+          ["Schedule", "Saturday-Sunday, 10:00 AM-6:00 PM"],
+          ["Training format", "Face-to-face in Marikina or online"],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-2xl border border-[#d8e4f4] bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#71819b]">{label}</p>
+            <p className="mt-1 font-semibold text-[#071126]">{value}</p>
+          </div>
+        ))}
+      </section>
 
       {/* ==================== CONTENT SECTION - Training Informations/Content ==================== */}
       <div className="flex flex-col lg:flex-row justify-start items-start lg:items-stretch gap-6 lg:gap-8" id="services">
@@ -181,9 +199,10 @@ export default function CCNA() {
           <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccna-local-training">
             <h3 id="ccna-local-training">CCNA Training in Marikina, Near Cainta and Rizal</h3>
             <p>
-              Looking for CCNA training in the Philippines or preparing for the Cisco CCNA certification? MATEKK Cybercore Academy offers instructor-led
-              preparation for the CCNA 200-301 v2.0 exam, with face-to-face training at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila,
-              and an online option. The location is convenient for learners from Marikina, Cainta, Rizal, and nearby Metro Manila.
+              Looking for CCNA certification training in the Philippines? MATEKK Cybercore Academy offers instructor-led
+              preparation for the CCNA 200-301 v2.0 exam, with face-to-face training and hands-on practice using real Cisco equipment
+              at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila. An online training option is also available.
+              The location is convenient for learners from Marikina, Cainta, Rizal, and nearby Metro Manila.
             </p>
             <p>
               Training covers network fundamentals, switching and network access, IP connectivity and services, security, automation,
@@ -196,7 +215,7 @@ export default function CCNA() {
               state={{ scrollTo: "contact" }}
               className="w-fit rounded-full bg-[#1775EE] px-5 py-3 text-white transition hover:bg-[#0062E0]"
             >
-              Ask about CCNA training
+              Request the current CCNA schedule and fees
             </Link>
           </section>
 
@@ -248,6 +267,7 @@ export default function CCNA() {
               Try a free hands-on lab in your browser: configure a Cisco router step by step
               using real IOS commands, or download Cisco Packet Tracer for full network simulations.
             </p>
+            <p className="text-sm text-gray-600">Sign in or create a free account to open the practice lab.</p>
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/training/cisco/ccna/practice-lab"
@@ -401,6 +421,18 @@ export default function CCNA() {
         </aside>
       </div>
 
+      <section className="flex flex-col gap-5" aria-labelledby="ccna-student-feedback">
+        <div>
+          <h3 id="ccna-student-feedback">Hear from CCNA Passers</h3>
+          <p className="mt-2 text-gray-600">These selected testimonials link to the learners' original posts.</p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {recentCcnaTestimonials.map((testimonial) => (
+            <TestimonialCard key={testimonial.id} {...testimonial} />
+          ))}
+        </div>
+      </section>
+
       <section className="flex flex-col gap-5" aria-labelledby="ccna-training-faq">
         <h3 id="ccna-training-faq">CCNA Training FAQs</h3>
         <div className="grid gap-5 md:grid-cols-2">
@@ -416,6 +448,21 @@ export default function CCNA() {
             <p>
               The course follows the CCNA exam topics, including network fundamentals, network access, IP connectivity, network
               services, security, automation, and network operations. The page also links to a free browser-based router practice lab.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
+            <h4 className="mb-2 font-semibold">Is this CCNA course suitable for beginners?</h4>
+            <p>
+              The course starts with networking fundamentals and is intended for entry-level IT professionals, career shifters,
+              recent IT, computer science, and engineering graduates, and students. Contact us if you are new to networking so
+              we can help confirm whether the course is a good starting point.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
+            <h4 className="mb-2 font-semibold">How long is the CCNA training?</h4>
+            <p>
+              The current program runs for 7 training days. Sessions are generally on Saturday and Sunday from 10:00 AM to 6:00 PM;
+              request the current batch schedule because dates and activities can vary.
             </p>
           </article>
           <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5 md:col-span-2">

@@ -2,6 +2,53 @@
 
 Tracking begins 2026-10-17.
 
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `fcf1374` - Generate route-specific initial HTML metadata and canonical URLs
+  for CCNA and CCNP Enterprise pages, and route Vercel requests to those files.
+
+Validation before push: targeted ESLint, `npm run build`, generated route HTML
+checks for titles/descriptions/canonicals, Vercel JSON validation, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `06a2db1` - Added CCNA 200-301 and CCNP Enterprise ENCOR/ENARSI exam names
+  and codes to route-specific SEO metadata; moved reviewed ENCOR Part 2 into
+  standard exam formats and removed it from the owner-only latest-addition
+  preview.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (65/65),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `c1451ea` - Protected the CCNA practice lab behind sign-in with a return to
+  the requested page, and updated the CCNA landing page with course details,
+  passer testimonials, and beginner and duration FAQs.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `3a43b75` - Updated CCNA page SEO title, heading, and description to emphasize
+  certification training in the Philippines, hands-on practice with real Cisco
+  equipment in Marikina, and an online training option.
+- `d226aec` - Merged the latest `origin/main` changes into Noah before pushing
+  the CCNA SEO update.
+
+Validation before push: targeted ESLint for the two SEO files and
+`git diff --check` passed.
+
 ## 2026-12-06 - main
 
 Commits included in this push:

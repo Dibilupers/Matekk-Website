@@ -1,6 +1,8 @@
 {
     "rewrites": [
         { "source": "/api/:path*", "destination": "https://matekk-website1.vercel.app/:path*" },
+        { "source": "/training/cisco/ccna/ccna", "destination": "/training/cisco/ccna/ccna/index.html" },
+        { "source": "/training/cisco/ccnp/enterprise", "destination": "/training/cisco/ccnp/enterprise/index.html" },
         { "source": "/(.*)", "destination": "/" }
     ]
 }
