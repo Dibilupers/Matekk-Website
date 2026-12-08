@@ -6,6 +6,17 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `fcf1374` - Generate route-specific initial HTML metadata and canonical URLs
+  for CCNA and CCNP Enterprise pages, and route Vercel requests to those files.
+
+Validation before push: targeted ESLint, `npm run build`, generated route HTML
+checks for titles/descriptions/canonicals, Vercel JSON validation, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `06a2db1` - Added CCNA 200-301 and CCNP Enterprise ENCOR/ENARSI exam names
   and codes to route-specific SEO metadata; moved reviewed ENCOR Part 2 into
   standard exam formats and removed it from the owner-only latest-addition
