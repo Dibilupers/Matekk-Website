@@ -28,6 +28,13 @@ export default function CCNPEnterprise() {
   const encorModules = [
     {
       title: "1.0 Architecture",
+      resource: {
+        number: "1.1",
+        title: "SD-WAN Architecture Overview",
+        summary: "Review the components and architecture of Cisco SD-WAN.",
+        source: "course resource",
+        url: "/downloads/SDWAN_Architecture_Overview_HD.pdf",
+      },
       items: [
         {
           subTitle:

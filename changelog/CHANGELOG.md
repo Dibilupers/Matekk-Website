@@ -1,4 +1,4 @@
-# Push Change Log
+j# Push Change Log
 
 Tracking begins 2026-10-17.
 
@@ -154,6 +154,9 @@ Commits included in this push:
 - Pending commit - Added a React render error boundary and replaced the empty
   unknown-route page with a responsive 404 screen, preventing routing and
   hydration failures from leaving users on a blank view.
+- Pending commit - Fixed the online CCNA JSON-object exhibit by applying the
+  existing illustrative text replacement to database bank ID 682, preventing
+  the stale missing image URL from rendering.
 
 Validation before push: production build passed; targeted changes verify the
 application root and unknown-route fallback.

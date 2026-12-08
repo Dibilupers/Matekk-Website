@@ -67,6 +67,27 @@ export const CCNA_TOPOLOGY_EXHIBIT_RECREATIONS = [
   hideAfterExhibit: true,
 }));
 
+const JSON_OBJECT_COUNT_EXHIBIT = textExhibit(`! Illustrative JSON reconstruction; the original payload is unavailable.
+{
+  "aaaUser": {
+    "attributes": { "name": "user1" },
+    "children": [
+      {
+        "aaaUserRole": {
+          "attributes": { "name": "operator" },
+          "children": [
+            {
+              "aaaUserRole": {
+                "attributes": { "name": "read-only" }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}`, "illustrative");
+
 export const CCNA_RECREATED_CANDIDATE_EXHIBITS = new Map([
   [516, { hideAfterExhibit: true }],
   [517, { hideAfterExhibit: true }],
@@ -90,26 +111,8 @@ R6 Gi0/2: IP address not present in the live question record`, "partial")],
   "Switches": ["SW1", "SW2", "SW3"]
 }`)],
   [361, diagramExhibit("candidate-wlc-361", "source-backed")],
-  [364, textExhibit(`! Illustrative JSON reconstruction; the original payload is unavailable.
-{
-  "aaaUser": {
-    "attributes": { "name": "user1" },
-    "children": [
-      {
-        "aaaUserRole": {
-          "attributes": { "name": "operator" },
-          "children": [
-            {
-              "aaaUserRole": {
-                "attributes": { "name": "read-only" }
-              }
-            }
-          ]
-        }
-      }
-    ]
-  }
-}`, "illustrative")],
+  [364, JSON_OBJECT_COUNT_EXHIBIT],
+  [682, JSON_OBJECT_COUNT_EXHIBIT],
   [377, diagramExhibit("candidate-wlc-377", "source-backed")],
   [384, diagramExhibit("candidate-wlc-384", "source-backed")],
   [402, textExhibit(`{

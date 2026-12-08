@@ -25,6 +25,20 @@ test("applies the Question 299 IP-address drag-and-drop override", () => {
 	assert.equal(question.prompt, "Match the interface to its IP address.");
 });
 
+test("uses the JSON exhibit replacement for the online bank ID", () => {
+	const question = applyNativeExhibit({
+		bankId: 682,
+		prompt: "Refer to the exhibit.\n\nHow many objects are present in the given JSON-encoded data?",
+		imageUrl: "https://stale.example.com/missing-json-exhibit.png",
+	});
+
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.nativeExhibitText, true);
+	assert.match(question.exhibit, /"aaaUser"/);
+	assert.match(question.exhibit, /"aaaUserRole"/);
+});
+
 test("keeps repeated-answer matches in numbered mode instead of drag-and-drop", () => {
 	const candidates = CCNA_LEGACY_QUESTIONS.filter((question) =>
 		question.type === "match" &&
