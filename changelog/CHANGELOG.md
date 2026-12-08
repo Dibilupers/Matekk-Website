@@ -2,6 +2,19 @@
 
 Tracking begins 2026-10-17.
 
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `3a43b75` - Updated CCNA page SEO title, heading, and description to emphasize
+  certification training in the Philippines, hands-on practice with real Cisco
+  equipment in Marikina, and an online training option.
+- `d226aec` - Merged the latest `origin/main` changes into Noah before pushing
+  the CCNA SEO update.
+
+Validation before push: targeted ESLint for the two SEO files and
+`git diff --check` passed.
+
 ## 2026-12-06 - main
 
 Commits included in this push:
