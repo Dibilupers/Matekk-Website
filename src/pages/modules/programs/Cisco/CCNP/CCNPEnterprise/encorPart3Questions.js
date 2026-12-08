@@ -175,14 +175,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 12,
 		"id": "ccnp-encor-part3-q12",
 		"type": "single",
-		"prompt": "Refer to the exhibit. Which privilege level is assigned to VTY users? R1# sh run | begin line con line con 0 exec-timeout 0 0 privilege level 15 logging synchronous stopbits 1 line aux 0 exec-timeout 0 0 privilege level 15 logging synchronous stopbits 1 line vty 0 4 password 7 03384737389E938 login line vty 5 15 password 7 03384737389E938 login ! end R1#sh run | include aaa | enable no aaa new-model R1#",
+		"prompt": "Refer to the exhibit. Which privilege level is assigned to VTY users?",
 		"options": [
 			"1",
 			"7",
 			"13",
 			"15"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "R1# show running-config | begin line con\nline con 0\n exec-timeout 0 0\n privilege level 15\n logging synchronous\n stopbits 1\nline aux 0\n exec-timeout 0 0\n privilege level 15\n logging synchronous\n stopbits 1\nline vty 0 4\n password 7 03384737389E938\n login\nline vty 5 15\n password 7 03384737389E938\n login\n!\nend\nR1# show running-config | include aaa\nno aaa new-model\nR1#"
 	},
 	{
 		"sourceQuestionNumber": 13,
@@ -208,20 +209,22 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"low complexity and increased overall solution scale",
 			"operates over DTLS/TLS authenticated and secured tunnels"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
 	},
 	{
 		"sourceQuestionNumber": 15,
 		"id": "ccnp-encor-part3-q15",
 		"type": "single",
-		"prompt": "Refer to the exhibit. An engineer applies this configuration to R1: ip nat inside source static 192.168.10.17 192.168.27.42. Which command set should be added to complete the configuration?",
+		"prompt": "An engineer applies the configuration in the exhibit to R1. Which command set should be added to complete the configuration?",
 		"options": [
 			"Option A\nR1(config)# interface GigabitEthernet 0/0\nR1(config-if)# ip nat outside\nR1(config)# interface GigabitEthernet 0/1\nR1(config-if)# ip nat inside",
 			"Option B\nR1(config)# interface GigabitEthernet 0/0\nR1(config)# ip pat outside\nR1(config)# interface GigabitEthernet 0/1\nR1(config)# ip pat inside",
 			"Option C\nR1(config)# interface GigabitEthernet",
 			"Option D\nR1(config)# interface GigabitEthernet 0/0\nR1(config)# ip pat inside\nR1(config)# interface GigabitEthernet 0/1\nR1(config)# ip pat outside\nR1(config)# interface GigabitEthernet 0/0\nR1(config-if)# ip nat inside\nR1(config)# interface GigabitEthernet 0/1\nR1(config-if)# ip nat outside"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
 	},
 	{
 		"sourceQuestionNumber": 16,
@@ -344,7 +347,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Option D\nip sla 6\nicmp-echo 10.0.1.3 source-ip 10.0.0.3\nfrequency 300\nip sla schedule 6 life forever start-time now\nshow ip protocol"
 		],
 		"answer": 2,
-		"exhibit": "R3 source IP: 10.0.0.3\nFile server IP: 10.0.1.3"
+		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
 	},
 	{
 		"sourceQuestionNumber": 24,
@@ -445,14 +448,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 31,
 		"id": "ccnp-encor-part3-q31",
 		"type": "single",
-		"prompt": "Refer to the exhibit. no aaa new-model username admin privilege 15 secret cisco123 ip http secure-port 445 Which command must be applied to complete the configuration and enable RESTCONF?",
+		"prompt": "Refer to the exhibit. Which command must be applied to complete the configuration and enable RESTCONF?",
 		"options": [
 			"ip http secure-server",
 			"ip http server",
 			"ip http secure-port 443",
 			"ip http client username restconf"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "R1(config)# no aaa new-model\nR1(config)# username admin privilege 15 secret cisco123\nR1(config)# ip http secure-port 445"
 	},
 	{
 		"sourceQuestionNumber": 32,
@@ -471,14 +475,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 33,
 		"id": "ccnp-encor-part3-q33",
 		"type": "single",
-		"prompt": "Refer to the exhibit. R1 ntp source GigabitEthernet1/1 ntp master ntp peer 192.168.1.1 interface GigabitEthernet 1/0 ip address 172.16.1.1 255.255.255.248 ntp broadcast interface GigabitEthernet 1/1 ip address 172.31.100.1 255.255.255.0 What is the purpose of the configuration?",
+		"prompt": "Refer to the exhibit. What is the purpose of the configuration?",
 		"options": [
 			"The router will function in NTP in client mode",
 			"The router will use 172.16.1.1 as the source for NTP packets",
 			"The router is allowed to receive NTP broadcast packets",
 			"The router will function as an authoritative NTP server"
 		],
-		"answer": 3
+		"answer": 3,
+		"exhibit": "R1(config)# ntp source GigabitEthernet1/1\nR1(config)# ntp master\nR1(config)# ntp peer 192.168.1.1\nR1(config)# interface GigabitEthernet 1/0\nR1(config-if)# ip address 172.16.1.1 255.255.255.248\nR1(config-if)# ntp broadcast\nR1(config)# interface GigabitEthernet 1/1\nR1(config-if)# ip address 172.31.100.1 255.255.255.0"
 	},
 	{
 		"sourceQuestionNumber": 34,
@@ -497,14 +502,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 35,
 		"id": "ccnp-encor-part3-q35",
 		"type": "single",
-		"prompt": "Refer to the exhibit. enable secret cisco username cisco privilege 15 secret cisco aaa new-model aaa authentication login default group radius local aaa authorization network default group radius The network administrator must be able to perform configuration changes when all the RADIUS servers are unreachable. Which configuration allows all commands to be authorized if the user has successfully authenticated?",
+		"prompt": "Refer to the exhibit. The network administrator must be able to perform configuration changes when all the RADIUS servers are unreachable. Which configuration allows all commands to be authorized if the user has successfully authenticated?",
 		"options": [
 			"aaa authorization exec default group radius none",
 			"aaa authentication login default group radius local none",
 			"aaa authorization exec default group radius",
 			"aaa authorization exec default group radius if-authenticated"
 		],
-		"answer": 3
+		"answer": 3,
+		"exhibit": "enable secret cisco\nusername cisco privilege 15 secret cisco\naaa new-model\naaa authentication login default group radius local\naaa authorization network default group radius"
 	},
 	{
 		"sourceQuestionNumber": 37,
@@ -541,14 +547,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 39,
 		"id": "ccnp-encor-part3-q39",
 		"type": "single",
-		"prompt": "Refer to the exhibit. vlan 222 remote-span ! vlan 223 remote-span ! monitor session 1 source interface FastEthernet0/1 tx monitor session 1 source interface FastEthernet0/2 rx monitor session 1 source interface port-channel 5 monitor session 1 destination remote vlan 222 These commands have been added to the configuration of a switch. Which command flags an error if it is added to this configuration?",
+		"prompt": "Refer to the exhibit. These commands have been added to the configuration of a switch. Which command flags an error if it is added to this configuration?",
 		"options": [
 			"monitor session 1 source interface FastEthernet0/1 rx",
 			"monitor session 1 source interface port-channel 6",
 			"monitor session 1 source vlan 10",
 			"monitor session 1 source interface port-channel 7, port-channel 8"
 		],
-		"answer": 2
+		"answer": 2,
+		"exhibit": "vlan 222 remote-span\n!\nvlan 223 remote-span\n!\nmonitor session 1 source interface FastEthernet0/1 tx\nmonitor session 1 source interface FastEthernet0/2 rx\nmonitor session 1 source interface port-channel 5\nmonitor session 1 destination remote vlan 222"
 	},
 	{
 		"sourceQuestionNumber": 40,
@@ -581,14 +588,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 42,
 		"id": "ccnp-encor-part3-q42",
 		"type": "single",
-		"prompt": "Refer to the exhibit. An engineer must block all traffic from a router to its directly connected subnet 209.165.200.0/24. The engineer applies access control list EGRESS in the outbound direction on the GigabitEthemet0/0 interface of the router. However, the router can still ping hosts on the 209.165.200.0/24 subnet. Which explanation of this behavior is true? Extended IP access list EGRESS 10 permit ip 10.0.0.0 0.0.0.255 any ! ---output omitted--- ! interface GigabitEthernet0/0 ip address 209.165.200.255 255.255.255.0 ip access-group EGRESS out duplex auto speed auto media-type rj45 !",
+		"prompt": "Refer to the exhibit. An engineer must block all traffic from a router to its directly connected subnet 209.165.200.0/24. The engineer applies access control list EGRESS in the outbound direction on the GigabitEthernet0/0 interface. However, the router can still ping hosts on the subnet. Which explanation is true?",
 		"options": [
 			"Access control lists that are applied outbound to a router interface do not affect traffic that is sourced from the router",
 			"Only standard access control lists can block traffic from a source IP address",
 			"After an access control list is applied to an interface, that interface must be shut and no shut for the access control list to take effect",
 			"The access control list must contain an explicit deny to block traffic from the router"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "Extended IP access list EGRESS\n 10 permit ip 10.0.0.0 0.0.0.255 any\n! --- output omitted ---\n!\ninterface GigabitEthernet0/0\n ip address 209.165.200.255 255.255.255.0\n ip access-group EGRESS out\n duplex auto\n speed auto\n media-type rj45\n!"
 	},
 	{
 		"sourceQuestionNumber": 43,
@@ -681,14 +689,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 49,
 		"id": "ccnp-encor-part3-q49",
 		"type": "single",
-		"prompt": "Refer to the exhibit. aaa new-model aaa authentication login default group tacacs+ local ! tacacs server prod address ipv4 10.10.10.23 key cisco123 ! ip tacacs source-interface Gig 0/0 Which configuration must be applied for the TACACS+ server to grant access-level rights to remote users?",
+		"prompt": "Refer to the exhibit. Which configuration must be applied for the TACACS+ server to grant access-level rights to remote users?",
 		"options": [
 			"R1(config)# aaa authorization exec default group tacacs+",
 			"R1(config)# aaa authorization exec default local if-authenticated",
 			"R1(config)# aaa authentication login enable",
 			"R1(config)# aaa accounting commands 15 default start-stop group tacacs+"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "aaa new-model\naaa authentication login default group tacacs+ local\n!\ntacacs server prod\n address ipv4 10.10.10.23\n key cisco123\n!\nip tacacs source-interface GigabitEthernet0/0"
 	},
 	{
 		"sourceQuestionNumber": 50,
@@ -824,27 +833,29 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 59,
 		"id": "ccnp-encor-part3-q59",
 		"type": "single",
-		"prompt": "Refer to the exhibit. Which privilege level is assigned to VTY users? R1# sh run | begin line con line con 0 exec-timeout 0 0 privilege level 15 logging synchronous stopbits 1 line aux 0 exec-timeout 0 0 privilege level 15 logging synchronous stopbits 1 line vty 0 4 password 7 03384737389E938 login line vty 5 15 password 7 03384737389E938 login ! end R1#sh run | include aaa | enable no aaa new-model R1#",
+		"prompt": "Refer to the exhibit. Which privilege level is assigned to VTY users?",
 		"options": [
 			"1",
 			"7",
 			"13",
 			"15"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "R1# show running-config | begin line con\nline con 0\n exec-timeout 0 0\n privilege level 15\n logging synchronous\n stopbits 1\nline aux 0\n exec-timeout 0 0\n privilege level 15\n logging synchronous\n stopbits 1\nline vty 0 4\n password 7 03384737389E938\n login\nline vty 5 15\n password 7 03384737389E938\n login\n!\nend\nR1# show running-config | include aaa\nno aaa new-model\nR1#"
 	},
 	{
 		"sourceQuestionNumber": 60,
 		"id": "ccnp-encor-part3-q60",
 		"type": "single",
-		"prompt": "Refer to the exhibit. \"inventoryStatusDetail\": \"</status><general code=\\\"SUCCESS\\\"/></ status>\", \"serialNumber\": \"F0L25040021\", \"lastUpdateTime\": 1631261682276, \"hostname\": \"c3504.abc.inc\", \"tagcount\": \"0\", ***Output omitted*** \"lineCardId\": \"\", \"managedAtleastOnce\": true, \"location\": null, \"type\": \"cisco 3504 Wireless LAN controller\", \"managementState\": \"Managed\", \"instanceUuid\": \"6b741b27-f7e7-4470-b6fc-d5168cc59502\", \"instanceTenantId\": \"5e8e896e4d4add00ca2b6487\", \"id\": \"6b74ib27-f7e7-4470-b6fc-d5168cc59502\" } ], \"version\": \"1.0\" } Which HTTP request produced the REST API response that was returned by Cisco Catalyst Center (formerly DNA Center) platform?",
+		"prompt": "Refer to the exhibit. Which HTTP request produced the REST API response returned by the Cisco Catalyst Center (formerly DNA Center) platform?",
 		"options": [
 			"GET /network-device?macAddress=ac:4a:56:6c:7c:00",
 			"PUT /network-device?macAddress=ac:4a:56:6c:7c:00",
 			"POST /network-device?macAddress=ac:4a:56:6c:7c:00",
 			"fetch /network-device?macAddress=ac:4a:56:6c:7c:00"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "{\n  \"inventoryStatusDetail\": \"</status><general code=\\\"SUCCESS\\\"/></ status>\",\n  \"serialNumber\": \"F0L25040021\",\n  \"lastUpdateTime\": 1631261682276,\n  \"hostname\": \"c3504.abc.inc\",\n  \"tagcount\": \"0\",\n  \"***Output omitted***\": \"\",\n  \"lineCardId\": \"\",\n  \"managedAtleastOnce\": true,\n  \"location\": null,\n  \"type\": \"cisco 3504 Wireless LAN controller\",\n  \"managementState\": \"Managed\",\n  \"instanceUuid\": \"6b741b27-f7e7-4470-b6fc-d5168cc59502\",\n  \"instanceTenantId\": \"5e8e896e4d4add00ca2b6487\",\n  \"id\": \"6b74ib27-f7e7-4470-b6fc-d5168cc59502\"\n}"
 	},
 	{
 		"sourceQuestionNumber": 61,
@@ -914,14 +925,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 65,
 		"id": "ccnp-encor-part3-q65",
 		"type": "single",
-		"prompt": "Refer to the exhibit. ip access-list extended 101 10 deny ip any any ! event manager applet Block_Users action 1.0 cli command \"enable\" action 2.0 cli command \"configure terminal\" action 3.0 cli command \"interface GigabitEthernet1\" action 4.0 cli command \"ip access-group 101 in\" action 5.0 cli command \"ip access-group 101 out\" An engineer builds an EEM script to apply an access list. Which statement must be added to complete the script?",
+		"prompt": "Refer to the exhibit. An engineer builds an EEM script to apply an access list. Which statement must be added to complete the script?",
 		"options": [
 			"event none",
 			"action 2.1 cli command “ip access-list extended 101”",
 			"action 3.1 cli command ”ip access-list extended 101”",
 			"action 6.0 cli command ”ip access-list extended 101″"
 		],
-		"answer": 0
+		"answer": 0,
+		"exhibit": "ip access-list extended 101\n 10 deny ip any any\n!\nevent manager applet Block_Users\naction 1.0 cli command \"enable\"\naction 2.0 cli command \"configure terminal\"\naction 3.0 cli command \"interface GigabitEthernet1\"\naction 4.0 cli command \"ip access-group 101 in\"\naction 5.0 cli command \"ip access-group 101 out\""
 	},
 	{
 		"sourceQuestionNumber": 66,
@@ -1112,14 +1124,16 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 76,
 		"id": "ccnp-encor-part3-q76",
 		"type": "single",
-		"prompt": "Refer to the exhibit. *Apr 6 13:25:03.826: AAA/BIND(00000055): Bind i/f *Apr 6 13:25:03.826: AAA/AUTHEN/LOGIN (00000055): Pick method list 'default' *Apr 6 13:25:03.826: TPLUS: Queuing AAA Authentication request 85 for processing *Apr 6 13:25:03.826: TPLUS(00000055) login timer started 1020 sec timeout *Apr 6 13:25:03.826: TPLUS: processing authentication start request id 85 *Apr 6 13:25:03.826: TPLUS: Authentication start packet created for 85() *Apr 6 13:25:03.826: TPLUS: Using server 10.106.60.182 *Apr 6 13:25:03.826: TPLUS(00000055)/0/NB_WAIT/225FE2DC: Started 5 sec timeout *Apr 6 13:25:03.830: TPLUS(00000055)/0/NB_WAIT: socket event 2 *Apr 6 13:25:03.830: TPLUS(00000055)/0/NB_WAIT: wrote entire 38 bytes request *Apr 6 13:25:03.830: TPLUS(00000055)/0/READ: socket event 1 *Apr 6 13:25:03.830: TPLUS(00000055)/0/READ: Would block while reading *Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: socket event 1 *Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: read entire 12 header bytes (expect 6 bytes data) *Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: socket event 1 *Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: read entire 18 bytes response *Apr 6 13:25:03.886: TPLUS(00000055)/0/225FE2DC: Processing the reply packet *Apr 6 13:25:03.886: TPLUS: received bad AUTHEN packet length = 6, expected 43974 *Apr 6 13:25:03.886: TPLUS: Invalid AUTHEN packet (check keys) An engineer configured TACACS+ to authenticate remote users, but the configuration is not working as expected. Assuming the server prod uses the shared secret cisco123, which configuration corrects the key- related error?",
+		"prompt": "Refer to the terminal output. An engineer configured TACACS+ to authenticate remote users, but the configuration is not working as expected. Assuming the server prod uses the shared secret cisco123, which configuration corrects the key-related error?",
 		"options": [
 			"R1(config)#ip tacacs source-interface Gig0/0",
 			"R1(config)#tacacs-server prod R1(config-server-tacacs)#key cisco123",
 			"R1(config)#aaa authorization exec default group tacacs+ local",
 			"R1(config)#tacacs-server prod R1(config-server-tacacs)#port 1020"
 		],
-		"answer": 1
+		"answer": 1,
+		"exhibitLabel": "Terminal",
+		"exhibit": "*Apr 6 13:25:03.826: AAA/BIND(00000055): Bind i/f\n*Apr 6 13:25:03.826: AAA/AUTHEN/LOGIN (00000055): Pick method list 'default'\n*Apr 6 13:25:03.826: TPLUS: Queuing AAA Authentication request 85 for processing\n*Apr 6 13:25:03.826: TPLUS(00000055) login timer started 1020 sec timeout\n*Apr 6 13:25:03.826: TPLUS: processing authentication start request id 85\n*Apr 6 13:25:03.826: TPLUS: Authentication start packet created for 85()\n*Apr 6 13:25:03.826: TPLUS: Using server 10.106.60.182\n*Apr 6 13:25:03.826: TPLUS(00000055)/0/NB_WAIT/225FE2DC: Started 5 sec timeout\n*Apr 6 13:25:03.830: TPLUS(00000055)/0/NB_WAIT: socket event 2\n*Apr 6 13:25:03.830: TPLUS(00000055)/0/NB_WAIT: wrote entire 38 bytes request\n*Apr 6 13:25:03.830: TPLUS(00000055)/0/READ: socket event 1\n*Apr 6 13:25:03.830: TPLUS(00000055)/0/READ: Would block while reading\n*Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: socket event 1\n*Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: read entire 12 header bytes (expect 6 bytes data)\n*Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: socket event 1\n*Apr 6 13:25:03.886: TPLUS(00000055)/0/READ: read entire 18 bytes response\n*Apr 6 13:25:03.886: TPLUS(00000055)/0/225FE2DC: Processing the reply packet\n*Apr 6 13:25:03.886: TPLUS: received bad AUTHEN packet length = 6, expected 43974\n*Apr 6 13:25:03.886: TPLUS: Invalid AUTHEN packet (check keys)"
 	},
 	{
 		"sourceQuestionNumber": 77,

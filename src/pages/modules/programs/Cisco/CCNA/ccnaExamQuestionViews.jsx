@@ -574,7 +574,7 @@ export function QuestionExhibits({
 				{question.exhibitDiagram && (
 					<ExhibitDiagram type={question.exhibitDiagram} className={className} compact={compact} />
 				)}
-				{question.exhibit && <ExhibitText text={question.exhibit} className={className} />}
+				{question.exhibit && <ExhibitText text={question.exhibit} className={className} label={question.exhibitLabel} />}
 			</>
 		);
 		if (question.afterExhibit.imageUrl && !hideExhibitImages) {
@@ -639,7 +639,7 @@ export function QuestionExhibits({
 					<ExhibitImage src={question.exhibitImage} className={className} compact={compact} imageClassName="max-h-[32rem]" cropTop={question.exhibitImageCropTop} />
 				)
 			)}
-			{question.exhibit && <ExhibitText text={question.exhibit} className={className} />}
+			{question.exhibit && <ExhibitText text={question.exhibit} className={className} label={question.exhibitLabel} />}
 		</>
 	);
 }

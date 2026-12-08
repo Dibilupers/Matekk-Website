@@ -45,6 +45,29 @@ test("Part 3 matching and drag-and-drop questions preserve their answer mappings
 	assert.match(disabledInterfacesQuestion.options[2], /enabled.*!=.*"true"/s);
 });
 
+test("Part 3 Q76 presents TACACS+ logs as a terminal exhibit and stays single-select", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 76);
+
+	assert.equal(question.type, "single");
+	assert.equal(question.exhibitLabel, "Terminal");
+	assert.doesNotMatch(question.prompt, /AAA\/BIND|TPLUS:/);
+	assert.match(question.exhibit, /AAA\/BIND\(00000055\)/);
+	assert.match(question.exhibit, /Invalid AUTHEN packet \(check keys\)/);
+	assert.equal(question.answer, 1);
+	assert.match(question.options[question.answer], /key cisco123/);
+});
+
+test("Part 3 CLI and API output stays separate from question prompts", () => {
+	for (const sourceQuestionNumber of [12, 15, 31, 33, 35, 39, 42, 49, 59, 60, 65]) {
+		const question = CCNP_ENCOR_PART3_QUESTIONS.find(
+			(entry) => entry.sourceQuestionNumber === sourceQuestionNumber,
+		);
+
+		assert.ok(question.exhibit, `Q${sourceQuestionNumber} has an exhibit`);
+		assert.doesNotMatch(question.prompt, /R1#|R1\\(config\\)#|aaa new-model|ntp source|inventoryStatus/);
+	}
+});
+
 test("ENCOR Part 1 contains 86 valid questions with native exhibits and no exhibit images", () => {
 	assert.equal(CCNP_ENCOR_PART1_QUESTIONS.length, 86);
 	assert.deepEqual(
@@ -193,7 +216,7 @@ test("Part 3 is included in standard exams and gets its own latest-addition prev
 		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.map((question) => question.prompt),
 	);
 
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 236);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 235);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 75);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
 	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
@@ -226,7 +249,7 @@ test("Part 2 question 1 remains valid and included in standard exams after revie
 		"HTTPS and SSL",
 	]);
 	assert.equal(question.answer, 3);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 236);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 235);
 	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition)
 		.every((format) => format.questionBank.some((entry) => entry.prompt === question.prompt),
