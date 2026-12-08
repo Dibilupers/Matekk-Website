@@ -285,12 +285,20 @@ export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 		if (first >= 0) goToQuestion(first);
 	}
 
-	function reviewAnswers() {
+	function scrollToSection(sectionRef) {
 		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		reviewSectionRef.current?.scrollIntoView({
+		sectionRef.current?.scrollIntoView({
 			behavior: reduceMotion ? "auto" : "smooth",
 			block: "start",
 		});
+	}
+
+	function reviewAnswers() {
+		scrollToSection(reviewSectionRef);
+	}
+
+	function finishReview() {
+		scrollToSection(resultSummaryRef);
 	}
 
 	function submitExam() {
@@ -679,6 +687,13 @@ export default function CCNAAllQuestionsExam({ exhibitsOnly = false }) {
 									className="inline-flex items-center gap-2 rounded-full bg-[#005b6b] px-6 py-3 font-semibold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-40"
 								>
 									Next <ChevronRight size={18} />
+								</button>
+								<button
+									type="button"
+									onClick={finishReview}
+									className="inline-flex items-center gap-2 rounded-full border border-[#9fc8ce] px-5 py-3 font-semibold text-[#005b6b] transition hover:bg-[#e8f3f4]"
+								>
+									<CheckCircle2 size={18} /> Finish exam
 								</button>
 							</div>
 						</section>
