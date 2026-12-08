@@ -11,9 +11,9 @@ const FORMAT_DETAILS = [
 	{ key: "all_questions", name: "All Questions", durationSeconds: null },
 ];
 
-// Add future part banks here; the newest part is previewed separately for the owner.
+// Reviewed parts stay in standard formats; only the newest unreviewed part is previewed.
 const ADDITIONAL_QUESTION_PARTS = [
-	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS },
+	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
 ];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
@@ -76,10 +76,12 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 	return formats;
 }
 
+const latestPart = ADDITIONAL_QUESTION_PARTS.at(-1);
+const reviewedParts = latestPart?.reviewed ? ADDITIONAL_QUESTION_PARTS : ADDITIONAL_QUESTION_PARTS.slice(0, -1);
 const previousPartQuestions = [
 	...CCNP_ENCOR_PART1_QUESTIONS,
-	...ADDITIONAL_QUESTION_PARTS.slice(0, -1).flatMap((part) => part.questions),
+	...reviewedParts.flatMap((part) => part.questions),
 ];
-const latestAdditionQuestions = ADDITIONAL_QUESTION_PARTS.at(-1)?.questions ?? [];
+const latestAdditionQuestions = latestPart?.reviewed ? [] : latestPart?.questions ?? [];
 
 export const CCNP_ENCOR_EXAM_FORMATS = buildCcnpEncorExamFormats(previousPartQuestions, latestAdditionQuestions);
