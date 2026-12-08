@@ -1,5 +1,7 @@
 import { ArrowLeft, BookOpen, Clock, Folder } from "lucide-react";
 import { Link } from "react-router-dom";
+import aaaWithImage from "../../../../../../assets/ccnp-encor-aaa-with-aaa.jpg";
+import aaaWithoutImage from "../../../../../../assets/ccnp-encor-aaa-without-aaa.jpg";
 import CCNPEncorTutorialSidebar from "./ccnpEncorTutorialSidebar";
 
 const hubPath = "/modules/programs/ccnp/enterprise/knowledge-hub";
@@ -99,6 +101,10 @@ export default function CCNPEncorAaaArticle() {
 								<ConceptCard number="LOCAL" title="Local-only access" tone="amber">Credentials are stored separately on each device. This is simple for a small lab, but increases configuration effort, makes policy inconsistent, and provides limited centralized auditing or command control.</ConceptCard>
 								<ConceptCard number="AAA" title="Centralized decision" tone="blue">The device asks a protected AAA service to authenticate a user and, when configured, obtain authorization policy and send accounting records. Central management can simplify changes and support per-command decisions.</ConceptCard>
 							</div>
+							<figure className="mt-6 overflow-hidden rounded-2xl border border-[#d8e2ed] bg-[#f7faff]">
+								<img src={aaaWithoutImage} alt="PDF figure showing local-only device login without a central AAA server, followed by direct access to internal resources." className="block h-auto w-full" loading="lazy" decoding="async" />
+								<figcaption className="border-t border-[#d8e2ed] px-4 py-3 text-sm leading-6 text-[#71819b]">Original “without AAA” network architecture figure from the supplied PDF.</figcaption>
+							</figure>
 							<div className="mt-5 grid gap-4 sm:grid-cols-2">
 								<div className="rounded-2xl border border-[#cde7e8] bg-[#f1fafa] p-5">
 									<h3 className="font-bold text-[#236c75]">Benefits</h3>
@@ -120,6 +126,7 @@ export default function CCNPEncorAaaArticle() {
 									</ul>
 								</div>
 							</div>
+							<p className="mt-4 text-sm leading-6 text-[#71819b]">AAA server software is available for different operating systems, including Windows and Unix/Linux; supported platforms depend on the specific product.</p>
 						</section>
 
 						<section id="three-as" className="mt-12 scroll-mt-24">
@@ -154,8 +161,12 @@ export default function CCNPEncorAaaArticle() {
 									</li>
 								))}
 							</ol>
+							<figure className="mt-6 overflow-hidden rounded-2xl border border-[#d8e2ed] bg-[#f7faff]">
+								<img src={aaaWithImage} alt="PDF figure showing a user request sent through a network access device to a RADIUS or TACACS+ server for authentication, authorization, and accounting." className="block h-auto w-full" loading="lazy" decoding="async" />
+								<figcaption className="border-t border-[#d8e2ed] px-4 py-3 text-sm leading-6 text-[#71819b]">Original centralized AAA access-flow figure from the supplied PDF.</figcaption>
+							</figure>
 							<div className="mt-5 rounded-xl border border-[#dbe5f5] bg-[#f7fbff] p-4 text-sm leading-6 text-[#526584]">
-								<strong className="text-[#294968]">Network access note:</strong> 802.1X provides port-based access control for a LAN or WLAN. RADIUS commonly carries the EAP exchange between an authenticator and an authentication server. A device may use local credentials or remote AAA for other workflows; these are distinct from the 802.1X process.
+								<strong className="text-[#294968]">Network access note:</strong> 802.1X provides port-based access control for a LAN or WLAN and can hold ordinary network access until authentication succeeds, restricting unauthenticated endpoints to limited protocols. RADIUS commonly carries the EAP exchange between an authenticator and an authentication server. A device may use local credentials or remote AAA for other workflows; these are distinct from the 802.1X process.
 							</div>
 						</section>
 
@@ -209,7 +220,7 @@ Switch(config)# line vty 0 4
 Switch(config-line)# login authentication DEVICE-LOGIN
 Switch(config-line)# transport input ssh`}</CodeBlock>
 							<div className="mt-4 rounded-xl border border-[#dbe5f5] bg-[#f7fbff] p-4 text-sm leading-6 text-[#526584]"><strong className="text-[#294968]">Important fallback behavior:</strong> IOS proceeds to the next method when the previous method returns an error, such as an unreachable or nonresponsive server. If RADIUS is reachable and explicitly rejects a user, the device does not normally treat that rejection as a server failure and fall back to the local database.</div>
-							<p className="mt-4 leading-7 text-[#3d4d61]">The <code>local</code> method checks the device's local username database if the preceding server method is unavailable. A local account therefore provides a recovery path for server outages, not a way to override an intentional server-side rejection.</p>
+							<p className="mt-4 leading-7 text-[#3d4d61]">The <code>local</code> method checks the device's local username database if the preceding server method is unavailable. A local account therefore provides a recovery path for server outages, not a way to override an intentional server-side rejection. If seamless user access during an outage is required, keep the relevant local accounts aligned with the remote identities and test the fallback path; the credentials are not synchronized automatically.</p>
 						</section>
 
 						<section id="local-users" className="mt-12 scroll-mt-24">

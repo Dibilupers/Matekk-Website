@@ -1,5 +1,7 @@
 import { ArrowLeft, BookOpen, Clock, Folder } from "lucide-react";
 import { Link } from "react-router-dom";
+import macsecFrameImage from "../../../../../../assets/ccnp-encor-macsec-frame-structure.jpg";
+import macsecLinkImage from "../../../../../../assets/ccnp-encor-macsec-link-encryption.jpg";
 import CCNPEncorTutorialSidebar from "./ccnpEncorTutorialSidebar";
 
 const hubPath = "/modules/programs/ccnp/enterprise/knowledge-hub";
@@ -35,22 +37,6 @@ function TopicCard({ number, title, tone, children }) {
 	);
 }
 
-function FramePart({ title, detail, tone, className = "" }) {
-	const tones = {
-		clear: "border-[#cbdced] bg-[#eef5fc] text-[#315d8c]",
-		tag: "border-[#eadabd] bg-[#fff8e9] text-[#8a6229]",
-		encrypted: "border-[#b8ded5] bg-[#eaf8f5] text-[#236c64]",
-		integrity: "border-[#dfd4ef] bg-[#f5effb] text-[#674a91]",
-	};
-
-	return (
-		<div className={`flex min-h-[106px] min-w-[126px] flex-1 flex-col justify-center border p-4 ${tones[tone]} ${className}`}>
-			<strong className="text-sm">{title}</strong>
-			<span className="mt-2 text-xs leading-5 text-[#526584]">{detail}</span>
-		</div>
-	);
-}
-
 export default function CCNPEncorMacsecArticle() {
 	return (
 		<main className="min-h-screen bg-white text-[#526584]">
@@ -70,23 +56,17 @@ export default function CCNPEncorMacsecArticle() {
 						<p className="mt-4 flex min-w-0 items-center gap-2 text-base text-[#7b8ca7]"><Clock size={17} /> 12 min read · CCNP ENCOR 5.4 · Security</p>
 
 						<div className="mt-8 rounded-2xl border border-[#cbdced] bg-gradient-to-br from-[#f3f8ff] to-[#f1fafa] p-5 leading-7 text-[#3d4d61]">
-							<p><strong className="text-[#172642]">MACsec</strong> is the IEEE 802.1AE standard for protecting Ethernet traffic on a link between adjacent MACsec peers. It provides Layer 2 confidentiality and integrity, with key agreement managed by MKA. Unlike end-to-end encryption, MACsec protects only the secured hop.</p>
+							<p><strong className="text-[#172642]">MACsec</strong> is the IEEE 802.1AE standard for protecting Ethernet traffic on a link between adjacent MACsec peers. Similar in purpose to WPA2/WPA3 on wireless links, it provides Layer 2 confidentiality and integrity on wired Ethernet, with key agreement managed by MKA. Unlike end-to-end encryption, MACsec protects only the secured hop.</p>
 							<p className="mt-3 text-sm leading-6">It is useful where physical access to copper or fiber links is a concern—for example, between switches, routers, servers, or access points—provided the devices and interfaces support the required features.</p>
 						</div>
 
 						<section id="macsec-scope" className="mt-10 scroll-mt-24">
 							<h2 className="text-2xl font-bold text-[#111a2d]">What MACsec protects—and where</h2>
 							<p className="mt-3 leading-7 text-[#3d4d61]">An Ethernet frame is protected while it crosses a MACsec-enabled link. The receiving peer validates it and processes the payload. If the traffic continues over another link, that next link needs its own protection if it must also be encrypted in transit.</p>
-							<div className="mt-5 overflow-hidden rounded-2xl border border-[#d8e2ed] bg-[#f7faff] p-5">
-								<div className="grid items-center gap-3 text-center sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
-									<div className="rounded-xl border border-[#cbdced] bg-white p-4"><strong className="text-[#294968]">Peer A</strong><p className="mt-1 text-xs text-[#71819b]">Encrypts frame</p></div>
-									<div className="rounded-xl border border-[#b8ded5] bg-[#eaf8f5] px-4 py-3 text-xs font-bold text-[#236c64]">MACsec<br />secured hop</div>
-									<div className="rounded-xl border border-[#cbdced] bg-white p-4"><strong className="text-[#294968]">Peer B</strong><p className="mt-1 text-xs text-[#71819b]">Verifies, decrypts</p></div>
-									<div className="rounded-xl border border-[#eadabd] bg-[#fff8e9] px-4 py-3 text-xs font-bold text-[#8a6229]">New link<br />new protection</div>
-									<div className="rounded-xl border border-[#cbdced] bg-white p-4"><strong className="text-[#294968]">Peer C</strong><p className="mt-1 text-xs text-[#71819b]">Next MACsec peer</p></div>
-								</div>
-								<p className="mt-4 text-center text-xs leading-5 text-[#71819b]">Each encrypted segment is hop-by-hop. Intermediate devices process traffic between secured links.</p>
-							</div>
+							<figure className="mt-5 overflow-hidden rounded-2xl border border-[#d8e2ed] bg-[#f7faff]">
+								<img src={macsecLinkImage} alt="Original PDF diagram showing Ethernet frames encrypted on the wire between two MACsec peers, then processed in clear inside each switch." className="block h-auto w-full" loading="lazy" decoding="async" />
+								<figcaption className="border-t border-[#d8e2ed] px-4 py-3 text-sm leading-6 text-[#71819b]">Original IEEE 802.1AE hop-by-hop encryption figure from the supplied PDF.</figcaption>
+							</figure>
 							<div className="mt-5 grid gap-4 sm:grid-cols-2">
 								<TopicCard number="LINK" title="Adjacent peers" tone="blue">Both devices on a secured link must support compatible MACsec and MKA settings. MACsec does not require every device across an entire routed path to support it; each individual link is protected only when its peers establish MACsec.</TopicCard>
 								<TopicCard number="SCOPE" title="Not end-to-end encryption" tone="amber">MACsec protects frames on the wire between peers. It does not conceal traffic after a receiving device decrypts and processes it, nor does it replace TLS, IPsec, or application-level security.</TopicCard>
@@ -100,23 +80,16 @@ export default function CCNPEncorMacsecArticle() {
 								<TopicCard number="02" title="Integrity and origin" tone="violet">The Integrity Check Value (ICV) lets the receiving peer detect changes to authenticated frame data and verify it was produced by a peer holding the required key material.</TopicCard>
 								<TopicCard number="03" title="Replay defense" tone="cyan">Packet numbers support replay protection. A receiver can reject stale or repeated protected frames according to its configured policy and platform behavior.</TopicCard>
 							</div>
-							<p className="mt-4 leading-7 text-[#3d4d61]">Modern network silicon may perform MACsec encryption and decryption at or near line rate, reducing software-CPU impact. Actual throughput, latency, cipher suites, and interface support depend on the platform and license; verify the device specifications.</p>
+							<p className="mt-4 leading-7 text-[#3d4d61]">Line-rate encryption means encrypting and decrypting at the link's full forwarding rate without a meaningful throughput penalty. Modern network silicon may provide this with low latency and reduced software-CPU impact, but actual throughput, cipher suites, and interface support depend on the platform and license.</p>
 						</section>
 
 						<section id="frame-format" className="mt-12 scroll-mt-24">
 							<h2 className="text-2xl font-bold text-[#111a2d]">MACsec frame structure</h2>
-							<p className="mt-3 leading-7 text-[#3d4d61]">MACsec adds a Security Tag (SecTAG) and an Integrity Check Value (ICV) to an Ethernet frame. The destination and source MAC addresses are not encrypted; they remain available for forwarding and are included in integrity protection. The secured data is encrypted when confidentiality is enabled.</p>
-							<div className="mt-5 overflow-x-auto rounded-2xl border border-[#d8e2ed] bg-[#f7faff] p-5">
-								<div className="flex min-w-[810px] flex-wrap gap-2">
-									<FramePart title="Destination MAC" detail="Visible · authenticated" tone="clear" className="rounded-l-xl" />
-									<FramePart title="Source MAC" detail="Visible · authenticated" tone="clear" />
-									<FramePart title="MACsec EtherType" detail="0x88E5 · visible" tone="tag" />
-									<FramePart title="SecTAG" detail="Association and packet-number fields" tone="tag" />
-									<FramePart title="Secure data" detail="Original EtherType + payload · encrypted" tone="encrypted" />
-									<FramePart title="ICV" detail="Integrity verification" tone="integrity" className="rounded-r-xl" />
-								</div>
-								<p className="mt-4 text-center text-xs leading-5 text-[#71819b]">Conceptual layout; optional fields and exact byte layout depend on the MACsec frame format.</p>
-							</div>
+							<p className="mt-3 leading-7 text-[#3d4d61]">MACsec adds a Security Tag (SecTAG) and an Integrity Check Value (ICV) to an Ethernet frame. The destination and source MAC addresses are not encrypted; they remain available for forwarding and are included in the ICV calculation using the Secure Association Key (SAK). The secured data is encrypted when confidentiality is enabled.</p>
+							<figure className="mt-5 overflow-hidden rounded-2xl border border-[#d8e2ed] bg-[#f7faff]">
+								<img src={macsecFrameImage} alt="Original PDF comparison of a standard Ethernet frame and a MACsec frame with visible MAC addresses, SecTAG, encrypted payload, ICV, and FCS." className="block h-auto w-full" loading="lazy" decoding="async" />
+								<figcaption className="border-t border-[#d8e2ed] px-4 py-3 text-sm leading-6 text-[#71819b]">Original standard-versus-MACsec frame structure figure from the supplied PDF.</figcaption>
+							</figure>
 							<ol className="mt-5 grid gap-3 sm:grid-cols-3">
 								<li className="rounded-2xl border border-[#dbe5f5] bg-white p-4"><strong className="text-[#294968]">1 · Receive</strong><p className="mt-2 text-sm leading-6 text-[#526584]">The peer reads the MAC addresses and SecTAG needed to identify the secure association and packet number.</p></li>
 								<li className="rounded-2xl border border-[#e1d8ec] bg-[#faf7fd] p-4"><strong className="text-[#60467f]">2 · Validate</strong><p className="mt-2 text-sm leading-6 text-[#526584]">It checks the ICV and replay state. Invalid or disallowed frames are discarded rather than forwarded as trusted traffic.</p></li>
@@ -163,7 +136,7 @@ export default function CCNPEncorMacsecArticle() {
 							<CodeBlock label="Illustrative PSK-based MACsec configuration">{`! Configure key material shared only by the two intended peers
 key chain MKA-KEYS macsec
  key 1
-  cryptographic-algorithm aes-128-cmac
+  cryptographic-algorithm aes-256-cmac
   key-string <secure-shared-key-material>
 !
 ! Select the supported data-protection cipher suite

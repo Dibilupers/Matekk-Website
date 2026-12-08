@@ -155,7 +155,7 @@ Router(config-cp)# service-policy input CHECK_ICMP`}</CodeBlock>
 							<div className="mt-5 grid gap-4 sm:grid-cols-3">
 								<div className="rounded-2xl border border-[#d6e3f0] bg-[#f7fbff] p-5">
 									<h3 className="font-bold text-[#294968]">1 · Class map</h3>
-									<p className="mt-2 text-sm leading-6 text-[#526584]">Identify packets with one or more <code>match</code> statements, commonly matching a permitted ACL entry. Match the class-map name exactly.</p>
+									<p className="mt-2 text-sm leading-6 text-[#526584]">Identify packets with one or more <code>match</code> statements, commonly matching a permitted ACL entry. Class-map names are case-sensitive, so match the name exactly.</p>
 								</div>
 								<div className="rounded-2xl border border-[#cde7e8] bg-[#f1fafa] p-5">
 									<h3 className="font-bold text-[#236c75]">2 · Policy map</h3>
