@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `dfdeae3` - Added a Finish exam action to the submitted-answer review that
+  returns to the score summary without discarding the completed attempt.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (69/69),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `5fc0d44` - Separated Part 3 CLI/API exhibits from question text and
   displayed the TACACS+ log output in a terminal-style panel.
 
