@@ -6,6 +6,17 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `c1451ea` - Protected the CCNA practice lab behind sign-in with a return to
+  the requested page, and updated the CCNA landing page with course details,
+  passer testimonials, and beginner and duration FAQs.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `3a43b75` - Updated CCNA page SEO title, heading, and description to emphasize
   certification training in the Philippines, hands-on practice with real Cisco
   equipment in Marikina, and an online training option.
