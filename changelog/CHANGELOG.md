@@ -6,6 +6,18 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `06a2db1` - Added CCNA 200-301 and CCNP Enterprise ENCOR/ENARSI exam names
+  and codes to route-specific SEO metadata; moved reviewed ENCOR Part 2 into
+  standard exam formats and removed it from the owner-only latest-addition
+  preview.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (65/65),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `c1451ea` - Protected the CCNA practice lab behind sign-in with a return to
   the requested page, and updated the CCNA landing page with course details,
   passer testimonials, and beginner and duration FAQs.
