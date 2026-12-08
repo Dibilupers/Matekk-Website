@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `37744020` - Lowered and centered the side-by-side CCNA and CCNP ENCOR hero
+  cards under the person holding the laptop, revealing more of its screen.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `922db82f` - Added CCNP ENCOR tutorials for SD-WAN, virtualization, and
   infrastructure topics, with figures and searchable sidebar navigation.
 
