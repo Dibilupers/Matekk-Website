@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `f2a0644` - Clarified the CCNA page's face-to-face and online training options
+  and corrected the certification badge alt text.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `fcf1374` - Generate route-specific initial HTML metadata and canonical URLs
   for CCNA and CCNP Enterprise pages, and route Vercel requests to those files.
 
