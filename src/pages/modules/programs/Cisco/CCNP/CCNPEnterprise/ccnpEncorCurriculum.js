@@ -4,7 +4,7 @@ export const CCNP_ENCOR_CURRICULUM = [
 		title: "Architecture",
 		description: "Explore enterprise design principles, SD-WAN architecture, and the role of control and data planes.",
 		tutorials: [
-			{ number: "1.1", title: "SD-WAN Architecture Overview", source: "certprepare.com", summary: "Review the components and architecture of Cisco SD-WAN." },
+			{ number: "1.2", title: "SD-WAN Architecture Overview", source: "certprepare.com", summary: "Review the components and architecture of Cisco SD-WAN.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/sd-wan-architecture-overview" },
 		],
 	},
 	{
@@ -12,10 +12,10 @@ export const CCNP_ENCOR_CURRICULUM = [
 		title: "Virtualization",
 		description: "Understand overlay networks, tunneling, and virtualization technologies used in enterprise networks.",
 		tutorials: [
-			{ number: "2.1", title: "GRE Tunnel Tutorial", summary: "Learn how Generic Routing Encapsulation carries network traffic through an IP network." },
-			{ number: "2.2", title: "LISP Tutorial", summary: "Explore the Locator/ID Separation Protocol and its mapping system." },
-			{ number: "2.3", title: "VXLAN Tutorial", summary: "Understand VXLAN overlays and Layer 2 extension across a Layer 3 fabric." },
-			{ number: "2.4", title: "Hypervisor Type 1 and 2 Tutorial", summary: "Compare bare-metal and hosted hypervisors and their networking roles." },
+			{ number: "2.1", title: "GRE Tunnel Tutorial", summary: "Learn how Generic Routing Encapsulation carries network traffic through an IP network.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/gre-tunnel-tutorial" },
+			{ number: "2.2", title: "LISP Tutorial", summary: "Explore the Locator/ID Separation Protocol and its mapping system.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/lisp-tutorial" },
+			{ number: "2.3", title: "VXLAN Tutorial", summary: "Understand VXLAN overlays and Layer 2 extension across a Layer 3 fabric.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/vxlan-tutorial" },
+			{ number: "2.4", title: "Hypervisor Type 1 and 2 Tutorial", summary: "Compare bare-metal and hosted hypervisors and their networking roles.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/hypervisor-type-1-and-2" },
 		],
 	},
 	{
@@ -23,14 +23,14 @@ export const CCNP_ENCOR_CURRICULUM = [
 		title: "Infrastructure",
 		description: "Build and troubleshoot enterprise infrastructure across routing, switching, and network services.",
 		tutorials: [
-			{ number: "3.1", title: "Point-to-Point Protocol (PPP) Tutorial", summary: "Review PPP operation, link establishment, and authentication." },
-			{ number: "3.2", title: "Gateway Load Balancing Protocol (GLBP) Tutorial", summary: "Learn how GLBP combines gateway redundancy with load balancing." },
-			{ number: "3.3", title: "Border Gateway Protocol (BGP) Tutorial", summary: "Explore BGP neighbors, attributes, and path selection." },
-			{ number: "3.4", title: "OSPF LSA Types Tutorial", summary: "Identify OSPF link-state advertisements and the information each carries." },
-			{ number: "3.5", title: "Network Address Translation (NAT) Tutorial", source: "9tut.com", summary: "Review address translation and common NAT configurations." },
-			{ number: "3.6", title: "Network Time Protocol (NTP) Tutorial", source: "9tut.com", summary: "Learn how NTP synchronizes clocks across network devices." },
-			{ number: "3.7", title: "Hot Standby Router Protocol (HSRP) Tutorial", source: "9tut.com", summary: "Understand active and standby gateway operation with HSRP." },
-			{ number: "3.8", title: "EtherChannel Tutorial", source: "9tut.com", summary: "Bundle physical links for increased bandwidth and link resiliency." },
+			{ number: "3.1", title: "Point-to-Point Protocol (PPP) Tutorial", summary: "Review PPP operation, link establishment, and authentication.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/point-to-point-protocol-ppp-tutorial" },
+			{ number: "3.2", title: "Gateway Load Balancing Protocol (GLBP) Tutorial", summary: "Learn how GLBP combines gateway redundancy with load balancing.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/gateway-load-balancing-protocol-glbp-tutorial" },
+			{ number: "3.3", title: "Border Gateway Protocol (BGP) Tutorial", summary: "Explore BGP neighbors, attributes, and path selection.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/border-gateway-protocol-bgp-tutorial" },
+			{ number: "3.4", title: "OSPF LSA Types Tutorial", summary: "Identify OSPF link-state advertisements and the information each carries.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/ospf-lsa-types-tutorial" },
+			{ number: "3.5", title: "Network Address Translation (NAT) Tutorial", source: "9tut.com", summary: "Review address translation and common NAT configurations.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/network-address-translation-nat-tutorial" },
+			{ number: "3.6", title: "Network Time Protocol (NTP) Tutorial", source: "9tut.com", summary: "Learn how NTP synchronizes clocks across network devices.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/network-time-protocol-ntp-tutorial" },
+			{ number: "3.7", title: "Hot Standby Router Protocol (HSRP) Tutorial", source: "9tut.com", summary: "Understand active and standby gateway operation with HSRP.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/hot-standby-router-protocol-hsrp-tutorial" },
+			{ number: "3.8", title: "EtherChannel Tutorial", source: "9tut.com", summary: "Bundle physical links for increased bandwidth and link resiliency.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/etherchannel-tutorial" },
 		],
 	},
 	{

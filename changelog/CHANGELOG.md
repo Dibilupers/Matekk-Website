@@ -6,6 +6,66 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `90bde95` - Added CCNP ENCOR Security tutorials 5.2 CoPP, 5.3 AAA, and 5.4
+  MACsec, with Knowledge Hub routes and configuration guidance.
+
+Validation before push: targeted ESLint, editor diagnostics, `npm run build`,
+and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `37744020` - Lowered and centered the side-by-side CCNA and CCNP ENCOR hero
+  cards under the person holding the laptop, revealing more of its screen.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `922db82f` - Added CCNP ENCOR tutorials for SD-WAN, virtualization, and
+  infrastructure topics, with figures and searchable sidebar navigation.
+
+Validation before push: targeted ESLint for CCNP routes, articles, and
+curriculum, `npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `202a79e` - Restored rotation of the hero passer boxes within their selected
+  certification groups.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `8e8196b` - Lowered and shifted the CCNA and CCNP ENCOR hero cards left so
+  they overlap the hero circle more.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `18db0fd` - Added selectable CCNA and ENCOR passer categories to the
+  homepage testimonials, filtering the rotating cards by certification.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `0a8b67f` - Removed the full-width passer section and placed the CCNA and
   CCNP ENCOR cards together on the left side of the homepage hero.
 

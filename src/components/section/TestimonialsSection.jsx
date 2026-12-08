@@ -4,12 +4,20 @@ import { testimonials } from "../data/testimonials";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function TestimonialsSection() {
+  const [selectedCategory, setSelectedCategory] = useState("ccna");
   const [currentSlide, setCurrentSlide] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [cardsPerSlide, setCardsPerSlide] = useState(4);
   const [isMobile, setIsMobile] = useState(false);
   const cardsPerSlideRef = useRef(cardsPerSlide);
+  const categoryPrefix =
+    selectedCategory === "ccna" ? "CCNA Passer" : "CCNP ENCOR Passer";
+  const categoryLabel =
+    selectedCategory === "ccna" ? "CCNA Passers" : "ENCOR Passers";
+  const filteredTestimonials = testimonials.filter((testimonial) =>
+    testimonial.course.startsWith(categoryPrefix),
+  );
 
   // Dynamic cards per slide based on screen size
   useEffect(() => {
@@ -35,12 +43,19 @@ export default function TestimonialsSection() {
     return () => window.removeEventListener("resize", calculateCardsPerSlide);
   }, []);
 
-  const totalSlides = Math.ceil(testimonials.length / cardsPerSlide);
+  const totalSlides = Math.ceil(filteredTestimonials.length / cardsPerSlide);
 
-  const visibleTestimonials = testimonials.slice(
+  const visibleTestimonials = filteredTestimonials.slice(
     currentSlide * cardsPerSlide,
     currentSlide * cardsPerSlide + cardsPerSlide,
   );
+
+  const handleCategoryChange = useCallback((category) => {
+    setSelectedCategory(category);
+    setCurrentSlide(0);
+    setAnimating(false);
+    setHasUserInteracted(false);
+  }, []);
 
   const handleUserInteraction = useCallback(() => {
     setHasUserInteracted(true);
@@ -98,17 +113,46 @@ export default function TestimonialsSection() {
           <h3>
             Hear From Our{" "}
             <span className="text-[#1775EE] block sm:inline">
-              {" "}
-              Successful Learners
+              {categoryLabel}
             </span>
           </h3>
           <p>
-            Matekk Cybercore Academy has successfully delivered critical ICT
-            infrastructure and training solutions for government agencies and
-            private organizations, maintaining a strong focus on quality,
-            reliability, and customer satisfaction.
+            {selectedCategory === "ccna"
+              ? "Discover how our learners built practical networking skills and passed the CCNA exam."
+              : "Discover how our learners prepared for and passed the CCNP ENCOR exam."}
           </p>
         </div>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Choose certification passers"
+        className="flex flex-wrap gap-3"
+      >
+        <button
+          type="button"
+          aria-pressed={selectedCategory === "ccna"}
+          onClick={() => handleCategoryChange("ccna")}
+          className={`rounded-xl px-5 py-3 font-semibold transition-colors ${
+            selectedCategory === "ccna"
+              ? "bg-[#1775EE] text-white shadow-md"
+              : "bg-[#EBF5FD] text-gray-800 hover:bg-blue-100"
+          }`}
+        >
+          CCNA Passers
+        </button>
+        <button
+          type="button"
+          aria-pressed={selectedCategory === "encor"}
+          onClick={() => handleCategoryChange("encor")}
+          className={`rounded-xl px-5 py-3 font-semibold transition-colors ${
+            selectedCategory === "encor"
+              ? "bg-[#1775EE] text-white shadow-md"
+              : "bg-[#EBF5FD] text-gray-800 hover:bg-blue-100"
+          }`}
+        >
+          ENCOR Passers
+        </button>
       </div>
 
       {/* Cards Grid */}
