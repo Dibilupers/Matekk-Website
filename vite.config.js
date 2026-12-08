@@ -1,14 +1,88 @@
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import { basename, resolve } from 'node:path'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, dirname, resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { PAGE_SEO_OVERRIDES, SITE_ORIGIN } from './src/components/seo/pageSeoMetadata.js'
 
 const serviceWorkerTemplate = readFileSync(
   new URL('./src/pwa/service-worker.js', import.meta.url),
   'utf8',
 )
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character])
+}
+
+function replaceSeoTag(html, pattern, replacement, tagName) {
+  if (!pattern.test(html)) {
+    throw new Error(`Could not find the ${tagName} tag in the built index.html.`)
+  }
+  return html.replace(pattern, replacement)
+}
+
+function staticRouteSeo() {
+  return {
+    name: 'matekk-static-route-seo',
+    apply: 'build',
+    closeBundle() {
+      const outputDirectory = resolve('dist')
+      const template = readFileSync(resolve(outputDirectory, 'index.html'), 'utf8')
+
+      Object.entries(PAGE_SEO_OVERRIDES).forEach(([route, metadata]) => {
+        const canonicalUrl = `${SITE_ORIGIN}${route}`
+        let html = template
+        html = replaceSeoTag(
+          html,
+          /<title>[\s\S]*?<\/title>/,
+          `<title>${escapeHtml(metadata.title)}</title>`,
+          'title',
+        )
+        html = replaceSeoTag(
+          html,
+          /<meta\s+name="description"[\s\S]*?>/,
+          `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
+          'description',
+        )
+        html = replaceSeoTag(
+          html,
+          /<meta\s+property="og:title"[\s\S]*?>/,
+          `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
+          'Open Graph title',
+        )
+        html = replaceSeoTag(
+          html,
+          /<meta\s+property="og:description"[\s\S]*?>/,
+          `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
+          'Open Graph description',
+        )
+        html = replaceSeoTag(
+          html,
+          /<meta\s+property="og:url"[\s\S]*?>/,
+          `<meta property="og:url" content="${canonicalUrl}" />`,
+          'Open Graph URL',
+        )
+        html = replaceSeoTag(
+          html,
+          /<link\s+rel="canonical"[\s\S]*?>/,
+          `<link rel="canonical" href="${canonicalUrl}" />`,
+          'canonical link',
+        )
+
+        const outputPath = resolve(outputDirectory, route.slice(1), 'index.html')
+        mkdirSync(dirname(outputPath), { recursive: true })
+        writeFileSync(outputPath, html)
+      })
+    },
+  }
+}
 
 function moduleOfflineSupport() {
   return {
@@ -99,6 +173,7 @@ export default defineConfig({
     }),
     tailwindcss(),
     moduleOfflineSupport(),
+    staticRouteSeo(),
   ],
   
   build: {

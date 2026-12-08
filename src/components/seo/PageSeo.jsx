@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { PAGE_SEO_OVERRIDES, SITE_ORIGIN } from "./pageSeoMetadata";
 
-const SITE_ORIGIN = "https://www.matekkcybercore.com";
 const DEFAULT_TITLE = "MATEKK Cybercore Academy | ICT Training in the Philippines";
 const DEFAULT_DESCRIPTION = "CCNA, CCNP, CompTIA, Fortinet, Palo Alto, cloud, cybersecurity, data center, ITIL, and PMP training in the Philippines. In-person in Marikina near Cainta, or online.";
 
@@ -65,20 +65,13 @@ function getOrCreateMeta(selector, attributes) {
 export default function PageSeo() {
 	const { pathname } = useLocation();
 	const courseName = COURSE_NAMES[pathname];
-	const title = pathname === "/training/cisco/ccna/ccna"
-		? "CCNA 200-301 Certification Training Philippines | MATEKK"
-		: pathname === "/training/cisco/ccnp/enterprise"
-			? "CCNP Enterprise Training Philippines | ENCOR & ENARSI | MATEKK"
-			: courseName
-				? `${courseName} | MATEKK Cybercore Academy`
-				: DEFAULT_TITLE;
-	const description = pathname === "/training/cisco/ccna/ccna"
-		? "CCNA 200-301 v2.0 training in the Philippines with hands-on practice using real Cisco equipment in Marikina, plus an online option. Ask about schedule and fees."
-		: pathname === "/training/cisco/ccnp/enterprise"
-			? "Cisco CCNP Enterprise training for 350-401 ENCOR and 300-410 ENARSI in the Philippines. Hands-on labs; face-to-face in Marikina or online. Ask about schedules and fees."
-			: courseName
-				? `Learn ${courseName} with MATEKK Cybercore Academy in Marikina, Philippines. Face-to-face near Cainta or online. Ask about schedules and enrollment.`
-				: DEFAULT_DESCRIPTION;
+	const seoOverride = PAGE_SEO_OVERRIDES[pathname];
+	const title = seoOverride?.title
+		?? (courseName ? `${courseName} | MATEKK Cybercore Academy` : DEFAULT_TITLE);
+	const description = seoOverride?.description
+		?? (courseName
+			? `Learn ${courseName} with MATEKK Cybercore Academy in Marikina, Philippines. Face-to-face near Cainta or online. Ask about schedules and enrollment.`
+			: DEFAULT_DESCRIPTION);
 	const path = pathname;
 
 	useEffect(() => {
