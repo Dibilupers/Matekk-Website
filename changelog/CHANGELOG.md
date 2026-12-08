@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `8cec09a` - Integrated the current ENCOR Knowledge Hub lessons on `main` and
+  reconciled sidebar and route conflicts while preserving 5.2–5.4.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `90bde95` - Added CCNP ENCOR Security tutorials 5.2 CoPP, 5.3 AAA, and 5.4
   MACsec, with Knowledge Hub routes and configuration guidance.
 
