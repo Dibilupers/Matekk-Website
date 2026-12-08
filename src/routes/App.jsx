@@ -38,6 +38,9 @@ import CCNPEncorNetflowArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEn
 import CCNPEncorSnmpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSnmpArticle";
 import CCNPEncorSyslogArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSyslogArticle";
 import CCNPEncorAclArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorAclArticle";
+import CCNPEncorCoppArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorCoppArticle";
+import CCNPEncorAaaArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorAaaArticle";
+import CCNPEncorMacsecArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorMacsecArticle";
 import CCNPSecurityDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPSecurity/ccnpSecurity";
 import CCNPDataCenterDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPDataCenter/ccnpDataCenter";
 import CCNPCollaborationDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPCollaboration/ccnpCollaboration";
@@ -466,6 +469,9 @@ export default function App() {
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/snmp-tutorial" element={<ProtectedRoute><CCNPEncorSnmpArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/syslog-tutorial" element={<ProtectedRoute><CCNPEncorSyslogArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/access-list-tutorial" element={<ProtectedRoute><CCNPEncorAclArticle /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/copp-tutorial" element={<ProtectedRoute><CCNPEncorCoppArticle /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/aaa-tacacs-radius-tutorial" element={<ProtectedRoute><CCNPEncorAaaArticle /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/macsec-tutorial" element={<ProtectedRoute><CCNPEncorMacsecArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/encor" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="encor" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/enarsi" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="enarsi" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/security" element={<ProtectedRoute><CCNPSecurityDashboard /></ProtectedRoute>} />

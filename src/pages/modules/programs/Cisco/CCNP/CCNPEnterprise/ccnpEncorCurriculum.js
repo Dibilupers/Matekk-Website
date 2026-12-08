@@ -51,9 +51,9 @@ export const CCNP_ENCOR_CURRICULUM = [
 		description: "Apply access controls and infrastructure protections to secure enterprise devices and traffic.",
 		tutorials: [
 			{ number: "5.1", title: "Access List Tutorial", summary: "Learn standard, extended, and named IPv4 ACLs, wildcard masks, rule order, and interface placement.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/access-list-tutorial" },
-			{ number: "5.2", title: "Control Plane Policing (CoPP) Tutorial", source: "networktut.com", summary: "Learn how CoPP protects the control plane by filtering and rate-limiting traffic." },
-			{ number: "5.3", title: "AAA, TACACS+ and RADIUS Tutorial", source: "9tut.com", summary: "Compare centralized authentication, authorization, and accounting methods." },
-			{ number: "5.4", title: "Media Access Control Security (MACsec) Tutorial", summary: "Understand Layer 2 link encryption and MACsec key agreement." },
+			{ number: "5.2", title: "Control Plane Policing (CoPP) Tutorial", summary: "Learn how MQC classifies, polices, and verifies control-plane traffic while protecting the route processor.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/copp-tutorial" },
+			{ number: "5.3", title: "AAA, TACACS+ and RADIUS Tutorial", summary: "Learn authentication, authorization, accounting, RADIUS, TACACS+, method lists, and fallback behavior.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/aaa-tacacs-radius-tutorial" },
+			{ number: "5.4", title: "Media Access Control Security (MACsec) Tutorial", summary: "Learn MACsec hop-by-hop Ethernet protection, SecTAG/ICV frame handling, MKA key agreement, and PSK configuration.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/macsec-tutorial" },
 		],
 	},
 	{
