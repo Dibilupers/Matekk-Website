@@ -3,11 +3,47 @@ import { test } from "node:test";
 import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
+import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
 import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
 	CCNP_ENCOR_EXAM_FORMATS,
 } from "./encorPart1ExamFormats.js";
+
+test("Part 3 contains 77 valid source questions with its intended interactive types", () => {
+	assert.equal(CCNP_ENCOR_PART3_QUESTIONS.length, 77);
+	assert.deepEqual(
+		CCNP_ENCOR_PART3_QUESTIONS.map((question) => question.sourceQuestionNumber),
+		Array.from({ length: 78 }, (_, index) => index + 1).filter((number) => number !== 36),
+	);
+	assert.ok(CCNP_ENCOR_PART3_QUESTIONS.every(isValidQuestion));
+	assert.deepEqual(
+		CCNP_ENCOR_PART3_QUESTIONS.reduce((counts, question) => {
+			counts[question.type] = (counts[question.type] ?? 0) + 1;
+			return counts;
+		}, {}),
+		{ drag_drop: 7, single: 61, multi: 8, match: 1 },
+	);
+});
+
+test("Part 3 matching and drag-and-drop questions preserve their answer mappings", () => {
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART3_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const qosQuestion = questionByNumber.get(21);
+	const jsonQuestion = questionByNumber.get(67);
+	const accessMapQuestion = questionByNumber.get(70);
+	const disabledInterfacesQuestion = questionByNumber.get(73);
+
+	assert.equal(qosQuestion.type, "match");
+	assert.equal(qosQuestion.matchStyle, "numbers");
+	assert.deepEqual(qosQuestion.answer, [0, 1, 0, 1, 0, 1]);
+	assert.deepEqual(jsonQuestion.answer, [3, 1, 0, 5]);
+	assert.equal(accessMapQuestion.dragDropAllowChoiceReuse, true);
+	assert.deepEqual(accessMapQuestion.answer, [5, 5, 0, 1]);
+	assert.equal(disabledInterfacesQuestion.answer, 2);
+	assert.match(disabledInterfacesQuestion.options[2], /enabled.*!=.*"true"/s);
+});
 
 test("ENCOR Part 1 contains 86 valid questions with native exhibits and no exhibit images", () => {
 	assert.equal(CCNP_ENCOR_PART1_QUESTIONS.length, 86);
@@ -150,15 +186,27 @@ test("keeps the newest part in standard exams and isolates it in the review prev
 	assert.equal(formats.latest_addition.durationSeconds, null);
 });
 
-test("reviewed Part 2 remains in standard exams and is removed from the preview", () => {
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition, undefined);
-	assert.deepEqual(Object.keys(CCNP_ENCOR_EXAM_FORMATS), ["short", "medium", "long", "all_questions"]);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 167);
+test("Part 3 is included in standard exams and gets its own latest-addition preview", () => {
+	const standardFormats = Object.values(CCNP_ENCOR_EXAM_FORMATS)
+		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition);
+	const standardQuestionPrompts = new Set(
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.map((question) => question.prompt),
+	);
 
-	for (const format of Object.values(CCNP_ENCOR_EXAM_FORMATS)) {
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 236);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 75);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
+	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
+		CCNP_ENCOR_PART3_QUESTIONS.some((partQuestion) => partQuestion.prompt === question.prompt),
+	));
+	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
+		standardQuestionPrompts.has(question.prompt),
+	));
+
+	for (const format of standardFormats) {
 		assert.ok(
 			CCNP_ENCOR_PART2_QUESTIONS.every((partQuestion) =>
-				format.questionBank.some((question) => question.id === partQuestion.id),
+				format.questionBank.some((question) => question.prompt === partQuestion.prompt),
 			),
 			`${format.name} contains the reviewed Part 2 questions`,
 		);
@@ -178,9 +226,10 @@ test("Part 2 question 1 remains valid and included in standard exams after revie
 		"HTTPS and SSL",
 	]);
 	assert.equal(question.answer, 3);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 167);
-	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS).every((format) =>
-		format.questionBank.some((entry) => entry.id === question.id),
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 236);
+	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS)
+		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition)
+		.every((format) => format.questionBank.some((entry) => entry.prompt === question.prompt),
 	));
 });
 

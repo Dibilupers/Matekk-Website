@@ -1,6 +1,7 @@
 import { getExamRoute } from "../../../../../../utils/examRoutes.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
+import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
 
 const PROGRAM_KEY = "ccnp-encor";
 const PROGRAM_NAME = "CCNP ENCOR";
@@ -11,9 +12,10 @@ const FORMAT_DETAILS = [
 	{ key: "all_questions", name: "All Questions", durationSeconds: null },
 ];
 
-// Reviewed parts stay in standard formats; only the newest unreviewed part is previewed.
+// Standard formats include all parts; the newest unreviewed part also gets a review preview.
 const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
+	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: false },
 ];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
