@@ -35,7 +35,6 @@ export default function PasserSpotlight({ className = "", coursePrefix }) {
   const passers = coursePrefix
     ? testimonials
         .filter((t) => t.course.startsWith(coursePrefix) && t.image && t.link)
-        .slice(0, 1)
     : recentPassers;
 
   useEffect(() => {
