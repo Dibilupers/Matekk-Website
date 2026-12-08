@@ -9,7 +9,12 @@ function resourceSearchUrl(tutorial) {
 }
 
 export default function CCNPEncorTutorialSidebar({ activeNumber }) {
-	const [openSections, setOpenSections] = useState(() => new Set(["4.0"]));
+	const [openSections, setOpenSections] = useState(() => {
+		const activeSection = CCNP_ENCOR_CURRICULUM.find((section) =>
+			section.tutorials.some((tutorial) => tutorial.number === activeNumber),
+		);
+		return new Set([activeSection?.number ?? "4.0"]);
+	});
 	const [searchQuery, setSearchQuery] = useState("");
 	const normalizedQuery = searchQuery.trim().toLowerCase();
 	const visibleSections = CCNP_ENCOR_CURRICULUM

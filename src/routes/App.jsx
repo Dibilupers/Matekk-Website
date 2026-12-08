@@ -38,6 +38,20 @@ import CCNPEncorNetflowArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEn
 import CCNPEncorSnmpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSnmpArticle";
 import CCNPEncorSyslogArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSyslogArticle";
 import CCNPEncorAclArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorAclArticle";
+import CCNPEncorSdwanArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSdwanArticle";
+import CCNPEncorGreTunnelArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorGreTunnelArticle";
+import CCNPEncorLispArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorLispArticle";
+import CCNPEncorVxlanArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorVxlanArticle";
+import CCNPEncorHypervisorArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorHypervisorArticle";
+import CCNPEncorPppArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorPppArticle";
+import CCNPEncorGlbpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorGlbpArticle";
+import CCNPEncorBgpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorBgpArticle";
+import CCNPEncorOspfLsaArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorOspfLsaArticle";
+import CCNPEncorNatArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorNatArticle";
+import CCNPEncorNtpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorNtpArticle";
+import CCNPEncorHsrpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorHsrpArticle";
+import CCNPEncorEtherChannelArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorEtherChannelArticle";
+import CCNPEncorLessonLayout from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorLessonLayout";
 import CCNPSecurityDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPSecurity/ccnpSecurity";
 import CCNPDataCenterDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPDataCenter/ccnpDataCenter";
 import CCNPCollaborationDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPCollaboration/ccnpCollaboration";
@@ -466,6 +480,19 @@ export default function App() {
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/snmp-tutorial" element={<ProtectedRoute><CCNPEncorSnmpArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/syslog-tutorial" element={<ProtectedRoute><CCNPEncorSyslogArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/access-list-tutorial" element={<ProtectedRoute><CCNPEncorAclArticle /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/sd-wan-architecture-overview" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSdwanArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/gre-tunnel-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGreTunnelArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/lisp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorLispArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/vxlan-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorVxlanArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/hypervisor-type-1-and-2" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorHypervisorArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/point-to-point-protocol-ppp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorPppArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/gateway-load-balancing-protocol-glbp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGlbpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/border-gateway-protocol-bgp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorBgpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/ospf-lsa-types-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorOspfLsaArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/network-address-translation-nat-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorNatArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/network-time-protocol-ntp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorNtpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/hot-standby-router-protocol-hsrp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorHsrpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/etherchannel-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorEtherChannelArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/encor" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="encor" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/enarsi" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="enarsi" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/security" element={<ProtectedRoute><CCNPSecurityDashboard /></ProtectedRoute>} />
