@@ -184,7 +184,7 @@ export default function CCNA() {
             {/* CHANGE: Course description paragraphs */}
             <p>
               This course is designed to help learners prepare for the updated CCNA 200-301 
-              v2.0 certification exam through instructor-led, face-to-face training. The program 
+              v2.0 certification exam through instructor-led training, with face-to-face and online options. The program
               includes guided instruction and targeted learning activities that reinforce key networking, 
               security, AI, and network operations concepts tested in the exam.
             </p>
@@ -294,7 +294,7 @@ export default function CCNA() {
             {/* Cert Badge - Change/Update Image */}
             <img
               src={ccnaBadge}
-              alt="CCNA Automation Certification Badge"
+              alt="Cisco CCNA certification badge"
               className="w-55 h-55 lg:w-100 lg:h-100 object-contain"
             />
           </div>
