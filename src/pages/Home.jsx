@@ -24,6 +24,7 @@ import Handshake from "../../src/assets/why-choose-melendres.webp";
 import { useLocation, useNavigate } from "react-router-dom";
 import TestimonialsSection from "../components/section/TestimonialsSection.jsx";
 import PasserSpotlight from "../components/section/PasserSpotlight.jsx";
+import CertificationPassersSection from "../components/section/CertificationPassersSection.jsx";
 /* Services Section Images */
 /* Solutions */
 import DataCenterImage from "../assets/datacenterImage.webp";
@@ -1573,6 +1574,7 @@ export default function Home() {
       </section>
 
       {/* ==================== FEEDBACKS ====================*/}
+      <CertificationPassersSection />
       <TestimonialsSection />
 
       {/* ==================== ABOUT THE COMPANY ====================*/}
