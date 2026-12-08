@@ -33,7 +33,7 @@ const facilities = [
 
 function SyslogDestinationsDiagram() {
 	return (
-		<svg viewBox="0 0 1080 570" role="img" aria-labelledby="syslog-destinations-title" className="mx-auto h-auto w-full max-w-5xl">
+		<svg viewBox="0 0 1080 570" role="img" aria-labelledby="syslog-destinations-title" className="mx-auto h-auto w-full min-w-[760px] max-w-5xl">
 			<title id="syslog-destinations-title">Router and switch log events sent to local destinations and a remote syslog server</title>
 			<defs>
 				<linearGradient id="syslog-destinations-header" x1="0" y1="0" x2="1" y2="1">
@@ -117,7 +117,7 @@ function SyslogDestinationsDiagram() {
 
 function SyslogAnatomyDiagram() {
 	return (
-		<svg viewBox="0 0 1040 530" role="img" aria-labelledby="syslog-anatomy-title" className="mx-auto h-auto w-full max-w-5xl">
+		<svg viewBox="0 0 1040 530" role="img" aria-labelledby="syslog-anatomy-title" className="mx-auto h-auto w-full min-w-[760px] max-w-5xl">
 			<title id="syslog-anatomy-title">Syslog message example broken down into sequence number, timestamp, facility, severity, mnemonic, and message</title>
 			<defs>
 				<linearGradient id="syslog-anatomy-header" x1="0" y1="0" x2="1" y2="1">
@@ -132,27 +132,31 @@ function SyslogAnatomyDiagram() {
 
 			<rect x="40" y="128" width="960" height="116" rx="17" fill="#111a2b" />
 			<circle cx="66" cy="153" r="5" fill="#f07979" /><circle cx="84" cy="153" r="5" fill="#e9bc62" /><circle cx="102" cy="153" r="5" fill="#62c98c" />
-			<text x="64" y="184" fill="#84c9d5" fontSize="15" fontFamily="Consolas, monospace">39345:</text>
-			<text x="130" y="184" fill="#a6c9ff" fontSize="15" fontFamily="Consolas, monospace">May 22 13:56:35.811:</text>
-			<text x="328" y="184" fill="#77d6bd" fontSize="15" fontFamily="Consolas, monospace">%LINEPROTO-</text>
-			<text x="437" y="184" fill="#f2bd66" fontSize="15" fontFamily="Consolas, monospace">5</text>
-			<text x="448" y="184" fill="#d5a6ed" fontSize="15" fontFamily="Consolas, monospace">-UPDOWN:</text>
+			<text x="64" y="184" fontSize="15" fontFamily="Consolas, monospace">
+				<tspan fill="#84c9d5">39345: </tspan>
+				<tspan fill="#a6c9ff">May 22 13:56:35.811: </tspan>
+				<tspan fill="#77d6bd">%LINEPROTO-</tspan>
+				<tspan fill="#f2bd66">5</tspan>
+				<tspan fill="#d5a6ed">-UPDOWN:</tspan>
+			</text>
 			<text x="64" y="216" fill="#eef2f8" fontSize="14" fontFamily="Consolas, monospace">Line protocol on Interface Serial0/0/1, changed state to down</text>
 
 			{[
-				{ x: 40, y: 272, title: "SEQUENCE", token: "39345", detail: "Present when service sequence-numbers is configured.", tone: "#eaf7fb", accent: "#31829a" },
-				{ x: 365, y: 272, title: "TIMESTAMP", token: "May 22 13:56:35.811", detail: "Date/time appears when service timestamps is configured.", tone: "#edf3ff", accent: "#4772b4" },
-				{ x: 690, y: 272, title: "FACILITY", token: "LINEPROTO", detail: "Identifies the system component that generated the event.", tone: "#eaf8f3", accent: "#35816b" },
-				{ x: 40, y: 382, title: "SEVERITY", token: "5 · notification", detail: "Numeric priority from 0 (most urgent) to 7 (least urgent).", tone: "#fff6e8", accent: "#b67a23" },
-				{ x: 365, y: 382, title: "MNEMONIC", token: "UPDOWN", detail: "Short event code associated with the facility and severity.", tone: "#f6effb", accent: "#79559a" },
-				{ x: 690, y: 382, title: "MESSAGE TEXT", token: "Interface state changed", detail: "Human-readable description of what happened.", tone: "#f2f5f9", accent: "#596d86" },
+				{ x: 40, y: 272, title: "SEQUENCE", token: "39345", detail: ["Present when service sequence-numbers", "is configured."], tone: "#eaf7fb", accent: "#31829a" },
+				{ x: 365, y: 272, title: "TIMESTAMP", token: "May 22 13:56:35.811", detail: ["Date/time appears when service", "timestamps is configured."], tone: "#edf3ff", accent: "#4772b4" },
+				{ x: 690, y: 272, title: "FACILITY", token: "LINEPROTO", detail: ["Identifies the system component", "that generated the event."], tone: "#eaf8f3", accent: "#35816b" },
+				{ x: 40, y: 382, title: "SEVERITY", token: "5 · notification", detail: ["Numeric priority from 0 (most urgent)", "to 7 (least urgent)."], tone: "#fff6e8", accent: "#b67a23" },
+				{ x: 365, y: 382, title: "MNEMONIC", token: "UPDOWN", detail: ["Short event code associated with", "the facility and severity."], tone: "#f6effb", accent: "#79559a" },
+				{ x: 690, y: 382, title: "MESSAGE TEXT", token: "Interface state changed", detail: ["Human-readable description", "of what happened."], tone: "#f2f5f9", accent: "#596d86" },
 			].map((part) => (
 				<g key={part.title}>
 					<rect x={part.x} y={part.y} width="310" height="92" rx="16" fill={part.tone} stroke="#e0e5ec" />
 					<rect x={part.x + 15} y={part.y + 15} width="6" height="62" rx="3" fill={part.accent} />
 					<text x={part.x + 35} y={part.y + 33} fill={part.accent} fontSize="11" fontWeight="700" letterSpacing="1">{part.title}</text>
 					<text x={part.x + 35} y={part.y + 55} fill="#213750" fontSize="14" fontWeight="700" fontFamily={part.title === "MESSAGE TEXT" ? "Arial, sans-serif" : "Consolas, monospace"}>{part.token}</text>
-					<text x={part.x + 35} y={part.y + 74} fill="#60728a" fontSize="10.5">{part.detail}</text>
+					<text x={part.x + 35} y={part.y + 70} fill="#60728a" fontSize="10.5">
+						{part.detail.map((line, index) => <tspan key={line} x={part.x + 35} dy={index === 0 ? 0 : 13}>{line}</tspan>)}
+					</text>
 				</g>
 			))}
 			<text x="1000" y="505" textAnchor="end" fill="#71819b" fontSize="11">Facility and severity are different fields: LINEPROTO is not severity 5.</text>
@@ -162,7 +166,7 @@ function SyslogAnatomyDiagram() {
 
 function SyslogSeverityDiagram() {
 	return (
-		<svg viewBox="0 0 1000 550" role="img" aria-labelledby="syslog-severity-title" className="mx-auto h-auto w-full max-w-5xl">
+		<svg viewBox="0 0 1000 550" role="img" aria-labelledby="syslog-severity-title" className="mx-auto h-auto w-full min-w-[760px] max-w-5xl">
 			<title id="syslog-severity-title">Syslog severity levels zero through seven ordered from most urgent to least urgent</title>
 			<defs>
 				<linearGradient id="syslog-severity-header" x1="0" y1="0" x2="1" y2="1">
@@ -177,19 +181,19 @@ function SyslogSeverityDiagram() {
 			<path d="M10 34a24 24 0 0 1 24-24h932a24 24 0 0 1 24 24v68H10z" fill="url(#syslog-severity-header)" />
 			<text x="42" y="57" fill="#fff" fontSize="25" fontWeight="700">Severity scale · lower number means higher urgency</text>
 			<text x="42" y="81" fill="#f1dce7" fontSize="14">A configured threshold includes that level and all more urgent levels above it.</text>
-			<text x="70" y="132" fill="#8a5260" fontSize="12" fontWeight="700">MOST URGENT</text>
-			<text x="70" y="510" fill="#685a86" fontSize="12" fontWeight="700">LEAST URGENT</text>
-			<path d="M47 148v341" stroke="#9e7caf" strokeWidth="3" markerEnd="url(#syslog-priority-arrow)" />
+			<text x="65" y="132" textAnchor="middle" fill="#8a5260" fontSize="10" fontWeight="700">MOST URGENT</text>
+			<text x="65" y="510" textAnchor="middle" fill="#685a86" fontSize="10" fontWeight="700">LEAST URGENT</text>
+			<path d="M65 148v341" stroke="#9e7caf" strokeWidth="3" markerEnd="url(#syslog-priority-arrow)" />
 			{severityLevels.map((item, index) => {
 				const y = 124 + index * 47;
 				return (
 					<g key={item.level}>
-						<rect x="92" y={y} width="848" height="39" rx="12" fill={item.tint} stroke="#e6e5eb" />
-						<rect x="94" y={y + 2} width="8" height="35" rx="4" fill={item.color} />
-						<circle cx="130" cy={y + 19} r="14" fill={item.color} />
-						<text x="130" y={y + 24} textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{item.level}</text>
-						<text x="163" y={y + 25} fill="#243853" fontSize="14" fontWeight="700">{item.keyword}</text>
-						<text x="414" y={y + 25} fill="#596d86" fontSize="13">{item.description}</text>
+						<rect x="120" y={y} width="820" height="39" rx="12" fill={item.tint} stroke="#e6e5eb" />
+						<rect x="122" y={y + 2} width="8" height="35" rx="4" fill={item.color} />
+						<circle cx="158" cy={y + 19} r="14" fill={item.color} />
+						<text x="158" y={y + 24} textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{item.level}</text>
+						<text x="191" y={y + 25} fill="#243853" fontSize="14" fontWeight="700">{item.keyword}</text>
+						<text x="442" y={y + 25} fill="#596d86" fontSize="13">{item.description}</text>
 						{item.level <= 4 && <text x="916" y={y + 25} textAnchor="end" fill={item.color} fontSize="10" fontWeight="700">FILTER ≤ 4</text>}
 					</g>
 				);
