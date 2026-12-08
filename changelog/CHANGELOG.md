@@ -6,6 +6,26 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `202a79e` - Restored rotation of the hero passer boxes within their selected
+  certification groups.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `8e8196b` - Lowered and shifted the CCNA and CCNP ENCOR hero cards left so
+  they overlap the hero circle more.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
 - `18db0fd` - Added selectable CCNA and ENCOR passer categories to the
   homepage testimonials, filtering the rotating cards by certification.
 
