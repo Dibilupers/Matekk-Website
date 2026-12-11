@@ -73,6 +73,27 @@ export const CCNA_RECREATED_CANDIDATE_EXHIBIT_BANK_IDS_BY_LEGACY_INDEX = new Map
   [1154, 838],
 ]);
 
+export const JSON_OBJECT_COUNT_EXHIBIT = textExhibit(`! Illustrative JSON reconstruction; the original payload is unavailable.
+{
+  "aaaUser": {
+    "attributes": { "name": "user1" },
+    "children": [
+      {
+        "aaaUserRole": {
+          "attributes": { "name": "operator" },
+          "children": [
+            {
+              "aaaUserRole": {
+                "attributes": { "name": "read-only" }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}`, "illustrative");
+
 export const CCNA_RECREATED_CANDIDATE_EXHIBITS = new Map([
   [516, { hideAfterExhibit: true }],
   [517, { hideAfterExhibit: true }],

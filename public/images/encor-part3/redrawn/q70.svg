@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title description">
   <title id="title">Host-to-host VLAN 10 topology</title>
   <desc id="description">Host A and Host B connect to separate switches joined by a trunk. The hosts are in VLAN 10 and use addresses 10.1.1.10 and 10.1.1.20.</desc>
   <defs>
@@ -9,30 +9,25 @@
   <rect class="bg" width="1100" height="560" rx="18"/>
   <rect class="frame" x="40" y="190" width="1020" height="320" rx="14"/>
   <text class="title" x="550" y="230" text-anchor="middle">VLAN 10</text>
-  <path class="link" d="M170 340H360M540 340H800M980 340H1000"/>
-  <rect class="switch" x="360" y="300" width="180" height="80" rx="14"/>
-  <text class="label" x="450" y="337" text-anchor="middle">SW1</text>
-  <text class="small" x="450" y="360" text-anchor="middle">G0/1 · G0/2</text>
-  <rect class="switch" x="800" y="300" width="180" height="80" rx="14"/>
-  <text class="label" x="890" y="337" text-anchor="middle">SW2</text>
-  <text class="small" x="890" y="360" text-anchor="middle">G0/1 · G0/2</text>
-  <rect class="host" x="70" y="300" width="100" height="80" rx="14"/>
-  <text class="label" x="120" y="334" text-anchor="middle">Host A</text>
-  <text class="small" x="120" y="357" text-anchor="middle">PC</text>
-  <rect class="host" x="980" y="300" width="90" height="80" rx="14"/>
-  <text class="label" x="1025" y="334" text-anchor="middle">Host B</text>
-  <text class="small" x="1025" y="357" text-anchor="middle">PC</text>
-  <rect class="pill" x="558" y="315" width="205" height="48" rx="24"/>
-  <text class="label" x="660" y="345" text-anchor="middle">Switch-to-switch link</text>
-  <rect class="pill" x="566" y="270" width="178" height="36" rx="18"/>
-  <text class="small" x="655" y="293" text-anchor="middle">Inter-switch link</text>
-  <text class="small" x="224" y="327">G0/2</text>
-  <text class="small" x="326" y="327">G0/2</text>
-  <text class="small" x="565" y="327">G0/1</text>
-  <text class="small" x="752" y="327">G0/1</text>
-  <text class="small" x="981" y="327">G0/2</text>
-  <text class="label" x="120" y="430" text-anchor="middle">10.1.1.10/24</text>
-  <text class="small" x="120" y="455" text-anchor="middle">MAC: aaaa.bbbb.cccc</text>
-  <text class="label" x="1025" y="430" text-anchor="middle">10.1.1.20/24</text>
-  <text class="small" x="1025" y="455" text-anchor="middle">MAC: aaaa.bbbb.dddd</text>
+  <path class="link" d="M180 340H330M510 340H650M830 340H920"/>
+  <rect class="switch" x="330" y="300" width="180" height="80" rx="14"/>
+  <text class="label" x="420" y="337" text-anchor="middle">SW1</text>
+  <rect class="switch" x="650" y="300" width="180" height="80" rx="14"/>
+  <text class="label" x="740" y="337" text-anchor="middle">SW2</text>
+  <rect class="host" x="80" y="300" width="100" height="80" rx="14"/>
+  <text class="label" x="130" y="334" text-anchor="middle">Host A</text>
+  <text class="small" x="130" y="357" text-anchor="middle">PC</text>
+  <rect class="host" x="920" y="300" width="100" height="80" rx="14"/>
+  <text class="label" x="970" y="334" text-anchor="middle">Host B</text>
+  <text class="small" x="970" y="357" text-anchor="middle">PC</text>
+  <rect class="pill" x="510" y="258" width="140" height="34" rx="17"/>
+  <text class="small" x="580" y="280" text-anchor="middle">802.1Q trunk</text>
+  <text class="small" x="255" y="328" text-anchor="middle">G0/2</text>
+  <text class="small" x="520" y="328">G0/1</text>
+  <text class="small" x="640" y="328" text-anchor="end">G0/1</text>
+  <text class="small" x="875" y="328" text-anchor="middle">G0/2</text>
+  <text class="label" x="130" y="430" text-anchor="middle">10.1.1.10/24</text>
+  <text class="small" x="130" y="455" text-anchor="middle">MAC: aaaa.bbbb.cccc</text>
+  <text class="label" x="1040" y="430" text-anchor="end">10.1.1.20/24</text>
+  <text class="small" x="1040" y="455" text-anchor="end">MAC: aaaa.bbbb.dddd</text>
 </svg>

@@ -97,6 +97,7 @@ function normalizeQuestionType(questionType) {
   if (!normalized || ["single", "single_choice", "multiple_choice", "mcq", "radio"].includes(normalized)) {
     return "single";
   }
+  if (["multiple_select", "multi_select", "choose_multiple"].includes(normalized)) return "multiple_select";
   if (normalized === "drag_and_drop") return "drag_drop";
   if (normalized === "click_the_boxes") return "click_boxes";
   return normalized;
@@ -599,7 +600,7 @@ export function convertBankRow(row) {
     return { problem: "referenced exhibit has no available text or image" };
   }
 
-  if (!["single", "match", "drag_drop", "click_boxes", "image"].includes(questionType)) {
+  if (!["single", "multiple_select", "match", "drag_drop", "click_boxes", "image"].includes(questionType)) {
     return { problem: `unsupported question type: ${questionType}` };
   }
   const remade = remakeSkippedQuestion(row, expandedChoices ?? choices);

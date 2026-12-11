@@ -210,7 +210,6 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"operates over DTLS/TLS authenticated and secured tunnels"
 		],
 		"answer": 0,
-		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
 	},
 	{
 		"sourceQuestionNumber": 15,
@@ -347,7 +346,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Option D\nip sla 6\nicmp-echo 10.0.1.3 source-ip 10.0.0.3\nfrequency 300\nip sla schedule 6 life forever start-time now\nshow ip protocol"
 		],
 		"answer": 2,
-		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
+		"exhibitQuality": "partial"
 	},
 	{
 		"sourceQuestionNumber": 24,
@@ -569,6 +568,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Apply a policy to filter OSPF packets on R2."
 		],
 		"answer": 2,
+		"exhibitQuality": "partial",
 		"exhibitImage": "/images/encor-part3/redrawn/q40.svg"
 	},
 	{
@@ -911,15 +911,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 64,
 		"id": "ccnp-encor-part3-q64",
 		"type": "single",
-		"prompt": "Refer to the exhibit. What does the error message relay to the administrator who is trying to configure a Cisco IOS device?",
+		"prompt": "Refer to the NETCONF error reply. What does the unknown-namespace error indicate?",
 		"options": [
-			"A NETCONF request was made for a data model that does not exist.",
-			"The device received a valid NETCONF request and serviced it without error.",
-			"A NETCONF message with valid content based on the YANG data models was made, but the request failed.",
+			"The request uses a namespace for a data model the device does not support.",
+			"The device received a valid NETCONF request and completed it successfully.",
+			"The request uses a supported data model, but the operation failed for another reason.",
 			"The NETCONF running datastore is currently locked."
 		],
 		"answer": 0,
-		"exhibitQuality": "partial",
+		"exhibitQuality": "illustrative",
 		"exhibitImage": "/images/encor-part3/redrawn/q64.svg"
 	},
 	{

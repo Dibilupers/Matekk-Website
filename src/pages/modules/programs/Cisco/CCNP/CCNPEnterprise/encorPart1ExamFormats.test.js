@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
@@ -36,20 +36,51 @@ test("Latest Addition has local redraws for every image exhibit", () => {
 	);
 
 	assert.ok(promptsReferencingExhibits.every((question) =>
-		question.exhibit || question.exhibitImage || question.exhibitDiagram || question.exhibitPanels?.length,
+		question.exhibitQuality === "partial" ||
+			question.exhibit ||
+			question.exhibitImage ||
+			question.exhibitDiagram ||
+			question.exhibitPanels?.length,
 	));
 	assert.ok(imageQuestions.every((question) => {
 		assert.match(question.exhibitImage, /^\/images\/encor-part3\/redrawn\/.+\.svg$/);
-		assert.ok(existsSync(new URL(question.exhibitImage.slice(1), publicDirectory)), question.exhibitImage);
+		const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+		assert.ok(existsSync(exhibitPath), question.exhibitImage);
+		assert.match(readFileSync(exhibitPath, "utf8"), /<svg\b[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/);
 		return true;
 	}));
 });
 
-test("Latest Addition NETCONF error exhibit is marked incomplete", () => {
+test("Latest Addition NETCONF error exhibit identifies an unsupported namespace", () => {
 	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 64);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+	const exhibit = readFileSync(exhibitPath, "utf8");
 
-	assert.equal(question.exhibitQuality, "partial");
+	assert.equal(question.exhibitQuality, "illustrative");
 	assert.match(question.exhibitImage, /\/redrawn\/q64\.svg$/);
+	assert.match(question.prompt, /unknown-namespace/i);
+	assert.match(question.options[question.answer], /namespace.*data model.*device does not support/i);
+	assert.match(exhibit, /&lt;error-tag&gt;unknown-namespace&lt;\/error-tag&gt;/);
+	assert.match(exhibit, /&lt;bad-namespace&gt;urn:example:missing-model&lt;\/bad-namespace&gt;/);
+	assert.doesNotMatch(exhibit, /source exhibit ends here|no error response is included/i);
+});
+
+test("Part 3 removes unrelated exhibits and flags incomplete exhibits", () => {
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART3_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const wanQuestion = questionByNumber.get(14);
+	const ipSlaQuestion = questionByNumber.get(23);
+	const ospfQuestion = questionByNumber.get(40);
+
+	assert.equal(wanQuestion.exhibit, undefined);
+	assert.equal(ipSlaQuestion.answer, 2);
+	assert.equal(ipSlaQuestion.exhibit, undefined);
+	assert.equal(ipSlaQuestion.exhibitQuality, "partial");
+	assert.match(ipSlaQuestion.prompt, /measure the response time/i);
+	assert.equal(ospfQuestion.exhibitQuality, "partial");
+	assert.match(ospfQuestion.exhibitImage, /\/redrawn\/q40\.svg$/);
 });
 
 test("Part 3 matching and drag-and-drop questions preserve their answer mappings", () => {

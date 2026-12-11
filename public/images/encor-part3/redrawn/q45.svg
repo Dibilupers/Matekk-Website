@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title description">
   <title id="title">BGP topology across AS 100 and AS 200</title>
   <desc id="description">Four routers form two autonomous systems. R1 to R3 is Link 1; R2 to R4 is Link 2; R3 and R4 are connected inside AS 200.</desc>
   <defs>

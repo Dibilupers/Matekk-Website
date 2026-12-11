@@ -1,6 +1,47 @@
-# Push Change Log
+j# Push Change Log
 
 Tracking begins 2026-10-17.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `601715f8` - Added the live Supabase CCNP ENCOR question-bank loader to the
+  composite exam, with the bundled ENCOR bank retained as a fallback. Added
+  `multiple_select` support to the shared bank converter.
+
+- `6ddb8856` - Updated the ENCOR/CCNP module integration and local exhibit
+  coverage before the final main synchronization.
+- `fe3b69d2` - Added the complete staged CCNP ENCOR knowledge-hub resources,
+  tutorial articles, exhibit images, curriculum routes, and the main-branch
+  build configuration fix.
+- `249528df` - Merged the latest `origin/main` history with the ENCOR module
+  updates while preserving the newer remote ENCOR curriculum and routes.
+
+Validation before push: production `npm run build` passed after removing the
+missing `pandesal.html` build entry and resolving the merge. `git diff --check`
+passed before the merge commit.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `a3196a2` - Refined ENCOR VLAN and WLAN exhibits, and replaced the incomplete
+  NETCONF item with an illustrative unknown-namespace error reply.
+
+Validation before push: ENCOR exam-format tests (72/72), targeted ESLint,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `4e012ec` - Fixed ENCOR preview SVG dimensions so exhibit diagrams render in
+  the exam and full-screen viewer, removed a misattributed exhibit, and marked
+  incomplete exhibits for review.
+
+Validation before push: ENCOR exam-format tests (72/72), targeted ESLint,
+`npm run build`, and `git diff --check` passed.
 
 ## 2026-12-11 - main
 
@@ -395,6 +436,9 @@ Commits included in this push:
 - Pending commit - Added a React render error boundary and replaced the empty
   unknown-route page with a responsive 404 screen, preventing routing and
   hydration failures from leaving users on a blank view.
+- Pending commit - Fixed the online CCNA JSON-object exhibit by applying the
+  existing illustrative text replacement to database bank ID 682, preventing
+  the stale missing image URL from rendering.
 
 Validation before push: production build passed; targeted changes verify the
 application root and unknown-route fallback.
