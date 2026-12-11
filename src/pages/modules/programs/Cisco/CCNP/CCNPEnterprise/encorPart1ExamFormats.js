@@ -10,7 +10,6 @@ const FORMAT_DETAILS = [
 	{ key: "short", name: "Short Exam", questionCount: 50, durationSeconds: 45 * 60 },
 	{ key: "medium", name: "Medium Exam", questionCount: 100, durationSeconds: 90 * 60 },
 	{ key: "long", name: "Long Exam", questionCount: 150, durationSeconds: 120 * 60 },
-	{ key: "all_questions", name: "All Questions", durationSeconds: null },
 ];
 
 // Standard formats include reviewed parts; the newest unreviewed part stays preview-only.
@@ -61,24 +60,21 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 	const formats = {};
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
-		const count = key === "all_questions" ? uniqueQuestions.length : questionCount;
-		const standardQuestionPool = completeQuestions.length >= count
+		const standardQuestionPool = completeQuestions.length >= questionCount
 			? completeQuestions
 			: uniqueQuestions;
-		if (!count || count > (key === "all_questions" ? uniqueQuestions.length : standardQuestionPool.length)) continue;
+		if (questionCount > standardQuestionPool.length) continue;
 
 		formats[key] = {
 			name,
 			programName: PROGRAM_NAME,
-			subtitle: `${count} unique questions`,
-			questionCount: count,
+			subtitle: `${questionCount} unique questions`,
+			questionCount,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
-			questionBank: key === "all_questions" ? uniqueQuestions : standardQuestionPool,
+			questionBank: standardQuestionPool,
 			path: getExamRoute(PROGRAM_KEY, key),
-			createQuestions: () => key === "all_questions"
-				? [...shuffle(completeQuestions), ...allQuestionsOnly]
-				: shuffle(standardQuestionPool).slice(0, count),
+			createQuestions: () => shuffle(standardQuestionPool).slice(0, questionCount),
 		};
 	}
 

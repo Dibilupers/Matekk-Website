@@ -241,11 +241,8 @@ test("Part 1 only enables formats supported by its unique question count", () =>
 		...CCNP_ENCOR_PART1_QUESTIONS,
 	]);
 
-	assert.deepEqual(Object.keys(formats), ["short", "all_questions"]);
+	assert.deepEqual(Object.keys(formats), ["short"]);
 	assert.equal(formats.short.questionCount, 50);
-	assert.equal(formats.all_questions.questionCount, 86);
-	assert.equal(formats.all_questions.durationSeconds, null);
-	assert.equal(formats.all_questions.questionBank.length, 86);
 
 	for (const format of Object.values(formats)) {
 		const questions = format.createQuestions();
@@ -257,11 +254,11 @@ test("Part 1 only enables formats supported by its unique question count", () =>
 test("shows all format options while only enabling supported formats", () => {
 	assert.deepEqual(
 		CCNP_ENCOR_EXAM_FORMAT_OPTIONS.map((format) => format.key),
-		["short", "medium", "long", "all_questions"],
+		["short", "medium", "long"],
 	);
 
 	const availableFormats = buildCcnpEncorExamFormats(CCNP_ENCOR_PART1_QUESTIONS);
-	assert.deepEqual(Object.keys(availableFormats), ["short", "all_questions"]);
+	assert.deepEqual(Object.keys(availableFormats), ["short"]);
 	assert.equal(CCNP_ENCOR_EXAM_FORMAT_OPTIONS.find((format) => format.key === "medium").questionCount, 100);
 	assert.equal(CCNP_ENCOR_EXAM_FORMAT_OPTIONS.find((format) => format.key === "long").questionCount, 150);
 });
@@ -276,43 +273,12 @@ test("larger formats become available only when enough unique questions exist", 
 	}));
 	const formats = buildCcnpEncorExamFormats([...CCNP_ENCOR_PART1_QUESTIONS, ...additionalQuestions]);
 
-	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long"]);
 	for (const key of ["short", "medium", "long"]) {
 		const questions = formats[key].createQuestions();
 		assert.equal(questions.length, formats[key].questionCount);
 		assert.equal(new Set(questions.map((question) => question.prompt)).size, questions.length);
 	}
-});
-
-test("All Questions includes and shuffles the complete 624-question live bank", () => {
-	const liveQuestions = Array.from({ length: 624 }, (_, index) => ({
-		id: `ccnp-encor-live-${index + 1}`,
-		type: "single",
-		prompt: `Live ENCOR question ${index + 1}`,
-		options: ["Option A", "Option B", "Option C", "Option D"],
-		answer: 0,
-	}));
-	const formats = buildCcnpEncorExamFormats(liveQuestions);
-	const originalRandom = Math.random;
-	let randomizedQuestions;
-
-	try {
-		Math.random = () => 0;
-		randomizedQuestions = formats.all_questions.createQuestions();
-	} finally {
-		Math.random = originalRandom;
-	}
-
-	assert.equal(formats.all_questions.questionCount, 624);
-	assert.equal(randomizedQuestions.length, 624);
-	assert.deepEqual(
-		new Set(randomizedQuestions.map((question) => question.id)),
-		new Set(liveQuestions.map((question) => question.id)),
-	);
-	assert.notDeepEqual(
-		randomizedQuestions.map((question) => question.id),
-		liveQuestions.map((question) => question.id),
-	);
 });
 
 test("every live-bank format creates a complete, valid, deduplicated exam", () => {
@@ -325,7 +291,7 @@ test("every live-bank format creates a complete, valid, deduplicated exam", () =
 	}));
 	const formats = buildCcnpEncorExamFormats(liveQuestions);
 
-	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long"]);
 	for (const [examKey, format] of Object.entries(formats)) {
 		const questions = format.createQuestions();
 		assert.equal(questions.length, format.questionCount);
@@ -335,7 +301,7 @@ test("every live-bank format creates a complete, valid, deduplicated exam", () =
 	}
 });
 
-test("keeps questions with missing source material at the end of All Questions only", () => {
+test("keeps missing-source questions out of standard exams", () => {
 	const completeQuestions = Array.from({ length: 150 }, (_, index) => ({
 		id: `ccnp-encor-complete-${index + 1}`,
 		type: "single",
@@ -361,25 +327,10 @@ test("keeps questions with missing source material at the end of All Questions o
 		},
 	];
 	const formats = buildCcnpEncorExamFormats([...completeQuestions, ...allQuestionsOnly]);
-	const originalRandom = Math.random;
-	let randomizedQuestions;
-
-	try {
-		Math.random = () => 0;
-		randomizedQuestions = formats.all_questions.createQuestions();
-	} finally {
-		Math.random = originalRandom;
-	}
-
 	assert.equal(formats.short.questionCount, 50);
 	assert.equal(formats.medium.questionCount, 100);
 	assert.equal(formats.long.questionCount, 150);
-	assert.equal(formats.all_questions.questionCount, 152);
 	assert.ok(formats.short.questionBank.every((question) => !question.allQuestionsOnly));
-	assert.deepEqual(
-		randomizedQuestions.slice(-2).map((question) => question.id),
-		allQuestionsOnly.map((question) => question.id),
-	);
 });
 
 test("makes standard formats available from the full valid bank when complete-only questions are insufficient", () => {
@@ -394,7 +345,7 @@ test("makes standard formats available from the full valid bank when complete-on
 	}));
 	const formats = buildCcnpEncorExamFormats(questions);
 
-	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long"]);
 	for (const [examKey, format] of Object.entries(formats)) {
 		const examQuestions = format.createQuestions();
 		assert.equal(examQuestions.length, format.questionCount);
@@ -417,11 +368,8 @@ test("deduplicates identical questions without dropping distinct answer variants
 		{ ...question, id: "variant", answer: 1 },
 	]);
 
-	assert.equal(formats.all_questions.questionCount, 2);
-	assert.deepEqual(
-		new Set(formats.all_questions.createQuestions().map((entry) => entry.answer)),
-		new Set([0, 1]),
-	);
+	assert.equal(formats.all_questions, undefined);
+	assert.equal(formats.short, undefined);
 });
 
 test("keeps the newest part out of standard exams and isolates it in the review preview", () => {
@@ -434,8 +382,7 @@ test("keeps the newest part out of standard exams and isolates it in the review 
 	}));
 	const formats = buildCcnpEncorExamFormats(CCNP_ENCOR_PART1_QUESTIONS, latestPartQuestions);
 
-	assert.equal(formats.all_questions.questionCount, CCNP_ENCOR_PART1_QUESTIONS.length);
-	for (const key of ["short", "all_questions"]) {
+	for (const key of ["short"]) {
 		assert.equal(formats[key].questionBank.length, CCNP_ENCOR_PART1_QUESTIONS.length, `${key} excludes the newest part`);
 	}
 	assert.equal(formats.medium, undefined);
@@ -445,7 +392,7 @@ test("keeps the newest part out of standard exams and isolates it in the review 
 		new Set(formats.latest_addition.questionBank.map((question) => question.id)),
 		new Set(latestPartQuestions.map((question) => question.id)),
 	);
-	assert.ok(latestPartQuestions.every((question) => !formats.all_questions.questionBank.includes(question)));
+	assert.ok(latestPartQuestions.every((question) => !formats.short.questionBank.includes(question)));
 	assert.equal(formats.latest_addition.isReviewPreview, true);
 	assert.equal(formats.latest_addition.durationSeconds, null);
 });
@@ -454,11 +401,11 @@ test("Part 4 stays preview-only while reviewed Parts 2 and 3 remain in standard 
 	const standardFormats = Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition);
 	const standardQuestionPrompts = new Set(
-		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.map((question) => question.prompt),
+		CCNP_ENCOR_EXAM_FORMATS.short.questionBank.map((question) => question.prompt),
 	);
-	const standardQuestionBank = CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank;
+	const standardQuestionBank = CCNP_ENCOR_EXAM_FORMATS.short.questionBank;
 
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 241);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.short.questionBank.length, 241);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 83);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
 	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
@@ -491,7 +438,7 @@ test("Part 2 question 1 remains valid and included in standard exams after revie
 		"HTTPS and SSL",
 	]);
 	assert.equal(question.answer, 3);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 241);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.short.questionBank.length, 241);
 	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition)
 		.every((format) => format.questionBank.some((entry) => entry.prompt === question.prompt),
