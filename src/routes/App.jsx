@@ -33,6 +33,7 @@ import CCNPCollaboration from "../pages/training/cisco/ccnp/collaboration";
 import CCNPEnterpriseDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEnterprise";
 import CCNPEncorKnowledgeHub from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorKnowledgeHub";
 import CCNPEncorKnowledgeArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorKnowledgeArticle";
+import CCNPEncorGns3Article from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorGns3Article";
 import CCNPEncorRestconfArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorRestconfArticle";
 import CCNPEncorNetflowArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorNetflowArticle";
 import CCNPEncorSnmpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSnmpArticle";
@@ -478,6 +479,7 @@ export default function App() {
         <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><CCNPEnterpriseDashboard /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub" element={<ProtectedRoute><CCNPEncorKnowledgeHub /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" element={<ProtectedRoute><CCNPEncorKnowledgeArticle /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/connect-python-to-gns3" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGns3Article /></CCNPEncorLessonLayout></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/restconf-tutorial" element={<ProtectedRoute><CCNPEncorRestconfArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netflow-tutorial" element={<ProtectedRoute><CCNPEncorNetflowArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/snmp-tutorial" element={<ProtectedRoute><CCNPEncorSnmpArticle /></ProtectedRoute>} />
