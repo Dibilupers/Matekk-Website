@@ -48,6 +48,7 @@ test("Part 4 contains 83 valid questions with the expected interactive types", (
 	);
 	assert.equal(jsonQuestions.length, 2);
 	assert.notDeepEqual(jsonQuestions[0].options, jsonQuestions[1].options);
+	assert.match(jsonQuestions[0].explanation, /Option A is valid JSON/);
 	assert.equal(
 		CCNP_ENCOR_PART4_QUESTIONS[82].prompt,
 		"Which API does Cisco Catalyst Center use to retrieve information about images?",
@@ -62,6 +63,83 @@ test("Part 4 preserves the corrected SD-WAN answer and Python exhibit casing", (
 	assert.deepEqual(pythonQuestion.answer, [1, 4, 3]);
 	assert.match(pythonQuestion.exhibit, /Device_Number/);
 	assert.doesNotMatch(pythonQuestion.exhibit, /device_number/);
+});
+
+test("Part 4 question 4 has a valid Python loop matching its answer", () => {
+	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 4);
+
+	assert.match(question.exhibit, /^count = 8\nwhile count > 4:\n {4}print\(count\)\n {4}count -= 1$/);
+	assert.equal(question.options[question.answer], "8 7 6 5");
+});
+
+test("Part 4 question 20 has an executable-looking Python exhibit with sample input", () => {
+	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 20);
+
+	assert.match(question.exhibit, /^vlan_list = "VLAN 10 => active"/);
+	assert.match(question.exhibit, /for line in vlan_list\.split\("\\n"\):\n        if not line\.strip\(\):\n            continue/);
+	assert.match(question.exhibit, /    return vlan_list_dict/);
+	assert.equal(question.options[question.answer], "dictionary with a key-value pair");
+});
+
+test("Part 4 question 46 prints two correctly formatted dictionary entries", () => {
+	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 46);
+
+	assert.match(question.exhibit, /for key, value in args_dict\.items\(\):\n    txt = .+\n    print\(txt\)/);
+	assert.equal(
+		question.options[question.answer],
+		"1st_item####### : 645298791871446\n2nd_item_that_must_display : jlugyydt##",
+	);
+});
+
+test("Part 4 reviewed single-choice questions match their clarified stems and keys", () => {
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART4_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const privilegeQuestion = questionByNumber.get(5);
+	const routeFilterQuestion = questionByNumber.get(14);
+	const virtualLinkQuestion = questionByNumber.get(57);
+	const siteAssignmentQuestion = questionByNumber.get(61);
+
+	assert.match(privilegeQuestion.prompt, /local username configuration rather than the VTY line default/);
+	assert.match(privilegeQuestion.options[privilegeQuestion.answer], /user “cisco” with privilege level 15/);
+	assert.match(routeFilterQuestion.options[routeFilterQuestion.answer], /access-list 1 permit any/);
+	assert.match(virtualLinkQuestion.prompt, /non-stub transit area/);
+	assert.match(virtualLinkQuestion.options[virtualLinkQuestion.answer], /nonbackbone area to Area 0/);
+	assert.match(siteAssignmentQuestion.prompt, /assigning a network device to a site/);
+});
+
+test("Part 4 RADIUS fallback answers require local authentication", () => {
+	for (const sourceQuestionNumber of [67, 73]) {
+		const question = CCNP_ENCOR_PART4_QUESTIONS.find(
+			(entry) => entry.sourceQuestionNumber === sourceQuestionNumber,
+		);
+
+		assert.equal(question.options[question.answer], "aaa authentication login default group radius local");
+	}
+});
+
+test("Part 4 question 65 distinguishes a Type 1 hypervisor from a hosted hypervisor", () => {
+	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 65);
+
+	assert.match(question.options[question.answer], /directly on server hardware without requiring a host operating system/);
+});
+
+test("Part 4 question 71 uses the NETCONF base namespace for its RPC", () => {
+	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 71);
+
+	assert.match(question.exhibit, /xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1\.0"/);
+});
+
+test("Part 4 question 78 explains the 802.1Q priority field correctly", () => {
+	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 78);
+
+	assert.match(question.explanation, /3-bit field with values from 0 to 7/);
+});
+
+test("Part 4 question 72 explains the role of Catalyst Center northbound APIs", () => {
+	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 72);
+
+	assert.match(question.explanation, /intent-based capabilities to external applications/);
 });
 
 test("Latest Addition has local redraws for every image exhibit", () => {
