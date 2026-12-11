@@ -63,12 +63,12 @@ export const CCNP_ENCOR_CURRICULUM = [
 		tutorials: [
 			{ number: "6.1", title: "Connect Python to GNS3 for Automation in Windows 10", summary: "Set up a Python workflow to interact with a GNS3 lab.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/connect-python-to-gns3" },
 			{ number: "6.2", title: "Python for ENCOR", summary: "Use Python dictionaries and the json module to serialize data and work with JSON files.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/python-for-encor" },
-			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use event-driven policies to automate Cisco IOS actions." },
-			{ number: "6.4", title: "REST API Tutorial", source: "9tut.com", summary: "Review HTTP methods, API requests, responses, and network use cases." },
-			{ number: "6.5", title: "Puppet Tutorial", source: "9tut.com", summary: "Explore declarative configuration management with Puppet." },
-			{ number: "6.6", title: "Chef Tutorial", source: "9tut.com", summary: "Learn how Chef recipes and cookbooks manage infrastructure configuration." },
-			{ number: "6.7", title: "Ansible Tutorial", source: "9tut.com", summary: "Automate network tasks with inventories, modules, and playbooks." },
-			{ number: "6.8", title: "JSON Tutorial", source: "9tut.com", summary: "Read JSON objects, arrays, and the data structures used by APIs." },
+			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use EEM applets, CLI events, syslog, synchronous command control, and IP SLA triggers.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/embedded-event-manager-eem" },
+			{ number: "6.4", title: "REST API Tutorial", summary: "Review REST principles, HTTP methods, CRUD operations, request bodies, and response codes.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/rest-api-tutorial" },
+			{ number: "6.5", title: "Puppet Tutorial", summary: "Study Puppet architecture, manifests, modules, catalogs, agents, and configuration workflows.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/puppet-tutorial" },
+			{ number: "6.6", title: "Chef Tutorial", summary: "Learn Chef infrastructure automation with workstations, cookbooks, recipes, and managed nodes.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/chef-tutorial" },
+			{ number: "6.7", title: "Ansible Tutorial", summary: "Explore agentless automation, inventories, playbooks, tasks, modules, and Cisco IOS examples.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/ansible-tutorial" },
+			{ number: "6.8", title: "JSON Tutorial", summary: "Review JSON syntax, objects, arrays, and parsing JSON data with Python.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/json-tutorial" },
 		],
 	},
 ];

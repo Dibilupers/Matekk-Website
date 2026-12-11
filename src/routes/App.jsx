@@ -35,6 +35,8 @@ import CCNPEncorKnowledgeHub from "../pages/modules/programs/Cisco/CCNP/CCNPEnte
 import CCNPEncorKnowledgeArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorKnowledgeArticle";
 import CCNPEncorGns3Article from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorGns3Article";
 import CCNPEncorPythonArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorPythonArticle";
+import CCNPEncorEemArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorEemArticle";
+import CCNPEncorSharedAutomationArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSharedAutomationArticle";
 import CCNPEncorRestconfArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorRestconfArticle";
 import CCNPEncorNetflowArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorNetflowArticle";
 import CCNPEncorSnmpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSnmpArticle";
@@ -482,6 +484,12 @@ export default function App() {
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" element={<ProtectedRoute><CCNPEncorKnowledgeArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/connect-python-to-gns3" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGns3Article /></CCNPEncorLessonLayout></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/python-for-encor" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorPythonArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/embedded-event-manager-eem" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorEemArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/rest-api-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="rest-api" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/puppet-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="puppet" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/chef-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="chef" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/ansible-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="ansible" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/json-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="json" /></CCNPEncorLessonLayout></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/restconf-tutorial" element={<ProtectedRoute><CCNPEncorRestconfArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netflow-tutorial" element={<ProtectedRoute><CCNPEncorNetflowArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/snmp-tutorial" element={<ProtectedRoute><CCNPEncorSnmpArticle /></ProtectedRoute>} />
