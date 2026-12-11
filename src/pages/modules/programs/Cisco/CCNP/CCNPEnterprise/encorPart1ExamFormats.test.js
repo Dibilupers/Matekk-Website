@@ -274,6 +274,26 @@ test("All Questions includes and shuffles the complete 624-question live bank", 
 	);
 });
 
+test("every live-bank format creates a complete, valid, deduplicated exam", () => {
+	const liveQuestions = Array.from({ length: 589 }, (_, index) => ({
+		id: `ccnp-encor-live-${index + 1}`,
+		type: "single",
+		prompt: `Live ENCOR question ${index + 1}`,
+		options: ["Answer A", "Answer B", "Answer C", "Answer D"],
+		answer: index % 4,
+	}));
+	const formats = buildCcnpEncorExamFormats(liveQuestions);
+
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
+	for (const [examKey, format] of Object.entries(formats)) {
+		const questions = format.createQuestions();
+		assert.equal(questions.length, format.questionCount);
+		assert.ok(questions.every(isValidQuestion));
+		assert.equal(new Set(questions.map((question) => question.id)).size, format.questionCount);
+		assert.equal(format.path, `/modules/programs/ccnp-encor/exam/${examKey}`);
+	}
+});
+
 test("keeps questions with missing source material at the end of All Questions only", () => {
 	const completeQuestions = Array.from({ length: 150 }, (_, index) => ({
 		id: `ccnp-encor-complete-${index + 1}`,

@@ -1031,7 +1031,9 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 		resolvedProgramKey !== "ccnp-encor"
 	) || status === "ready";
 	const hasValidExam = resolvedProgramKey
-		? Boolean(examFormats?.[examKey] ?? getProgramExamFormats(resolvedProgramKey)?.[examKey])
+		? resolvedProgramKey === "ccnp-encor"
+			? status !== "ready" || Boolean(programExamFormats?.[examKey])
+			: Boolean(examFormats?.[examKey] ?? getProgramExamFormats(resolvedProgramKey)?.[examKey])
 		: Boolean(CCNA_EXAMS[examKey]);
 	useEffect(() => {
 		let active = true;

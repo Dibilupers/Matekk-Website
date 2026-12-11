@@ -42,7 +42,17 @@ function formatExamTime(totalSeconds) {
 	return `${minutes}:${seconds}`;
 }
 
-export default function ProgramQuizControls({ programKey, basePath, modules, learningProgress, gradebookPath }) {
+export default function ProgramQuizControls({
+	programKey,
+	basePath,
+	modules,
+	learningProgress,
+	gradebookPath,
+	modulesPath = `${basePath}/knowledge-hub`,
+	showExamControl = true,
+	showModulesLink = true,
+	compactControls = false,
+}) {
 	const { profile, isOnline, isOfflinePinUnlocked } = useAuth();
 	const userId = profile?.userId;
 	const canTakeExamWithoutAccount = !isOnline && isOfflinePinUnlocked;
@@ -56,8 +66,15 @@ export default function ProgramQuizControls({ programKey, basePath, modules, lea
 	const [examResultsError, setExamResultsError] = useState("");
 	const [examClockNow, setExamClockNow] = useState(Date.now);
 	const progress = userId ? readProgramModuleQuizProgress(programKey, userId) : { modules: {} };
-	const buttonClass = "flex h-12 items-center gap-2 rounded-full px-5 text-sm font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 sm:h-[58px] sm:px-7 sm:text-base";
+	const buttonClass = compactControls
+		? "flex h-12 items-center gap-2 rounded-full px-5 text-sm font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0"
+		: "flex h-12 items-center gap-2 rounded-full px-5 text-sm font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 sm:h-[58px] sm:px-7 sm:text-base";
 	const examFormats = useMemo(() => getProgramExamFormats(programKey), [programKey]);
+	const programTitle = {
+		"ccna-automation": "CCNA Automation",
+		"ccna-cybersecurity": "CCNA Cybersecurity",
+		"ccnp-encor": "CCNP ENCOR",
+	}[programKey] ?? programKey;
 
 	useEffect(() => {
 		if (!isQuizPickerOpen && !isExamPickerOpen && !retakeExamFormat) return undefined;
@@ -109,16 +126,20 @@ export default function ProgramQuizControls({ programKey, basePath, modules, lea
 
 	return (
 		<>
-			<div className="mt-8 flex flex-wrap gap-3">
-				<button type="button" onClick={openExamPicker} className={`${buttonClass} bg-[#005b6b] text-white shadow-[0_10px_20px_rgba(0,91,107,0.16)] hover:bg-[#004653] hover:shadow-[0_14px_26px_rgba(0,91,107,0.24)]`}>
-					Start Exam <ArrowRight size={18} />
-				</button>
+			<div className={compactControls ? "flex flex-wrap gap-3" : "mt-8 flex flex-wrap gap-3"}>
+				{showExamControl && examFormats && (
+					<button type="button" onClick={openExamPicker} className={`${buttonClass} bg-[#005b6b] text-white shadow-[0_10px_20px_rgba(0,91,107,0.16)] hover:bg-[#004653] hover:shadow-[0_14px_26px_rgba(0,91,107,0.24)]`}>
+						Start Exam <ArrowRight size={18} />
+					</button>
+				)}
 				<button type="button" onClick={() => setIsQuizPickerOpen(true)} className={`${buttonClass} bg-[#005b6b] text-white shadow-[0_10px_20px_rgba(0,91,107,0.16)] hover:bg-[#004653] hover:shadow-[0_14px_26px_rgba(0,91,107,0.24)]`}>
 					Start Quiz <ArrowRight size={18} />
 				</button>
-				<Link to={`${basePath}/knowledge-hub`} className={`${buttonClass} border border-[#005b6b] text-[#005b6b] hover:bg-[#f0f7f7] hover:shadow-[0_10px_20px_rgba(0,91,107,0.12)]`}>
-					View All Modules
-				</Link>
+				{showModulesLink && (
+					<Link to={modulesPath} className={`${buttonClass} border border-[#005b6b] text-[#005b6b] hover:bg-[#f0f7f7] hover:shadow-[0_10px_20px_rgba(0,91,107,0.12)]`}>
+						View All Modules
+					</Link>
+				)}
 				{gradebookPath && (
 					<Link to={gradebookPath} className={`${buttonClass} border border-[#005b6b] text-[#005b6b] hover:bg-[#f0f7f7] hover:shadow-[0_10px_20px_rgba(0,91,107,0.12)] sm:hidden`}>
 						Gradebook
@@ -134,7 +155,7 @@ export default function ProgramQuizControls({ programKey, basePath, modules, lea
 						<section role="dialog" aria-modal="true" aria-labelledby={`${programKey}-exam-picker-title`} className="ccna-page-enter my-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-3xl overflow-y-auto rounded-3xl bg-white p-4 shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:w-full sm:p-8">
 							<header className="flex items-start justify-between gap-4">
 								<div>
-									<p className="text-sm font-semibold text-[#005b6b]">{programKey === "ccna-automation" ? "CCNA Automation" : "CCNA Cybersecurity"} practice</p>
+									<p className="text-sm font-semibold text-[#005b6b]">{programTitle} practice</p>
 									<h2 id={`${programKey}-exam-picker-title`} className="mt-1 text-xl font-bold text-[#071126] sm:text-2xl">Choose an exam format</h2>
 								</div>
 								<button type="button" onClick={() => setIsExamPickerOpen(false)} aria-label="Close exam picker" className="rounded-full p-2 text-[#71819b] transition hover:bg-[#f0f7f7] hover:text-[#005b6b]"><X size={20} /></button>
@@ -239,7 +260,7 @@ export default function ProgramQuizControls({ programKey, basePath, modules, lea
 			{retakeExamFormat && createPortal(
 				<div className="fixed inset-0 z-[120] grid place-items-center bg-[#071126]/60 p-4 backdrop-blur-sm">
 					<section role="alertdialog" aria-modal="true" aria-labelledby={`${programKey}-retake-exam-title`} className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
-						<p className="text-sm font-semibold text-[#005b6b]">{programKey === "ccna-automation" ? "CCNA Automation" : "CCNA Cybersecurity"} practice</p>
+						<p className="text-sm font-semibold text-[#005b6b]">{programTitle} practice</p>
 						<h2 id={`${programKey}-retake-exam-title`} className="mt-2 text-xl font-bold text-[#071126] sm:text-2xl">Are you sure you want to retake the {examFormats[retakeExamFormat].name.toLowerCase()}?</h2>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">A new attempt will start with a fresh set of randomly selected questions. Your previous result will remain saved.</p>
 						<div className="mt-6 flex flex-wrap justify-end gap-3">
@@ -263,7 +284,7 @@ export default function ProgramQuizControls({ programKey, basePath, modules, lea
 					<section role="dialog" aria-modal="true" aria-labelledby={`${programKey}-quiz-picker-title`} className="ccna-page-enter my-auto flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:w-full">
 						<div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#e2ecec] px-5 py-4 sm:px-8 sm:py-5">
 							<div className="min-w-0">
-								<p className="text-sm font-semibold text-[#005b6b]">{programKey === "ccna-automation" ? "CCNA Automation" : "CCNA Cybersecurity"} practice</p>
+								<p className="text-sm font-semibold text-[#005b6b]">{programTitle} practice</p>
 								<h2 id={`${programKey}-quiz-picker-title`} className="mt-1 text-xl font-bold text-[#071126] sm:text-2xl">Choose a module quiz</h2>
 								<p className="mt-2 text-sm text-[#71819b]">Pick a module to see its curriculum and start or continue its quiz.</p>
 							</div>

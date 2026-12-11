@@ -203,6 +203,7 @@ export default function App() {
     || location.pathname.startsWith("/modules/programs/ccna-automation/exam/")
     || location.pathname.startsWith("/modules/programs/ccna-cybersecurity/quiz/")
     || location.pathname.startsWith("/modules/programs/ccna-cybersecurity/exam/")
+    || location.pathname.startsWith("/modules/programs/ccnp/enterprise/encor/quiz/")
     || location.pathname.startsWith("/modules/programs/ccnp-encor/exam/")
     || location.pathname.startsWith("/modules/programs/comptia-network-plus/exam/")
     || location.pathname.startsWith("/modules/programs/comptia-security-plus/exam/")
@@ -727,6 +728,14 @@ export default function App() {
         />
         <Route
           path="/modules/programs/ccna-cybersecurity/quiz/:moduleNumber"
+          element={
+            <ProtectedRoute>
+              <CCNAModuleQuiz />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/modules/programs/ccnp/enterprise/encor/quiz/:moduleNumber"
           element={
             <ProtectedRoute>
               <CCNAModuleQuiz />
