@@ -17,6 +17,17 @@ production build, and `git diff --check` passed.
 
 Commits included in this push:
 
+- `e7fd2b38` - Preserved the missing-exhibit marker when an item also has
+  unparseable choices, so those questions remain labeled in All Questions.
+
+Validation before push: ENCOR exam-format tests (75/75), targeted ESLint,
+production build, and live-bank verification confirmed all 240 flagged
+questions appear only at the end of All Questions.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
 - `fcd116b5` - Connected the ENCOR exam picker to the usable live Supabase
   question bank, so All Questions includes and shuffles the complete available
   bank. Added regression coverage for all 624 imported questions.
