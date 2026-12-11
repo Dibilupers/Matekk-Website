@@ -53,7 +53,14 @@ function QuestionNativeExhibits({ question, className = "" }) {
 					))}
 				</div>
 			)}
-			{question.exhibit && <ExhibitText text={question.exhibit} className={className} />}
+			{question.exhibitQuality === "partial" && (
+				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+					This question&apos;s exhibit is incomplete; treat the item as unverified.
+				</p>
+			)}
+			{question.exhibit && (
+				<ExhibitText text={question.exhibit} className={className} label={question.exhibitLabel} />
+			)}
 		</>
 	);
 }

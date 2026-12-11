@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title description">
   <title id="title">NETCONF XML exhibit</title>
   <desc id="description">The available exhibit contains a NETCONF data element and its base namespace. The source capture ends before any error response is shown.</desc>
   <defs>

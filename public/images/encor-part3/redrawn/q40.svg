@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img" aria-labelledby="title description">
   <title id="title">OSPF network and branch topology</title>
   <desc id="description">Three branch routers advertise routes through a shared WAN to the headquarters router and its file and web servers.</desc>
   <defs>

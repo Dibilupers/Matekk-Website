@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title description">
   <title id="title">NETCONF over SSH session exhibit</title>
   <desc id="description">An administrator connects to a router using SSH on port 830 with the NETCONF subsystem and receives a NETCONF hello containing supported capabilities.</desc>
   <defs>

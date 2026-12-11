@@ -210,7 +210,6 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"operates over DTLS/TLS authenticated and secured tunnels"
 		],
 		"answer": 0,
-		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
 	},
 	{
 		"sourceQuestionNumber": 15,
@@ -347,7 +346,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Option D\nip sla 6\nicmp-echo 10.0.1.3 source-ip 10.0.0.3\nfrequency 300\nip sla schedule 6 life forever start-time now\nshow ip protocol"
 		],
 		"answer": 2,
-		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
+		"exhibitQuality": "partial"
 	},
 	{
 		"sourceQuestionNumber": 24,
@@ -569,6 +568,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Apply a policy to filter OSPF packets on R2."
 		],
 		"answer": 2,
+		"exhibitQuality": "partial",
 		"exhibitImage": "/images/encor-part3/redrawn/q40.svg"
 	},
 	{
