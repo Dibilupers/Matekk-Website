@@ -274,6 +274,73 @@ test("All Questions includes and shuffles the complete 624-question live bank", 
 	);
 });
 
+test("keeps questions with missing source material at the end of All Questions only", () => {
+	const completeQuestions = Array.from({ length: 150 }, (_, index) => ({
+		id: `ccnp-encor-complete-${index + 1}`,
+		type: "single",
+		prompt: `Complete ENCOR question ${index + 1}`,
+		options: ["Option A", "Option B", "Option C", "Option D"],
+		answer: 0,
+	}));
+	const allQuestionsOnly = [
+		{
+			id: "ccnp-encor-missing-exhibit",
+			type: "single",
+			prompt: "ENCOR question whose exhibit is missing",
+			options: ["Option A", "Option B"],
+			answer: 0,
+			allQuestionsOnly: true,
+			missingExhibit: true,
+		},
+		{
+			id: "ccnp-encor-unparsed-source",
+			type: "study",
+			prompt: "ENCOR source question with unparsed choices",
+			allQuestionsOnly: true,
+		},
+	];
+	const formats = buildCcnpEncorExamFormats([...completeQuestions, ...allQuestionsOnly]);
+	const originalRandom = Math.random;
+	let randomizedQuestions;
+
+	try {
+		Math.random = () => 0;
+		randomizedQuestions = formats.all_questions.createQuestions();
+	} finally {
+		Math.random = originalRandom;
+	}
+
+	assert.equal(formats.short.questionCount, 50);
+	assert.equal(formats.medium.questionCount, 100);
+	assert.equal(formats.long.questionCount, 150);
+	assert.equal(formats.all_questions.questionCount, 152);
+	assert.ok(formats.short.questionBank.every((question) => !question.allQuestionsOnly));
+	assert.deepEqual(
+		randomizedQuestions.slice(-2).map((question) => question.id),
+		allQuestionsOnly.map((question) => question.id),
+	);
+});
+
+test("deduplicates identical questions without dropping distinct answer variants", () => {
+	const question = {
+		type: "single",
+		prompt: "Which behavior does this feature provide?",
+		options: ["Option A", "Option B"],
+		answer: 0,
+	};
+	const formats = buildCcnpEncorExamFormats([
+		{ ...question, id: "duplicate-a" },
+		{ ...question, id: "duplicate-b" },
+		{ ...question, id: "variant", answer: 1 },
+	]);
+
+	assert.equal(formats.all_questions.questionCount, 2);
+	assert.deepEqual(
+		new Set(formats.all_questions.createQuestions().map((entry) => entry.answer)),
+		new Set([0, 1]),
+	);
+});
+
 test("keeps the newest part in standard exams and isolates it in the review preview", () => {
 	const latestPartQuestions = Array.from({ length: 64 }, (_, index) => ({
 		id: `ccnp-encor-part2-q${index + 1}`,
@@ -304,7 +371,7 @@ test("Part 3 is included in standard exams and gets its own latest-addition prev
 		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.map((question) => question.prompt),
 	);
 
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 235);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 241);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 75);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
 	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
@@ -337,7 +404,7 @@ test("Part 2 question 1 remains valid and included in standard exams after revie
 		"HTTPS and SSL",
 	]);
 	assert.equal(question.answer, 3);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 235);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 241);
 	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition)
 		.every((format) => format.questionBank.some((entry) => entry.prompt === question.prompt),

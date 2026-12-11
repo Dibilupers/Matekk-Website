@@ -31,21 +31,36 @@ function shuffle(items) {
 
 function getUniqueQuestions(questionBank) {
 	return [...new Map(
-		questionBank.map((question) => [
-			String(question.prompt ?? "").trim().replace(/\s+/g, " ").toLowerCase(),
-			question,
-		]),
+		questionBank.map((question) => [getQuestionKey(question), question]),
 	).values()];
+}
+
+function normalizeQuestionValue(value) {
+	if (typeof value === "string") return value.trim().replace(/\s+/g, " ").toLowerCase();
+	if (Array.isArray(value)) return value.map(normalizeQuestionValue);
+	if (value && typeof value === "object") {
+		return Object.fromEntries(
+			Object.entries(value)
+				.sort(([left], [right]) => left.localeCompare(right))
+				.map(([key, entry]) => [key, normalizeQuestionValue(entry)]),
+		);
+	}
+	return value;
 }
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const uniqueQuestions = getUniqueQuestions([...questionBank, ...latestAdditionQuestions]);
+	const completeQuestions = getUniqueQuestions([...questionBank, ...latestAdditionQuestions]
+		.filter((question) => !question.allQuestionsOnly));
+	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
+	const allQuestionsOnly = getUniqueQuestions(questionBank.filter((question) => question.allQuestionsOnly))
+		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
+	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly];
 	const formats = {};
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
 		const count = key === "all_questions" ? uniqueQuestions.length : questionCount;
-		if (!count || count > uniqueQuestions.length) continue;
+		if (!count || count > (key === "all_questions" ? uniqueQuestions.length : completeQuestions.length)) continue;
 
 		formats[key] = {
 			name,
@@ -54,9 +69,11 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
-			questionBank: uniqueQuestions,
+			questionBank: key === "all_questions" ? uniqueQuestions : completeQuestions,
 			path: getExamRoute(PROGRAM_KEY, key),
-			createQuestions: () => shuffle(uniqueQuestions).slice(0, count),
+			createQuestions: () => key === "all_questions"
+				? [...shuffle(completeQuestions), ...allQuestionsOnly]
+				: shuffle(completeQuestions).slice(0, count),
 		};
 	}
 
@@ -76,6 +93,22 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 	}
 
 	return formats;
+}
+
+function getQuestionKey(question) {
+	return JSON.stringify({
+		prompt: normalizeQuestionValue(question.prompt),
+		type: normalizeQuestionValue(question.type),
+		options: normalizeQuestionValue(question.options),
+		items: normalizeQuestionValue(question.items),
+		choices: normalizeQuestionValue(question.choices),
+		answer: normalizeQuestionValue(question.answer),
+		exhibit: normalizeQuestionValue(question.exhibit),
+		exhibitImage: normalizeQuestionValue(question.exhibitImage),
+		exhibitDiagram: normalizeQuestionValue(question.exhibitDiagram),
+		exhibitPanels: normalizeQuestionValue(question.exhibitPanels),
+		studyNote: normalizeQuestionValue(question.studyNote),
+	});
 }
 
 const latestPart = ADDITIONAL_QUESTION_PARTS.at(-1);

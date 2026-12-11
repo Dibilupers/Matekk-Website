@@ -268,7 +268,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							</button>
 						</header>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">
-							Choose from {examFormats.short?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {examFormats.all_questions?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} usable questions in the current bank.
+							Choose from {examFormats.short?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {examFormats.all_questions?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} questions in the current bank.
 						</p>
 						<div className="mt-6 grid gap-3 sm:grid-cols-2">
 							{visibleExamFormatOptions.map((option) => {
