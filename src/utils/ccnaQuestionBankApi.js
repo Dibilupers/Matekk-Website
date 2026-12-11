@@ -78,7 +78,7 @@ export function loadCcnpEncorQuestionBank() {
         let problem = converted.problems[0];
         if (!converted.questions.length && problem?.problem === "referenced exhibit has no available text or image") {
           converted = convertBank([{ ...row, imageUrl: "missing-encor-exhibit" }]);
-          missingExhibit = converted.questions.length > 0;
+          missingExhibit = true;
           problem = converted.problems[0];
         }
 
