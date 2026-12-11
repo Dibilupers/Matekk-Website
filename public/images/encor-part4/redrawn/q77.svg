@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">OSPF area 0 topology</title>
+  <desc id="description">CR1 and CR2 connect through a shared Ethernet segment. CR1 and CR2 each connect to CR3, which also connects to a LAN switch.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.router{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.switch{fill:#eef5fb;stroke:#6f91b8;stroke-width:3}.link{stroke:#465b76;stroke-width:5;fill:none}.title{font:700 20px Arial,sans-serif;fill:#17324a}.label{font:14px Arial,sans-serif;fill:#526584}.area{fill:none;stroke:#b25c28;stroke-width:3;stroke-dasharray:12 8}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="620" rx="18"/>
+  <text class="title" x="600" y="42" text-anchor="middle">OSPF process 1 · area 0</text>
+  <rect class="area" x="105" y="100" width="990" height="405" rx="25"/>
+  <path class="link" d="M290 245H405M495 245H665M845 232H900M290 290L440 390M755 290L720 390M580 455V525M290 175V135"/>
+  <rect class="node" x="55" y="95" width="240" height="46" rx="12"/>
+  <text class="label" x="175" y="124" text-anchor="middle">SW1 · 172.27.206.0/24</text>
+  <rect class="router" x="200" y="175" width="180" height="115" rx="18"/>
+  <text class="title" x="290" y="216" text-anchor="middle">CR1</text>
+  <text class="label" x="290" y="245" text-anchor="middle">Gi0/0 · Gi0/1 · Gi0/2</text>
+  <rect class="switch" x="405" y="210" width="90" height="70" rx="14"/>
+  <text class="label" x="450" y="252" text-anchor="middle">SW3</text>
+  <rect class="router" x="665" y="175" width="180" height="115" rx="18"/>
+  <text class="title" x="755" y="216" text-anchor="middle">CR2</text>
+  <text class="label" x="755" y="245" text-anchor="middle">Gi0/0 · Gi0/1 · Gi0/2</text>
+  <rect class="node" x="900" y="210" width="255" height="46" rx="12"/>
+  <text class="label" x="1027" y="239" text-anchor="middle">SW2 · 10.250.176.0/24</text>
+  <rect class="router" x="490" y="390" width="180" height="100" rx="18"/>
+  <text class="title" x="580" y="427" text-anchor="middle">CR3</text>
+  <text class="label" x="580" y="457" text-anchor="middle">Gi0/0 · Gi0/1 · Gi0/2</text>
+  <rect class="node" x="480" y="525" width="200" height="48" rx="12"/>
+  <text class="label" x="580" y="555" text-anchor="middle">SW3 · LAN</text>
+  <text class="label" x="550" y="192" text-anchor="middle">10.165.231.0/24 · Gi0/0</text>
+  <text class="label" x="367" y="340" text-anchor="middle">172.24.206.0/24</text>
+  <text class="label" x="720" y="340" text-anchor="middle">172.30.110.0/24</text>
+  <text class="label" x="580" y="490" text-anchor="middle">OSPF neighbors: CR1, CR2, CR3</text>
+</svg>

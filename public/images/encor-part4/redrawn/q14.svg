@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" role="img" aria-labelledby="title description">
+  <title id="title">Switch-to-switch OSPF topology</title>
+  <desc id="description">Switch-1 and Switch-2 are directly connected on GigabitEthernet0/0 interfaces.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.link{stroke:#465b76;stroke-width:7}.title{font:700 24px Arial,sans-serif;fill:#17324a}.label{font:16px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="340" rx="18"/>
+  <path class="link" d="M300 190H800"/>
+  <rect class="node" x="100" y="135" width="220" height="110" rx="18"/>
+  <text class="title" x="210" y="180" text-anchor="middle">Switch-1</text>
+  <text class="label" x="210" y="212" text-anchor="middle">Gi0/0</text>
+  <rect class="node" x="780" y="135" width="220" height="110" rx="18"/>
+  <text class="title" x="890" y="180" text-anchor="middle">Switch-2</text>
+  <text class="label" x="890" y="212" text-anchor="middle">Gi0/0</text>
+  <text class="label" x="550" y="170" text-anchor="middle">Direct connection</text>
+</svg>

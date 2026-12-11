@@ -5,6 +5,7 @@ import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
+import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
 import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
@@ -27,6 +28,42 @@ test("Part 3 contains 77 valid source questions with its intended interactive ty
 	);
 });
 
+test("Part 4 contains 83 valid questions with the expected interactive types", () => {
+	assert.equal(CCNP_ENCOR_PART4_QUESTIONS.length, 83);
+	assert.deepEqual(
+		CCNP_ENCOR_PART4_QUESTIONS.map((question) => question.sourceQuestionNumber),
+		Array.from({ length: 83 }, (_, index) => index + 1),
+	);
+	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every(isValidQuestion));
+	assert.deepEqual(
+		CCNP_ENCOR_PART4_QUESTIONS.reduce((counts, question) => {
+			counts[question.type] = (counts[question.type] ?? 0) + 1;
+			return counts;
+		}, {}),
+		{ single: 68, drag_drop: 12, multi: 3 },
+	);
+
+	const jsonQuestions = CCNP_ENCOR_PART4_QUESTIONS.filter(
+		(question) => question.prompt === "Which JSON script is properly formatted?",
+	);
+	assert.equal(jsonQuestions.length, 2);
+	assert.notDeepEqual(jsonQuestions[0].options, jsonQuestions[1].options);
+	assert.equal(
+		CCNP_ENCOR_PART4_QUESTIONS[82].prompt,
+		"Which API does Cisco Catalyst Center use to retrieve information about images?",
+	);
+});
+
+test("Part 4 preserves the corrected SD-WAN answer and Python exhibit casing", () => {
+	const sdWanQuestion = CCNP_ENCOR_PART4_QUESTIONS.find((question) => question.sourceQuestionNumber === 2);
+	const pythonQuestion = CCNP_ENCOR_PART4_QUESTIONS.find((question) => question.sourceQuestionNumber === 53);
+
+	assert.deepEqual(sdWanQuestion.answer, [1, 0, 0, 0, 1, 1]);
+	assert.deepEqual(pythonQuestion.answer, [1, 4, 3]);
+	assert.match(pythonQuestion.exhibit, /Device_Number/);
+	assert.doesNotMatch(pythonQuestion.exhibit, /device_number/);
+});
+
 test("Latest Addition has local redraws for every image exhibit", () => {
 	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
 	const latestQuestions = CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank;
@@ -43,12 +80,16 @@ test("Latest Addition has local redraws for every image exhibit", () => {
 			question.exhibitPanels?.length,
 	));
 	assert.ok(imageQuestions.every((question) => {
-		assert.match(question.exhibitImage, /^\/images\/encor-part3\/redrawn\/.+\.svg$/);
+		assert.match(question.exhibitImage, /^\/images\/encor-part4\/redrawn\/.+\.svg$/);
 		const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
 		assert.ok(existsSync(exhibitPath), question.exhibitImage);
 		assert.match(readFileSync(exhibitPath, "utf8"), /<svg\b[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/);
 		return true;
 	}));
+	assert.deepEqual(
+		imageQuestions.map((question) => question.sourceQuestionNumber),
+		[3, 7, 14, 31, 39, 42, 77, 82],
+	);
 });
 
 test("Latest Addition NETCONF error exhibit identifies an unsupported namespace", () => {
@@ -341,7 +382,7 @@ test("deduplicates identical questions without dropping distinct answer variants
 	);
 });
 
-test("keeps the newest part in standard exams and isolates it in the review preview", () => {
+test("keeps the newest part out of standard exams and isolates it in the review preview", () => {
 	const latestPartQuestions = Array.from({ length: 64 }, (_, index) => ({
 		id: `ccnp-encor-part2-q${index + 1}`,
 		type: "single",
@@ -351,35 +392,39 @@ test("keeps the newest part in standard exams and isolates it in the review prev
 	}));
 	const formats = buildCcnpEncorExamFormats(CCNP_ENCOR_PART1_QUESTIONS, latestPartQuestions);
 
-	assert.equal(formats.all_questions.questionCount, 150);
-	for (const key of ["short", "medium", "long", "all_questions"]) {
-		assert.equal(formats[key].questionBank.length, 150, `${key} includes the newest part in its bank`);
+	assert.equal(formats.all_questions.questionCount, CCNP_ENCOR_PART1_QUESTIONS.length);
+	for (const key of ["short", "all_questions"]) {
+		assert.equal(formats[key].questionBank.length, CCNP_ENCOR_PART1_QUESTIONS.length, `${key} excludes the newest part`);
 	}
+	assert.equal(formats.medium, undefined);
+	assert.equal(formats.long, undefined);
 	assert.equal(formats.latest_addition.questionCount, latestPartQuestions.length);
 	assert.deepEqual(
 		new Set(formats.latest_addition.questionBank.map((question) => question.id)),
 		new Set(latestPartQuestions.map((question) => question.id)),
 	);
+	assert.ok(latestPartQuestions.every((question) => !formats.all_questions.questionBank.includes(question)));
 	assert.equal(formats.latest_addition.isReviewPreview, true);
 	assert.equal(formats.latest_addition.durationSeconds, null);
 });
 
-test("Part 3 is included in standard exams and gets its own latest-addition preview", () => {
+test("Part 4 stays preview-only while reviewed Parts 2 and 3 remain in standard exams", () => {
 	const standardFormats = Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition);
 	const standardQuestionPrompts = new Set(
 		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.map((question) => question.prompt),
 	);
+	const standardQuestionBank = CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank;
 
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount, 241);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 75);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 83);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
 	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
-		CCNP_ENCOR_PART3_QUESTIONS.some((partQuestion) => partQuestion.prompt === question.prompt),
+		CCNP_ENCOR_PART4_QUESTIONS.includes(question),
 	));
-	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
-		standardQuestionPrompts.has(question.prompt),
-	));
+	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
+	assert.ok(CCNP_ENCOR_PART2_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
+	assert.ok(CCNP_ENCOR_PART3_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
 
 	for (const format of standardFormats) {
 		assert.ok(

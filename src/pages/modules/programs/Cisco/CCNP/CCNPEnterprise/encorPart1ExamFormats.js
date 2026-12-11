@@ -2,6 +2,7 @@ import { getExamRoute } from "../../../../../../utils/examRoutes.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
+import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
 
 const PROGRAM_KEY = "ccnp-encor";
 const PROGRAM_NAME = "CCNP ENCOR";
@@ -12,10 +13,11 @@ const FORMAT_DETAILS = [
 	{ key: "all_questions", name: "All Questions", durationSeconds: null },
 ];
 
-// Standard formats include all parts; the newest unreviewed part also gets a review preview.
+// Standard formats include reviewed parts; the newest unreviewed part stays preview-only.
 const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
-	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: false },
+	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: true },
+	{ partNumber: 4, questions: CCNP_ENCOR_PART4_QUESTIONS, reviewed: false },
 ];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
@@ -50,7 +52,7 @@ function normalizeQuestionValue(value) {
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const completeQuestions = getUniqueQuestions([...questionBank, ...latestAdditionQuestions]
+	const completeQuestions = getUniqueQuestions(questionBank
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
 	const allQuestionsOnly = getUniqueQuestions(questionBank.filter((question) => question.allQuestionsOnly))
