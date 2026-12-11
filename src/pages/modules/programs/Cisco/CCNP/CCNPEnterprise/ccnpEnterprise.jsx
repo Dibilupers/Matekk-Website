@@ -229,6 +229,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							) : (
 								<button type="button" disabled aria-label="Start Quiz (unavailable until the Supabase bank loads)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Quiz <ArrowRight size={18} /></button>
 							)}
+							{modulesButton}
 							{isEncorDashboard && encorQuizLoadError && (
 								<p role="alert" className="basis-full text-sm text-[#b42318]">{encorQuizLoadError}</p>
 							)}
@@ -238,7 +239,6 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							{isEncorDashboard && !isOnline && !isEncorQuizBankLoaded && (
 								<p className="basis-full text-sm text-[#71819b]">Connect to the internet to load CCNP ENCOR quizzes from Supabase.</p>
 							)}
-							{modulesButton}
 							{isEncorDashboard && (
 								<Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">
 									Practice Lab <ArrowRight size={18} />

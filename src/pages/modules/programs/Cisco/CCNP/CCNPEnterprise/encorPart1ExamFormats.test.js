@@ -270,7 +270,7 @@ test("larger formats become available only when enough unique questions exist", 
 		id: `ccnp-encor-extra-${index + 1}`,
 		type: "single",
 		prompt: `Additional unique ENCOR question ${index + 1}`,
-		options: ["Option A", "Option B", "Option C", "Option D"],
+		options: ["Answer A", "Answer B", "Answer C", "Answer D"],
 		answer: 0,
 	}));
 	const formats = buildCcnpEncorExamFormats([...CCNP_ENCOR_PART1_QUESTIONS, ...additionalQuestions]);
@@ -303,12 +303,12 @@ test("every live-bank format creates a complete, valid, deduplicated exam", () =
 	}
 });
 
-test("keeps missing-source questions out of standard exams", () => {
+test("places incomplete study items at the end of All Questions only", () => {
 	const completeQuestions = Array.from({ length: 150 }, (_, index) => ({
 		id: `ccnp-encor-complete-${index + 1}`,
 		type: "single",
 		prompt: `Complete ENCOR question ${index + 1}`,
-		options: ["Option A", "Option B", "Option C", "Option D"],
+		options: ["Answer A", "Answer B", "Answer C", "Answer D"],
 		answer: 0,
 	}));
 	const allQuestionsOnly = [
@@ -316,7 +316,7 @@ test("keeps missing-source questions out of standard exams", () => {
 			id: "ccnp-encor-missing-exhibit",
 			type: "single",
 			prompt: "ENCOR question whose exhibit is missing",
-			options: ["Option A", "Option B"],
+			options: ["Answer A", "Answer B"],
 			answer: 0,
 			allQuestionsOnly: true,
 			missingExhibit: true,
@@ -338,6 +338,7 @@ test("keeps missing-source questions out of standard exams", () => {
 		formats.all_questions.createQuestions().slice(-2).map((question) => question.id),
 		allQuestionsOnly.map((question) => question.id),
 	);
+	assert.equal(formats.all_questions.questionBank.at(-1).type, "study");
 });
 
 test("makes standard formats available from the full valid bank when complete-only questions are insufficient", () => {
@@ -366,7 +367,7 @@ test("deduplicates identical questions without dropping distinct answer variants
 	const question = {
 		type: "single",
 		prompt: "Which behavior does this feature provide?",
-		options: ["Option A", "Option B"],
+		options: ["Answer A", "Answer B"],
 		answer: 0,
 	};
 	const formats = buildCcnpEncorExamFormats([

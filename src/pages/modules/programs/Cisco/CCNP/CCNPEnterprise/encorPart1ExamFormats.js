@@ -1,4 +1,5 @@
 import { getExamRoute } from "../../../../../../utils/examRoutes.js";
+import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
@@ -52,21 +53,30 @@ function normalizeQuestionValue(value) {
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const completeQuestions = getUniqueQuestions(questionBank
+	const gradableQuestions = questionBank.filter((question) =>
+		question.type !== "study" &&
+		!question.incompleteReason &&
+		isValidQuestion(question),
+	);
+	const completeQuestions = getUniqueQuestions(gradableQuestions
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
-	const allQuestionsOnly = getUniqueQuestions(questionBank.filter((question) => question.allQuestionsOnly))
+	const allQuestionsOnly = getUniqueQuestions(gradableQuestions.filter((question) => question.allQuestionsOnly))
 		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
-	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly];
+	const referenceOnlyQuestions = getUniqueQuestions(questionBank.filter((question) =>
+		question.type === "study" || question.incompleteReason,
+	));
+	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly, ...referenceOnlyQuestions];
 	const formats = {};
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
 		const isAllQuestions = key === "all_questions";
 		const count = isAllQuestions ? uniqueQuestions.length : questionCount;
-		const standardQuestionPool = completeQuestions.length >= count
+		const standardQuestionPool = completeQuestions.length >= questionCount
 			? completeQuestions
-			: uniqueQuestions;
-		if (!count || count > standardQuestionPool.length) continue;
+			: [...completeQuestions, ...allQuestionsOnly];
+		const availableQuestionCount = isAllQuestions ? uniqueQuestions.length : standardQuestionPool.length;
+		if (!count || count > availableQuestionCount) continue;
 
 		formats[key] = {
 			name,
@@ -78,7 +88,7 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 			questionBank: isAllQuestions ? uniqueQuestions : standardQuestionPool,
 			path: getExamRoute(PROGRAM_KEY, key),
 			createQuestions: () => isAllQuestions
-				? [...shuffle(completeQuestions), ...allQuestionsOnly]
+				? [...shuffle(completeQuestions), ...allQuestionsOnly, ...referenceOnlyQuestions]
 				: shuffle(standardQuestionPool).slice(0, count),
 		};
 	}
