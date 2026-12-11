@@ -592,7 +592,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 							</div>
 
 							<div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
-								<h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[#17233d] sm:text-[2.65rem]">
+								<h1 className="text-xl font-semibold text-[#17233d] sm:text-2xl">
 									Question {currentIndex + 1} <span className="text-base font-normal text-[#64748b] sm:text-lg">of {questions.length}</span>
 								</h1>
 								<p className="text-sm text-[#64748b] sm:text-base">{answeredCount} answered <span aria-hidden="true">·</span> {answeredPercentage}%</p>
@@ -646,6 +646,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										question.exhibitDiagram ||
 										((question.exhibitImage || question.imageUrl) && !question.hideExhibitImage)
 									)}
+									compactExhibit
 									regularWeight={isCompTIAExam && !isOnline}
 								/>
 								<QuestionNativeExhibits question={question} className="mb-6" />
@@ -676,7 +677,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										disabled={!isQuestionAnswered(question, answers[currentIndex])}
 										className="rounded-full bg-[#005b6b] px-6 py-3 font-semibold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-40"
 									>
-										{currentIndex === questions.length - 1 ? "Submit" : "Next Question"}
+										{currentIndex === questions.length - 1 ? "Submit exam" : "Next Question"}
 									</button>
 								</div>
 								{exam.isReviewPreview && (
