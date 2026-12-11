@@ -73,13 +73,13 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		],
 		"answer": 1,
 		"explanation": "This Python code uses a while loop to print the value of the variable count while it is greater than 4. The line count -= 1 is equivalent to count = count - 1 which decrements the value of count by 1 in each iteration of the loop.",
-		"exhibit": "count = 8\nwhile count > 4\nprint(count)\ncount -= 1",
+		"exhibit": "count = 8\nwhile count > 4:\n    print(count)\n    count -= 1",
 		"exhibitLabel": "Exhibit"
 	},
 	{
 		"sourceQuestionNumber": 5,
 		"id": "ccnp-encor-part4-q5",
-		"prompt": "Which action automatically enables privilege exec mode when logging in via SSH?",
+		"prompt": "Which action assigns privilege level 15 to SSH user “cisco” through the local username configuration rather than the VTY line default?",
 		"type": "single",
 		"options": [
 			"Configure user “cisco” with privilege level 15.",
@@ -88,7 +88,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"Configure the enable secret to be the same as the secret for user “Cisco”."
 		],
 		"answer": 0,
-		"explanation": "Answer D is the best choice as setting the current “cisco” username in the local database to privilege level 15 will set this user to highest privilege level. Although answer C is also correct but it also sets the default level for all users on that line, which is not as secure or flexible as per-user configuration.",
+		"explanation": "Configuring the local username “cisco” with privilege level 15 assigns the highest privilege level specifically to that user. Setting privilege level 15 under the VTY line configuration would apply the default level to users on those lines instead.",
 		"exhibit": "Router#show running-config | section line vty\nline vty 0 4\nlogin local\nline vty 5 15\nlogin local\n!\nRouter#show running-config | include username\nusername cisco secret 5 $1ScM67$v7NQK0g2BGit77x88U1/00",
 		"exhibitLabel": "Exhibit"
 	},
@@ -117,7 +117,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"R1 is configured with VIP 10.18.0.1 on VRRP group 1 and R2 is configured with VIP 10.18.0.2 on VRRP group 0."
 		],
 		"answer": 2,
-		"explanation": "The debug on R1 said “… different from ours 10.18.0.1” which means R1 is configured with VIP 10.18.0.1 on group 1 -> Answer D is correct.",
+		"explanation": "The debug on R1 says the peer advertises 10.18.0.2 while this router has 10.18.0.1. That matches option C: both routers use VRRP group 1 but have different virtual IP addresses.",
 		"exhibitImage": "/images/encor-part4/redrawn/q7.svg",
 		"exhibit": "R1# debug vrrp error\n00:15:30: %IP-4-DUPADDR: Duplicate address 10.18.0.2 on Ethernet1/0, sourced\nby 0000.5e00.0101\nJune 12 8:41:54.447: VRRP: Grp 1 Advertisement Primary address 10.18.0.2\ndifferent from ours 10.18.0.1\nJune 12 8:41:57.443: VRRP: Grp 1 Advertisement Primary address 10.18.0.2\ndifferent from ours 10.18.0.1\nJune 12 8:42:00.443: VRRP: Grp 1 Advertisement Primary address 10.18.0.2\ndifferent from ours 10.18.0.1",
 		"exhibitLabel": "Exhibit"
@@ -134,7 +134,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"\"student\":[ { \"grade\":\"9\", \"ID\":\"7460059362\", \"type\":\"on-line\" }]"
 		],
 		"answer": 0,
-		"explanation": "JSON script always starts with {, not [ so only Option A & Option B are correct. But in Option B the last key/value pair should not have the comma (“type”:”indoor”,) -> Option B is not correct. -> Only Option A is correct."
+		"explanation": "Option A is valid JSON: it contains an object whose “class” property is an array of objects. Option B is invalid because its array elements are not wrapped in an object and it has a trailing comma.",
 	},
 	{
 		"sourceQuestionNumber": 9,
@@ -241,10 +241,10 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"On Switch-2:\nrouter ospf 1\n distribute-list 1 in\naccess-list 1 deny 192.168.2.0 0.0.0.255",
 			"On Switch-2:\nrouter ospf 1\n distribute-list 1 out\naccess-list 1 permit 192.168.2.0 0.0.0.255",
 			"On Switch-1:\nrouter ospf 1\n distribute-list 1 out\naccess-list 1 deny 192.168.2.0 0.0.0.255",
-			"On Switch-1:\nrouter ospf 1\n distribute-list 1 in\naccess-list 1 deny 192.168.2.0 0.0.0.255"
+			"On Switch-1:\nrouter ospf 1\n distribute-list 1 in\naccess-list 1 deny 192.168.2.0 0.0.0.255\naccess-list 1 permit any"
 		],
 		"answer": 3,
-		"explanation": "There are two ways to prevent VLAN 20 routes from appearing in the routing table of Switch-1 with distribute-list: + Deny this route on Switch-1 inbound direction so Switch-1 will not learn about this route + Deny this route on Switch-2 outbound direction so Switch-2 will not advertise this route -> We must use an access-list with a “deny” statement for 192.168.2.0/24 -> Only Option D is correct. But there is a mistake in this question as we must allow other prefixes (routes) to be learned with the “access-list 1 permit any” statement under above “deny” statement. Otherwise all other prefixes will be dropped as well.",
+		"explanation": "Apply the distribute list inbound on Switch-1 to keep the 192.168.2.0/24 route out of its routing table. The ACL must then permit other prefixes; without “access-list 1 permit any”, the implicit deny would filter them too.",
 		"exhibit": "Switch-1\ninterface GigabitEthernet0/0\n ip address 10.1.1.1 255.255.255.0\ninterface Vlan10\n ip address 192.168.1.254 255.255.255.0\nrouter ospf 1\n router-id 10.1.1.1\n network 10.1.1.0 0.0.0.255 area 0\n network 192.168.1.0 0.0.0.255 area 0\n\nSwitch-2\ninterface GigabitEthernet0/0\n ip address 10.1.1.2 255.255.255.0\ninterface Vlan20\n ip address 192.168.2.254 255.255.255.0\nrouter ospf 1\n router-id 10.1.1.2\n network 10.1.1.0 0.0.0.255 area 0\n network 192.168.2.0 0.0.0.255 area 1",
 		"exhibitLabel": "Exhibit",
 		"exhibitImage": "/images/encor-part4/redrawn/q14.svg"
@@ -298,11 +298,11 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		"options": [
 			"utilizes REST API",
 			"enables orchestration and automation of network devices based on intent",
-			"simplifies management of network devices",
+			"provides an interface for Cisco Catalyst Center to manage network devices",
 			"implements monitoring by using the SOAP protocol"
 		],
 		"answer": 2,
-		"explanation": "Only Northbound APIs uses REST API -> Answer C is not correct. Also Northbound APIs are also called “Intent APIs” -> Answer B is not correct. SOAP is a Northbound API -> Answer A is not correct. Answer D is the best choice as Southbound API is used to communicated with network devices."
+		"explanation": "Southbound APIs connect Cisco Catalyst Center with the network devices it manages. REST-based intent APIs are northbound interfaces for external applications, so the device-management interface is the southbound characteristic."
 	},
 	{
 		"sourceQuestionNumber": 19,
@@ -331,8 +331,8 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		],
 		"answer": 0,
 		"explanation": "We created initial variables to test this script and print the type of the result: The type of the result is “dictionary”. Code explanation: 1.line.split(\"=>\"): This part splits the input string line into a list of substrings using the “=>” delimiter. For example, if line is “vlan1 => 10”, line.split(\"=>\") would produce ['vlan1 ', ' 10']. 2.[word.strip() for word in line.split(\"=>\")]: This is a list comprehension that iterates over each element in the list obtained from the previous step (line.split(\"=>\")). For each element word, the strip() method is applied to remove leading and trailing whitespace. This results in a new list of cleaned-up strings. 3.k, v = [word.strip() for word in line.split(\"=>\")]: This unpacks the two elements of the list into the variables k and v. In the example of “vlan1 => 10”, after this line of code, k would be assigned the value “vlan1” (with leading and trailing spaces removed), and v would be assigned the value “10” (with leading and trailing spaces removed). In summary, this line of code is used to extract key-value pairs from a string by splitting it based on the “=>” delimiter and removing any extra whitespace around the keys and values.",
-		"exhibit": "def print_vlan(vlans):\nprint(vlans)\ndef vlan():\nvlan_list_dict = {}\nfor line in vlan_list.split(\"\\n\"):\nif not line.strip():\ncontinue\nk, v = [word.strip() for word in line.split(\"=>\")]\nvlan_list_dict[k] = v\nreturn vlan_list_dict\ndef main():\nvlans = vlan()\nprint_vlan(vlans)\nif __name__ ==\"__main__\":\nmain()",
-		"exhibitLabel": "Exhibit"
+		"exhibit": "vlan_list = \"VLAN 10 => active\"\n\ndef print_vlan(vlans):\n    print(vlans)\n\ndef vlan():\n    vlan_list_dict = {}\n    for line in vlan_list.split(\"\\n\"):\n        if not line.strip():\n            continue\n        k, v = [word.strip() for word in line.split(\"=>\")]\n        vlan_list_dict[k] = v\n    return vlan_list_dict\n\ndef main():\n    vlans = vlan()\n    print_vlan(vlans)\n\nif __name__ == \"__main__\":\n    main()",
+		"exhibitLabel": "Python script with sample input"
 	},
 	{
 		"sourceQuestionNumber": 21,
@@ -361,7 +361,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		],
 		"dragDropMode": "items-to-choices",
 		"dragDropAllowChoiceReuse": false,
-		"explanation": "The “aaa authentication login default group ACE group AAA_RADIUS local-case” command is broken down as follows: + The ‘aaa authentication’ part is simply saying we want to configure authentication settings. + The ‘login’ is stating that we want to prompt for a username/password when a connection is made to the device. + The ‘default’ means we want to apply for all login connections (such as tty, vty, console and aux). If we use this keyword, we don’t need to configure anything else under tty, vty and aux lines. If we don’t use this keyword then we have to specify which line(s) we want to apply the authentication feature. + The ‘group ACE group AAA_RADIUS” means all users are authenticated using group ACE (the first method). If the credentials are not found on this group, then the group AAA_RADIUS is used (the second method). + The ‘local-case‘ option uses case-sensitive local usernames.",
+		"explanation": "The method list tries the ACE server group first, then the AAA_RADIUS group, and finally the local database with case-sensitive usernames. AAA proceeds to the next method when the previous method returns an error, such as when its servers are unavailable; an authentication rejection does not trigger fallback.",
 		"exhibit": "R1# show running-config | include aaa\naaa new-model\naaa authentication login default group ACE group AAA_RADIUS local-case\naaa session-id common",
 		"exhibitLabel": "R1 configuration"
 	},
@@ -477,7 +477,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"sync yes skip no"
 		],
 		"answer": 0,
-		"explanation": "When you use the “sync yes” option in the event cli command, the EEM applet runs before the CLI command is executed. The EEM applet should set the _exit_status variable to indicate whether the CLI command should be executed (_exit_status set to one) or not (_exit_status set to zero). But in this question we don’t use the _exit_status variable so we have to use the “syn no” option -> Only answer B and answer C are correct. With the “sync no” option, the EEM applet is executed in background in parallel with the CLI command. As the CLI command starts at the same time as the EEM applet, you cannot use the _exit_status variable anymore; you have to specify whether you want the CLI command to execute with the skip yes|no option of the event cli command. In this question, we want to ignore the “configure terminal” command so we have to set the “skip yes” option -> Only answer B is correct.",
+		"explanation": "The “skip yes” option prevents the matching “configure terminal” command from being executed. “sync no” runs the EEM policy asynchronously, so the required combination is option A.",
 		"exhibit": "event manager applet Config\n event cli pattern \"configure terminal\" <BLANK>\n action 1.0 cli command \"enable\"",
 		"exhibitLabel": "Exhibit"
 	},
@@ -552,11 +552,11 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 34,
 		"id": "ccnp-encor-part4-q34",
-		"prompt": "What is one being of implementing a data modeling language?",
+		"prompt": "What is one benefit of implementing a data modeling language?",
 		"type": "single",
 		"options": [
 			"uses XML style of data formatting",
-			"conceptual representation to simplify interpretation.",
+			"Provides a conceptual representation that simplifies interpretation.",
 			"accuracy of the operations performed",
 			"machine-oriented logic and language-facilitated processing."
 		],
@@ -721,7 +721,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"Enable the NETCONF service."
 		],
 		"answer": 2,
-		"explanation": "RESTCONF must run on HTTPS -> Answer D is correct.",
+		"explanation": "RESTCONF uses HTTPS for its HTTP-based interface, so the device’s HTTPS service must be enabled. NETCONF is a separate management protocol; option C is correct.",
 		"exhibit": "CPE# show iox-service\nIOx service (CAF)   : Not Running\nIOx service (HA)    : Not Supported\nIOx service (IOxman): Not Running\nLibvirtd            : Running\nCPE# show platform software yang-management process\nconfd       : Running\nnesd        : Running\nsyncfd      : Running\nncsshd      : Not Running\ndmiauthd    : Running\nnginx       : Not Running\nndbmand     : Running\npubd        : Running",
 		"exhibitLabel": "Exhibit"
 	},
@@ -785,12 +785,12 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		"options": [
 			"645298791871446 ##jlugyydt",
 			"1st_item####### : 8791871446 at_must_display: jlugyydt",
-			"1st_item#######: 645298791871446 2nd_item_that_must_display: jlugyydt##",
+			"1st_item####### : 645298791871446\n2nd_item_that_must_display : jlugyydt##",
 			"1st_item#######: 6452987918 2nd_item_that_m: jlugyydt##"
 		],
 		"answer": 2,
-		"explanation": "The “{:#<15} : {:#<10}” is the string format which includes two placeholders. Both placeholders are left- aligned strings, padded with the # character if they are not long enough. The first placeholder is 15 characters long, and the second placeholder is 10 characters long. The “format(key,str(value))” part inserts the values of the key and value variables into the string format.",
-		"exhibit": "args_dict = {'1st_item': '645298791871446',\n'2nd_item_that_must_display':'jlugyydt'}\nfor key,value in args_dict.items():\ntxt='{:#<15} : {:#<10}'.format(key,str(value))\nprint(txt)",
+		"explanation": "The format fields are left-aligned and padded with “#” to a minimum width of 15 and 10 characters. The loop prints one line per dictionary entry; the second key is longer than 15 characters, so it is not truncated.",
+		"exhibit": "args_dict = {'1st_item': '645298791871446',\n    '2nd_item_that_must_display': 'jlugyydt'}\nfor key, value in args_dict.items():\n    txt = '{:#<15} : {:#<10}'.format(key, str(value))\n    print(txt)",
 		"exhibitLabel": "Exhibit"
 	},
 	{
@@ -801,11 +801,11 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		"options": [
 			"It supports protocols such as OSPF to integrate with legacy network devices.",
 			"It leverages the overlay management protocol to interface with WAN Edge devices.",
-			"It uses NETCONF to configure vSmart devices to build the overlay network data plane.",
+			"It uses NETCONF to configure vSmart devices that manage the overlay control plane.",
 			"It requires a public IP address to allow WAN Edge devices to discover fabric components."
 		],
 		"answer": 2,
-		"explanation": "Centralized policies are built using SD-WAN Manager, and then stored in its database. They are then sent via NETCONF to the SD-WAN Controller to become a part of vSmart configurations.-> Answer B is correct. The SD-WAN Controller then uses Overlay Management Protocol (OMP) to send the policy parameters as updates in the routing protocol to all of the WAN edge devices -> Answer A is not correct."
+		"explanation": "SD-WAN Manager uses NETCONF to configure the vSmart controllers, which manage the overlay control plane. vSmart then uses OMP to exchange routing and policy information with WAN Edge devices. Option C is correct; OMP is not the management protocol SD-WAN Manager uses to configure WAN Edge devices."
 	},
 	{
 		"sourceQuestionNumber": 48,
@@ -943,7 +943,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"Flow monitor FLOW-CC is configured with two separate flow records to a single exporter."
 		],
 		"answer": 0,
-		"explanation": "From the output above, we can learn that: + Flow record CC is assigned to the flow monitor FLOW-CC + Flow Exports named “1” and “2” are assigned to the flow monitor FLOW-CC -> Answer B is correct.",
+		"explanation": "The output shows flow record CC and two flow exporters (1 and 2) assigned to flow monitor FLOW-CC, so option A is correct.",
 		"exhibit": "Device# show flow monitor FLOW-CC\nFlow Monitor FLOW-CC:\nDescription:         User defined\nFlow Record:         CC\nFlow Exporter:       1\n2\nCache:\nType:               normal (Platform cache)\nStatus:             allocated\nSize:               4096 entries / 311316 bytes\nInactive Timeout:   15 secs\nActive Timeout:     1800 secs\nUpdate Timeout:     1800 secs",
 		"exhibitLabel": "Exhibit"
 	},
@@ -964,7 +964,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 57,
 		"id": "ccnp-encor-part4-q57",
-		"prompt": "Why would an architect use an OSPF virtual link?",
+		"prompt": "Which OSPF virtual-link use case connects a nonbackbone area to Area 0 through a non-stub transit area?",
 		"type": "single",
 		"options": [
 			"to connect two networks that have overlapping private IP address space",
@@ -973,7 +973,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"to connect a nonbackbone area to Area 0 through another nonbackbone area"
 		],
 		"answer": 3,
-		"explanation": "In fact there are two correct answers here: All areas in an Open Shortest Path First (OSPF) autonomous system must be physically connected to the backbone area (Area 0). In some cases, where this is not possible, you can use a virtual link to connect to the backbone through a non-backbone area (-> Answer C is correct). You can also use virtual links to connect two parts of a partitioned backbone through a non-backbone area (-> Answer A is correct)."
+		"explanation": "A virtual link can provide a logical connection from a nonbackbone area to Area 0 through a transit area, which is option D. Virtual links can also reconnect partitioned portions of Area 0, but that is a different use case."
 	},
 	{
 		"sourceQuestionNumber": 58,
@@ -1020,7 +1020,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 61,
 		"id": "ccnp-encor-part4-q61",
-		"prompt": "When does Cisco Catalyst Center make changes to a device?",
+		"prompt": "When does assigning a network device to a site cause Cisco Catalyst Center to apply its configuration?",
 		"type": "single",
 		"options": [
 			"when the network device is assigned to the site and device controllability is turned on",
@@ -1029,7 +1029,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"when the device credentials are added"
 		],
 		"answer": 0,
-		"explanation": "Cisco Catalyst Center can make changes during discovery, inventory addition, or site assignment when device controllability is enabled. For this single-select item, the source's preferred answer is assigning the device to a site with device controllability enabled."
+		"explanation": "When device controllability is enabled, assigning the discovered device to a site can trigger Cisco Catalyst Center to apply the site's configuration to that device."
 	},
 	{
 		"sourceQuestionNumber": 62,
@@ -1076,7 +1076,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 64,
 		"id": "ccnp-encor-part4-q64",
-		"prompt": "The DevOps team noticed missing NetFlow data during peak utilization times for remote branches. Which configuration allows for this issue to be minimized or resolved?",
+		"prompt": "The DevOps team sees NetFlow byte totals wrap and underreport during peak utilization at remote branches. Which configuration prevents this?",
 		"type": "single",
 		"options": [
 			"Configure NetFlow on the in and outbound directions.",
@@ -1095,7 +1095,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		"prompt": "How does a Type 1 hypervisor function?",
 		"type": "single",
 		"options": [
-			"It runs directly on a physical server and includes its own operating system",
+			"It runs directly on server hardware without requiring a host operating system",
 			"It runs on a virtual server and includes its own operating system",
 			"It runs directly on a physical server and depends on a previously installed operating system",
 			"It runs on a virtual server and depends on a previously installed operating systems"
@@ -1119,16 +1119,16 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 67,
 		"id": "ccnp-encor-part4-q67",
-		"prompt": "A network engineer must permit administrators to automatically authenticate if there is no response from either of the AAA servers. Which configuration achieves these results?",
+		"prompt": "A network engineer must authenticate administrators against the local user database if neither RADIUS server responds. Which configuration achieves this?",
 		"type": "single",
 		"options": [
-			"aaa authentication login default group radius none",
+			"aaa authentication login default group radius local",
 			"aaa authentication login default group radius",
 			"aaa authentication enable default group radius local",
 			"aaa authentication login default group tacacs+ line"
 		],
 		"answer": 0,
-		"explanation": "If “automatically authenticate” means no authentication is required then answer D is correct with keyword “none” (requires no authentication if “radius” servers fails). If “automatically authenticate” means authentication with local database of the router then answer C is correct with keyword “local” (requires authentication with local username & password). But maybe this question implied “no authentication is required” so answer D is better.",
+		"explanation": "The “local” method checks the router’s local username database if all RADIUS servers are unavailable. It still requires valid local credentials; using “none” would allow access without authentication.",
 		"exhibit": "Router# show running-config\n! lines omitted for brevity\nenable secret 5 $dfe£w525£fd$@SR@D2d2d2f\nusername cisco password 0 cisco\naaa new-model\nradius-server host 10.11.11.11 auth-port 1312 acct-port 1646\nradius-server host 10.11.11.12 auth-port 1645 acct-port 1646\nradius-server key cisco123",
 		"exhibitLabel": "Exhibit"
 	},
@@ -1187,7 +1187,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		],
 		"answer": 2,
 		"explanation": "The selection node is “ip” (<ip></ip>) therefore the router will return the IP address of that GigabitEthernet interface. Good reference: https://netdevops.me/2020/netconf-subtree-filtering-by-example/",
-		"exhibit": "<?xml version=\"1.0\"?>\n<nc:rpc message-id=\"101\" xmlns:nc=\"urn:ietf:params:xml:ns:yang:ietf-netconf-base:1.0\">\n  <nc:get>\n    <nc:filter type=\"subtree\">\n      <native xmlns=\"http://cisco.com/ns/yang/ned/ios\">\n        <interface>\n          <GigabitEthernet>\n            <name>1</name>\n            <ip/>\n          </GigabitEthernet>\n        </interface>\n      </native>\n    </nc:filter>\n  </nc:get>\n</nc:rpc>",
+		"exhibit": "<?xml version=\"1.0\"?>\n<nc:rpc message-id=\"101\" xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <nc:get>\n    <nc:filter type=\"subtree\">\n      <native xmlns=\"http://cisco.com/ns/yang/ned/ios\">\n        <interface>\n          <GigabitEthernet>\n            <name>1</name>\n            <ip/>\n          </GigabitEthernet>\n        </interface>\n      </native>\n    </nc:filter>\n  </nc:get>\n</nc:rpc>",
 		"exhibitLabel": "Exhibit"
 	},
 	{
@@ -1202,7 +1202,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"They utilize RESTCONF"
 		],
 		"answer": 1,
-		"explanation": "Software-Defined Access (SDA) uses the software-defined architectural model, with a controller and various APIs. At the center sits the Digital Network Architecture (DNA) Center controller. Catalyst Center is the controller for SDA networks."
+		"explanation": "Northbound APIs expose Cisco Catalyst Center's intent-based capabilities to external applications so they can automate network infrastructure. Device-facing management is handled by southbound interfaces; the northbound APIs are not RESTCONF."
 	},
 	{
 		"sourceQuestionNumber": 73,
@@ -1212,10 +1212,11 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		"options": [
 			"aaa authorization exec default radius local",
 			"aaa authorization exec default radius",
-			"aaa authentication exec default radius local",
+			"aaa authentication login default group radius local",
 			"aaa authentication exec default radius"
 		],
-		"answer": 2
+		"answer": 2,
+		"explanation": "The login method list tries the RADIUS server group first and falls back to the local username database if the servers are unavailable. The “login” keyword applies this authentication to user logins."
 	},
 	{
 		"sourceQuestionNumber": 74,
@@ -1234,7 +1235,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 75,
 		"id": "ccnp-encor-part4-q75",
-		"prompt": "An engineer is troubleshooting a connectivity issue and executes a traceoute. What does the result confirm?",
+		"prompt": "An engineer is troubleshooting a connectivity issue and executes a traceroute. What does the result confirm?",
 		"type": "single",
 		"options": [
 			"The protocol is unreachable",
@@ -1264,7 +1265,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 77,
 		"id": "ccnp-encor-part4-q77",
-		"prompt": "CR2 and CR3 are configured with OSPF. Which configuration, when applied to CR1, allows CR1 to exchange OSPF information with CR2 and CR3 but not with other network devices or on new interfaces that are added to CR1?",
+		"prompt": "CR1 must run OSPF on the three specified /24 networks but must not form OSPF adjacencies on GigabitEthernet0/2. Which configuration meets these requirements?",
 		"type": "single",
 		"options": [
 			"router ospf 1 network 10.165.231.0 0.0.0.255 area 0 network 172.27.206.0 0.0.0.255 area 0 network 172.24.206.0 0.0.0.255 area 0 passive-interface GigabitEthernet0/2",
@@ -1273,7 +1274,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 			"interface Gi0/2 ip ospf 1 area 0 ! router ospf 1 passive-interface GigabitEthernet0/2"
 		],
 		"answer": 0,
-		"explanation": "By using the correct and exact network and subnet masks, CR1 will not turn on OSPF on new interfaces and it cannot exchange OSPF with other network devices by other interfaces than Gi0/0 & Gi0/1. In this question we should understand that these commands make sure CR1 cannot form OSPF neighbor relationship with other routers directly (on a new interface). If it is connected through a switch then surely it can form OSPF neighbor relationship. For example if we add a new router to SW3 in the 10.165.231.0/24 subnet then surely it will create OSPF neighbor relationshipo with CR1. Answer “router ospf 1 network 0.0.0.0 255.255.255.255 area 0 passive-interface GigabitEthernet0/2″ is not correct because if CR1 has a new interface then OSPF will also be turned on that interface. Answer “interface Gi0/2 ip ospf 1 area 0 ! router ospf 1 passive-interface GigabitEthernet0/2″ is not correct as OSPF is not run on Gi0/1 and CR1 and CR3 cannot exchange OSPF information.",
+		"explanation": "The network statements enable OSPF on interfaces whose addresses fall within the three listed /24 networks. The passive-interface command suppresses OSPF neighbor formation on GigabitEthernet0/2 while still advertising its network. Any newly added interface whose address matches one of the listed networks would also match these statements.",
 		"exhibitImage": "/images/encor-part4/redrawn/q77.svg"
 	},
 	{
@@ -1298,7 +1299,7 @@ export const CCNP_ENCOR_PART4_QUESTIONS = [
 		],
 		"dragDropMode": "items-to-choices",
 		"dragDropAllowChoiceReuse": false,
-		"explanation": "Class of Service (CoS) is a 3 bit field within an Ethernet frame header when we use 802.1q which supports virtual LANs on an Ethernet network. This field specifies a priority value which is between 0 and 63 inclusive which can be used in the Quality of Service (QoS) to differentiate traffic. Traffic policing is also known as rate limiting as it propagates bursts. When the traffic rate reaches the configured maximum rate (or committed information rate), excess traffic is dropped (or remarked). The result is an output rate that appears as a saw-tooth with crests and troughs. Traffic shaping retains excess packets in a queue and then schedules the excess for later transmission over increments of time -> It causes delay."
+		"explanation": "The 802.1Q Priority Code Point (PCP), commonly called Class of Service (CoS), is a 3-bit field with values from 0 to 7. Policing enforces a rate by dropping or remarking excess traffic. Shaping instead queues excess packets for later transmission, which can add delay.",
 	},
 	{
 		"sourceQuestionNumber": 79,
