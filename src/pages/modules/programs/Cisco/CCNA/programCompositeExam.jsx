@@ -21,11 +21,13 @@ import { ExhibitDiagram, ExhibitImage, ExhibitText } from "./ccnaExhibit";
 import {
 	loadCcnaAllQuestionsBank,
 	loadCcnaQuestionBank,
+	loadCcnpEncorQuestionBank,
 } from "../../../../../utils/ccnaQuestionBankApi";
 import { loadCachedCcnaAllQuestionsBank } from "../../../../../utils/ccnaOfflineQuestionBank";
 import { setDatabaseQuestions } from "./ccnaQuestionBank";
 import { getProgramExamFormats } from "../../programExamFormats";
 import { getOfflineExamSessionKeys } from "../../../../../utils/offlineExamSession";
+import { buildCcnpEncorExamFormats } from "../CCNP/CCNPEnterprise/encorPart1ExamFormats";
 
 
 
@@ -1012,13 +1014,17 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 	const [programExamFormats, setProgramExamFormats] = useState(null);
 	const [loadError, setLoadError] = useState(null);
 	const [loadAttempt, setLoadAttempt] = useState(0);
-	const isReady = (isProgramExam && !isCcnaSpecialtyExam) || status === "ready";
+	const isReady = (
+		isProgramExam &&
+		!isCcnaSpecialtyExam &&
+		resolvedProgramKey !== "ccnp-encor"
+	) || status === "ready";
 	const hasValidExam = resolvedProgramKey
 		? Boolean(examFormats?.[examKey] ?? getProgramExamFormats(resolvedProgramKey)?.[examKey])
 		: Boolean(CCNA_EXAMS[examKey]);
 	useEffect(() => {
 		let active = true;
-		if (!isProgramExam || isCcnaSpecialtyExam) setStatus("loading");
+		if (!isProgramExam || isCcnaSpecialtyExam || resolvedProgramKey === "ccnp-encor") setStatus("loading");
 		setLoadError(null);
 		if (isCcnaSpecialtyExam) {
 			const loadProgramQuestionBank = async () => {
@@ -1058,6 +1064,26 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 			loadProgramQuestionBank();
 			return () => { active = false; };
 		}
+		if (resolvedProgramKey === "ccnp-encor") {
+			const loadEncorQuestionBank = async () => {
+				try {
+					const bank = await loadCcnpEncorQuestionBank();
+					if (!bank.questions?.length) throw new Error("The Supabase CCNP ENCOR question bank is empty.");
+					if (!active) return;
+					const liveFormats = buildCcnpEncorExamFormats(bank.questions);
+					if (examFormats?.latest_addition) {
+						liveFormats.latest_addition = examFormats.latest_addition;
+					}
+					setProgramExamFormats(liveFormats);
+					setStatus("ready");
+				} catch (error) {
+					console.error("Unable to load the live CCNP ENCOR question bank; using the bundled bank.", error);
+					if (active) setStatus("ready");
+				}
+			};
+			loadEncorQuestionBank();
+			return () => { active = false; };
+		}
 		if (isProgramExam) return () => { active = false; };
 		loadCcnaQuestionBank()
 			.then(({ questions }) => {
@@ -1069,7 +1095,7 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 				if (active) setStatus("ready");
 			});
 		return () => { active = false; };
-	}, [isCcnaSpecialtyExam, isOnline, isProgramExam, loadAttempt, resolvedProgramKey]);
+	}, [examFormats, isCcnaSpecialtyExam, isOnline, isProgramExam, loadAttempt, resolvedProgramKey]);
 
 	if (!hasValidExam) return <Navigate to={dashboardPath ?? `/modules/programs/${resolvedProgramKey ?? "ccna"}`} replace />;
 	if (status === "error") {
@@ -1100,5 +1126,9 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 			</main>
 		);
 	}
-	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} dashboardPath={dashboardPath} examKey={examKey} programKey={resolvedProgramKey} examFormats={isCcnaSpecialtyExam ? programExamFormats : examFormats} theme={theme} />;
+	const activeExamFormats =
+		isCcnaSpecialtyExam || resolvedProgramKey === "ccnp-encor"
+			? (programExamFormats ?? examFormats)
+			: examFormats;
+	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} dashboardPath={dashboardPath} examKey={examKey} programKey={resolvedProgramKey} examFormats={activeExamFormats} theme={theme} />;
 }
