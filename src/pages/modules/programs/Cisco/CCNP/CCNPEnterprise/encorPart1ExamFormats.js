@@ -2,6 +2,7 @@ import { getExamRoute } from "../../../../../../utils/examRoutes.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
+import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
 
 const PROGRAM_KEY = "ccnp-encor";
 const PROGRAM_NAME = "CCNP ENCOR";
@@ -12,10 +13,11 @@ const FORMAT_DETAILS = [
 	{ key: "all_questions", name: "All Questions", durationSeconds: null },
 ];
 
-// Standard formats include all parts; the newest unreviewed part also gets a review preview.
+// Standard formats include reviewed parts; the newest unreviewed part stays preview-only.
 const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
-	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: false },
+	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: true },
+	{ partNumber: 4, questions: CCNP_ENCOR_PART4_QUESTIONS, reviewed: false },
 ];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
@@ -32,7 +34,18 @@ function shuffle(items) {
 function getUniqueQuestions(questionBank) {
 	return [...new Map(
 		questionBank.map((question) => [
-			String(question.prompt ?? "").trim().replace(/\s+/g, " ").toLowerCase(),
+			JSON.stringify([
+				question.type ?? "single",
+				String(question.prompt ?? "").trim().replace(/\s+/g, " ").toLowerCase(),
+				question.options ?? null,
+				question.items ?? null,
+				question.choices ?? null,
+				question.answer ?? null,
+				question.exhibit ?? null,
+				question.exhibitImage ?? null,
+				question.exhibitDiagram ?? null,
+				question.exhibitPanels ?? null,
+			]),
 			question,
 		]),
 	).values()];
@@ -40,7 +53,7 @@ function getUniqueQuestions(questionBank) {
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const uniqueQuestions = getUniqueQuestions([...questionBank, ...latestAdditionQuestions]);
+	const uniqueQuestions = getUniqueQuestions(questionBank);
 	const formats = {};
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
