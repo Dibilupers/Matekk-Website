@@ -1,82 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Clock, ExternalLink, Search, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clock, ExternalLink, Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
-
-const curriculum = [
-	{
-		number: "1.0",
-		title: "Architecture",
-		description: "Explore enterprise design principles, SD-WAN architecture, and the role of control and data planes.",
-		tutorials: [
-			{ number: "1.1", title: "SD-WAN Architecture Overview", source: "certprepare.com", summary: "Review the components and architecture of Cisco SD-WAN." },
-		],
-	},
-	{
-		number: "2.0",
-		title: "Virtualization",
-		description: "Understand overlay networks, tunneling, and virtualization technologies used in enterprise networks.",
-		tutorials: [
-			{ number: "2.1", title: "GRE Tunnel Tutorial", summary: "Learn how Generic Routing Encapsulation carries network traffic through an IP network." },
-			{ number: "2.2", title: "LISP Tutorial", summary: "Explore the Locator/ID Separation Protocol and its mapping system." },
-			{ number: "2.3", title: "VXLAN Tutorial", summary: "Understand VXLAN overlays and Layer 2 extension across a Layer 3 fabric." },
-			{ number: "2.4", title: "Hypervisor Type 1 and 2 Tutorial", summary: "Compare bare-metal and hosted hypervisors and their networking roles." },
-		],
-	},
-	{
-		number: "3.0",
-		title: "Infrastructure",
-		description: "Build and troubleshoot enterprise infrastructure across routing, switching, and network services.",
-		tutorials: [
-			{ number: "3.1", title: "Point-to-Point Protocol (PPP) Tutorial", summary: "Review PPP operation, link establishment, and authentication." },
-			{ number: "3.2", title: "Gateway Load Balancing Protocol (GLBP) Tutorial", summary: "Learn how GLBP combines gateway redundancy with load balancing." },
-			{ number: "3.3", title: "Border Gateway Protocol (BGP) Tutorial", summary: "Explore BGP neighbors, attributes, and path selection." },
-			{ number: "3.4", title: "OSPF LSA Types Tutorial", summary: "Identify OSPF link-state advertisements and the information each carries." },
-			{ number: "3.5", title: "Network Address Translation (NAT) Tutorial", source: "9tut.com", summary: "Review address translation and common NAT configurations." },
-			{ number: "3.6", title: "Network Time Protocol (NTP) Tutorial", source: "9tut.com", summary: "Learn how NTP synchronizes clocks across network devices." },
-			{ number: "3.7", title: "Hot Standby Router Protocol (HSRP) Tutorial", source: "9tut.com", summary: "Understand active and standby gateway operation with HSRP." },
-			{ number: "3.8", title: "EtherChannel Tutorial", source: "9tut.com", summary: "Bundle physical links for increased bandwidth and link resiliency." },
-		],
-	},
-	{
-		number: "4.0",
-		title: "Network Assurance",
-		description: "Monitor, measure, and troubleshoot enterprise networks using telemetry, automation interfaces, and diagnostic tools.",
-		tutorials: [
-			{ number: "4.1", title: "NETCONF Tutorial", summary: "Explore NETCONF operations and structured network-device management." },
-			{ number: "4.2", title: "Configure a CSR1000v with Postman and RESTCONF", summary: "Use Postman and Cisco Sandbox to send RESTCONF requests to a virtual router." },
-			{ number: "4.3", title: "NetFlow Tutorial", summary: "Learn how flow records help analyze network traffic and utilization." },
-			{ number: "4.4", title: "Simple Network Management Protocol (SNMP) Tutorial", source: "9tut.com", summary: "Review SNMP managers, agents, polling, and notifications." },
-			{ number: "4.5", title: "Syslog Tutorial", source: "9tut.com", summary: "Interpret syslog severity and facility values and centralize device logs." },
-		],
-	},
-	{
-		number: "5.0",
-		title: "Security",
-		description: "Apply access controls and infrastructure protections to secure enterprise devices and traffic.",
-		tutorials: [
-			{ number: "5.1", title: "Access List Tutorial", source: "9tut.com", summary: "Review ACL matching, ordering, and traffic filtering." },
-			{ number: "5.2", title: "Control Plane Policing (CoPP) Tutorial", source: "networktut.com", summary: "Learn how CoPP protects the control plane by filtering and rate-limiting traffic." },
-			{ number: "5.3", title: "AAA, TACACS+ and RADIUS Tutorial", source: "9tut.com", summary: "Compare centralized authentication, authorization, and accounting methods." },
-			{ number: "5.4", title: "Media Access Control Security (MACsec) Tutorial", summary: "Understand Layer 2 link encryption and MACsec key agreement." },
-		],
-	},
-	{
-		number: "6.0",
-		title: "Automation",
-		description: "Use Python, APIs, data formats, and event-driven tools to automate enterprise network operations.",
-		tutorials: [
-			{ number: "6.1", title: "Connect Python to GNS3 for Automation in Windows 10", summary: "Set up a Python workflow to interact with a GNS3 lab." },
-			{ number: "6.2", title: "Python for ENCOR", summary: "Practice Python fundamentals relevant to enterprise network automation." },
-			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use event-driven policies to automate Cisco IOS actions." },
-			{ number: "6.4", title: "REST API Tutorial", source: "9tut.com", summary: "Review HTTP methods, API requests, responses, and network use cases." },
-			{ number: "6.5", title: "Puppet Tutorial", source: "9tut.com", summary: "Explore declarative configuration management with Puppet." },
-			{ number: "6.6", title: "Chef Tutorial", source: "9tut.com", summary: "Learn how Chef recipes and cookbooks manage infrastructure configuration." },
-			{ number: "6.7", title: "Ansible Tutorial", source: "9tut.com", summary: "Automate network tasks with inventories, modules, and playbooks." },
-			{ number: "6.8", title: "JSON Tutorial", source: "9tut.com", summary: "Read JSON objects, arrays, and the data structures used by APIs." },
-		],
-	},
-];
+import { ccnpEncorCurriculum as curriculum } from "./ccnpEncorTutorialCurriculum";
 
 const sectionId = (number) => `encor-curriculum-${number.replace(".", "-")}`;
 const recentKey = "matekk-ccnp-encor-recent-tutorial";
@@ -95,30 +21,33 @@ function sectionMatchesSearch(section, query) {
 }
 
 function TutorialCard({ tutorial, section, onOpen, isScrollable }) {
-	return (
-		<a
-			href={tutorialSearchUrl(tutorial)}
-			target="_blank"
-			rel="noopener noreferrer"
-			onClick={() => onOpen(tutorial, section)}
-			className={`group flex min-h-[190px] flex-col justify-between overflow-hidden rounded-xl border border-[#d7d7d7] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#167789] hover:shadow-[0_10px_24px_rgba(0,91,107,0.12)] ${
-				isScrollable ? "w-[min(82vw,300px)] shrink-0 snap-start sm:w-[290px]" : "w-full"
-			}`}
-		>
+	const cardClassName = `group flex min-h-[190px] flex-col justify-between overflow-hidden rounded-xl border border-[#d7d7d7] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#167789] hover:shadow-[0_10px_24px_rgba(0,91,107,0.12)] ${
+		isScrollable ? "w-[min(82vw,300px)] shrink-0 snap-start sm:w-[290px]" : "w-full"
+	}`;
+	const cardContent = (
+		<>
 			<div className="transition-transform duration-200 group-hover:scale-[1.02]">
 				<div className="flex items-start justify-between gap-3">
 					<span className="inline-flex rounded-full bg-[#e8f3f4] px-3 py-1 text-xs font-bold text-[#005b6b]">{tutorial.number}</span>
 					<span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#116d57] text-[#e0f5ee]">
-						<ExternalLink size={23} strokeWidth={2} />
+						{tutorial.route ? <BookOpen size={23} strokeWidth={2} /> : <ExternalLink size={23} strokeWidth={2} />}
 					</span>
 				</div>
 				<strong className="mt-3 block text-base leading-snug text-[#111a2d] transition group-hover:text-[#005b6b] sm:text-lg">{tutorial.title}</strong>
 				<p className="mt-3 text-sm leading-5 text-[#71819b]">{tutorial.summary}</p>
 			</div>
 			<span className="mt-5 flex items-center gap-1.5 text-sm text-[#71819b]">
-				<Clock size={15} /> {tutorial.source ? `Resource: ${tutorial.source}` : "Explore tutorial"}
+				<Clock size={15} /> {tutorial.route ? "Open lesson" : tutorial.source ? `Resource: ${tutorial.source}` : "Explore tutorial"}
 				<ArrowRight size={15} className="ml-auto transition group-hover:translate-x-1 group-hover:text-[#005b6b]" />
 			</span>
+		</>
+	);
+	if (tutorial.route) {
+		return <Link to={tutorial.route} onClick={() => onOpen(tutorial, section)} className={cardClassName}>{cardContent}</Link>;
+	}
+	return (
+		<a href={tutorialSearchUrl(tutorial)} target="_blank" rel="noopener noreferrer" onClick={() => onOpen(tutorial, section)} className={cardClassName}>
+			{cardContent}
 		</a>
 	);
 }
@@ -193,6 +122,33 @@ export default function CCNPEncorKnowledgeHub() {
 		}
 		setRecentTutorial(recent);
 	}
+
+	const featuredTutorialContent = (
+		<>
+			<div className="flex min-h-40 items-center justify-center bg-[#e8f3f4] p-6 sm:min-h-48">
+				<div className="flex flex-col items-center text-center">
+					<span className="text-xs font-bold uppercase tracking-[0.18em] text-[#397c86]">CCNP ENCOR module</span>
+					<span className="mt-2 text-5xl font-bold tracking-tight text-[#005b6b]">{featuredTutorial.number}</span>
+					<span className="mt-4 flex items-center gap-3" aria-hidden="true">
+						<span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" />
+						<span className="h-1 w-12 rounded bg-[#8bb8bf]" />
+						<span className="h-4 w-4 rounded-full bg-[#005b6b] ring-4 ring-[#cce2e5]" />
+						<span className="h-1 w-12 rounded bg-[#8bb8bf]" />
+						<span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" />
+					</span>
+				</div>
+			</div>
+			<div className="flex flex-col justify-center p-6 sm:p-8">
+				<span className="text-sm font-semibold text-[#005b6b]">{recentTutorial ? "Recently opened" : "Featured tutorial"} · {featuredSection.number} {featuredSection.title}</span>
+				<strong className="mt-2 text-xl leading-tight text-[#111a2d] transition group-hover:text-[#005b6b] sm:text-2xl">{featuredTutorial.title}</strong>
+				<span className="mt-3 flex items-center gap-1.5 text-sm text-[#71819b]">
+					{featuredTutorial.route ? <BookOpen size={15} /> : <ExternalLink size={15} />}
+					{featuredTutorial.route ? "Open lesson" : "Open tutorial resources"}
+					<ArrowRight size={16} className="ml-auto transition group-hover:translate-x-1" />
+				</span>
+			</div>
+		</>
+	);
 
 	useEffect(() => {
 		let frameId = 0;
@@ -301,10 +257,15 @@ export default function CCNPEncorKnowledgeHub() {
 					{showFloatingBack && createPortal(<Link to="/modules/programs/ccnp/enterprise" aria-label="Back to dashboard" title="Back to dashboard" className="fixed left-4 top-24 z-[100] flex h-12 w-12 items-center justify-center rounded-full border border-[#9fc8ce] bg-white text-[#005b6b] shadow-[0_8px_24px_rgba(7,17,38,0.2)] transition hover:bg-[#e8f3f4] active:scale-95"><ArrowLeft size={21} /></Link>, document.body)}
 
 					<div className="min-w-0 lg:col-start-1 lg:row-start-1">
-						<a href={tutorialSearchUrl(featuredTutorial)} target="_blank" rel="noopener noreferrer" onClick={() => handleTutorialOpen(featuredTutorial, featuredSection)} className="group grid overflow-hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] transition hover:border-[#9dc4ca] hover:shadow-[0_12px_28px_rgba(0,91,107,0.12)] sm:grid-cols-[0.8fr_1.2fr]">
-							<div className="flex min-h-40 items-center justify-center bg-[#e8f3f4] p-6 sm:min-h-48"><div className="flex flex-col items-center text-center"><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#397c86]">CCNP ENCOR module</span><span className="mt-2 text-5xl font-bold tracking-tight text-[#005b6b]">{featuredTutorial.number}</span><span className="mt-4 flex items-center gap-3" aria-hidden="true"><span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" /><span className="h-1 w-12 rounded bg-[#8bb8bf]" /><span className="h-4 w-4 rounded-full bg-[#005b6b] ring-4 ring-[#cce2e5]" /><span className="h-1 w-12 rounded bg-[#8bb8bf]" /><span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" /></span></div></div>
-							<div className="flex flex-col justify-center p-6 sm:p-8"><span className="text-sm font-semibold text-[#005b6b]">{recentTutorial ? "Recently opened" : "Featured tutorial"} · {featuredSection.number} {featuredSection.title}</span><strong className="mt-2 text-xl leading-tight text-[#111a2d] transition group-hover:text-[#005b6b] sm:text-2xl">{featuredTutorial.title}</strong><span className="mt-3 flex items-center gap-1.5 text-sm text-[#71819b]"><ExternalLink size={15} /> Open tutorial resources<ArrowRight size={16} className="ml-auto transition group-hover:translate-x-1" /></span></div>
-						</a>
+						{featuredTutorial.route ? (
+							<Link to={featuredTutorial.route} onClick={() => handleTutorialOpen(featuredTutorial, featuredSection)} className="group grid overflow-hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] transition hover:border-[#9dc4ca] hover:shadow-[0_12px_28px_rgba(0,91,107,0.12)] sm:grid-cols-[0.8fr_1.2fr]">
+								{featuredTutorialContent}
+							</Link>
+						) : (
+							<a href={tutorialSearchUrl(featuredTutorial)} target="_blank" rel="noopener noreferrer" onClick={() => handleTutorialOpen(featuredTutorial, featuredSection)} className="group grid overflow-hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] transition hover:border-[#9dc4ca] hover:shadow-[0_12px_28px_rgba(0,91,107,0.12)] sm:grid-cols-[0.8fr_1.2fr]">
+								{featuredTutorialContent}
+							</a>
+						)}
 						{curriculum.map((section) => <CurriculumSection key={section.number} section={section} searchQuery={searchQuery} onOpen={handleTutorialOpen} />)}
 						{!curriculum.some((section) => sectionMatchesSearch(section, searchQuery)) && <p className="mt-10 rounded-xl border border-dashed border-[#cfd9e8] p-6 text-center text-sm text-[#71819b]">No subjects match “{searchQuery}”.</p>}
 					</div>

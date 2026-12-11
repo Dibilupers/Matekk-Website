@@ -1,5 +1,5 @@
 import { useState, useRef, isValidElement } from "react";
-import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 // Matches the duration-500 collapse/expand transition below (plus a small buffer)
 const ANIMATION_MS = 550;
@@ -55,33 +55,6 @@ export default function CourseModules({ modules }) {
               ? "max-h-1000 opacity-100"
               : "max-h-0 opacity-0"
           }`}>
-            {module.resource && (
-              <div className="px-6 pt-4 bg-[#EFF6FF]">
-                <a
-                  href={module.resource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[132px] items-stretch justify-between gap-5 rounded-2xl border border-[#8bc0d0] bg-white px-5 py-5 text-[#005b6b] shadow-[0_8px_20px_rgba(0,91,107,0.08)] transition hover:-translate-y-0.5 hover:border-[#1775ee] hover:shadow-[0_12px_24px_rgba(23,117,238,0.12)]"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-sm font-bold">{module.resource.number}</span>
-                    <span className="mt-5 block text-lg font-bold leading-snug sm:text-xl">{module.resource.title}</span>
-                    {module.resource.summary && (
-                      <span className="mt-3 block text-sm leading-6 text-[#66738d]">{module.resource.summary}</span>
-                    )}
-                    {module.resource.source && (
-                      <span className="mt-4 flex items-center gap-2 text-sm font-medium text-[#66809d]">
-                        <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full border border-[#8b9bb0] text-[10px]">i</span>
-                        Resource: {module.resource.source}
-                      </span>
-                    )}
-                  </span>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center self-start rounded-xl bg-[#1775ee] text-white sm:h-14 sm:w-14">
-                    <ExternalLink size={22} />
-                  </span>
-                </a>
-              </div>
-            )}
             <ul className="flex flex-col gap-2 px-6 py-4 bg-[#EFF6FF]">
               {module.items.map((item, itemIndex) => (
                 <li key={itemIndex} className="text-sm text-gray-700">

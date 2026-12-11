@@ -1,0 +1,80 @@
+export const ccnpEncorCurriculum = [
+	{
+		number: "1.0",
+		title: "Architecture",
+		description: "Explore enterprise design principles, SD-WAN architecture, and the role of control and data planes.",
+		tutorials: [
+			{
+				number: "1.2",
+				title: "SD-WAN Architecture Overview",
+				source: "Cisco SD-WAN technical reference",
+				summary: "Review the orchestration, management, control, and data planes, underlay and overlay networks, and policies in Cisco SD-WAN.",
+				route: "/modules/programs/ccnp/enterprise/knowledge-hub/sd-wan-architecture-overview",
+			},
+		],
+	},
+	{
+		number: "2.0",
+		title: "Virtualization",
+		description: "Understand overlay networks, tunneling, and virtualization technologies used in enterprise networks.",
+		tutorials: [
+			{ number: "2.1", title: "GRE Tunnel Tutorial", summary: "Learn how GRE encapsulates traffic, connects tunnel endpoints, and supports routing across an IP network.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/gre-tunnel-tutorial" },
+			{ number: "2.2", title: "LISP Tutorial", summary: "Learn how LISP separates endpoint identity from routing location and resolves EID-to-RLOC mappings.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/lisp-tutorial" },
+			{ number: "2.3", title: "VXLAN Tutorial", summary: "Understand VXLAN overlays, VNIs, VTEPs, and Layer 2 extension across a Layer 3 fabric.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/vxlan-tutorial" },
+			{ number: "2.4", title: "Hypervisor Type 1 and 2 Tutorial", summary: "Compare bare-metal and hosted hypervisors, VM networking, and virtualization benefits.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/hypervisor-type-1-and-2" },
+		],
+	},
+	{
+		number: "3.0",
+		title: "Infrastructure",
+		description: "Build and troubleshoot enterprise infrastructure across routing, switching, and network services.",
+		tutorials: [
+			{ number: "3.1", title: "Point-to-Point Protocol (PPP) Tutorial", summary: "Review PPP operation, link establishment, authentication, PAP, and CHAP.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/point-to-point-protocol-ppp-tutorial" },
+			{ number: "3.2", title: "Gateway Load Balancing Protocol (GLBP) Tutorial", summary: "Learn how GLBP combines gateway redundancy with load balancing.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/gateway-load-balancing-protocol-glbp-tutorial" },
+			{ number: "3.3", title: "Border Gateway Protocol (BGP) Tutorial", summary: "Explore BGP neighbors, attributes, and path selection.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/border-gateway-protocol-bgp-tutorial" },
+			{ number: "3.4", title: "OSPF LSA Types Tutorial", summary: "Identify OSPF link-state advertisements, flooding scopes, and area-boundary propagation.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/ospf-lsa-types-tutorial" },
+			{ number: "3.5", title: "Network Address Translation (NAT) Tutorial", summary: "Understand static and dynamic NAT, PAT overload, Cisco address terminology, and verification.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/network-address-translation-nat-tutorial" },
+			{ number: "3.6", title: "Network Time Protocol (NTP) Tutorial", summary: "Learn NTP client, server, and peer operation, stratum levels, and synchronization verification.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/network-time-protocol-ntp-tutorial" },
+			{ number: "3.7", title: "Hot Standby Router Protocol (HSRP) Tutorial", summary: "Understand virtual gateway addressing, active and standby roles, elections, and failover.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/hot-standby-router-protocol-hsrp-tutorial" },
+			{ number: "3.8", title: "EtherChannel Tutorial", summary: "Bundle compatible links with LACP, PAgP, or static mode and verify port-channel operation.", route: "/modules/programs/ccnp/enterprise/knowledge-hub/etherchannel-tutorial" },
+		],
+	},
+	{
+		number: "4.0",
+		title: "Network Assurance",
+		description: "Monitor, measure, and troubleshoot enterprise networks using telemetry, automation interfaces, and diagnostic tools.",
+		tutorials: [
+			{ number: "4.1", title: "NETCONF Tutorial", summary: "Explore NETCONF operations and structured network-device management." },
+			{ number: "4.2", title: "Configure a CSR1000v with Postman and RESTCONF", summary: "Use Postman and Cisco Sandbox to send RESTCONF requests to a virtual router." },
+			{ number: "4.3", title: "NetFlow Tutorial", summary: "Learn how flow records help analyze network traffic and utilization." },
+			{ number: "4.4", title: "Simple Network Management Protocol (SNMP) Tutorial", source: "9tut.com", summary: "Review SNMP managers, agents, polling, and notifications." },
+			{ number: "4.5", title: "Syslog Tutorial", source: "9tut.com", summary: "Interpret syslog severity and facility values and centralize device logs." },
+		],
+	},
+	{
+		number: "5.0",
+		title: "Security",
+		description: "Apply access controls and infrastructure protections to secure enterprise devices and traffic.",
+		tutorials: [
+			{ number: "5.1", title: "Access List Tutorial", source: "9tut.com", summary: "Review ACL matching, ordering, and traffic filtering." },
+			{ number: "5.2", title: "Control Plane Policing (CoPP) Tutorial", source: "networktut.com", summary: "Learn how CoPP protects the control plane by filtering and rate-limiting traffic." },
+			{ number: "5.3", title: "AAA, TACACS+ and RADIUS Tutorial", source: "9tut.com", summary: "Compare centralized authentication, authorization, and accounting methods." },
+			{ number: "5.4", title: "Media Access Control Security (MACsec) Tutorial", summary: "Understand Layer 2 link encryption and MACsec key agreement." },
+		],
+	},
+	{
+		number: "6.0",
+		title: "Automation",
+		description: "Use Python, APIs, data formats, and event-driven tools to automate enterprise network operations.",
+		tutorials: [
+			{ number: "6.1", title: "Connect Python to GNS3 for Automation in Windows 10", summary: "Set up a Python workflow to interact with a GNS3 lab." },
+			{ number: "6.2", title: "Python for ENCOR", summary: "Practice Python fundamentals relevant to enterprise network automation." },
+			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use event-driven policies to automate Cisco IOS actions." },
+			{ number: "6.4", title: "REST API Tutorial", source: "9tut.com", summary: "Review HTTP methods, API requests, responses, and network use cases." },
+			{ number: "6.5", title: "Puppet Tutorial", source: "9tut.com", summary: "Explore declarative configuration management with Puppet." },
+			{ number: "6.6", title: "Chef Tutorial", source: "9tut.com", summary: "Learn how Chef recipes and cookbooks manage infrastructure configuration." },
+			{ number: "6.7", title: "Ansible Tutorial", source: "9tut.com", summary: "Automate network tasks with inventories, modules, and playbooks." },
+			{ number: "6.8", title: "JSON Tutorial", source: "9tut.com", summary: "Read JSON objects, arrays, and the data structures used by APIs." },
+		],
+	},
+];
