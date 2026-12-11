@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
@@ -24,6 +25,31 @@ test("Part 3 contains 77 valid source questions with its intended interactive ty
 		}, {}),
 		{ drag_drop: 7, single: 61, multi: 8, match: 1 },
 	);
+});
+
+test("Latest Addition has local redraws for every image exhibit", () => {
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const latestQuestions = CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank;
+	const imageQuestions = latestQuestions.filter((question) => question.exhibitImage);
+	const promptsReferencingExhibits = latestQuestions.filter((question) =>
+		/refer to (?:the )?(?:exhibit|terminal)/i.test(question.prompt),
+	);
+
+	assert.ok(promptsReferencingExhibits.every((question) =>
+		question.exhibit || question.exhibitImage || question.exhibitDiagram || question.exhibitPanels?.length,
+	));
+	assert.ok(imageQuestions.every((question) => {
+		assert.match(question.exhibitImage, /^\/images\/encor-part3\/redrawn\/.+\.svg$/);
+		assert.ok(existsSync(new URL(question.exhibitImage.slice(1), publicDirectory)), question.exhibitImage);
+		return true;
+	}));
+});
+
+test("Latest Addition NETCONF error exhibit is marked incomplete", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 64);
+
+	assert.equal(question.exhibitQuality, "partial");
+	assert.match(question.exhibitImage, /\/redrawn\/q64\.svg$/);
 });
 
 test("Part 3 matching and drag-and-drop questions preserve their answer mappings", () => {

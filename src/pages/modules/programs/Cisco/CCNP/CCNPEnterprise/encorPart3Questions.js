@@ -78,7 +78,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"CoreSW-1(config)# interface vlan 10 CoreSW-1(config-if)# standby 10 priority 100"
 		],
 		"answer": 2,
-		"exhibitImage": "/images/encor-part3/q5.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q5.svg"
 	},
 	{
 		"sourceQuestionNumber": 6,
@@ -169,7 +169,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			0,
 			3
 		],
-		"exhibitImage": "/images/encor-part3/q11.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q11.svg"
 	},
 	{
 		"sourceQuestionNumber": 12,
@@ -524,7 +524,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"(config-mon-erspan-src-dst)#ip address 10.10.10.10"
 		],
 		"answer": 3,
-		"exhibitImage": "/images/encor-part3/q37.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q37.svg"
 	},
 	{
 		"sourceQuestionNumber": 38,
@@ -569,7 +569,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Apply a policy to filter OSPF packets on R2."
 		],
 		"answer": 2,
-		"exhibitImage": "/images/encor-part3/q40.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q40.svg"
 	},
 	{
 		"sourceQuestionNumber": 41,
@@ -636,7 +636,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R4(config-router)#neighbor 10.2.2.2 weight 200"
 		],
 		"answer": 0,
-		"exhibitImage": "/images/encor-part3/q45.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q45.svg"
 	},
 	{
 		"sourceQuestionNumber": 46,
@@ -750,7 +750,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"implement Wi-Fi direct policy"
 		],
 		"answer": 0,
-		"exhibitImage": "/images/encor-part3/q53.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q53.svg"
 	},
 	{
 		"sourceQuestionNumber": 54,
@@ -827,7 +827,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R1# username admin privilege 15 aaa authorization exec default local"
 		],
 		"answer": 1,
-		"exhibitImage": "/images/encor-part3/q58.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q58.svg"
 	},
 	{
 		"sourceQuestionNumber": 59,
@@ -919,7 +919,8 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"The NETCONF running datastore is currently locked."
 		],
 		"answer": 0,
-		"exhibitImage": "/images/encor-part3/q64.png"
+		"exhibitQuality": "partial",
+		"exhibitImage": "/images/encor-part3/redrawn/q64.svg"
 	},
 	{
 		"sourceQuestionNumber": 65,
@@ -1006,7 +1007,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R4(config)# router bgp 65020 R4(config-router)# bgp default local-preference 200 R5(config)# router bgp 65020 R5(config-router)# bgp default local-preference 300"
 		],
 		"answer": 1,
-		"exhibitImage": "/images/encor-part3/q69.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q69.svg"
 	},
 	{
 		"sourceQuestionNumber": 70,
@@ -1036,7 +1037,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		],
 		"dragDropMode": "items-to-choices",
 		"dragDropAllowChoiceReuse": true,
-		"exhibitImage": "/images/encor-part3/q70.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q70.svg"
 	},
 	{
 		"sourceQuestionNumber": 71,
