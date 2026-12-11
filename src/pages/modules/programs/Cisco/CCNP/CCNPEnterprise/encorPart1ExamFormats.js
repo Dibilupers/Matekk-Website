@@ -62,7 +62,10 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
 		const count = key === "all_questions" ? uniqueQuestions.length : questionCount;
-		if (!count || count > (key === "all_questions" ? uniqueQuestions.length : completeQuestions.length)) continue;
+		const standardQuestionPool = completeQuestions.length >= count
+			? completeQuestions
+			: uniqueQuestions;
+		if (!count || count > (key === "all_questions" ? uniqueQuestions.length : standardQuestionPool.length)) continue;
 
 		formats[key] = {
 			name,
@@ -71,11 +74,11 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
-			questionBank: key === "all_questions" ? uniqueQuestions : completeQuestions,
+			questionBank: key === "all_questions" ? uniqueQuestions : standardQuestionPool,
 			path: getExamRoute(PROGRAM_KEY, key),
 			createQuestions: () => key === "all_questions"
 				? [...shuffle(completeQuestions), ...allQuestionsOnly]
-				: shuffle(completeQuestions).slice(0, count),
+				: shuffle(standardQuestionPool).slice(0, count),
 		};
 	}
 

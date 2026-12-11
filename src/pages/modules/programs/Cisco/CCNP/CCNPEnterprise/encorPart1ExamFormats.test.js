@@ -382,6 +382,28 @@ test("keeps questions with missing source material at the end of All Questions o
 	);
 });
 
+test("makes standard formats available from the full valid bank when complete-only questions are insufficient", () => {
+	const questions = Array.from({ length: 589 }, (_, index) => ({
+		id: `ccnp-encor-reference-${index + 1}`,
+		type: "single",
+		prompt: `Reference-only ENCOR question ${index + 1}`,
+		options: ["Answer A", "Answer B", "Answer C", "Answer D"],
+		answer: index % 4,
+		allQuestionsOnly: true,
+		missingExhibit: true,
+	}));
+	const formats = buildCcnpEncorExamFormats(questions);
+
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
+	for (const [examKey, format] of Object.entries(formats)) {
+		const examQuestions = format.createQuestions();
+		assert.equal(examQuestions.length, format.questionCount);
+		assert.ok(examQuestions.every(isValidQuestion));
+		assert.equal(new Set(examQuestions.map((question) => question.id)).size, format.questionCount);
+		assert.equal(format.path, `/modules/programs/ccnp-encor/exam/${examKey}`);
+	}
+});
+
 test("deduplicates identical questions without dropping distinct answer variants", () => {
 	const question = {
 		type: "single",
