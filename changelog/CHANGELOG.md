@@ -6,6 +6,17 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `fcd116b5` - Connected the ENCOR exam picker to the usable live Supabase
+  question bank, so All Questions includes and shuffles the complete available
+  bank. Added regression coverage for all 624 imported questions.
+
+Validation before push: ENCOR exam-format tests (73/73), targeted ESLint,
+production build, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
 - `b0391d28` - Merged the latest remote `main` updates, including new ENCOR
   modules, with the exam UI alignment.
 - `5ae11857` - Aligned the ENCOR question heading, exhibit spacing, and final
