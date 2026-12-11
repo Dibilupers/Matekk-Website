@@ -21,8 +21,8 @@ import { ExhibitDiagram, ExhibitImage, ExhibitText } from "./ccnaExhibit";
 import {
 	loadCcnaAllQuestionsBank,
 	loadCcnaQuestionBank,
-	loadCcnpEncorQuestionBank,
 } from "../../../../../utils/ccnaQuestionBankApi";
+import { loadCcnpEncorQuestionBank } from "../../../../../utils/ccnpEncorQuestionBankApi";
 import { loadCachedCcnaAllQuestionsBank } from "../../../../../utils/ccnaOfflineQuestionBank";
 import { setDatabaseQuestions } from "./ccnaQuestionBank";
 import { getProgramExamFormats } from "../../programExamFormats";
@@ -1088,8 +1088,11 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 					setProgramExamFormats(liveFormats);
 					setStatus("ready");
 				} catch (error) {
-					console.error("Unable to load the live CCNP ENCOR question bank; using the bundled bank.", error);
-					if (active) setStatus("ready");
+					console.error("Unable to load the live Supabase CCNP ENCOR question bank.", error);
+					if (active) {
+						setLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR question bank could not be loaded.");
+						setStatus("error");
+					}
 				}
 			};
 			loadEncorQuestionBank();
@@ -1132,7 +1135,11 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 		return (
 			<main className="flex min-h-screen items-center justify-center bg-[#f5f9f9] px-4 text-[#17233d]">
 				<p role="status" className="rounded-2xl border border-[#d6e5e7] bg-white px-6 py-4 text-sm font-semibold text-[#005b6b] shadow-sm">
-					{isProgramExam ? "Loading and classifying CCNA question-bank questions…" : "Loading the CCNA question bank…"}
+					{resolvedProgramKey === "ccnp-encor"
+						? "Loading Supabase CCNP ENCOR questions…"
+						: isProgramExam
+							? "Loading and classifying CCNA question-bank questions…"
+							: "Loading the CCNA question bank…"}
 				</p>
 			</main>
 		);

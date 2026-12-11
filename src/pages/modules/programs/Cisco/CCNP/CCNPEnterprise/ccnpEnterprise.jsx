@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import CCNPEnterpriseBadge from "../../../../../../assets/CCNPEnterprise.webp";
 import { useAuth } from "../../../../../../context/auth-context";
 import { canAccessEncorLatestAdditionPreview } from "../../../../../../utils/encorPreviewAccess";
-import { loadCcnpEncorQuestionBank } from "../../../../../../utils/ccnaQuestionBankApi";
+import { loadCcnpEncorQuestionBank } from "../../../../../../utils/ccnpEncorQuestionBankApi";
 import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMATS,
@@ -84,9 +84,10 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const [isExamPickerOpen, setIsExamPickerOpen] = useState(false);
 	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
 	const [liveEncorExamFormats, setLiveEncorExamFormats] = useState(null);
+	const [encorBankLoadError, setEncorBankLoadError] = useState(null);
 	const isEncorDashboard = specialization === "encor";
-	const examFormats = liveEncorExamFormats ?? CCNP_ENCOR_EXAM_FORMATS;
-	const latestAdditionFormat = examFormats.latest_addition ?? CCNP_ENCOR_EXAM_FORMATS.latest_addition;
+	const examFormats = liveEncorExamFormats ?? {};
+	const latestAdditionFormat = examFormats.latest_addition;
 	const canPreviewLatestAddition = isEncorDashboard &&
 		Boolean(latestAdditionFormat) &&
 		canAccessEncorLatestAdditionPreview(profile);
@@ -115,6 +116,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 			})
 			.catch((error) => {
 				console.error("Unable to load the live CCNP ENCOR question count for the exam picker.", error);
+				if (active) {
+					setEncorBankLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR question bank could not be loaded.");
+				}
 			});
 		return () => { active = false; };
 	}, [isEncorDashboard, isOnline]);
@@ -268,7 +272,11 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							</button>
 						</header>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">
-							Choose from {examFormats.short?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {examFormats.all_questions?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} questions in the current bank.
+							{liveEncorExamFormats
+								? `Choose from ${examFormats.short?.questionCount ?? 0} unique questions or work through all ${examFormats.all_questions?.questionCount ?? 0} questions in the Supabase bank.`
+								: !isOnline
+									? "Connect to the internet to load the CCNP ENCOR questions from Supabase."
+									: encorBankLoadError ?? "Loading questions from the Supabase CCNP ENCOR bank…"}
 						</p>
 						<div className="mt-6 grid gap-3 sm:grid-cols-2">
 							{visibleExamFormatOptions.map((option) => {
@@ -303,7 +311,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 										<span className="mt-4 block text-sm font-semibold">{duration}</span>
 										{!isAvailable && (
 											<span className="mt-2 block text-xs font-semibold text-[#98a2b3]">
-												Coming soon · {examFormats.all_questions?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount}/{questionCount} in bank
+												{liveEncorExamFormats
+													? `${examFormats.all_questions?.questionCount ?? 0}/${questionCount} in Supabase bank`
+													: "Unavailable until the Supabase bank loads"}
 											</span>
 										)}
 										{format?.isReviewPreview && (
@@ -318,7 +328,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						<div className="mt-5 flex justify-end rounded-xl bg-[#f5f9f9] p-4">
 							<button
 								type="button"
-								disabled={!selectedExamFormat}
+								disabled={!selectedExamFormat || !examFormats[selectedExamFormat]}
 								onClick={() => {
 									const exam = examFormats[selectedExamFormat];
 									setIsExamPickerOpen(false);
@@ -326,7 +336,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 								}}
 								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-50"
 							>
-								{selectedExamFormat ? `Start ${examFormats[selectedExamFormat].name}` : "Choose a format"}
+								{selectedExamFormat && examFormats[selectedExamFormat]
+									? `Start ${examFormats[selectedExamFormat].name}`
+									: "Choose a format"}
 							</button>
 						</div>
 					</section>
