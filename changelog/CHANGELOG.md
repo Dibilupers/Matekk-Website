@@ -6,6 +6,17 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `4e012ec` - Fixed ENCOR preview SVG dimensions so exhibit diagrams render in
+  the exam and full-screen viewer, removed a misattributed exhibit, and marked
+  incomplete exhibits for review.
+
+Validation before push: ENCOR exam-format tests (72/72), targeted ESLint,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
 - `6d1bdfc` - Replaced ten ENCOR preview exhibits with local SVG redraws,
   marked the incomplete NETCONF error exhibit, and added preview-only early
   finish-to-score.
