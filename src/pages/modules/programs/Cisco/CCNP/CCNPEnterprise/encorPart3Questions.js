@@ -911,15 +911,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 64,
 		"id": "ccnp-encor-part3-q64",
 		"type": "single",
-		"prompt": "Refer to the exhibit. What does the error message relay to the administrator who is trying to configure a Cisco IOS device?",
+		"prompt": "Refer to the NETCONF error reply. What does the unknown-namespace error indicate?",
 		"options": [
-			"A NETCONF request was made for a data model that does not exist.",
-			"The device received a valid NETCONF request and serviced it without error.",
-			"A NETCONF message with valid content based on the YANG data models was made, but the request failed.",
+			"The request uses a namespace for a data model the device does not support.",
+			"The device received a valid NETCONF request and completed it successfully.",
+			"The request uses a supported data model, but the operation failed for another reason.",
 			"The NETCONF running datastore is currently locked."
 		],
 		"answer": 0,
-		"exhibitQuality": "partial",
+		"exhibitQuality": "illustrative",
 		"exhibitImage": "/images/encor-part3/redrawn/q64.svg"
 	},
 	{

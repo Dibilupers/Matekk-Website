@@ -51,11 +51,19 @@ test("Latest Addition has local redraws for every image exhibit", () => {
 	}));
 });
 
-test("Latest Addition NETCONF error exhibit is marked incomplete", () => {
+test("Latest Addition NETCONF error exhibit identifies an unsupported namespace", () => {
 	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 64);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+	const exhibit = readFileSync(exhibitPath, "utf8");
 
-	assert.equal(question.exhibitQuality, "partial");
+	assert.equal(question.exhibitQuality, "illustrative");
 	assert.match(question.exhibitImage, /\/redrawn\/q64\.svg$/);
+	assert.match(question.prompt, /unknown-namespace/i);
+	assert.match(question.options[question.answer], /namespace.*data model.*device does not support/i);
+	assert.match(exhibit, /&lt;error-tag&gt;unknown-namespace&lt;\/error-tag&gt;/);
+	assert.match(exhibit, /&lt;bad-namespace&gt;urn:example:missing-model&lt;\/bad-namespace&gt;/);
+	assert.doesNotMatch(exhibit, /source exhibit ends here|no error response is included/i);
 });
 
 test("Part 3 removes unrelated exhibits and flags incomplete exhibits", () => {
