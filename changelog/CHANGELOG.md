@@ -6,6 +6,10 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `601715f8` - Added the live Supabase CCNP ENCOR question-bank loader to the
+  composite exam, with the bundled ENCOR bank retained as a fallback. Added
+  `multiple_select` support to the shared bank converter.
+
 - `6ddb8856` - Updated the ENCOR/CCNP module integration and local exhibit
   coverage before the final main synchronization.
 - `fe3b69d2` - Added the complete staged CCNP ENCOR knowledge-hub resources,
