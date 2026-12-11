@@ -6,6 +6,17 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `a254a060` - Kept questions with missing exhibits or unparseable answers out
+  of timed ENCOR formats, appended them to All Questions with review warnings,
+  and preserved distinct variants while removing exact duplicates.
+
+Validation before push: ENCOR exam-format tests (75/75), targeted ESLint,
+production build, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
 - `fcd116b5` - Connected the ENCOR exam picker to the usable live Supabase
   question bank, so All Questions includes and shuffles the complete available
   bank. Added regression coverage for all 624 imported questions.
