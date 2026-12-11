@@ -241,8 +241,10 @@ test("Part 1 only enables formats supported by its unique question count", () =>
 		...CCNP_ENCOR_PART1_QUESTIONS,
 	]);
 
-	assert.deepEqual(Object.keys(formats), ["short"]);
+	assert.deepEqual(Object.keys(formats), ["short", "all_questions"]);
 	assert.equal(formats.short.questionCount, 50);
+	assert.equal(formats.all_questions.questionCount, 86);
+	assert.equal(formats.all_questions.durationSeconds, null);
 
 	for (const format of Object.values(formats)) {
 		const questions = format.createQuestions();
@@ -254,11 +256,11 @@ test("Part 1 only enables formats supported by its unique question count", () =>
 test("shows all format options while only enabling supported formats", () => {
 	assert.deepEqual(
 		CCNP_ENCOR_EXAM_FORMAT_OPTIONS.map((format) => format.key),
-		["short", "medium", "long"],
+		["short", "medium", "long", "all_questions"],
 	);
 
 	const availableFormats = buildCcnpEncorExamFormats(CCNP_ENCOR_PART1_QUESTIONS);
-	assert.deepEqual(Object.keys(availableFormats), ["short"]);
+	assert.deepEqual(Object.keys(availableFormats), ["short", "all_questions"]);
 	assert.equal(CCNP_ENCOR_EXAM_FORMAT_OPTIONS.find((format) => format.key === "medium").questionCount, 100);
 	assert.equal(CCNP_ENCOR_EXAM_FORMAT_OPTIONS.find((format) => format.key === "long").questionCount, 150);
 });
@@ -273,7 +275,7 @@ test("larger formats become available only when enough unique questions exist", 
 	}));
 	const formats = buildCcnpEncorExamFormats([...CCNP_ENCOR_PART1_QUESTIONS, ...additionalQuestions]);
 
-	assert.deepEqual(Object.keys(formats), ["short", "medium", "long"]);
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
 	for (const key of ["short", "medium", "long"]) {
 		const questions = formats[key].createQuestions();
 		assert.equal(questions.length, formats[key].questionCount);
@@ -291,7 +293,7 @@ test("every live-bank format creates a complete, valid, deduplicated exam", () =
 	}));
 	const formats = buildCcnpEncorExamFormats(liveQuestions);
 
-	assert.deepEqual(Object.keys(formats), ["short", "medium", "long"]);
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
 	for (const [examKey, format] of Object.entries(formats)) {
 		const questions = format.createQuestions();
 		assert.equal(questions.length, format.questionCount);
@@ -330,7 +332,12 @@ test("keeps missing-source questions out of standard exams", () => {
 	assert.equal(formats.short.questionCount, 50);
 	assert.equal(formats.medium.questionCount, 100);
 	assert.equal(formats.long.questionCount, 150);
+	assert.equal(formats.all_questions.questionCount, 152);
 	assert.ok(formats.short.questionBank.every((question) => !question.allQuestionsOnly));
+	assert.deepEqual(
+		formats.all_questions.createQuestions().slice(-2).map((question) => question.id),
+		allQuestionsOnly.map((question) => question.id),
+	);
 });
 
 test("makes standard formats available from the full valid bank when complete-only questions are insufficient", () => {
@@ -345,7 +352,7 @@ test("makes standard formats available from the full valid bank when complete-on
 	}));
 	const formats = buildCcnpEncorExamFormats(questions);
 
-	assert.deepEqual(Object.keys(formats), ["short", "medium", "long"]);
+	assert.deepEqual(Object.keys(formats), ["short", "medium", "long", "all_questions"]);
 	for (const [examKey, format] of Object.entries(formats)) {
 		const examQuestions = format.createQuestions();
 		assert.equal(examQuestions.length, format.questionCount);
@@ -368,7 +375,7 @@ test("deduplicates identical questions without dropping distinct answer variants
 		{ ...question, id: "variant", answer: 1 },
 	]);
 
-	assert.equal(formats.all_questions, undefined);
+	assert.equal(formats.all_questions.questionCount, 2);
 	assert.equal(formats.short, undefined);
 });
 
