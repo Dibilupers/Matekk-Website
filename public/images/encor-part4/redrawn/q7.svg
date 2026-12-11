@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title description">
+  <title id="title">VRRP shared VLAN topology</title>
+  <desc id="description">Routers R1 and R2 connect to the same Layer 2 switch and VLAN.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.switch{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.link{stroke:#465b76;stroke-width:6}.title{font:700 24px Arial,sans-serif;fill:#17324a}.label{font:16px Arial,sans-serif;fill:#526584}.badge{fill:#eef5fb;stroke:#abc3dc;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="420" rx="18"/>
+  <text class="title" x="500" y="48" text-anchor="middle">VRRP group 1 · shared VLAN</text>
+  <path class="link" d="M310 180L455 270M690 180L545 270"/>
+  <rect class="node" x="180" y="100" width="260" height="95" rx="18"/>
+  <text class="title" x="310" y="140" text-anchor="middle">Router R1</text>
+  <text class="label" x="310" y="170" text-anchor="middle">Ethernet1/0</text>
+  <rect class="node" x="560" y="100" width="260" height="95" rx="18"/>
+  <text class="title" x="690" y="140" text-anchor="middle">Router R2</text>
+  <text class="label" x="690" y="170" text-anchor="middle">Ethernet1/0</text>
+  <rect class="switch" x="380" y="250" width="240" height="90" rx="18"/>
+  <text class="title" x="500" y="288" text-anchor="middle">Layer 2 switch</text>
+  <text class="label" x="500" y="316" text-anchor="middle">Same VLAN · VRRP group 1</text>
+  <rect class="badge" x="352" y="360" width="296" height="36" rx="18"/>
+  <text class="label" x="500" y="384" text-anchor="middle">Debug reports duplicate VIP 10.18.0.2</text>
+</svg>
