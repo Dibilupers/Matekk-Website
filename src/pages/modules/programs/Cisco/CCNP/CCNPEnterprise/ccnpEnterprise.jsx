@@ -5,7 +5,12 @@ import { Link, useNavigate } from "react-router-dom";
 import CCNPEnterpriseBadge from "../../../../../../assets/CCNPEnterprise.webp";
 import { useAuth } from "../../../../../../context/auth-context";
 import { canAccessEncorLatestAdditionPreview } from "../../../../../../utils/encorPreviewAccess";
-import { CCNP_ENCOR_EXAM_FORMATS, CCNP_ENCOR_EXAM_FORMAT_OPTIONS } from "./encorPart1ExamFormats";
+import { loadCcnpEncorQuestionBank } from "../../../../../../utils/ccnaQuestionBankApi";
+import {
+	buildCcnpEncorExamFormats,
+	CCNP_ENCOR_EXAM_FORMATS,
+	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
+} from "./encorPart1ExamFormats";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
 import ScoreRotationCard from "../../../ScoreRotationCard";
 
@@ -78,8 +83,10 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const [isResultsNoticeOpen, setIsResultsNoticeOpen] = useState(true);
 	const [isExamPickerOpen, setIsExamPickerOpen] = useState(false);
 	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
+	const [liveEncorExamFormats, setLiveEncorExamFormats] = useState(null);
 	const isEncorDashboard = specialization === "encor";
-	const latestAdditionFormat = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
+	const examFormats = liveEncorExamFormats ?? CCNP_ENCOR_EXAM_FORMATS;
+	const latestAdditionFormat = examFormats.latest_addition ?? CCNP_ENCOR_EXAM_FORMATS.latest_addition;
 	const canPreviewLatestAddition = isEncorDashboard &&
 		Boolean(latestAdditionFormat) &&
 		canAccessEncorLatestAdditionPreview(profile);
@@ -94,6 +101,23 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 			},
 		]
 		: CCNP_ENCOR_EXAM_FORMAT_OPTIONS;
+	useEffect(() => {
+		if (!isEncorDashboard || !isOnline) return undefined;
+		let active = true;
+		loadCcnpEncorQuestionBank()
+			.then(({ questions }) => {
+				if (!questions.length) throw new Error("The Supabase CCNP ENCOR question bank is empty.");
+				const formats = buildCcnpEncorExamFormats(questions);
+				if (CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
+					formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
+				}
+				if (active) setLiveEncorExamFormats(formats);
+			})
+			.catch((error) => {
+				console.error("Unable to load the live CCNP ENCOR question count for the exam picker.", error);
+			});
+		return () => { active = false; };
+	}, [isEncorDashboard, isOnline]);
 	useEffect(() => {
 		if (!isExamPickerOpen) return undefined;
 		function closeOnEscape(event) {
@@ -244,11 +268,11 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							</button>
 						</header>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">
-							Choose from {CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} questions in the current bank. Medium and Long are visible but disabled until the bank has enough unique questions.
+							Choose from {examFormats.short?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {examFormats.all_questions?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} usable questions in the current bank.
 						</p>
 						<div className="mt-6 grid gap-3 sm:grid-cols-2">
 							{visibleExamFormatOptions.map((option) => {
-								const format = CCNP_ENCOR_EXAM_FORMATS[option.key];
+								const format = examFormats[option.key];
 								const isAvailable = Boolean(format);
 								const isSelected = selectedExamFormat === option.key;
 								const questionCount = format?.questionCount ?? option.questionCount;
@@ -279,7 +303,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 										<span className="mt-4 block text-sm font-semibold">{duration}</span>
 										{!isAvailable && (
 											<span className="mt-2 block text-xs font-semibold text-[#98a2b3]">
-												Coming soon · {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount}/{questionCount} in bank
+												Coming soon · {examFormats.all_questions?.questionCount ?? CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount}/{questionCount} in bank
 											</span>
 										)}
 										{format?.isReviewPreview && (
@@ -296,13 +320,13 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 								type="button"
 								disabled={!selectedExamFormat}
 								onClick={() => {
-									const exam = CCNP_ENCOR_EXAM_FORMATS[selectedExamFormat];
+									const exam = examFormats[selectedExamFormat];
 									setIsExamPickerOpen(false);
 									navigate(exam.path);
 								}}
 								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-50"
 							>
-								{selectedExamFormat ? `Start ${CCNP_ENCOR_EXAM_FORMATS[selectedExamFormat].name}` : "Choose a format"}
+								{selectedExamFormat ? `Start ${examFormats[selectedExamFormat].name}` : "Choose a format"}
 							</button>
 						</div>
 					</section>

@@ -243,6 +243,37 @@ test("larger formats become available only when enough unique questions exist", 
 	}
 });
 
+test("All Questions includes and shuffles the complete 624-question live bank", () => {
+	const liveQuestions = Array.from({ length: 624 }, (_, index) => ({
+		id: `ccnp-encor-live-${index + 1}`,
+		type: "single",
+		prompt: `Live ENCOR question ${index + 1}`,
+		options: ["Option A", "Option B", "Option C", "Option D"],
+		answer: 0,
+	}));
+	const formats = buildCcnpEncorExamFormats(liveQuestions);
+	const originalRandom = Math.random;
+	let randomizedQuestions;
+
+	try {
+		Math.random = () => 0;
+		randomizedQuestions = formats.all_questions.createQuestions();
+	} finally {
+		Math.random = originalRandom;
+	}
+
+	assert.equal(formats.all_questions.questionCount, 624);
+	assert.equal(randomizedQuestions.length, 624);
+	assert.deepEqual(
+		new Set(randomizedQuestions.map((question) => question.id)),
+		new Set(liveQuestions.map((question) => question.id)),
+	);
+	assert.notDeepEqual(
+		randomizedQuestions.map((question) => question.id),
+		liveQuestions.map((question) => question.id),
+	);
+});
+
 test("keeps the newest part in standard exams and isolates it in the review preview", () => {
 	const latestPartQuestions = Array.from({ length: 64 }, (_, index) => ({
 		id: `ccnp-encor-part2-q${index + 1}`,
