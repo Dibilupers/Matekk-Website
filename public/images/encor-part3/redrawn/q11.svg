@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" role="img" aria-labelledby="title description">
+  <title id="title">Branch and central-site network topology</title>
+  <desc id="description">Two branch networks connect through a WAN to a central site containing FTP and web servers.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.frame{fill:#fff;stroke:#ccd8e5;stroke-width:2}.node{fill:#e8f1fb;stroke:#3d6b9b;stroke-width:3}.router{fill:#e3f4f3;stroke:#16818a;stroke-width:3}.server{fill:#f0f4f8;stroke:#53677e;stroke-width:2}.link{stroke:#b4232f;stroke-width:4;fill:none}.title{font:700 20px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#34465d}.small{font:13px Arial,sans-serif;fill:#526584}.wan{fill:#fff;stroke:#7b8fa6;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="650" rx="18"/>
+  <rect class="frame" x="28" y="28" width="265" height="194" rx="12"/>
+  <text class="title" x="52" y="61">Branch 1</text>
+  <text class="small" x="52" y="197">10.0.1.0/24</text>
+  <rect class="node" x="54" y="96" width="88" height="58" rx="12"/>
+  <text class="label" x="98" y="131" text-anchor="middle">SW2</text>
+  <rect class="router" x="190" y="96" width="74" height="58" rx="26"/>
+  <text class="label" x="227" y="131" text-anchor="middle">R2</text>
+  <path class="link" d="M142 125h48M264 125L445 260"/>
+  <text class="small" x="276" y="164">.2</text>
+
+  <rect class="frame" x="28" y="427" width="265" height="194" rx="12"/>
+  <text class="title" x="52" y="460">Branch 2</text>
+  <text class="small" x="52" y="596">10.0.2.0/24</text>
+  <rect class="node" x="54" y="495" width="88" height="58" rx="12"/>
+  <text class="label" x="98" y="530" text-anchor="middle">SW4</text>
+  <rect class="router" x="190" y="495" width="74" height="58" rx="26"/>
+  <text class="label" x="227" y="530" text-anchor="middle">R4</text>
+  <path class="link" d="M142 524h48M264 524L445 386"/>
+  <text class="small" x="276" y="509">.4</text>
+
+  <path class="wan" d="M423 261c8-39 51-56 81-38 25-35 78-22 85 17 42-1 65 34 48 68-14 28-51 28-79 24H475c-37 0-68-22-52-54z"/>
+  <text class="title" x="520" y="303" text-anchor="middle">WAN</text>
+  <text class="small" x="520" y="329" text-anchor="middle">10.0.0.0/24</text>
+
+  <path class="link" d="M637 309H829"/>
+  <text class="small" x="735" y="293">.1</text>
+  <rect class="router" x="829" y="272" width="96" height="74" rx="30"/>
+  <text class="label" x="877" y="315" text-anchor="middle">R1</text>
+  <text class="small" x="877" y="369" text-anchor="middle">Central site</text>
+  <path class="link" d="M877 346V430M877 430H753M877 430H1000"/>
+
+  <rect class="node" x="825" y="430" width="104" height="62" rx="10"/>
+  <text class="label" x="877" y="468" text-anchor="middle">SW1</text>
+  <path class="link" d="M850 492L812 532M904 492L946 532"/>
+  <rect class="server" x="755" y="532" width="114" height="70" rx="8"/>
+  <text class="label" x="812" y="561" text-anchor="middle">FTP</text>
+  <text class="small" x="812" y="584" text-anchor="middle">10.0.101.3</text>
+  <rect class="server" x="890" y="532" width="114" height="70" rx="8"/>
+  <text class="label" x="947" y="561" text-anchor="middle">Web</text>
+  <text class="small" x="947" y="584" text-anchor="middle">10.0.101.2</text>
+  <text class="small" x="877" y="625" text-anchor="middle">10.0.101.0/24</text>
+</svg>

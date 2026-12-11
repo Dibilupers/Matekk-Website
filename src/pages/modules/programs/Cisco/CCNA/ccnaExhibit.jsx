@@ -217,12 +217,12 @@ function ExhibitCode({ text }) {
 }
 
 /* Router output / configuration text, shown like a terminal window. */
-export function ExhibitText({ text, className = "" }) {
+export function ExhibitText({ text, className = "", label: exhibitLabel }) {
 	const boxRef = useRef(null);
 	const [overflows, setOverflows] = useState(false);
 	const [openTheme, setOpenTheme] = useState(null);
 	const wrapRef = useRef(null);
-	const label = terminalLabel(text);
+	const label = exhibitLabel ?? terminalLabel(text);
 
 	useLayoutEffect(() => {
 		const box = boxRef.current;

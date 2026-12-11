@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1020" role="img" aria-labelledby="title description">
+  <title id="title">ERSPAN source and destination exhibit</title>
+  <desc id="description">Two hosts communicate through switches and an unmanaged switch. Terminal panels show interface status and the source and destination ERSPAN session configuration.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#d6e0ec;stroke-width:2}.head{fill:#e9f0f8}.term{fill:#111827}.termHead{fill:#263449}.title{font:700 21px Arial,sans-serif;fill:#17324a}.termTitle{font:700 16px Arial,sans-serif;fill:#e8eef8}.mono{font:14px Consolas,monospace;fill:#e3edf8}.node{fill:#e8f1fb;stroke:#456b95;stroke-width:3}.host{fill:#e9f6f1;stroke:#378266;stroke-width:3}.link{stroke:#a92b36;stroke-width:4;fill:none}.label{font:14px Arial,sans-serif;fill:#34465d}.small{font:13px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1400" height="1020" rx="18"/>
+  <rect class="panel" x="28" y="26" width="1344" height="248" rx="14"/>
+  <text class="title" x="56" y="62">ERSPAN traffic path</text>
+  <g class="link">
+    <path d="M195 154H405M555 154H740M890 154H1095"/>
+  </g>
+  <rect class="host" x="70" y="111" width="125" height="86" rx="14"/>
+  <text class="title" x="132" y="145" text-anchor="middle">Linux1</text>
+  <text class="small" x="132" y="171" text-anchor="middle">source host</text>
+  <rect class="node" x="405" y="111" width="150" height="86" rx="14"/>
+  <text class="title" x="480" y="145" text-anchor="middle">Switch1</text>
+  <text class="small" x="480" y="171" text-anchor="middle">ERSPAN source</text>
+  <rect class="node" x="740" y="111" width="150" height="86" rx="14"/>
+  <text class="label" x="815" y="145" text-anchor="middle">Unmanaged</text>
+  <text class="small" x="815" y="171" text-anchor="middle">switch</text>
+  <rect class="node" x="1095" y="111" width="150" height="86" rx="14"/>
+  <text class="title" x="1170" y="145" text-anchor="middle">Switch2</text>
+  <text class="small" x="1170" y="171" text-anchor="middle">ERSPAN destination</text>
+  <path class="link" d="M1245 154H1312"/>
+  <rect class="host" x="1257" y="208" width="100" height="48" rx="12"/>
+  <text class="label" x="1307" y="238" text-anchor="middle">Linux2</text>
+  <path class="link" d="M1307 208V154"/>
+
+  <g transform="translate(28 300)">
+    <rect class="term" width="650" height="690" rx="14"/>
+    <path class="termHead" d="M14 0h622a14 14 0 0 1 14 14v42H0V14A14 14 0 0 1 14 0z"/>
+    <text class="termTitle" x="22" y="35">Switch1 · interface status and ERSPAN source</text>
+    <text class="mono" x="22" y="88">Switch1# show ip interface brief</text>
+    <text class="mono" x="22" y="119">GigabitEthernet1  192.168.1.1   up/up</text>
+    <text class="mono" x="22" y="147">GigabitEthernet2  172.16.40.10  admin down</text>
+    <text class="mono" x="22" y="175">Loopback0         172.16.10.10  up/up</text>
+    <path d="M22 204h606" stroke="#455468" stroke-width="2"/>
+    <text class="mono" x="22" y="241">Switch1(config)# monitor session 1 type erspan-source</text>
+    <text class="mono" x="22" y="273">Switch1(config-mon-erspan-src)# source interface gi1</text>
+    <text class="mono" x="22" y="305">Switch1(config-mon-erspan-src)# destination</text>
+    <text class="mono" x="22" y="337">Switch1(config-mon-erspan-src-dst)# erspan-id 110</text>
+    <text class="mono" x="22" y="369">Switch1(config-mon-erspan-src-dst)# origin ip address</text>
+    <text class="mono" x="43" y="397">172.16.10.10</text>
+  </g>
+  <g transform="translate(722 300)">
+    <rect class="term" width="650" height="690" rx="14"/>
+    <path class="termHead" d="M14 0h622a14 14 0 0 1 14 14v42H0V14A14 14 0 0 1 14 0z"/>
+    <text class="termTitle" x="22" y="35">Switch2 · interface status and ERSPAN destination</text>
+    <text class="mono" x="22" y="88">Switch2# show ip interface brief</text>
+    <text class="mono" x="22" y="119">GigabitEthernet1  192.168.1.2   up/up</text>
+    <text class="mono" x="22" y="147">GigabitEthernet2  172.16.20.10  up/up</text>
+    <text class="mono" x="22" y="175">Loopback0         10.10.10.10   up/up</text>
+    <path d="M22 204h606" stroke="#455468" stroke-width="2"/>
+    <text class="mono" x="22" y="241">Switch2(config)# monitor session 1 type erspan-destination</text>
+    <text class="mono" x="22" y="273">Switch2(config-mon-erspan-dst)# destination interface gi2</text>
+    <text class="mono" x="22" y="305">Switch2(config-mon-erspan-dst)# source</text>
+    <text class="mono" x="22" y="337">Switch2(config-mon-erspan-dst-src)# erspan-id 110</text>
+    <text class="mono" x="22" y="369">Switch2(config-mon-erspan-dst-src)# ip address</text>
+    <text class="mono" x="43" y="397">10.10.10.10</text>
+  </g>
+</svg>

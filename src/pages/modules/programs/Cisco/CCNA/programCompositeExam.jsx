@@ -204,6 +204,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 	const [isSubmitted, setIsSubmitted] = useState(initialSession.isSubmitted);
 	const isResultView = isSubmitted || isViewingSavedResult;
 	const [isRetakeConfirmationOpen, setIsRetakeConfirmationOpen] = useState(false);
+	const [isReviewFinishConfirmationOpen, setIsReviewFinishConfirmationOpen] = useState(false);
 	const [examAttempt, setExamAttempt] = useState(0);
 	const [answerFilter, setAnswerFilter] = useState("all");
 	const [isAnswerReviewVisible, setIsAnswerReviewVisible] = useState(false);
@@ -669,6 +670,15 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										{currentIndex === questions.length - 1 ? "Submit" : "Next Question"}
 									</button>
 								</div>
+								{exam.isReviewPreview && (
+									<button
+										type="button"
+										onClick={() => setIsReviewFinishConfirmationOpen(true)}
+										className="mt-5 text-sm font-semibold text-[#71819b] underline decoration-[#c9dfe2] underline-offset-4 transition hover:text-[#005b6b]"
+									>
+										Finish exam and see score
+									</button>
+								)}
 							</section>
 
 						</div>
@@ -854,6 +864,45 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 					</>
 				)}
 			</div>
+			{isReviewFinishConfirmationOpen && createPortal(
+				<div data-theme={isDark ? "dark" : "light"} className="fixed inset-0 z-[120] grid place-items-center bg-[#071126]/60 p-4 backdrop-blur-sm">
+					<section
+						role="alertdialog"
+						aria-modal="true"
+						aria-labelledby="review-finish-title"
+						aria-describedby="review-finish-description"
+						className="w-full max-w-md rounded-2xl border border-[#d6e5e7] bg-white p-5 text-[#17233d] shadow-2xl sm:p-8"
+					>
+						<p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#005b6b]">Finish exam</p>
+						<h2 id="review-finish-title" className="mt-2 text-xl font-bold sm:text-2xl">
+							Are you sure you want to finish this preview?
+						</h2>
+						<p id="review-finish-description" className="mt-3 text-sm leading-6 text-[#64748b]">
+							You answered {answeredCount} of {questions.length} questions. Your current answers will be scored and you’ll move to the results page. This private preview is not saved to your gradebook.
+						</p>
+						<div className="mt-6 flex flex-wrap justify-end gap-3">
+							<button
+								type="button"
+								onClick={() => setIsReviewFinishConfirmationOpen(false)}
+								className="rounded-full border border-[#c9dfe2] px-5 py-2.5 text-sm font-semibold text-[#42516b] transition hover:bg-[#f5f9f9]"
+							>
+								Continue exam
+							</button>
+							<button
+								type="button"
+								onClick={() => {
+									setIsReviewFinishConfirmationOpen(false);
+									submitExam();
+								}}
+								className="rounded-full bg-[#005b6b] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#004653]"
+							>
+								Yes, finish exam
+							</button>
+						</div>
+					</section>
+				</div>,
+				document.body,
+			)}
 			{isRetakeConfirmationOpen && createPortal(
 				<div data-theme="light" className={`fixed inset-0 z-[120] grid place-items-center bg-[#071126]/60 p-4 backdrop-blur-sm ${isCompTIAExam ? "comptia-exam-dialog" : ""} ${isFortinetExam ? "fortinet-exam-dialog" : ""}`}>
 					<section

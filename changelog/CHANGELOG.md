@@ -2,6 +2,47 @@
 
 Tracking begins 2026-10-17.
 
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `6d1bdfc` - Replaced ten ENCOR preview exhibits with local SVG redraws,
+  marked the incomplete NETCONF error exhibit, and added preview-only early
+  finish-to-score.
+
+Validation before push: ENCOR tests (71/71), ESLint on changed exam files,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `dfdeae3` - Added a Finish exam action to the submitted-answer review that
+  returns to the score summary without discarding the completed attempt.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (69/69),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `5fc0d44` - Separated Part 3 CLI/API exhibits from question text and
+  displayed the TACACS+ log output in a terminal-style panel.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (69/69),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `d536db1` - Added the ENCOR Part 3 question bank, interactive question
+  types, exhibits, and latest-addition review preview.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (67/67),
+`npm run build`, and `git diff --check` passed.
+
 ## 2026-12-08 - main
 
 Commits included in this push:

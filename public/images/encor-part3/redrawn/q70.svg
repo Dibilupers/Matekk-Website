@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title description">
+  <title id="title">Host-to-host VLAN 10 topology</title>
+  <desc id="description">Host A and Host B connect to separate switches joined by a trunk. The hosts are in VLAN 10 and use addresses 10.1.1.10 and 10.1.1.20.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.frame{fill:#fff;stroke:#cbd7e3;stroke-width:2}.switch{fill:#e7f0fb;stroke:#3d6b9b;stroke-width:3}.host{fill:#f1f5f9;stroke:#657b92;stroke-width:2}.link{stroke:#a92b36;stroke-width:4;fill:none}.title{font:700 22px Arial,sans-serif;fill:#17324a}.label{font:700 17px Arial,sans-serif;fill:#34465d}.small{font:14px Arial,sans-serif;fill:#526584}.pill{fill:#e9f3fa;stroke:#bad0e4;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="560" rx="18"/>
+  <rect class="frame" x="40" y="190" width="1020" height="320" rx="14"/>
+  <text class="title" x="550" y="230" text-anchor="middle">VLAN 10</text>
+  <path class="link" d="M170 340H360M540 340H800M980 340H1000"/>
+  <rect class="switch" x="360" y="300" width="180" height="80" rx="14"/>
+  <text class="label" x="450" y="337" text-anchor="middle">SW1</text>
+  <text class="small" x="450" y="360" text-anchor="middle">G0/1 · G0/2</text>
+  <rect class="switch" x="800" y="300" width="180" height="80" rx="14"/>
+  <text class="label" x="890" y="337" text-anchor="middle">SW2</text>
+  <text class="small" x="890" y="360" text-anchor="middle">G0/1 · G0/2</text>
+  <rect class="host" x="70" y="300" width="100" height="80" rx="14"/>
+  <text class="label" x="120" y="334" text-anchor="middle">Host A</text>
+  <text class="small" x="120" y="357" text-anchor="middle">PC</text>
+  <rect class="host" x="980" y="300" width="90" height="80" rx="14"/>
+  <text class="label" x="1025" y="334" text-anchor="middle">Host B</text>
+  <text class="small" x="1025" y="357" text-anchor="middle">PC</text>
+  <rect class="pill" x="558" y="315" width="205" height="48" rx="24"/>
+  <text class="label" x="660" y="345" text-anchor="middle">Switch-to-switch link</text>
+  <rect class="pill" x="566" y="270" width="178" height="36" rx="18"/>
+  <text class="small" x="655" y="293" text-anchor="middle">Inter-switch link</text>
+  <text class="small" x="224" y="327">G0/2</text>
+  <text class="small" x="326" y="327">G0/2</text>
+  <text class="small" x="565" y="327">G0/1</text>
+  <text class="small" x="752" y="327">G0/1</text>
+  <text class="small" x="981" y="327">G0/2</text>
+  <text class="label" x="120" y="430" text-anchor="middle">10.1.1.10/24</text>
+  <text class="small" x="120" y="455" text-anchor="middle">MAC: aaaa.bbbb.cccc</text>
+  <text class="label" x="1025" y="430" text-anchor="middle">10.1.1.20/24</text>
+  <text class="small" x="1025" y="455" text-anchor="middle">MAC: aaaa.bbbb.dddd</text>
+</svg>
