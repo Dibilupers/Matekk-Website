@@ -6,6 +6,16 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `9d72d2f` - Corrected ENCOR Part 4 question exhibits, answer explanations,
+  and ambiguous or inaccurate question wording.
+
+Validation before push: ENCOR exam-format tests (83/83) and `git diff --check`
+passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
 - `927617b` - Added the 83-question ENCOR Part 4 review preview with
   interactive question types and eight redrawn exhibits, keeping Part 4 out of
   standard exam formats.
