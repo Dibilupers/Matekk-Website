@@ -6,6 +6,8 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `5ae11857` - Aligned the ENCOR question heading, exhibit spacing, and final
+  submit action with the shared CCNA exam UI.
 - `601715f8` - Added the live Supabase CCNP ENCOR question-bank loader to the
   composite exam, with the bundled ENCOR bank retained as a fallback. Added
   `multiple_select` support to the shared bank converter.
