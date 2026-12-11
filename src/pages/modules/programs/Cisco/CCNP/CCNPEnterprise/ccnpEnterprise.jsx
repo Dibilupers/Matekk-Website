@@ -4,7 +4,8 @@ import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import CCNPEnterpriseBadge from "../../../../../../assets/CCNPEnterprise.webp";
 import { useAuth } from "../../../../../../context/auth-context";
-import { CCNP_ENCOR_EXAM_FORMATS } from "./encorPart1ExamFormats";
+import { canAccessEncorLatestAdditionPreview } from "../../../../../../utils/encorPreviewAccess";
+import { CCNP_ENCOR_EXAM_FORMATS, CCNP_ENCOR_EXAM_FORMAT_OPTIONS } from "./encorPart1ExamFormats";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
 import ScoreRotationCard from "../../../ScoreRotationCard";
 
@@ -71,13 +72,28 @@ function Stat({ value, label, className = "" }) {
 }
 
 export default function CCNPEnterpriseDashboard({ specialization }) {
-	const { isOnline } = useAuth();
+	const { isOnline, profile } = useAuth();
 	const navigate = useNavigate();
 	const [activeTrackIndex, setActiveTrackIndex] = useState(0);
 	const [isResultsNoticeOpen, setIsResultsNoticeOpen] = useState(true);
 	const [isExamPickerOpen, setIsExamPickerOpen] = useState(false);
 	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
 	const isEncorDashboard = specialization === "encor";
+	const latestAdditionFormat = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
+	const canPreviewLatestAddition = isEncorDashboard &&
+		Boolean(latestAdditionFormat) &&
+		canAccessEncorLatestAdditionPreview(profile);
+	const visibleExamFormatOptions = canPreviewLatestAddition
+		? [
+			...CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
+			{
+				key: "latest_addition",
+				name: latestAdditionFormat.name,
+				questionCount: latestAdditionFormat.questionCount,
+				durationSeconds: latestAdditionFormat.durationSeconds,
+			},
+		]
+		: CCNP_ENCOR_EXAM_FORMAT_OPTIONS;
 	useEffect(() => {
 		if (!isExamPickerOpen) return undefined;
 		function closeOnEscape(event) {
@@ -228,26 +244,49 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							</button>
 						</header>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">
-							Choose from {CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} questions in Part 1. Longer timed formats will appear when the bank contains enough unique questions.
+							Choose from {CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} questions in the current bank. Medium and Long are visible but disabled until the bank has enough unique questions.
 						</p>
 						<div className="mt-6 grid gap-3 sm:grid-cols-2">
-							{Object.entries(CCNP_ENCOR_EXAM_FORMATS).map(([key, format]) => {
-								const isSelected = selectedExamFormat === key;
-								const duration = format.durationSeconds === null
+							{visibleExamFormatOptions.map((option) => {
+								const format = CCNP_ENCOR_EXAM_FORMATS[option.key];
+								const isAvailable = Boolean(format);
+								const isSelected = selectedExamFormat === option.key;
+								const questionCount = format?.questionCount ?? option.questionCount;
+								const durationSeconds = format?.durationSeconds ?? option.durationSeconds;
+								const duration = durationSeconds === null
 									? "No time limit"
-									: `${Math.round(format.durationSeconds / 60)} minutes`;
+									: `${Math.round(durationSeconds / 60)} minutes`;
 								return (
 									<button
-										key={key}
+										key={option.key}
 										type="button"
+										disabled={!isAvailable}
 										aria-pressed={isSelected}
-										onClick={() => setSelectedExamFormat(key)}
-										className={`min-w-0 rounded-2xl border p-4 text-left transition-colors sm:p-5 ${isSelected ? "border-[#005b6b] bg-[#eaf3f4] text-[#005b6b]" : "border-[#d6e5e7] text-[#263654] hover:border-[#a9cdd2]"}`}
+										onClick={() => setSelectedExamFormat(option.key)}
+										className={`min-w-0 rounded-2xl border p-4 text-left transition-colors sm:p-5 ${
+											isSelected
+												? "border-[#005b6b] bg-[#eaf3f4] text-[#005b6b]"
+												: isAvailable
+													? "border-[#d6e5e7] text-[#263654] hover:border-[#a9cdd2]"
+													: "cursor-not-allowed border-[#e2e8f0] bg-[#f7f9fc] text-[#98a2b3]"
+										}`}
 									>
-										<span className="block text-lg font-bold">{format.name}</span>
-										<span className="mt-3 block text-3xl font-extrabold">{format.questionCount}</span>
-										<span className="block text-sm font-medium text-[#71819b]">unique questions</span>
+										<span className="block text-lg font-bold">{option.name}</span>
+										<span className="mt-3 block text-3xl font-extrabold">{questionCount}</span>
+										<span className="block text-sm font-medium text-[#71819b]">
+											{isAvailable ? "unique questions" : "unique questions required"}
+										</span>
 										<span className="mt-4 block text-sm font-semibold">{duration}</span>
+										{!isAvailable && (
+											<span className="mt-2 block text-xs font-semibold text-[#98a2b3]">
+												Coming soon · {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount}/{questionCount} in bank
+											</span>
+										)}
+										{format?.isReviewPreview && (
+											<span className="mt-2 block text-xs font-bold text-[#8a5a00]">
+												Private owner preview · score not saved
+											</span>
+										)}
 									</button>
 								);
 							})}

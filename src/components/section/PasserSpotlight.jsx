@@ -25,21 +25,25 @@ function parseCourse(course) {
 }
 
 /**
- * Hero card that cycles through the most recent certification passers.
- * Pauses while hovered so visitors can click "View Certification".
+ * Compact passer card. The homepage hero cycles passers; categorized cards
+ * show the latest matching passer.
  */
-export default function PasserSpotlight({ className = "" }) {
+export default function PasserSpotlight({ className = "", coursePrefix }) {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
   const [paused, setPaused] = useState(false);
+  const passers = coursePrefix
+    ? testimonials
+        .filter((t) => t.course.startsWith(coursePrefix) && t.image && t.link)
+    : recentPassers;
 
   useEffect(() => {
-    if (paused || recentPassers.length < 2) return undefined;
+    if (paused || passers.length < 2) return undefined;
     let fadeTimer;
     const timer = window.setInterval(() => {
       setVisible(false);
       fadeTimer = window.setTimeout(() => {
-        setIndex((i) => (i + 1) % recentPassers.length);
+        setIndex((i) => (i + 1) % passers.length);
         setVisible(true);
       }, FADE_MS);
     }, ROTATE_MS);
@@ -47,11 +51,11 @@ export default function PasserSpotlight({ className = "" }) {
       window.clearInterval(timer);
       window.clearTimeout(fadeTimer);
     };
-  }, [paused]);
+  }, [paused, passers.length]);
 
-  if (recentPassers.length === 0) return null;
+  if (passers.length === 0) return null;
 
-  const passer = recentPassers[index];
+  const passer = passers[index];
   const { cert, date } = parseCourse(passer.course);
   const name = shortName(passer.name);
   const isNewest = index === 0;
@@ -75,8 +79,11 @@ export default function PasserSpotlight({ className = "" }) {
         <div className="flex-1 min-w-0 pr-2">
           <p className="text-[#1775EE] truncate font-bold">{name}</p>
           <p className="text-xs">
-            {isNewest ? "just passed" : "passed"} the {cert} certification!
-            {!isNewest && date && <span className="text-gray-500"> ({date})</span>}
+            {isNewest && !coursePrefix ? "just passed" : "passed"} the{" "}
+            <strong>{cert}</strong> certification!
+            {(!isNewest || coursePrefix) && date && (
+              <span className="text-gray-500"> ({date})</span>
+            )}
           </p>
         </div>
       </div>

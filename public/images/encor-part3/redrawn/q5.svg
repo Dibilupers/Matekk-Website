@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="title description">
+  <title id="title">Core switch spanning-tree and HSRP exhibit</title>
+  <desc id="description">CoreSW-1 and CoreSW-2 terminal output with VLAN 10 spanning-tree state, gateway configuration, and the connected edge switch topology.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#d6e0ec;stroke-width:2}.head{fill:#e9f0f8}.title{font:700 19px Arial,sans-serif;fill:#17324a}.text{font:15px Consolas,monospace;fill:#26364b}.small{font:13px Arial,sans-serif;fill:#526584}.router{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.link{stroke:#465b76;stroke-width:4;fill:none}.badge{fill:#e7f6ef;stroke:#92c9ae;stroke-width:1.5}.badgeText{font:700 13px Arial,sans-serif;fill:#16633c}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="860" rx="18"/>
+  <g transform="translate(30 28)">
+    <rect class="panel" width="555" height="426" rx="14"/>
+    <path class="head" d="M14 0h527a14 14 0 0 1 14 14v42H0V14A14 14 0 0 1 14 0z"/>
+    <text class="title" x="22" y="35">CoreSW-1 · VLAN 10</text>
+    <text class="text" x="22" y="85">CoreSW-1# show spanning-tree vlan 10</text>
+    <text class="text" x="22" y="111">VLAN0010 · Rapid-PVST</text>
+    <text class="text" x="22" y="137">Root priority 24586 · 0c09.5c11.7000</text>
+    <text class="text" x="22" y="163">This bridge is the root</text>
+    <text class="text" x="22" y="201">Interface       Role   State   Cost</text>
+    <text class="text" x="22" y="227">Gi0/0           Desg   FWD       4</text>
+    <text class="text" x="22" y="253">Gi3/3           Desg   FWD       4</text>
+    <path d="M22 273h511" stroke="#d6e0ec" stroke-width="2"/>
+    <text class="text" x="22" y="306">interface Vlan10</text>
+    <text class="text" x="22" y="332"> ip address 192.168.1.252/24</text>
+    <text class="text" x="22" y="358"> standby 10 ip 192.168.1.254</text>
+    <rect class="badge" x="22" y="378" width="150" height="28" rx="14"/>
+    <text class="badgeText" x="38" y="397">ROOT · PRIORITY 24586</text>
+  </g>
+  <g transform="translate(615 28)">
+    <rect class="panel" width="555" height="426" rx="14"/>
+    <path class="head" d="M14 0h527a14 14 0 0 1 14 14v42H0V14A14 14 0 0 1 14 0z"/>
+    <text class="title" x="22" y="35">CoreSW-2 · VLAN 10</text>
+    <text class="text" x="22" y="85">CoreSW-2# show spanning-tree vlan 10</text>
+    <text class="text" x="22" y="111">VLAN0010 · Rapid-PVST</text>
+    <text class="text" x="22" y="137">Root priority 24586 · 0c09.5c11.7000</text>
+    <text class="text" x="22" y="163">Bridge priority 32778</text>
+    <text class="text" x="22" y="201">Interface       Role   State   Cost</text>
+    <text class="text" x="22" y="227">Gi0/1           Altn   BLK       4</text>
+    <text class="text" x="22" y="253">Gi3/3           Root   FWD       4</text>
+    <path d="M22 273h511" stroke="#d6e0ec" stroke-width="2"/>
+    <text class="text" x="22" y="306">interface Vlan10</text>
+    <text class="text" x="22" y="332"> ip address 192.168.1.253/24</text>
+    <text class="text" x="22" y="358"> standby 10 ip 192.168.1.254</text>
+    <rect class="badge" x="22" y="378" width="166" height="28" rx="14"/>
+    <text class="badgeText" x="38" y="397">ALTERNATE · BLOCKING</text>
+  </g>
+  <g transform="translate(30 480)">
+    <rect class="panel" width="1140" height="350" rx="14"/>
+    <text class="title" x="26" y="38">VLAN 10 gateway topology</text>
+    <g class="link">
+      <path d="M570 86L300 130"/>
+      <path d="M570 86L850 130"/>
+      <path d="M404 170H746"/>
+      <path d="M300 210L520 250"/>
+      <path d="M850 210L650 250"/>
+      <path d="M570 320V338"/>
+    </g>
+    <rect class="node" x="196" y="130" width="208" height="80" rx="14"/>
+    <text class="title" x="300" y="163" text-anchor="middle">CoreSW-1</text>
+    <text class="small" x="300" y="188" text-anchor="middle">192.168.1.252 · STP root</text>
+    <rect class="node" x="746" y="130" width="208" height="80" rx="14"/>
+    <text class="title" x="850" y="163" text-anchor="middle">CoreSW-2</text>
+    <text class="small" x="850" y="188" text-anchor="middle">192.168.1.253</text>
+    <rect class="node" x="460" y="250" width="220" height="70" rx="14"/>
+    <text class="title" x="570" y="280" text-anchor="middle">EdgeSW-1</text>
+    <text class="small" x="570" y="303" text-anchor="middle">VLAN 10 · PC-1</text>
+    <rect class="badge" x="506" y="56" width="128" height="30" rx="15"/>
+    <text class="badgeText" x="570" y="76" text-anchor="middle">INTERNET</text>
+    <text class="small" x="570" y="238" text-anchor="middle">Core-to-core link · Gi3/3</text>
+    <text class="small" x="570" y="344" text-anchor="middle">PC-1 · 192.168.1.1 · Shared HSRP VIP 192.168.1.254</text>
+  </g>
+</svg>

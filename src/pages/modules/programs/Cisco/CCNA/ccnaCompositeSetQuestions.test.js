@@ -298,6 +298,40 @@ test("uses the mapped native exhibit instead of its old live-exam image", () => 
 	assert.equal(question.exhibitImage, undefined);
 });
 
+test("uses the native candidate exhibit when an image-only legacy mapping is suppressed", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 1114);
+	assert.ok(sourceQuestion);
+
+	const question = applyNativeExhibit({
+		...sourceQuestion,
+		bankId: 798,
+	});
+
+	assert.equal(question.prompt, sourceQuestion.prompt);
+	assert.match(question.exhibit, /Preferred DNS server:\s+192\.168\.1\.254/);
+	assert.match(question.exhibit, /Alternate DNS server:\s+196\.1\.38\.254/);
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.exhibitQuality, "partial");
+});
+
+test("reconstructs the source-backed subnet exhibit for bank question 557", () => {
+	const question = applyNativeExhibit({
+		bankId: 557,
+		prompt: "Refer to the exhibit. Each router must be configured with the last usable IP address in the subnet. Which configuration fulfills this requirement?",
+	});
+
+	assert.equal(question.legacyIndex, 875);
+	assert.match(question.exhibit, /R7 FastEthernet1\/0[\s\S]*10\.88\.31\.64\/26[\s\S]*10\.88\.31\.127/);
+	assert.match(question.exhibit, /R8 FastEthernet0\/0[\s\S]*10\.19\.63\.80\/28[\s\S]*10\.19\.63\.95/);
+	assert.match(question.exhibit, /R9 FastEthernet1\/1[\s\S]*10\.23\.98\.128\/27[\s\S]*10\.23\.98\.159/);
+	assert.doesNotMatch(question.exhibit, /last usable address/i);
+	assert.equal(question.prompt.startsWith("Refer to the exhibit."), true);
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
+	assert.equal(question.exhibitQuality, "source-backed");
+});
+
 test("rebuilds the R14-to-PC10 host-route exhibit for the database and legacy question", () => {
 	const prompt = "Refer to the exhibit. Router R14 is in the process of being configured. Which configuration must be used to establish a host route to PC 10?";
 	for (const question of [
@@ -827,4 +861,16 @@ test("resolves source-backed wireless exhibits when the live database ID differs
 		assert.equal(liveQuestion.hideExhibitImage, true);
 		assert.equal(liveQuestion.exhibitQuality, sourceExhibit.exhibitQuality);
 	}
+});
+
+test("removes the unnecessary exhibit lead-in from legacy question 695", () => {
+	const sourceQuestion = CCNA_LEGACY_QUESTIONS.find((item) => item.legacyIndex === 695);
+	assert.ok(sourceQuestion);
+
+	const question = applyNativeExhibit(sourceQuestion);
+
+	assert.doesNotMatch(question.prompt, /^\s*Refer to the exhibit\./i);
+	assert.match(question.prompt, /^An architect is managing a wireless network/);
+	assert.equal(question.hideExhibitImage, true);
+	assert.equal(question.exhibitImage, undefined);
 });

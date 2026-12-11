@@ -522,8 +522,16 @@ export default function Home() {
               <div className="home_side_icons_container top-45 right-0 lg:right-4">
                 <MessageSquare className="w-4 h-4 lg:w-6 lg:h-6 text-white" />
               </div>
-              {/* Recent passers spotlight: cycles through the newest passers from testimonials.js */}
-              <PasserSpotlight className="hidden xl:flex absolute bottom-15 -right-4 lg:-right-10 bg-[#EBF5FD] rounded-xl shadow-2xl px-3 py-3 w-61 z-20 transition-transform flex-col justify-center items-center gap-2" />
+              <div className="hidden xl:flex absolute bottom-8 left-1/2 -translate-x-1/2 -ml-12 translate-y-10 gap-3 z-20">
+                <PasserSpotlight
+                  coursePrefix="CCNA Passer"
+                  className="flex flex-col justify-center items-center gap-2 bg-[#EBF5FD] rounded-xl shadow-2xl px-3 py-3 w-56"
+                />
+                <PasserSpotlight
+                  coursePrefix="CCNP ENCOR Passer"
+                  className="flex flex-col justify-center items-center gap-2 bg-[#EBF5FD] rounded-xl shadow-2xl px-3 py-3 w-56"
+                />
+              </div>
             </div>
           </div>
         </div>

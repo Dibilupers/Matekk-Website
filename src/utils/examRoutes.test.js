@@ -11,6 +11,7 @@ test("exam formats and notifications share the canonical exam routes", () => {
 	assert.equal(getExamRoute("ccna", "short"), "/modules/programs/ccna/exam/short");
 	assert.equal(getExamRoute("ccnp-encor", "all_questions"), "/modules/programs/ccnp-encor/exam/all_questions");
 	assert.equal(getExamRoute("ccnp-encor", "short"), "/modules/programs/ccnp-encor/exam/short");
+	assert.equal(getExamRoute("ccnp-encor", "latest_addition"), "/modules/programs/ccnp-encor/exam/latest_addition");
 	assert.equal(
 		getExamRoute("comptia-network-plus", "all_questions"),
 		"/modules/programs/comptia-network-plus/exam/all_questions",
@@ -30,4 +31,5 @@ test("exam route patterns and legacy CCNA links remain supported", () => {
 	assert.equal(LEGACY_CCNA_ALL_QUESTIONS_ROUTE, "/modules/programs/ccna/exam/all_questions");
 	assert.equal(getExamRoute("unknown-program", "short"), null);
 	assert.equal(getExamRoute("ccna", "unknown-exam"), null);
+	assert.equal(getExamRoute("ccna", "latest_addition"), null);
 });

@@ -14,9 +14,10 @@ import { createCcnaMockExamAttemptId, saveCcnaMockExamResult } from "../../../..
 import { getCcnaExamSessionKey } from "../../../../../utils/ccnaShortExamSession";
 import { isAnswerCorrect, isQuestionAnswered, isScoredQuestion, isValidQuestion } from "../../../../../utils/ccnaExamGrading";
 import { QuestionInput, QuestionPrompt, QuestionReview } from "./ccnaExamQuestionViews";
+import { refreshSavedExamQuestion } from "../../../../../utils/ccnaExamSession";
 import { saveGradebookAssessment } from "../../../../../utils/gradebookApi";
 import { splitPromptExhibit } from "../../../../../utils/splitPromptExhibit";
-import { ExhibitImage, ExhibitText } from "./ccnaExhibit";
+import { ExhibitDiagram, ExhibitImage, ExhibitText } from "./ccnaExhibit";
 import {
 	loadCcnaAllQuestionsBank,
 	loadCcnaQuestionBank,
@@ -29,6 +30,41 @@ import { getOfflineExamSessionKeys } from "../../../../../utils/offlineExamSessi
 
 
 const EXAM_PASS_PERCENTAGE = 80;
+
+function QuestionNativeExhibits({ question, className = "" }) {
+	const diagram = question.exhibitDiagram;
+	return (
+		<>
+			{diagram && (
+				<ExhibitDiagram
+					type={typeof diagram === "string" ? diagram : undefined}
+					topology={typeof diagram === "object" ? diagram : undefined}
+					className={className}
+				/>
+			)}
+			{question.exhibitPanels?.length > 0 && (
+				<div className={`grid items-start gap-4 xl:grid-cols-2 ${className}`}>
+					{question.exhibitPanels.map((text, index) => (
+						<ExhibitText
+							key={`${question.id ?? question.sourceQuestionNumber}-exhibit-${index}`}
+							text={text}
+							className="mb-0 min-w-0"
+						/>
+					))}
+				</div>
+			)}
+			{question.exhibitQuality === "partial" && (
+				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+					This question&apos;s exhibit is incomplete; treat the item as unverified.
+				</p>
+			)}
+			{question.exhibit && (
+				<ExhibitText text={question.exhibit} className={className} label={question.exhibitLabel} />
+			)}
+		</>
+	);
+}
+
 function createExamSession(exam) {
 	const questions = exam.createQuestions();
 	if (!Array.isArray(questions) || questions.length !== exam.questionCount || !questions.every(isValidQuestion)) {
@@ -85,17 +121,15 @@ function restoreExamSession(exam, sessionStorageKey, offlineStorageKeys = []) {
 		let answers = session.answers;
 		const questions = session.questions.map((question, index) => {
 			const currentBankQuestion = questionBankById.get(question.id);
-			const questionTypeChanged = currentBankQuestion && currentBankQuestion.type !== question.type;
-			const refreshedQuestion = questionTypeChanged
-				? currentBankQuestion
-				: currentBankQuestion && (currentBankQuestion.imageUrl || currentBankQuestion.exhibitImage)
-					? { ...question, imageUrl: currentBankQuestion.imageUrl, exhibitImage: currentBankQuestion.exhibitImage }
-					: question;
+			const { question: refreshedQuestion, questionTypeChanged } = refreshSavedExamQuestion(
+				question,
+				currentBankQuestion,
+			);
 			if (questionTypeChanged) {
 				if (answers === session.answers) answers = { ...session.answers };
 				delete answers[index];
 			}
-			return refreshedQuestion.exhibit || refreshedQuestion.exhibitImage
+			return refreshedQuestion.exhibit || refreshedQuestion.exhibitPanels?.length || refreshedQuestion.exhibitDiagram || refreshedQuestion.exhibitImage
 				? refreshedQuestion
 				: { ...refreshedQuestion, ...splitPromptExhibit(refreshedQuestion.prompt) };
 		});
@@ -131,7 +165,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 	const isCompTIAExam = theme === "comptia";
 	const plainTextOptions = programKey === "comptia-security-plus";
 	const isFortinetExam = theme === "fortinet";
-	const isPracticeOnlyExam = isFortinetExam && examKey === "all_questions";
+	const isPracticeOnlyExam = (isFortinetExam && examKey === "all_questions") || Boolean(exam.isReviewPreview);
 	const dashboardPath = dashboardPathOverride ?? `/modules/programs/${programKey ?? "ccna"}`;
 	const location = useLocation();
 	const navigate = useNavigate();
@@ -177,6 +211,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 	const [isSubmitted, setIsSubmitted] = useState(initialSession.isSubmitted);
 	const isResultView = isSubmitted || isViewingSavedResult;
 	const [isRetakeConfirmationOpen, setIsRetakeConfirmationOpen] = useState(false);
+	const [isReviewFinishConfirmationOpen, setIsReviewFinishConfirmationOpen] = useState(false);
 	const [examAttempt, setExamAttempt] = useState(0);
 	const [answerFilter, setAnswerFilter] = useState("all");
 	const [isAnswerReviewVisible, setIsAnswerReviewVisible] = useState(false);
@@ -603,13 +638,15 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 									prompt={question.prompt}
 									imageUrl={question.exhibitImage || question.imageUrl}
 									hideExhibitImage={question.hideExhibitImage}
-									hasSeparateExhibit={Boolean(question.exhibit || ((question.exhibitImage || question.imageUrl) && !question.hideExhibitImage))}
+									hasSeparateExhibit={Boolean(
+										question.exhibit ||
+										question.exhibitPanels?.length ||
+										question.exhibitDiagram ||
+										((question.exhibitImage || question.imageUrl) && !question.hideExhibitImage)
+									)}
 									regularWeight={isCompTIAExam && !isOnline}
 								/>
-								{/* Device output extracted from the question stays separate from its prompt. */}
-								{question.exhibit && (
-									<ExhibitText text={question.exhibit} className="mb-6" />
-								)}
+								<QuestionNativeExhibits question={question} className="mb-6" />
 								{question.afterExhibitPrompt && (
 									<QuestionPrompt prompt={question.afterExhibitPrompt} regularWeight={isCompTIAExam && !isOnline} />
 								)}
@@ -640,6 +677,15 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										{currentIndex === questions.length - 1 ? "Submit" : "Next Question"}
 									</button>
 								</div>
+								{exam.isReviewPreview && (
+									<button
+										type="button"
+										onClick={() => setIsReviewFinishConfirmationOpen(true)}
+										className="mt-5 text-sm font-semibold text-[#71819b] underline decoration-[#c9dfe2] underline-offset-4 transition hover:text-[#005b6b]"
+									>
+										Finish exam and see score
+									</button>
+								)}
 							</section>
 
 						</div>
@@ -654,7 +700,9 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 									{exam.name} · {programName}
 								</p>
 								<h1 className="mt-5 max-w-xl text-4xl font-extrabold leading-tight tracking-tight text-[#17233d] sm:text-5xl">
-									{examPassed ? (
+									{exam.isReviewPreview ? (
+										<>Review <span className="text-[#005b6b]">complete.</span></>
+									) : examPassed ? (
 										<>Great work, <span className="text-[#005b6b]">keep it up.</span></>
 									) : (
 										<>Not there yet, <span className="text-[#005b6b]">keep going.</span></>
@@ -662,7 +710,9 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 								</h1>
 								<p className="mt-4 max-w-xl leading-7 text-[#64748b]">
 									You got {resultScore} of {resultMaxScore} questions correct{examKey === "short" ? ` across the ${exam.subtitle}` : ""}.
-									{examPassed
+									{exam.isReviewPreview
+										? " This private review is not saved to your gradebook."
+										: examPassed
 										? " You passed this exam."
 										: isViewingSavedResult
 											? ` The passing score is ${EXAM_PASS_PERCENTAGE}%.`
@@ -781,9 +831,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 												{item.exhibitImage && !item.hideExhibitImage && (
 													<ExhibitImage src={item.exhibitImage} lazy className="mt-4" imageClassName="max-h-[26rem]" />
 												)}
-												{item.exhibit && (
-													<ExhibitText text={item.exhibit} className="mt-4" />
-												)}
+												<QuestionNativeExhibits question={item} className="mt-4" />
 												{item.afterExhibitPrompt && (
 													<p className="mt-4 whitespace-pre-wrap text-base leading-relaxed text-[#17233d]">{item.afterExhibitPrompt}</p>
 												)}
@@ -823,6 +871,45 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 					</>
 				)}
 			</div>
+			{isReviewFinishConfirmationOpen && createPortal(
+				<div data-theme={isDark ? "dark" : "light"} className="fixed inset-0 z-[120] grid place-items-center bg-[#071126]/60 p-4 backdrop-blur-sm">
+					<section
+						role="alertdialog"
+						aria-modal="true"
+						aria-labelledby="review-finish-title"
+						aria-describedby="review-finish-description"
+						className="w-full max-w-md rounded-2xl border border-[#d6e5e7] bg-white p-5 text-[#17233d] shadow-2xl sm:p-8"
+					>
+						<p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#005b6b]">Finish exam</p>
+						<h2 id="review-finish-title" className="mt-2 text-xl font-bold sm:text-2xl">
+							Are you sure you want to finish this preview?
+						</h2>
+						<p id="review-finish-description" className="mt-3 text-sm leading-6 text-[#64748b]">
+							You answered {answeredCount} of {questions.length} questions. Your current answers will be scored and you’ll move to the results page. This private preview is not saved to your gradebook.
+						</p>
+						<div className="mt-6 flex flex-wrap justify-end gap-3">
+							<button
+								type="button"
+								onClick={() => setIsReviewFinishConfirmationOpen(false)}
+								className="rounded-full border border-[#c9dfe2] px-5 py-2.5 text-sm font-semibold text-[#42516b] transition hover:bg-[#f5f9f9]"
+							>
+								Continue exam
+							</button>
+							<button
+								type="button"
+								onClick={() => {
+									setIsReviewFinishConfirmationOpen(false);
+									submitExam();
+								}}
+								className="rounded-full bg-[#005b6b] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#004653]"
+							>
+								Yes, finish exam
+							</button>
+						</div>
+					</section>
+				</div>,
+				document.body,
+			)}
 			{isRetakeConfirmationOpen && createPortal(
 				<div data-theme="light" className={`fixed inset-0 z-[120] grid place-items-center bg-[#071126]/60 p-4 backdrop-blur-sm ${isCompTIAExam ? "comptia-exam-dialog" : ""} ${isFortinetExam ? "fortinet-exam-dialog" : ""}`}>
 					<section

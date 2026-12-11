@@ -2,6 +2,268 @@ j# Push Change Log
 
 Tracking begins 2026-10-17.
 
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `a3196a2` - Refined ENCOR VLAN and WLAN exhibits, and replaced the incomplete
+  NETCONF item with an illustrative unknown-namespace error reply.
+
+Validation before push: ENCOR exam-format tests (72/72), targeted ESLint,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `4e012ec` - Fixed ENCOR preview SVG dimensions so exhibit diagrams render in
+  the exam and full-screen viewer, removed a misattributed exhibit, and marked
+  incomplete exhibits for review.
+
+Validation before push: ENCOR exam-format tests (72/72), targeted ESLint,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `6d1bdfc` - Replaced ten ENCOR preview exhibits with local SVG redraws,
+  marked the incomplete NETCONF error exhibit, and added preview-only early
+  finish-to-score.
+
+Validation before push: ENCOR tests (71/71), ESLint on changed exam files,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `dfdeae3` - Added a Finish exam action to the submitted-answer review that
+  returns to the score summary without discarding the completed attempt.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (69/69),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `5fc0d44` - Separated Part 3 CLI/API exhibits from question text and
+  displayed the TACACS+ log output in a terminal-style panel.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (69/69),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `d536db1` - Added the ENCOR Part 3 question bank, interactive question
+  types, exhibits, and latest-addition review preview.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (67/67),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `8cec09a` - Integrated the current ENCOR Knowledge Hub lessons on `main` and
+  reconciled sidebar and route conflicts while preserving 5.2–5.4.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `90bde95` - Added CCNP ENCOR Security tutorials 5.2 CoPP, 5.3 AAA, and 5.4
+  MACsec, with Knowledge Hub routes and configuration guidance.
+
+Validation before push: targeted ESLint, editor diagnostics, `npm run build`,
+and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `37744020` - Lowered and centered the side-by-side CCNA and CCNP ENCOR hero
+  cards under the person holding the laptop, revealing more of its screen.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `922db82f` - Added CCNP ENCOR tutorials for SD-WAN, virtualization, and
+  infrastructure topics, with figures and searchable sidebar navigation.
+
+Validation before push: targeted ESLint for CCNP routes, articles, and
+curriculum, `npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `202a79e` - Restored rotation of the hero passer boxes within their selected
+  certification groups.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `8e8196b` - Lowered and shifted the CCNA and CCNP ENCOR hero cards left so
+  they overlap the hero circle more.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `18db0fd` - Added selectable CCNA and ENCOR passer categories to the
+  homepage testimonials, filtering the rotating cards by certification.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `0a8b67f` - Removed the full-width passer section and placed the CCNA and
+  CCNP ENCOR cards together on the left side of the homepage hero.
+
+Validation before push: targeted ESLint and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `b0faf35` - Added a homepage section with compact CCNA and CCNP ENCOR passer
+  cards and bold certification labels.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `f2a0644` - Clarified the CCNA page's face-to-face and online training options
+  and corrected the certification badge alt text.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `fcf1374` - Generate route-specific initial HTML metadata and canonical URLs
+  for CCNA and CCNP Enterprise pages, and route Vercel requests to those files.
+
+Validation before push: targeted ESLint, `npm run build`, generated route HTML
+checks for titles/descriptions/canonicals, Vercel JSON validation, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `06a2db1` - Added CCNA 200-301 and CCNP Enterprise ENCOR/ENARSI exam names
+  and codes to route-specific SEO metadata; moved reviewed ENCOR Part 2 into
+  standard exam formats and removed it from the owner-only latest-addition
+  preview.
+
+Validation before push: targeted ESLint, ENCOR exam-format tests (65/65),
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `c1451ea` - Protected the CCNA practice lab behind sign-in with a return to
+  the requested page, and updated the CCNA landing page with course details,
+  passer testimonials, and beginner and duration FAQs.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-08 - main
+
+Commits included in this push:
+
+- `3a43b75` - Updated CCNA page SEO title, heading, and description to emphasize
+  certification training in the Philippines, hands-on practice with real Cisco
+  equipment in Marikina, and an online training option.
+- `d226aec` - Merged the latest `origin/main` changes into Noah before pushing
+  the CCNA SEO update.
+
+Validation before push: targeted ESLint for the two SEO files and
+`git diff --check` passed.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `7ed03ff` - Added all 83 CCNP ENCOR Part 2 questions and native exhibits,
+  including drag-and-drop interactions, and integrated the bank into standard
+  exam formats and the owner-only latest-addition preview.
+
+Validation before push: focused ENCOR exam-format tests (64/64), targeted
+ESLint, `npm run build`, and `git diff --check` passed. Vite emitted a
+non-fatal large-chunk advisory.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `779fb88` - Added an owner-only ENCOR latest-part review preview, kept
+  unfinished exam formats visible but disabled, restored CCNA native exhibits
+  and saved prompts, and highlighted terminal blank markers.
+
+Validation before push: focused CCNA exhibit regressions (5/5), focused
+ENCOR/session/access/route/blank-marker regressions (15/15), targeted ESLint,
+`npm run build`, and `git diff --check` passed. The full CCNA bank-converter
+suite remains red (46/156 passed; 110 failures), primarily from legacy exhibit
+mapping and question-order assertions. VS Code test discovery did not find
+matching test items, and the CCNA composite test cannot be run directly with
+Node because its module graph uses Vite-only imports. The build completed with
+non-fatal chunk warnings.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `6b646dc` - Convert all 12 ENCOR Part 1 drag-and-drop prompts to actual
+  draggable controls, preserve each prompt's source/target direction, and
+  support repeated choices where required.
+
+Validation before push: ENCOR Part 1 tests (4/4), targeted ESLint,
+server-rendered checks for all 12 draggable controls, `npm run build`, and
+`git diff --check` passed. Build reports the existing non-fatal large-chunk
+warning.
+
+## 2026-12-06 - main
+
+Commits included in this push:
+
+- `489e585` - Replace all 17 screenshot-based ENCOR Part 1 exhibits with
+  native text/SVG exhibits, correct quoted answer choices, and refresh saved
+  exam sessions from the current question bank.
+
+Validation before push: ENCOR Part 1 tests (3/3), targeted ESLint,
+`npm run build`, and `git diff --check` passed. Build reports the existing
+non-fatal large-chunk warning.
+
 ## 2026-12-06 - main
 
 Commits included in this push:

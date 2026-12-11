@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title description">
+  <title id="title">NETCONF unknown-namespace error reply</title>
+  <desc id="description">Illustrative NETCONF error reply showing an unsupported data-model namespace.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.frame{fill:#fff;stroke:#d6e0ec;stroke-width:2}.bar{fill:#e9f0f8}.dot1{fill:#ef7272}.dot2{fill:#efc35e}.dot3{fill:#68bd8c}.title{font:700 18px Arial,sans-serif;fill:#17324a}.mono{font:16px Consolas,monospace;fill:#26364b}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="430" rx="18"/>
+  <rect class="frame" x="30" y="20" width="940" height="390" rx="14"/>
+  <path class="bar" d="M44 20h912a14 14 0 0 1 14 14v42H30V34a14 14 0 0 1 14-14z"/>
+  <circle class="dot1" cx="58" cy="48" r="7"/><circle class="dot2" cx="82" cy="48" r="7"/><circle class="dot3" cx="106" cy="48" r="7"/>
+  <text class="title" x="140" y="54">NETCONF error reply</text>
+  <text class="mono" x="62" y="112">&lt;rpc-reply message-id="101"</text>
+  <text class="mono" x="62" y="136">  xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"&gt;</text>
+  <text class="mono" x="62" y="160">  &lt;rpc-error&gt;</text>
+  <text class="mono" x="62" y="184">    &lt;error-type&gt;protocol&lt;/error-type&gt;</text>
+  <text class="mono" x="62" y="208">    &lt;error-tag&gt;unknown-namespace&lt;/error-tag&gt;</text>
+  <text class="mono" x="62" y="232">    &lt;error-severity&gt;error&lt;/error-severity&gt;</text>
+  <text class="mono" x="62" y="256">    &lt;error-message xml:lang="en"&gt;No YANG model is loaded for this namespace.&lt;/error-message&gt;</text>
+  <text class="mono" x="62" y="280">    &lt;error-info&gt;</text>
+  <text class="mono" x="62" y="304">      &lt;bad-element&gt;interfaces&lt;/bad-element&gt;</text>
+  <text class="mono" x="62" y="328">      &lt;bad-namespace&gt;urn:example:missing-model&lt;/bad-namespace&gt;</text>
+  <text class="mono" x="62" y="352">    &lt;/error-info&gt;</text>
+  <text class="mono" x="62" y="376">  &lt;/rpc-error&gt;</text>
+  <text class="mono" x="62" y="400">&lt;/rpc-reply&gt;</text>
+</svg>

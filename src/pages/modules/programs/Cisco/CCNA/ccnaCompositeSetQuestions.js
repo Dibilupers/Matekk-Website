@@ -2,6 +2,7 @@
 // Network topologies and WLC settings panels are rendered natively; mixed CLI exhibits stay as pictures.
 // Answer keys were worked out from the question content (not supplied in the source).
 import {
+	CCNA_RECREATED_CANDIDATE_EXHIBIT_BANK_IDS_BY_LEGACY_INDEX,
 	CCNA_RECREATED_CANDIDATE_EXHIBITS,
 	CCNA_TOPOLOGY_EXHIBIT_RECREATIONS,
 } from "./ccnaRecreatedCandidateExhibits.js";
@@ -14,7 +15,6 @@ import {
 } from "../../../../../utils/ccnaExhibitImages.js";
 import pcIpConfig963ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-963-ipconfig-exhibit.png";
 import hostA1114ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1114-host-a-exhibit.png";
-import wlcWpa2Psk1154ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1154-wlc-wpa2.jpg";
 import wlcWpa2Aes1170ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-1170-wlc-wpa2-aes.jpg";
 import workstationServerFqdn1232ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-924-workstation-server-fqdn.jpg";
 import patVlan341ExhibitImg from "../../../../../assets/ccna-exam/ccna-question-341-pat-vlan.webp";
@@ -2053,6 +2053,10 @@ D 192.168.0.0/24 [90/201728] via 172.16.0.2, 00:00:04, FastEthernet0/0`,
 ]);
 
 const LEGACY_NATIVE_EXHIBITS = new Map([
+	[695, {
+		hideExhibitImage: true,
+		removeExhibitLeadIn: true,
+	}],
 	[717, {
 		diagram: "ntp-router-mesh",
 		exhibit: `Router1(config)#ntp master 7
@@ -2838,7 +2842,7 @@ VLAN  Name                 Status    Ports
 		hideAfterExhibit: true,
 		exhibitQuality: "source-backed",
 	}],
-	[1154, { image: wlcWpa2Psk1154ExhibitImg, hideAfterExhibit: true, exhibitQuality: "source-backed" }],
+	[1154, { diagram: "candidate-wlc-838", hideExhibitImage: true, hideAfterExhibit: true, exhibitQuality: "source-backed" }],
 	[1170, { image: wlcWpa2Aes1170ExhibitImg, hideAfterExhibit: true, exhibitQuality: "source-backed" }],
 	[1206, { diagram: "candidate-wlc-890", hideExhibitImage: true, exhibitQuality: "source-backed" }],
 	[1232, { image: workstationServerFqdn1232ExhibitImg, hideAfterExhibit: true, exhibitQuality: "source-backed" }],
@@ -3460,9 +3464,31 @@ export function applyNativeExhibit(question) {
 					parseFormattedOptions(legacySourceQuestion.prompt, { offline: true })
 				: null)
 		: null;
-	const currentDatabaseExhibit = (matchedLegacyIndex !== undefined
+	const matchedLegacyNativeExhibit = matchedLegacyIndex !== undefined
 		? LEGACY_NATIVE_EXHIBITS.get(matchedLegacyIndex)
-		: undefined) ??
+		: undefined;
+	const legacyNativeExhibit = matchedLegacyNativeExhibit ?? LEGACY_NATIVE_EXHIBITS.get(legacyIndex);
+	const candidateBankIdForLegacyIndex = CCNA_RECREATED_CANDIDATE_EXHIBIT_BANK_IDS_BY_LEGACY_INDEX.get(legacyIndex);
+	const candidateNativeExhibit = candidateBankIdForLegacyIndex === undefined
+		? undefined
+		: CCNA_RECREATED_CANDIDATE_EXHIBITS.get(candidateBankIdForLegacyIndex);
+	const candidateHasNativeExhibit = typeof candidateNativeExhibit?.exhibit === "string" ||
+		typeof candidateNativeExhibit?.diagram === "string";
+	const legacyHasNativeExhibit = typeof legacyNativeExhibit === "string" ||
+		typeof legacyNativeExhibit?.exhibit === "string" ||
+		typeof legacyNativeExhibit?.diagram === "string";
+	const legacyExhibitIsImageOnly = typeof legacyNativeExhibit === "object" &&
+		legacyNativeExhibit !== null &&
+		Boolean(legacyNativeExhibit.image) &&
+		typeof legacyNativeExhibit.exhibit !== "string" &&
+		typeof legacyNativeExhibit.diagram !== "string";
+	const currentDatabaseExhibit = candidateHasNativeExhibit && !legacyHasNativeExhibit
+		? {
+			...(typeof legacyNativeExhibit === "object" && legacyNativeExhibit !== null ? legacyNativeExhibit : {}),
+			...candidateNativeExhibit,
+			...(legacyExhibitIsImageOnly ? { image: undefined } : {}),
+		}
+		: matchedLegacyNativeExhibit ??
 		(canUseBankIdExhibit ? CCNA_RECREATED_CANDIDATE_EXHIBITS.get(question?.bankId) : undefined) ??
 		LEGACY_NATIVE_EXHIBITS.get(legacyIndex) ??
 		(canUseBankIdExhibit ? DATABASE_NATIVE_EXHIBITS.get(question?.bankId) : undefined);

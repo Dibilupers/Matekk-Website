@@ -964,6 +964,19 @@ h6 {
   background-color: #161d38 !important;
 }
 
+/* WLC mock applications keep their light UI inside dark exam pages. */
+.ccna-application-exhibit {
+  color-scheme: light;
+}
+
+[data-theme="dark"] .ccna-application-exhibit [class~="bg-white"] {
+  background-color: #ffffff !important;
+}
+
+[data-theme="dark"] .ccna-application-exhibit [class~="border-[#d9e1ef]"] {
+  border-color: #d9e1ef !important;
+}
+
 [data-theme="dark"] .ccna-answer-code {
   background-color: #10172f !important;
   border-color: #303a60 !important;

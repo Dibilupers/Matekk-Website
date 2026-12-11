@@ -25,7 +25,6 @@ const LIVE_GAP_CANDIDATES = [
   [159, "Configure IPv6 reachability from R17 to R18's WAN interface; address details were absent."],
   [169, "R5 neighbor-discovery settings and R6 Gi0/2 address; source output was absent."],
   [198, "SW1/SW2 LACP EtherChannel with PC connectivity; member-port details were absent."],
-  [557, "Assign each router the last usable address in its subnet; subnet/interface values were absent."],
   [703, "Block PC2 access to the file server while allowing other hosts; ACL path and addresses were absent."],
   [832, "Identify routes installed on Router 2; neighbor topology and routing data were absent."],
   [924, "Verify Workstation 1 settings for Server 1 FQDN access; IP and DNS values were absent."],

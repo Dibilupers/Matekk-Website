@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+  <title id="title">Wireless LAN advanced settings exhibit</title>
+  <desc id="description">Recreated WLAN configuration screen. The Advanced tab shows P2P Blocking Action set to Disabled and other wireless settings.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f3f5f8}.window{fill:#fff;stroke:#ccd5df;stroke-width:2}.toolbar{fill:#e7edf4}.tab{fill:#dce7f3;stroke:#bccada;stroke-width:1}.tabActive{fill:#fff;stroke:#9eb0c3;stroke-width:2}.title{font:700 20px Arial,sans-serif;fill:#273b53}.label{font:15px Arial,sans-serif;fill:#44566b}.sub{font:700 15px Arial,sans-serif;fill:#426786}.field{fill:#fff;stroke:#aab8c7;stroke-width:1.5}.disabled{fill:#eef1f4;stroke:#c7d0d9;stroke-width:1.5}.check{fill:#fff;stroke:#72849a;stroke-width:2}.text{font:14px Arial,sans-serif;fill:#34465d}.link{font:italic 14px Arial,sans-serif;fill:#1670a7}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="720" rx="18"/>
+  <rect class="window" x="34" y="32" width="1132" height="656" rx="8"/>
+  <rect class="toolbar" x="35" y="33" width="1130" height="58" rx="8"/>
+  <text class="title" x="62" y="69">Wireless LAN · Advanced Configuration</text>
+  <g transform="translate(52 105)">
+    <rect class="tab" x="0" y="0" width="128" height="48" rx="10"/>
+    <rect class="tab" x="124" y="0" width="142" height="48" rx="10"/>
+    <rect class="tab" x="262" y="0" width="116" height="48" rx="10"/>
+    <rect class="tab" x="374" y="0" width="194" height="48" rx="10"/>
+    <rect class="tabActive" x="564" y="0" width="142" height="48" rx="10"/>
+    <text class="text" x="64" y="30" text-anchor="middle">General</text>
+    <text class="text" x="195" y="30" text-anchor="middle">Security</text>
+    <text class="text" x="320" y="30" text-anchor="middle">QoS</text>
+    <text class="text" x="470" y="30" text-anchor="middle">Policy-Mapping</text>
+    <text class="title" x="635" y="30" text-anchor="middle">Advanced</text>
+  </g>
+  <g transform="translate(72 194)">
+    <text class="label" x="0" y="0">Allow AAA Override</text><rect class="check" x="250" y="-19" width="20" height="20"/><text class="text" x="282" y="0">Enabled</text>
+    <text class="label" x="0" y="36">Coverage Hole Detection</text><rect class="check" x="250" y="17" width="20" height="20"/><path d="M254 27l5 5 9-12" fill="none" stroke="#16818a" stroke-width="3"/><text class="text" x="282" y="36">Enabled</text>
+    <text class="label" x="0" y="72">Enable Session Timeout</text><rect class="check" x="250" y="53" width="20" height="20"/>
+    <text class="label" x="0" y="108">Aironet IE</text><rect class="check" x="250" y="89" width="20" height="20"/><text class="text" x="282" y="108">Enabled</text>
+    <text class="label" x="0" y="144">Diagnostic Channel</text><text class="link" x="174" y="144">18</text><rect class="check" x="250" y="125" width="20" height="20"/><text class="text" x="282" y="144">Enabled</text>
+    <text class="label" x="0" y="180">Override Interface ACL</text><text class="text" x="250" y="180">IPv4</text><rect class="field" x="290" y="158" width="150" height="34" rx="4"/><text class="text" x="304" y="181">None</text><text class="text" x="465" y="180">IPv6</text><rect class="field" x="505" y="158" width="112" height="34" rx="4"/><text class="text" x="519" y="181">None</text>
+    <text class="label" x="0" y="216">Layer2 ACL</text><rect class="field" x="250" y="194" width="108" height="34" rx="4"/><text class="text" x="264" y="217">None</text>
+    <text class="label" x="0" y="252">URL ACL</text><rect class="field" x="250" y="230" width="108" height="34" rx="4"/><text class="text" x="264" y="253">None</text>
+    <text class="label" x="0" y="288">P2P Blocking Action</text><rect class="field" x="250" y="266" width="190" height="34" rx="4"/><text class="text" x="264" y="289">Disabled</text>
+    <text class="label" x="0" y="324">Client Exclusion</text><text class="link" x="144" y="324">3</text><rect class="check" x="250" y="305" width="20" height="20"/><text class="text" x="282" y="324">Enabled</text>
+    <text class="label" x="0" y="360">Maximum Allowed Clients</text><text class="link" x="218" y="360">8</text><rect class="field" x="250" y="338" width="108" height="34" rx="4"/><text class="text" x="264" y="361">0</text>
+    <text class="label" x="0" y="396">Static IP Tunneling</text><text class="link" x="175" y="396">11</text><rect class="check" x="250" y="377" width="20" height="20"/><text class="text" x="282" y="396">Enabled</text>
+    <text class="label" x="0" y="432">Wi-Fi Direct Clients Policy</text><rect class="field" x="250" y="410" width="190" height="34" rx="4"/><text class="text" x="264" y="433">Disabled</text>
+    <text class="label" x="0" y="468">Maximum Allowed Clients Per AP Radio</text><rect class="field" x="360" y="446" width="108" height="34" rx="4"/><text class="text" x="374" y="469">200</text>
+  </g>
+  <g transform="translate(760 194)">
+    <text class="sub" x="0" y="0">DHCP</text>
+    <text class="label" x="0" y="36">DHCP Server Override</text><rect class="check" x="270" y="17" width="20" height="20"/>
+    <text class="label" x="0" y="72">DHCP Addr. Assignment Required</text><rect class="check" x="270" y="53" width="20" height="20"/>
+    <text class="sub" x="0" y="126">OEAP</text>
+    <text class="label" x="0" y="162">Split Tunnel</text><rect class="check" x="270" y="143" width="20" height="20"/><text class="text" x="302" y="162">Enabled</text>
+    <text class="sub" x="0" y="216">Management Frame Protection (MFP)</text>
+    <text class="label" x="0" y="252">MFP Client Protection</text><rect class="field" x="270" y="230" width="170" height="34" rx="4"/><text class="text" x="284" y="253">Optional</text>
+    <text class="sub" x="0" y="306">DTIM Period (in beacon intervals)</text>
+    <text class="label" x="0" y="342">802.11a/n (1-255)</text><rect class="field" x="270" y="320" width="220" height="34" rx="4"/><text class="text" x="284" y="343">1</text>
+    <text class="label" x="0" y="378">802.11b/g/n (1-255)</text><rect class="field" x="270" y="356" width="220" height="34" rx="4"/><text class="text" x="284" y="379">1</text>
+    <text class="sub" x="0" y="432">NAC</text>
+    <text class="label" x="0" y="468">NAC State</text><rect class="field" x="270" y="446" width="170" height="34" rx="4"/><text class="text" x="284" y="469">None</text>
+  </g>
+</svg>

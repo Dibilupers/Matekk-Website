@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clock, ExternalLink, Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ccnpEncorCurriculum as curriculum } from "./ccnpEncorTutorialCurriculum";
+import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum";
+
+const curriculum = CCNP_ENCOR_CURRICULUM;
 
 const sectionId = (number) => `encor-curriculum-${number.replace(".", "-")}`;
 const recentKey = "matekk-ccnp-encor-recent-tutorial";
@@ -21,34 +23,35 @@ function sectionMatchesSearch(section, query) {
 }
 
 function TutorialCard({ tutorial, section, onOpen, isScrollable }) {
-	const cardClassName = `group flex min-h-[190px] flex-col justify-between overflow-hidden rounded-xl border border-[#d7d7d7] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#167789] hover:shadow-[0_10px_24px_rgba(0,91,107,0.12)] ${
-		isScrollable ? "w-[min(82vw,300px)] shrink-0 snap-start sm:w-[290px]" : "w-full"
-	}`;
-	const cardContent = (
-		<>
+	const CardLink = tutorial.path ? Link : "a";
+	const CardIcon = tutorial.path ? BookOpen : ExternalLink;
+	const destinationProps = tutorial.path
+		? { to: tutorial.path }
+		: { href: tutorialSearchUrl(tutorial), target: "_blank", rel: "noopener noreferrer" };
+
+	return (
+		<CardLink
+			{...destinationProps}
+			onClick={() => onOpen(tutorial, section)}
+			className={`group flex min-h-[190px] flex-col justify-between overflow-hidden rounded-xl border border-[#d7d7d7] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#167789] hover:shadow-[0_10px_24px_rgba(0,91,107,0.12)] ${
+				isScrollable ? "w-[min(82vw,300px)] shrink-0 snap-start sm:w-[290px]" : "w-full"
+			}`}
+		>
 			<div className="transition-transform duration-200 group-hover:scale-[1.02]">
 				<div className="flex items-start justify-between gap-3">
 					<span className="inline-flex rounded-full bg-[#e8f3f4] px-3 py-1 text-xs font-bold text-[#005b6b]">{tutorial.number}</span>
 					<span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#116d57] text-[#e0f5ee]">
-						{tutorial.route ? <BookOpen size={23} strokeWidth={2} /> : <ExternalLink size={23} strokeWidth={2} />}
+						<CardIcon size={23} strokeWidth={2} />
 					</span>
 				</div>
 				<strong className="mt-3 block text-base leading-snug text-[#111a2d] transition group-hover:text-[#005b6b] sm:text-lg">{tutorial.title}</strong>
 				<p className="mt-3 text-sm leading-5 text-[#71819b]">{tutorial.summary}</p>
 			</div>
 			<span className="mt-5 flex items-center gap-1.5 text-sm text-[#71819b]">
-				<Clock size={15} /> {tutorial.route ? "Open lesson" : tutorial.source ? `Resource: ${tutorial.source}` : "Explore tutorial"}
+				<Clock size={15} /> {tutorial.source ? `Resource: ${tutorial.source}` : "Explore tutorial"}
 				<ArrowRight size={15} className="ml-auto transition group-hover:translate-x-1 group-hover:text-[#005b6b]" />
 			</span>
-		</>
-	);
-	if (tutorial.route) {
-		return <Link to={tutorial.route} onClick={() => onOpen(tutorial, section)} className={cardClassName}>{cardContent}</Link>;
-	}
-	return (
-		<a href={tutorialSearchUrl(tutorial)} target="_blank" rel="noopener noreferrer" onClick={() => onOpen(tutorial, section)} className={cardClassName}>
-			{cardContent}
-		</a>
+		</CardLink>
 	);
 }
 
@@ -112,6 +115,11 @@ export default function CCNPEncorKnowledgeHub() {
 	const dashboardLinkRef = useRef(null);
 	const featuredSection = curriculum.find((section) => section.number === recentTutorial?.sectionNumber) ?? curriculum[0];
 	const featuredTutorial = featuredSection.tutorials.find((tutorial) => tutorial.number === recentTutorial?.number) ?? featuredSection.tutorials[0];
+	const FeaturedLink = featuredTutorial.path ? Link : "a";
+	const FeaturedIcon = featuredTutorial.path ? BookOpen : ExternalLink;
+	const featuredDestinationProps = featuredTutorial.path
+		? { to: featuredTutorial.path }
+		: { href: tutorialSearchUrl(featuredTutorial), target: "_blank", rel: "noopener noreferrer" };
 
 	function handleTutorialOpen(tutorial, section) {
 		const recent = { number: tutorial.number, title: tutorial.title, sectionNumber: section.number, sectionTitle: section.title };
@@ -122,33 +130,6 @@ export default function CCNPEncorKnowledgeHub() {
 		}
 		setRecentTutorial(recent);
 	}
-
-	const featuredTutorialContent = (
-		<>
-			<div className="flex min-h-40 items-center justify-center bg-[#e8f3f4] p-6 sm:min-h-48">
-				<div className="flex flex-col items-center text-center">
-					<span className="text-xs font-bold uppercase tracking-[0.18em] text-[#397c86]">CCNP ENCOR module</span>
-					<span className="mt-2 text-5xl font-bold tracking-tight text-[#005b6b]">{featuredTutorial.number}</span>
-					<span className="mt-4 flex items-center gap-3" aria-hidden="true">
-						<span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" />
-						<span className="h-1 w-12 rounded bg-[#8bb8bf]" />
-						<span className="h-4 w-4 rounded-full bg-[#005b6b] ring-4 ring-[#cce2e5]" />
-						<span className="h-1 w-12 rounded bg-[#8bb8bf]" />
-						<span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" />
-					</span>
-				</div>
-			</div>
-			<div className="flex flex-col justify-center p-6 sm:p-8">
-				<span className="text-sm font-semibold text-[#005b6b]">{recentTutorial ? "Recently opened" : "Featured tutorial"} · {featuredSection.number} {featuredSection.title}</span>
-				<strong className="mt-2 text-xl leading-tight text-[#111a2d] transition group-hover:text-[#005b6b] sm:text-2xl">{featuredTutorial.title}</strong>
-				<span className="mt-3 flex items-center gap-1.5 text-sm text-[#71819b]">
-					{featuredTutorial.route ? <BookOpen size={15} /> : <ExternalLink size={15} />}
-					{featuredTutorial.route ? "Open lesson" : "Open tutorial resources"}
-					<ArrowRight size={16} className="ml-auto transition group-hover:translate-x-1" />
-				</span>
-			</div>
-		</>
-	);
 
 	useEffect(() => {
 		let frameId = 0;
@@ -257,15 +238,10 @@ export default function CCNPEncorKnowledgeHub() {
 					{showFloatingBack && createPortal(<Link to="/modules/programs/ccnp/enterprise" aria-label="Back to dashboard" title="Back to dashboard" className="fixed left-4 top-24 z-[100] flex h-12 w-12 items-center justify-center rounded-full border border-[#9fc8ce] bg-white text-[#005b6b] shadow-[0_8px_24px_rgba(7,17,38,0.2)] transition hover:bg-[#e8f3f4] active:scale-95"><ArrowLeft size={21} /></Link>, document.body)}
 
 					<div className="min-w-0 lg:col-start-1 lg:row-start-1">
-						{featuredTutorial.route ? (
-							<Link to={featuredTutorial.route} onClick={() => handleTutorialOpen(featuredTutorial, featuredSection)} className="group grid overflow-hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] transition hover:border-[#9dc4ca] hover:shadow-[0_12px_28px_rgba(0,91,107,0.12)] sm:grid-cols-[0.8fr_1.2fr]">
-								{featuredTutorialContent}
-							</Link>
-						) : (
-							<a href={tutorialSearchUrl(featuredTutorial)} target="_blank" rel="noopener noreferrer" onClick={() => handleTutorialOpen(featuredTutorial, featuredSection)} className="group grid overflow-hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] transition hover:border-[#9dc4ca] hover:shadow-[0_12px_28px_rgba(0,91,107,0.12)] sm:grid-cols-[0.8fr_1.2fr]">
-								{featuredTutorialContent}
-							</a>
-						)}
+						<FeaturedLink {...featuredDestinationProps} onClick={() => handleTutorialOpen(featuredTutorial, featuredSection)} className="group grid overflow-hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] transition hover:border-[#9dc4ca] hover:shadow-[0_12px_28px_rgba(0,91,107,0.12)] sm:grid-cols-[0.8fr_1.2fr]">
+							<div className="flex min-h-40 items-center justify-center bg-[#e8f3f4] p-6 sm:min-h-48"><div className="flex flex-col items-center text-center"><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#397c86]">CCNP ENCOR module</span><span className="mt-2 text-5xl font-bold tracking-tight text-[#005b6b]">{featuredTutorial.number}</span><span className="mt-4 flex items-center gap-3" aria-hidden="true"><span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" /><span className="h-1 w-12 rounded bg-[#8bb8bf]" /><span className="h-4 w-4 rounded-full bg-[#005b6b] ring-4 ring-[#cce2e5]" /><span className="h-1 w-12 rounded bg-[#8bb8bf]" /><span className="h-3 w-3 rounded-full bg-white ring-2 ring-[#8bb8bf]" /></span></div></div>
+							<div className="flex flex-col justify-center p-6 sm:p-8"><span className="text-sm font-semibold text-[#005b6b]">{recentTutorial ? "Recently opened" : "Featured tutorial"} · {featuredSection.number} {featuredSection.title}</span><strong className="mt-2 text-xl leading-tight text-[#111a2d] transition group-hover:text-[#005b6b] sm:text-2xl">{featuredTutorial.title}</strong><span className="mt-3 flex items-center gap-1.5 text-sm text-[#71819b]"><FeaturedIcon size={15} /> {featuredTutorial.path ? "Open lesson" : "Open tutorial resources"}<ArrowRight size={16} className="ml-auto transition group-hover:translate-x-1" /></span></div>
+						</FeaturedLink>
 						{curriculum.map((section) => <CurriculumSection key={section.number} section={section} searchQuery={searchQuery} onOpen={handleTutorialOpen} />)}
 						{!curriculum.some((section) => sectionMatchesSearch(section, searchQuery)) && <p className="mt-10 rounded-xl border border-dashed border-[#cfd9e8] p-6 text-center text-sm text-[#71819b]">No subjects match “{searchQuery}”.</p>}
 					</div>

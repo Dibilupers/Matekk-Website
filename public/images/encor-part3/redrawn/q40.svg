@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img" aria-labelledby="title description">
+  <title id="title">OSPF network and branch topology</title>
+  <desc id="description">Three branch routers advertise routes through a shared WAN to the headquarters router and its file and web servers.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.frame{fill:#fff;stroke:#ccd8e5;stroke-width:2}.node{fill:#e8f1fb;stroke:#3d6b9b;stroke-width:3}.router{fill:#e3f4f3;stroke:#16818a;stroke-width:3}.server{fill:#f0f4f8;stroke:#53677e;stroke-width:2}.link{stroke:#b4232f;stroke-width:4;fill:none}.title{font:700 20px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#34465d}.small{font:13px Arial,sans-serif;fill:#526584}.wan{fill:#fff;stroke:#7b8fa6;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="680" rx="18"/>
+  <rect class="frame" x="30" y="34" width="280" height="172" rx="12"/>
+  <text class="title" x="52" y="66">Branch 1</text>
+  <text class="small" x="52" y="185">10.0.2.0/24</text>
+  <rect class="node" x="54" y="98" width="82" height="54" rx="11"/>
+  <text class="label" x="95" y="132" text-anchor="middle">SW2</text>
+  <rect class="router" x="192" y="98" width="74" height="54" rx="24"/>
+  <text class="label" x="229" y="132" text-anchor="middle">R2</text>
+  <path class="link" d="M136 125h56M266 125L440 278"/>
+  <text class="small" x="279" y="161">.2</text>
+
+  <rect class="frame" x="30" y="254" width="280" height="172" rx="12"/>
+  <text class="title" x="52" y="286">Branch 2</text>
+  <text class="small" x="52" y="405">10.0.3.0/24</text>
+  <rect class="node" x="54" y="318" width="82" height="54" rx="11"/>
+  <text class="label" x="95" y="352" text-anchor="middle">SW3</text>
+  <rect class="router" x="192" y="318" width="74" height="54" rx="24"/>
+  <text class="label" x="229" y="352" text-anchor="middle">R3</text>
+  <path class="link" d="M136 345h56M266 345H440"/>
+  <text class="small" x="279" y="336">.3</text>
+
+  <rect class="frame" x="30" y="474" width="280" height="172" rx="12"/>
+  <text class="title" x="52" y="506">Branch 3</text>
+  <text class="small" x="52" y="625">10.0.4.0/24</text>
+  <rect class="node" x="54" y="538" width="82" height="54" rx="11"/>
+  <text class="label" x="95" y="572" text-anchor="middle">SW4</text>
+  <rect class="router" x="192" y="538" width="74" height="54" rx="24"/>
+  <text class="label" x="229" y="572" text-anchor="middle">R4</text>
+  <path class="link" d="M136 565h56M266 565L440 411"/>
+  <text class="small" x="279" y="544">.4</text>
+
+  <path class="wan" d="M425 282c8-39 51-56 81-38 25-35 78-22 85 17 42-1 65 34 48 68-14 28-51 28-79 24H477c-37 0-68-22-52-54z"/>
+  <text class="title" x="522" y="324" text-anchor="middle">WAN</text>
+  <text class="small" x="522" y="350" text-anchor="middle">10.0.0.0/24</text>
+
+  <path class="link" d="M637 330H827"/>
+  <text class="small" x="730" y="313">.1</text>
+  <rect class="router" x="827" y="293" width="96" height="74" rx="30"/>
+  <text class="label" x="875" y="337" text-anchor="middle">R1</text>
+  <text class="small" x="875" y="392" text-anchor="middle">HQ</text>
+  <path class="link" d="M875 367V466M875 466H751M875 466H999"/>
+  <rect class="node" x="823" y="466" width="104" height="62" rx="10"/>
+  <text class="label" x="875" y="504" text-anchor="middle">SW1</text>
+  <path class="link" d="M849 528L811 568M901 528L943 568"/>
+  <rect class="server" x="754" y="568" width="114" height="60" rx="8"/>
+  <text class="label" x="811" y="593" text-anchor="middle">File server</text>
+  <text class="small" x="811" y="615" text-anchor="middle">10.0.1.0/24</text>
+  <rect class="server" x="886" y="568" width="114" height="60" rx="8"/>
+  <text class="label" x="943" y="593" text-anchor="middle">Web server</text>
+  <text class="small" x="943" y="615" text-anchor="middle">10.0.1.0/24</text>
+</svg>

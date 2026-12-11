@@ -67,7 +67,13 @@ export const CCNA_TOPOLOGY_EXHIBIT_RECREATIONS = [
   hideAfterExhibit: true,
 }));
 
-const JSON_OBJECT_COUNT_EXHIBIT = textExhibit(`! Illustrative JSON reconstruction; the original payload is unavailable.
+export const CCNA_RECREATED_CANDIDATE_EXHIBIT_BANK_IDS_BY_LEGACY_INDEX = new Map([
+  [1114, 798],
+  [875, 557],
+  [1154, 838],
+]);
+
+export const JSON_OBJECT_COUNT_EXHIBIT = textExhibit(`! Illustrative JSON reconstruction; the original payload is unavailable.
 {
   "aaaUser": {
     "attributes": { "name": "user1" },
@@ -111,8 +117,26 @@ R6 Gi0/2: IP address not present in the live question record`, "partial")],
   "Switches": ["SW1", "SW2", "SW3"]
 }`)],
   [361, diagramExhibit("candidate-wlc-361", "source-backed")],
-  [364, JSON_OBJECT_COUNT_EXHIBIT],
-  [682, JSON_OBJECT_COUNT_EXHIBIT],
+  [364, textExhibit(`! Illustrative JSON reconstruction; the original payload is unavailable.
+{
+  "aaaUser": {
+    "attributes": { "name": "user1" },
+    "children": [
+      {
+        "aaaUserRole": {
+          "attributes": { "name": "operator" },
+          "children": [
+            {
+              "aaaUserRole": {
+                "attributes": { "name": "read-only" }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}`, "illustrative")],
   [377, diagramExhibit("candidate-wlc-377", "source-backed")],
   [384, diagramExhibit("candidate-wlc-384", "source-backed")],
   [402, textExhibit(`{
@@ -146,11 +170,22 @@ R6 Gi0/2: IP address not present in the live question record`, "partial")],
     exhibitQuality: "illustrative",
   }],
   [593, diagramExhibit("candidate-wlc-593", "source-backed")],
-  [557, textExhibit(`Router subnet addressing
-Router/interface | Connected subnet | Last usable address
-Not supplied     | Not supplied     | Not recoverable
+  [557, textExhibit(`Network topology - IP address assignment
 
-The source row states the addressing requirement but omits the subnet values.`, "partial")],
+R7 FastEthernet1/0
+Subnet: 10.88.31.64/26 (255.255.255.192)
+Range: 10.88.31.64-10.88.31.127
+Broadcast: 10.88.31.127
+
+R8 FastEthernet0/0
+Subnet: 10.19.63.80/28 (255.255.255.240)
+Range: 10.19.63.80-10.19.63.95
+Broadcast: 10.19.63.95
+
+R9 FastEthernet1/1
+Subnet: 10.23.98.128/27 (255.255.255.224)
+Range: 10.23.98.128-10.23.98.159
+Broadcast: 10.23.98.159`, "source-backed")],
   [633, textExhibit(`R1#show interfaces GigabitEthernet1
 GigabitEthernet1 is up, line protocol is up
   Hardware is CSR vNIC, address is 5000.0004.0000 (bia 5000.0004.0000)
