@@ -6,6 +6,8 @@ Tracking begins 2026-10-17.
 
 Commits included in this push:
 
+- `b0391d28` - Merged the latest remote `main` updates, including new ENCOR
+  modules, with the exam UI alignment.
 - `5ae11857` - Aligned the ENCOR question heading, exhibit spacing, and final
   submit action with the shared CCNA exam UI.
 - `601715f8` - Added the live Supabase CCNP ENCOR question-bank loader to the
