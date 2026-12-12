@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, FileQuestion, X } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, ArrowRight, BookOpen, Check, ChevronRight, FileQuestion, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import CCNPEnterpriseBadge from "../../../../../../assets/CCNPEnterprise.webp";
@@ -77,8 +77,12 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const [activeTrackIndex, setActiveTrackIndex] = useState(0);
 	const [isResultsNoticeOpen, setIsResultsNoticeOpen] = useState(true);
 	const [isExamPickerOpen, setIsExamPickerOpen] = useState(false);
+	const [isSwitchConfirmationOpen, setIsSwitchConfirmationOpen] = useState(false);
 	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
 	const isEncorDashboard = specialization === "encor";
+	const nextSpecialization = isEncorDashboard ? "enarsi" : "encor";
+	const nextSpecializationTitle = isEncorDashboard ? "CCNP ENARSI" : "CCNP ENCOR";
+	const nextSpecializationPath = `/modules/programs/ccnp/enterprise/${nextSpecialization}`;
 	const latestAdditionFormat = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
 	const canPreviewLatestAddition = isEncorDashboard &&
 		Boolean(latestAdditionFormat) &&
@@ -95,13 +99,16 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 		]
 		: CCNP_ENCOR_EXAM_FORMAT_OPTIONS;
 	useEffect(() => {
-		if (!isExamPickerOpen) return undefined;
+		if (!isExamPickerOpen && !isSwitchConfirmationOpen) return undefined;
 		function closeOnEscape(event) {
-			if (event.key === "Escape") setIsExamPickerOpen(false);
+			if (event.key === "Escape") {
+				setIsExamPickerOpen(false);
+				setIsSwitchConfirmationOpen(false);
+			}
 		}
 		window.addEventListener("keydown", closeOnEscape);
 		return () => window.removeEventListener("keydown", closeOnEscape);
-	}, [isExamPickerOpen]);
+	}, [isExamPickerOpen, isSwitchConfirmationOpen]);
 	const selectedSpecialization = specializations[specialization];
 	const tracks = selectedSpecialization ? [selectedSpecialization.track] : enterpriseTracks;
 	const focusAreas = selectedSpecialization ? selectedSpecialization.focusAreas : enterpriseFocusAreas;
@@ -128,6 +135,16 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 				document.body,
 			)}
 			<ProgramBackgroundParticles className="mx-auto max-w-[1440px] px-6 pb-16 pt-14 sm:px-10 lg:px-14 lg:pb-20 lg:pt-16">
+				<div className="mb-5 flex justify-end">
+					<button
+						type="button"
+						onClick={() => setIsSwitchConfirmationOpen(true)}
+						className="group inline-flex items-center gap-2 rounded-full border border-[#9fc8ce] bg-white/90 px-4 py-2.5 text-sm font-bold text-[#005b6b] shadow-sm backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#005b6b] hover:bg-[#e8f3f4] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005b6b]"
+					>
+						<ArrowLeftRight size={17} className="transition-transform duration-200 group-hover:rotate-180" />
+						Switch to {isEncorDashboard ? "ENARSI" : "ENCOR"}
+					</button>
+				</div>
 				<div className="grid min-w-0 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
 					<div>
 						<div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c9dfe2] bg-[#f0f7f7] px-4 py-2 text-sm font-semibold text-[#005b6b]">
@@ -303,6 +320,51 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-50"
 							>
 								{selectedExamFormat ? `Start ${CCNP_ENCOR_EXAM_FORMATS[selectedExamFormat].name}` : "Choose a format"}
+							</button>
+						</div>
+					</section>
+				</div>,
+				document.body,
+			)}
+			{isSwitchConfirmationOpen && createPortal(
+				<div
+					className="fixed inset-0 z-[110] flex items-center justify-center bg-[#071126]/55 p-4 backdrop-blur-sm"
+					onMouseDown={(event) => {
+						if (event.target === event.currentTarget) setIsSwitchConfirmationOpen(false);
+					}}
+				>
+					<section
+						role="dialog"
+						aria-modal="true"
+						aria-labelledby="ccnp-switch-confirmation-title"
+						className="w-full max-w-md rounded-3xl border border-[#d6e5e7] bg-white p-6 shadow-2xl sm:p-8"
+					>
+						<div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8f3f4] text-[#005b6b]">
+							<ArrowLeftRight size={23} />
+						</div>
+						<h2 id="ccnp-switch-confirmation-title" className="mt-5 text-2xl font-bold text-[#071126]">Switch course?</h2>
+						<p className="mt-3 text-sm leading-6 text-[#66738d]">
+							Are you sure you want to switch to <strong className="text-[#005b6b]">{nextSpecializationTitle}</strong>?
+							You can switch back any time.
+						</p>
+						<div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+							<button
+								type="button"
+								onClick={() => setIsSwitchConfirmationOpen(false)}
+								className="rounded-full border border-[#c9dfe2] px-5 py-3 text-sm font-bold text-[#526584] transition hover:border-[#9fc8ce] hover:bg-[#f5f9f9]"
+							>
+								Stay on this course
+							</button>
+							<button
+								type="button"
+								onClick={() => {
+									setIsSwitchConfirmationOpen(false);
+									navigate(nextSpecializationPath);
+									window.scrollTo({ top: 0, behavior: "smooth" });
+								}}
+								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#004653] hover:shadow-md"
+							>
+								Switch to {nextSpecialization === "enarsi" ? "ENARSI" : "ENCOR"}
 							</button>
 						</div>
 					</section>

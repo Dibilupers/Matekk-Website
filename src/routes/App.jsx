@@ -479,7 +479,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><CCNPEnterpriseDashboard /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><Navigate to="/modules/programs/ccnp/enterprise/encor" replace /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub" element={<ProtectedRoute><CCNPEncorKnowledgeHub /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" element={<ProtectedRoute><CCNPEncorKnowledgeArticle /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/connect-python-to-gns3" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGns3Article /></CCNPEncorLessonLayout></ProtectedRoute>} />
