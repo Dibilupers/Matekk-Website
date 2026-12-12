@@ -22,12 +22,10 @@ import {
 	loadCcnaAllQuestionsBank,
 	loadCcnaQuestionBank,
 } from "../../../../../utils/ccnaQuestionBankApi";
-import { loadCcnpEncorQuestionBank } from "../../../../../utils/ccnpEncorQuestionBankApi";
 import { loadCachedCcnaAllQuestionsBank } from "../../../../../utils/ccnaOfflineQuestionBank";
 import { setDatabaseQuestions } from "./ccnaQuestionBank";
 import { getProgramExamFormats } from "../../programExamFormats";
 import { getOfflineExamSessionKeys } from "../../../../../utils/offlineExamSession";
-import { buildCcnpEncorExamFormats } from "../CCNP/CCNPEnterprise/encorPart1ExamFormats";
 
 
 
@@ -959,13 +957,9 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 	const [programExamFormats, setProgramExamFormats] = useState(null);
 	const [loadError, setLoadError] = useState(null);
 	const [loadAttempt, setLoadAttempt] = useState(0);
-	const isReady = resolvedProgramKey === "ccnp-encor"
-		? status === "ready"
-		: (isProgramExam && !isCcnaSpecialtyExam) || status === "ready";
+	const isReady = (isProgramExam && !isCcnaSpecialtyExam) || status === "ready";
 	const hasValidExam = resolvedProgramKey
-		? resolvedProgramKey === "ccnp-encor"
-			? status !== "ready" || Boolean(programExamFormats?.[examKey])
-			: Boolean(examFormats?.[examKey] ?? getProgramExamFormats(resolvedProgramKey)?.[examKey])
+		? Boolean(examFormats?.[examKey] ?? getProgramExamFormats(resolvedProgramKey)?.[examKey])
 		: Boolean(CCNA_EXAMS[examKey]);
 	useEffect(() => {
 		let active = true;
@@ -1009,27 +1003,6 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 			loadProgramQuestionBank();
 			return () => { active = false; };
 		}
-		if (resolvedProgramKey === "ccnp-encor") {
-			const loadEncorQuestionBank = async () => {
-				try {
-					const bank = await loadCcnpEncorQuestionBank();
-					if (!bank.questions?.length) {
-						throw new Error("The Supabase CCNP ENCOR question bank is empty.");
-					}
-					if (!active) return;
-					setProgramExamFormats(buildCcnpEncorExamFormats(bank.questions));
-					setStatus("ready");
-				} catch (error) {
-					console.error("Unable to load the Supabase CCNP ENCOR question bank.", error);
-					if (active) {
-						setLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR question bank could not be loaded.");
-						setStatus("error");
-					}
-				}
-			};
-			loadEncorQuestionBank();
-			return () => { active = false; };
-		}
 		if (isProgramExam) return () => { active = false; };
 		loadCcnaQuestionBank()
 			.then(({ questions }) => {
@@ -1067,14 +1040,12 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 		return (
 			<main className="flex min-h-screen items-center justify-center bg-[#f5f9f9] px-4 text-[#17233d]">
 				<p role="status" className="rounded-2xl border border-[#d6e5e7] bg-white px-6 py-4 text-sm font-semibold text-[#005b6b] shadow-sm">
-					{resolvedProgramKey === "ccnp-encor"
-						? "Loading Supabase CCNP ENCOR questions…"
-						: isProgramExam
-							? "Loading and classifying CCNA question-bank questions…"
-							: "Loading the CCNA question bank…"}
+					{isProgramExam
+						? "Loading and classifying CCNA question-bank questions…"
+						: "Loading the CCNA question bank…"}
 				</p>
 			</main>
 		);
 	}
-	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} dashboardPath={dashboardPath} examKey={examKey} programKey={resolvedProgramKey} examFormats={isCcnaSpecialtyExam || resolvedProgramKey === "ccnp-encor" ? programExamFormats : examFormats} theme={theme} />;
+	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} dashboardPath={dashboardPath} examKey={examKey} programKey={resolvedProgramKey} examFormats={isCcnaSpecialtyExam ? programExamFormats : examFormats} theme={theme} />;
 }

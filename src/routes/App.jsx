@@ -138,6 +138,7 @@ import CCNACompositeExam from "../pages/modules/programs/Cisco/CCNA/ccnaComposit
 import CCNAAllQuestionsExam from "../pages/modules/programs/Cisco/CCNA/ccnaAllQuestionsExam";
 import ProgramCompositeExam from "../pages/modules/programs/Cisco/CCNA/programCompositeExam";
 import { CCNP_ENCOR_EXAM_FORMATS } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/encorPart1ExamFormats";
+import CcnpEncorExam from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorExam";
 import CCNAModuleQuiz from "../pages/modules/programs/Cisco/CCNA/ccnaModuleQuiz";
 import CCNAGradebook from "../pages/modules/programs/Cisco/CCNA/ccnaGradebook";
 import AplusDashboard from "../pages/modules/programs/CompTIA/A+ (Core 1 & 2)/aplusDashboard";
@@ -764,11 +765,7 @@ export default function App() {
           element={
             <ProtectedRoute>
               <CcnpEncorExamAccess>
-                <ProgramCompositeExam
-                  programKey="ccnp-encor"
-                  examFormats={CCNP_ENCOR_EXAM_FORMATS}
-                  dashboardPath="/modules/programs/ccnp/enterprise/encor"
-                />
+                <CcnpEncorExam />
               </CcnpEncorExamAccess>
             </ProtectedRoute>
           }
