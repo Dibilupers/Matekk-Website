@@ -41,6 +41,9 @@ test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank"
           question_type: "single",
           match_items: null,
           imageUrl: null,
+          afterExhibitTitle: "Exhibit",
+          afterExhibitText: "[root@HostTime]#ip route\n0.0.0.0/0 via 192.168.1.1",
+          afterExhibitNeedsCheck: true,
         },
         {
           id: 7002,
@@ -60,4 +63,8 @@ test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank"
   assert.equal(new URL(requestUrl, "http://localhost").searchParams.get("module"), "CCNP ENCOR");
   assert.equal(bank.rowCount, 1);
   assert.deepEqual(bank.questions.map((question) => question.bankId), [7001]);
+  const question = bank.questions[0];
+  assert.equal(question.exhibitLabel, "Exhibit");
+  assert.match(question.exhibit, /\[root@HostTime\]#ip route/);
+  assert.equal(question.afterExhibit, undefined);
 });

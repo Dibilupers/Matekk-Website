@@ -38,6 +38,12 @@ export function loadCcnpEncorQuestionBank() {
         const question = converted.questions[0];
         if (question && isValidQuestion(question)) {
           question.bankId = row.id;
+          if (row.afterExhibitText?.trim()) {
+            delete question.afterExhibit;
+            question.exhibit = row.afterExhibitText.trim();
+            question.exhibitLabel = "Exhibit";
+            question.hideExhibitImage = true;
+          }
           if (missingExhibit || problem?.problem === "referenced exhibit has no available text or image") {
             delete question.exhibitImage;
             question.allQuestionsOnly = true;
