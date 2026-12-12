@@ -64,11 +64,6 @@ export const CCNP_ENCOR_CURRICULUM = [
 			{ number: "6.1", title: "Connect Python to GNS3 for Automation in Windows 10", summary: "Set up a Python workflow to interact with a GNS3 lab." },
 			{ number: "6.2", title: "Python for ENCOR", summary: "Practice Python fundamentals relevant to enterprise network automation." },
 			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use event-driven policies to automate Cisco IOS actions." },
-			{ number: "6.4", title: "REST API Tutorial", source: "9tut.com", summary: "Review HTTP methods, API requests, responses, and network use cases." },
-			{ number: "6.5", title: "Puppet Tutorial", source: "9tut.com", summary: "Explore declarative configuration management with Puppet." },
-			{ number: "6.6", title: "Chef Tutorial", source: "9tut.com", summary: "Learn how Chef recipes and cookbooks manage infrastructure configuration." },
-			{ number: "6.7", title: "Ansible Tutorial", source: "9tut.com", summary: "Automate network tasks with inventories, modules, and playbooks." },
-			{ number: "6.8", title: "JSON Tutorial", source: "9tut.com", summary: "Read JSON objects, arrays, and the data structures used by APIs." },
 		],
 	},
 ];
