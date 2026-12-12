@@ -53,24 +53,7 @@ function QuestionNativeExhibits({ question, className = "" }) {
 					))}
 				</div>
 			)}
-			{question.exhibitQuality === "partial" && (
-				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-					This question&apos;s exhibit is incomplete; treat the item as unverified.
-				</p>
-			)}
-			{question.missingExhibit && (
-				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-					This question&apos;s exhibit image is missing. It appears only in All Questions and may be unverified.
-				</p>
-			)}
-			{question.incompleteReason && (
-				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-					This source question is shown for reference only: {question.incompleteReason}
-				</p>
-			)}
-			{question.exhibit && (
-				<ExhibitText text={question.exhibit} className={className} label={question.exhibitLabel} />
-			)}
+			{question.exhibit && <ExhibitText text={question.exhibit} className={className} />}
 		</>
 	);
 }

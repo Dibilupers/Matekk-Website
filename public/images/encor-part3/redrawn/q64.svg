@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title description">
-  <title id="title">NETCONF unknown-namespace error reply</title>
-  <desc id="description">Illustrative NETCONF error reply showing an unsupported data-model namespace.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title description">
+  <title id="title">NETCONF XML exhibit</title>
+  <desc id="description">The available exhibit contains a NETCONF data element and its base namespace. The source capture ends before any error response is shown.</desc>
   <defs>
     <style>
       .bg{fill:#f4f7fb}.frame{fill:#fff;stroke:#d6e0ec;stroke-width:2}.bar{fill:#e9f0f8}.dot1{fill:#ef7272}.dot2{fill:#efc35e}.dot3{fill:#68bd8c}.title{font:700 18px Arial,sans-serif;fill:#17324a}.mono{font:16px Consolas,monospace;fill:#26364b}
