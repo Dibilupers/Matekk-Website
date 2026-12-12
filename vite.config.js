@@ -187,7 +187,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve('index.html'),
-        pandesal: resolve('pandesal.html'),
       },
       output: {
         manualChunks: {
