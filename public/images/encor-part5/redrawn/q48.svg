@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" role="img" aria-labelledby="title description">
+  <title id="title">NTP client authentication setup</title>
+  <desc id="description">Configure and trust an authentication key, set the NTP server address and key number, enable NTP client mode, and then enable NTP authentication.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.step{fill:#fff;stroke:#9eb3ce;stroke-width:2}.num{fill:#e6f4f4;stroke:#197d8a;stroke-width:2}.title{font:700 22px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}.mono{font:14px Consolas,monospace;fill:#263654}.arrow{stroke:#465b76;stroke-width:4}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="490" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">NTP client - authentication configuration</text>
+  <rect class="step" x="90" y="75" width="820" height="70" rx="12"/>
+  <circle class="num" cx="130" cy="110" r="20"/>
+  <text class="title" x="130" y="117" text-anchor="middle">1</text>
+  <text class="label" x="180" y="103">Configure and trust the authentication key</text>
+  <text class="mono" x="180" y="129">ntp authentication-key 10 md5 &lt;key&gt; and ntp trusted-key 10</text>
+  <path class="arrow" d="M500 145V159"/>
+  <path fill="#465b76" d="M500 159l-9-14h18z"/>
+  <rect class="step" x="90" y="165" width="820" height="70" rx="12"/>
+  <circle class="num" cx="130" cy="200" r="20"/>
+  <text class="title" x="130" y="207" text-anchor="middle">2</text>
+  <text class="label" x="180" y="193">Set the NTP server address and authentication key number</text>
+  <text class="mono" x="180" y="219">ntp server 192.0.2.1 key 10</text>
+  <path class="arrow" d="M500 235V249"/>
+  <path fill="#465b76" d="M500 249l-9-14h18z"/>
+  <rect class="step" x="90" y="255" width="820" height="70" rx="12"/>
+  <circle class="num" cx="130" cy="290" r="20"/>
+  <text class="title" x="130" y="297" text-anchor="middle">3</text>
+  <text class="label" x="180" y="297">Enable NTP client mode</text>
+  <path class="arrow" d="M500 325V339"/>
+  <path fill="#465b76" d="M500 339l-9-14h18z"/>
+  <rect class="step" x="90" y="345" width="820" height="70" rx="12"/>
+  <circle class="num" cx="130" cy="380" r="20"/>
+  <text class="title" x="130" y="387" text-anchor="middle">4</text>
+  <text class="label" x="180" y="387">Enable NTP authentication</text>
+  <text class="mono" x="500" y="455" text-anchor="middle">ntp authenticate</text>
+</svg>

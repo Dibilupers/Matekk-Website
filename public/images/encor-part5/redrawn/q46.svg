@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-labelledby="title description">
+  <title id="title">RIB and FIB roles in routing</title>
+  <desc id="description">Routing sources populate the RIB, the control plane selects routes and programs the FIB, and the FIB is used by line cards to forward packets.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.source{fill:#eef4fc;stroke:#6f88ad;stroke-width:2}.rib{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.fib{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.out{fill:#eff8f1;stroke:#64a17a;stroke-width:2}.arrow{stroke:#465b76;stroke-width:5}.title{font:700 22px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="390" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">Control plane to packet forwarding</text>
+  <rect class="source" x="45" y="125" width="175" height="112" rx="14"/>
+  <text class="title" x="132" y="162" text-anchor="middle">Route sources</text>
+  <text class="label" x="132" y="192" text-anchor="middle">static - OSPF - BGP</text>
+  <path class="arrow" d="M220 181H295"/>
+  <path fill="#465b76" d="M295 181l-16-10v20z"/>
+  <rect class="rib" x="310" y="115" width="215" height="132" rx="16"/>
+  <text class="title" x="417" y="158" text-anchor="middle">RIB</text>
+  <text class="label" x="417" y="188" text-anchor="middle">control-plane routes</text>
+  <text class="label" x="417" y="214" text-anchor="middle">best path selected</text>
+  <path class="arrow" d="M525 181H600"/>
+  <path fill="#465b76" d="M600 181l-16-10v20z"/>
+  <rect class="fib" x="615" y="115" width="180" height="132" rx="16"/>
+  <text class="title" x="705" y="158" text-anchor="middle">FIB</text>
+  <text class="label" x="705" y="188" text-anchor="middle">forwarding entries</text>
+  <text class="label" x="705" y="214" text-anchor="middle">programmed lookup</text>
+  <path class="arrow" d="M795 181H860"/>
+  <path fill="#465b76" d="M860 181l-16-10v20z"/>
+  <rect class="out" x="875" y="125" width="95" height="112" rx="14"/>
+  <text class="title" x="922" y="162" text-anchor="middle">Line</text>
+  <text class="label" x="922" y="192" text-anchor="middle">card</text>
+  <text class="label" x="500" y="310" text-anchor="middle">The RIB is the routing table; the FIB is optimized for data-plane forwarding.</text>
+</svg>

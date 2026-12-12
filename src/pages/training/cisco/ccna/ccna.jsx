@@ -15,14 +15,8 @@ import InstitutionalIcon from "../../../../assets/InsitutionalAccount.svg";
 import WorkstationIcon from "../../../../assets/Workstation.svg";
 import MedalIcon from "../../../../assets/Medal.svg";
 import CourseModules from "../../../../components/training/courseModules";
-import TestimonialCard from "../../../../components/cards/TestimonialCard";
-import { testimonials } from "../../../../components/data/testimonials";
 import TrainingTemplateFooter from "../../../../components/section/TrainingTemplateFooter";
 import TrainingHeroBanner from "../../../../components/section/TrainingHeroBanner";
-
-const recentCcnaTestimonials = testimonials
-  .filter(({ course }) => course.startsWith("CCNA Passer"))
-  .slice(0, 3);
 
 // ==================== COMPONENT NAME - CHANGE FOR EACH COURSE ====================
 export default function CCNA() {
@@ -152,23 +146,11 @@ export default function CCNA() {
       <TrainingHeroBanner
         bgImage={ccnaHero}
         category="CISCO"
-        title="CCNA Certification Training in the Philippines"
-        description="Instructor-led preparation for the Cisco CCNA 200-301 v2.0 exam, with hands-on practice using real Cisco equipment in Marikina and a separate online training option."
+        title="CCNA"
+        description="Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0 is a 120-minute exam that tests a 
+        candidate’s knowledge and skills related to IP routing, switching and network access, network services and security, 
+        network infrastructure and connectivity, AI, and network operations and management."
       />
-
-      <section aria-label="CCNA course at a glance" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          ["Certification", "Cisco CCNA 200-301 v2.0"],
-          ["Duration", "7 training days"],
-          ["Schedule", "Saturday-Sunday, 10:00 AM-6:00 PM"],
-          ["Training format", "Face-to-face in Marikina or online"],
-        ].map(([label, value]) => (
-          <div key={label} className="rounded-2xl border border-[#d8e4f4] bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#71819b]">{label}</p>
-            <p className="mt-1 font-semibold text-[#071126]">{value}</p>
-          </div>
-        ))}
-      </section>
 
       {/* ==================== CONTENT SECTION - Training Informations/Content ==================== */}
       <div className="flex flex-col lg:flex-row justify-start items-start lg:items-stretch gap-6 lg:gap-8" id="services">
@@ -184,7 +166,7 @@ export default function CCNA() {
             {/* CHANGE: Course description paragraphs */}
             <p>
               This course is designed to help learners prepare for the updated CCNA 200-301 
-              v2.0 certification exam through instructor-led training, with face-to-face and online options. The program
+              v2.0 certification exam through instructor-led, face-to-face training. The program 
               includes guided instruction and targeted learning activities that reinforce key networking, 
               security, AI, and network operations concepts tested in the exam.
             </p>
@@ -194,29 +176,6 @@ export default function CCNA() {
               and connectivity, AI, and network operations, with a focus on practical 
               hands-on skills and exam readiness.
             </p>
-          </section>
-
-          <section className="flex flex-col gap-y-3 rounded-2xl bg-[#EBF5FD] p-6" aria-labelledby="ccna-local-training">
-            <h3 id="ccna-local-training">CCNA Training in Marikina, Near Cainta and Rizal</h3>
-            <p>
-              Looking for CCNA certification training in the Philippines? MATEKK Cybercore Academy offers instructor-led
-              preparation for the CCNA 200-301 v2.0 exam, with face-to-face training and hands-on practice using real Cisco equipment
-              at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila. An online training option is also available.
-              The location is convenient for learners from Marikina, Cainta, Rizal, and nearby Metro Manila.
-            </p>
-            <p>
-              Training covers network fundamentals, switching and network access, IP connectivity and services, security, automation,
-              and network operations, with guided instruction and hands-on practice. We are open Saturday and Sunday, generally from
-              10 a.m. to 6 p.m.; scheduled activities may run until 8 p.m. Contact us for the next batch, exact schedule, training format,
-              and current fees.
-            </p>
-            <Link
-              to="/"
-              state={{ scrollTo: "contact" }}
-              className="w-fit rounded-full bg-[#1775EE] px-5 py-3 text-white transition hover:bg-[#0062E0]"
-            >
-              Request the current CCNA schedule and fees
-            </Link>
           </section>
 
           {/* ==================== WHAT YOU WILL LEARN ====================*/}
@@ -267,7 +226,6 @@ export default function CCNA() {
               Try a free hands-on lab in your browser: configure a Cisco router step by step
               using real IOS commands, or download Cisco Packet Tracer for full network simulations.
             </p>
-            <p className="text-sm text-gray-600">Sign in or create a free account to open the practice lab.</p>
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/training/cisco/ccna/practice-lab"
@@ -294,7 +252,7 @@ export default function CCNA() {
             {/* Cert Badge - Change/Update Image */}
             <img
               src={ccnaBadge}
-              alt="Cisco CCNA certification badge"
+              alt="CCNA Automation Certification Badge"
               className="w-55 h-55 lg:w-100 lg:h-100 object-contain"
             />
           </div>
@@ -351,11 +309,11 @@ export default function CCNA() {
               </div>
               <div className="flex justify-start gap-2">
                 <p>Days:</p>
-                <p>Saturday-Sunday</p>
+                <p>Monday-Sunday</p>
               </div>
               <div className="flex justify-start gap-2">
                 <span>Time:</span>
-                <span>10:00 AM – 6:00 PM; scheduled activities may extend to 8:00 PM</span>
+                <span>10:00 AM – 6:00 PM</span>
               </div>
             </div>
           </div>
@@ -420,60 +378,6 @@ export default function CCNA() {
           </div>
         </aside>
       </div>
-
-      <section className="flex flex-col gap-5" aria-labelledby="ccna-student-feedback">
-        <div>
-          <h3 id="ccna-student-feedback">Hear from CCNA Passers</h3>
-          <p className="mt-2 text-gray-600">These selected testimonials link to the learners' original posts.</p>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {recentCcnaTestimonials.map((testimonial) => (
-            <TestimonialCard key={testimonial.id} {...testimonial} />
-          ))}
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-5" aria-labelledby="ccna-training-faq">
-        <h3 id="ccna-training-faq">CCNA Training FAQs</h3>
-        <div className="grid gap-5 md:grid-cols-2">
-          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
-            <h4 className="mb-2 font-semibold">Where is the in-person CCNA training held?</h4>
-            <p>
-              Training is held at 10B Kalantiao Street, Barangay Calumpang, Marikina, Metro Manila. The academy is near Cainta and
-              serves learners from Rizal and nearby Metro Manila. An online training option is also available.
-            </p>
-          </article>
-          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
-            <h4 className="mb-2 font-semibold">What does the Cisco CCNA 200-301 v2.0 course cover?</h4>
-            <p>
-              The course follows the CCNA exam topics, including network fundamentals, network access, IP connectivity, network
-              services, security, automation, and network operations. The page also links to a free browser-based router practice lab.
-            </p>
-          </article>
-          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
-            <h4 className="mb-2 font-semibold">Is this CCNA course suitable for beginners?</h4>
-            <p>
-              The course starts with networking fundamentals and is intended for entry-level IT professionals, career shifters,
-              recent IT, computer science, and engineering graduates, and students. Contact us if you are new to networking so
-              we can help confirm whether the course is a good starting point.
-            </p>
-          </article>
-          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5">
-            <h4 className="mb-2 font-semibold">How long is the CCNA training?</h4>
-            <p>
-              The current program runs for 7 training days. Sessions are generally on Saturday and Sunday from 10:00 AM to 6:00 PM;
-              request the current batch schedule because dates and activities can vary.
-            </p>
-          </article>
-          <article className="rounded-2xl border border-[#d8e4f4] bg-white p-5 md:col-span-2">
-            <h4 className="mb-2 font-semibold">How can I get the next batch schedule and course fees?</h4>
-            <p>
-              Batch dates and fees can vary. Contact MATEKK Cybercore Academy for the current CCNA schedule, training format, and fees
-              before enrolling.
-            </p>
-          </article>
-        </div>
-      </section>
 
       {/* ==================== CALL TO ACTION BANNER - UPDATE IMAGE ====================*/}
       <TrainingTemplateFooter

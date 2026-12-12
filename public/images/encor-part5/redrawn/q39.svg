@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-labelledby="title description">
+  <title id="title">Policy-based routing command sequence</title>
+  <desc id="description">A route-map permits a sequence, matches access-list 101, and sets an IP next hop to 192.0.2.1.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#9eb3ce;stroke-width:2}.line{fill:#eef4fc}.title{font:700 22px Arial,sans-serif;fill:#17324a}.mono{font:16px Consolas,monospace;fill:#263654}.label{font:15px Arial,sans-serif;fill:#526584}.blank{fill:#fff4e8;stroke:#d69b59;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="380" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">Policy-based routing - route-map PBR</text>
+  <rect class="panel" x="80" y="75" width="840" height="215" rx="16"/>
+  <rect class="line" x="110" y="104" width="780" height="48" rx="8"/>
+  <text class="mono" x="135" y="135">route-map PBR</text>
+  <rect class="blank" x="345" y="112" width="110" height="32" rx="6"/>
+  <text class="label" x="400" y="134" text-anchor="middle">permit</text>
+  <text class="mono" x="470" y="135">10</text>
+  <rect class="line" x="110" y="163" width="780" height="48" rx="8"/>
+  <text class="mono" x="135" y="194">match ip address 101</text>
+  <rect class="line" x="110" y="222" width="780" height="48" rx="8"/>
+  <text class="mono" x="135" y="253">set ip next-hop 192.0.2.1</text>
+  <text class="label" x="500" y="333" text-anchor="middle">The route-map matches selected traffic and sets its forwarding next hop.</text>
+</svg>

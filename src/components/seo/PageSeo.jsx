@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { PAGE_SEO_OVERRIDES, SITE_ORIGIN } from "./pageSeoMetadata";
 
-const DEFAULT_TITLE = "MATEKK Cybercore Academy | ICT Training in the Philippines";
-const DEFAULT_DESCRIPTION = "CCNA, CCNP, CompTIA, Fortinet, Palo Alto, cloud, cybersecurity, data center, ITIL, and PMP training in the Philippines. In-person in Marikina near Cainta, or online.";
+const DEFAULT_TITLE = "MATEKK Cybercore Academy | CCNA and ICT Training in Marikina";
+const DEFAULT_DESCRIPTION = "CCNA, CCNP, CompTIA and ICT training in Marikina, Metro Manila. Join face-to-face classes near Cainta or study online. Explore courses and schedules.";
 
 const COURSE_NAMES = {
 	"/training/cisco/ccna/ccna": "CCNA Certification Training Philippines",

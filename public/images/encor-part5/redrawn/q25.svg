@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-labelledby="title description">
+  <title id="title">MST root selection for Switch B</title>
+  <desc id="description">Switch A and Switch B share MST instance 1, which contains VLANs 10, 15, and 20. Switch B is to become the root bridge.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.switch{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.link{stroke:#465b76;stroke-width:7}.info{fill:#fff;stroke:#9eb3ce;stroke-width:2}.root{fill:#eff8f1;stroke:#64a17a;stroke-width:3}.title{font:700 23px Arial,sans-serif;fill:#17324a}.label{font:16px Arial,sans-serif;fill:#526584}.mono{font:16px Consolas,monospace;fill:#263654}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="400" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">Multiple Spanning Tree - instance 1</text>
+  <path class="link" d="M350 160H650"/>
+  <rect class="switch" x="110" y="100" width="250" height="120" rx="18"/>
+  <text class="title" x="235" y="145" text-anchor="middle">Switch A</text>
+  <text class="label" x="235" y="178" text-anchor="middle">MST instance 1</text>
+  <rect class="root" x="640" y="100" width="250" height="120" rx="18"/>
+  <text class="title" x="765" y="145" text-anchor="middle">Switch B</text>
+  <text class="label" x="765" y="178" text-anchor="middle">desired root bridge</text>
+  <rect class="info" x="160" y="260" width="680" height="92" rx="14"/>
+  <text class="label" x="500" y="292" text-anchor="middle">VLANs 10, 15, and 20 map to MST instance 1</text>
+  <text class="mono" x="500" y="328" text-anchor="middle">spanning-tree mst 1 root primary</text>
+</svg>

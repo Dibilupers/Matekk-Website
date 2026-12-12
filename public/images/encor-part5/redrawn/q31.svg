@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title description">
+  <title id="title">EtherChannel trunk negotiation</title>
+  <desc id="description">Two dynamic-auto switchports leave the port channel operating as static access. Setting Switch B to dynamic desirable negotiates a trunk for VLAN 30.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.node{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.old{fill:#fff1ec;stroke:#cf725a;stroke-width:2}.good{fill:#eff8f1;stroke:#64a17a;stroke-width:2}.link{stroke:#465b76;stroke-width:6}.title{font:700 21px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="430" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">EtherChannel - Operations VLAN 30</text>
+  <rect class="node" x="70" y="100" width="250" height="92" rx="16"/>
+  <text class="title" x="195" y="138" text-anchor="middle">Switch A</text>
+  <text class="label" x="195" y="166" text-anchor="middle">dynamic auto</text>
+  <path class="link" d="M320 146H680"/>
+  <text class="label" x="500" y="132" text-anchor="middle">Port-Channel 5</text>
+  <rect class="node" x="680" y="100" width="250" height="92" rx="16"/>
+  <text class="title" x="805" y="138" text-anchor="middle">Switch B</text>
+  <text class="label" x="805" y="166" text-anchor="middle">dynamic auto</text>
+  <rect class="old" x="90" y="240" width="370" height="88" rx="14"/>
+  <text class="title" x="275" y="274" text-anchor="middle">Current state</text>
+  <text class="label" x="275" y="303" text-anchor="middle">No trunk negotiation - static access</text>
+  <path class="link" d="M480 284H520"/>
+  <path fill="#465b76" d="M520 284l-14-9v18z"/>
+  <rect class="good" x="540" y="240" width="370" height="88" rx="14"/>
+  <text class="title" x="725" y="274" text-anchor="middle">Change Switch B</text>
+  <text class="label" x="725" y="303" text-anchor="middle">dynamic desirable - trunk forms</text>
+  <text class="label" x="500" y="380" text-anchor="middle">The trunk carries the allowed Operations VLAN between the switches.</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="title description">
+  <title id="title">Python device inventory JSON workflow</title>
+  <desc id="description">A Python script collects device entries until interrupted, opens devicesData.json in write mode, and serializes the updated data to JSON.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.step{fill:#fff;stroke:#9eb3ce;stroke-width:2}.collect{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:2}.save{fill:#e6f4f4;stroke:#197d8a;stroke-width:2}.file{fill:#eff8f1;stroke:#64a17a;stroke-width:2}.arrow{stroke:#465b76;stroke-width:5}.title{font:700 21px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}.mono{font:14px Consolas,monospace;fill:#263654}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="410" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">Device inventory - update JSON file</text>
+  <rect class="collect" x="50" y="115" width="245" height="130" rx="16"/>
+  <text class="title" x="172" y="155" text-anchor="middle">Collect entries</text>
+  <text class="label" x="172" y="187" text-anchor="middle">loop until interrupted</text>
+  <text class="mono" x="172" y="218" text-anchor="middle">KeyboardInterrupt</text>
+  <path class="arrow" d="M295 180H380"/>
+  <path fill="#465b76" d="M380 180l-16-10v20z"/>
+  <rect class="save" x="395" y="115" width="230" height="130" rx="16"/>
+  <text class="title" x="510" y="155" text-anchor="middle">Serialize data</text>
+  <text class="label" x="510" y="187" text-anchor="middle">json.dump(data, file)</text>
+  <text class="label" x="510" y="218" text-anchor="middle">write mode</text>
+  <path class="arrow" d="M625 180H710"/>
+  <path fill="#465b76" d="M710 180l-16-10v20z"/>
+  <rect class="file" x="725" y="115" width="220" height="130" rx="16"/>
+  <text class="title" x="835" y="155" text-anchor="middle">devicesData.json</text>
+  <text class="label" x="835" y="187" text-anchor="middle">updated inventory</text>
+  <text class="mono" x="835" y="218" text-anchor="middle">JSON file</text>
+  <rect class="step" x="180" y="285" width="640" height="62" rx="12"/>
+  <text class="label" x="500" y="323" text-anchor="middle">Import json first; use a try / except KeyboardInterrupt flow around collection.</text>
+</svg>
