@@ -194,22 +194,38 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	return (
 		<main className="program-faceted-page ccnp-program-page ccna-page-enter relative min-h-screen bg-white text-[#071126]">
 			{createPortal(
-				<Link to={isOnline ? "/pages/blank" : "/modules/programs"} className={`fixed left-4 ${isOnline ? "top-24" : "top-5"} z-40 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-2 text-sm font-bold text-[#005b6b] shadow-md backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-[#004653]`}>
-					<ArrowLeft size={20} strokeWidth={2.5} /> Back to Courses
-				</Link>,
+				<>
+					<Link to={isOnline ? "/pages/blank" : "/modules/programs"} className={`fixed left-4 ${isOnline ? "top-24" : "top-5"} z-40 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-2 text-sm font-bold text-[#005b6b] shadow-md backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-[#004653]`}>
+						<ArrowLeft size={20} strokeWidth={2.5} /> Back to Courses
+					</Link>
+					<div className={`fixed ${isOnline ? "top-24" : "top-5"} right-4 left-auto z-40 translate-x-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2`}>
+						<div role="group" aria-label="Switch CCNP course" className="flex items-center rounded-full border border-[#9fc8ce] bg-white p-1 shadow-md">
+							<button
+								type="button"
+								aria-pressed={isEncorDashboard}
+								onClick={() => {
+									if (!isEncorDashboard) setIsSwitchConfirmationOpen(true);
+								}}
+								className={`rounded-full px-3 py-2 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 sm:px-5 sm:text-sm ${isEncorDashboard ? "bg-[#005b6b] text-white shadow-sm" : "text-[#005b6b] hover:bg-[#e8f3f4]"}`}
+							>
+								ENCOR
+							</button>
+							<button
+								type="button"
+								aria-pressed={!isEncorDashboard}
+								onClick={() => {
+									if (isEncorDashboard) setIsSwitchConfirmationOpen(true);
+								}}
+								className={`rounded-full px-3 py-2 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 sm:px-5 sm:text-sm ${!isEncorDashboard ? "bg-[#005b6b] text-white shadow-sm" : "text-[#005b6b] hover:bg-[#e8f3f4]"}`}
+							>
+								ENARSI
+							</button>
+						</div>
+					</div>
+				</>,
 				document.body,
 			)}
 			<ProgramBackgroundParticles className="mx-auto max-w-[1440px] px-6 pb-16 pt-14 sm:px-10 lg:px-14 lg:pb-20 lg:pt-16">
-				<div className="mb-5 flex justify-end">
-					<button
-						type="button"
-						onClick={() => setIsSwitchConfirmationOpen(true)}
-						className="group inline-flex items-center gap-2 rounded-full border border-[#9fc8ce] bg-white/90 px-4 py-2.5 text-sm font-bold text-[#005b6b] shadow-sm backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#005b6b] hover:bg-[#e8f3f4] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005b6b]"
-					>
-						<ArrowLeftRight size={17} className="transition-transform duration-200 group-hover:rotate-180" />
-						Switch to {isEncorDashboard ? "ENARSI" : "ENCOR"}
-					</button>
-				</div>
 				<div className="grid min-w-0 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
 					<div>
 						<div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c9dfe2] bg-[#f0f7f7] px-4 py-2 text-sm font-semibold text-[#005b6b]">
