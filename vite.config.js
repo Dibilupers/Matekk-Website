@@ -185,6 +185,10 @@ export default defineConfig({
     cssCodeSplit: true,
     
     rollupOptions: {
+      input: {
+        index: resolve('index.html'),
+        pandesal: resolve('pandesal.html'),
+      },
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],
