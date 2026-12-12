@@ -13,9 +13,6 @@ let pending = null;
 let cachedAllQuestions = null;
 let pendingAllQuestions = null;
 
-let cachedCcnpEncorQuestions = null;
-let pendingCcnpEncorQuestions = null;
-
 async function convertBankWithoutBlocking(rows) {
   const questions = [];
   const problems = [];
@@ -54,39 +51,6 @@ export function loadCcnaQuestionBank() {
     })
     .finally(() => { pending = null; });
   return pending;
-}
-
-export function loadCcnpEncorQuestionBank() {
-  if (cachedCcnpEncorQuestions) return Promise.resolve(cachedCcnpEncorQuestions);
-  pendingCcnpEncorQuestions ??= fetch(`${API_URL}/questions/bank`, { credentials: "include" })
-    .then(async (response) => {
-      if (!response.ok) throw new Error(`ENCOR question bank request failed (${response.status}).`);
-      const rows = await response.json();
-      if (!Array.isArray(rows)) throw new TypeError("ENCOR question bank response was not a list.");
-      const encorRows = rows.filter((row) =>
-        String(row.module ?? "").trim().toLocaleLowerCase() === "ccnp encor",
-      );
-      const questions = [];
-      const problems = [];
-      for (let start = 0; start < encorRows.length; start += 32) {
-        const converted = convertBank(encorRows.slice(start, start + 32));
-        questions.push(...converted.questions);
-        problems.push(...converted.problems);
-        await new Promise((resolve) => setTimeout(resolve, 0));
-      }
-      const usable = questions.filter(isValidQuestion);
-      cachedCcnpEncorQuestions = {
-        questions: usable,
-        problems,
-        rowCount: encorRows.length,
-      };
-      if (problems.length) {
-        console.warn(`ENCOR question bank: ${problems.length} question(s) could not be converted and were skipped.`, problems);
-      }
-      return cachedCcnpEncorQuestions;
-    })
-    .finally(() => { pendingCcnpEncorQuestions = null; });
-  return pendingCcnpEncorQuestions;
 }
 
 export function loadCcnaAllQuestionsBank() {

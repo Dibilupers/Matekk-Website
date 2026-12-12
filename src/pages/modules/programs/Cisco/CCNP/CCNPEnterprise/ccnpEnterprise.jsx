@@ -5,8 +5,20 @@ import { Link, useNavigate } from "react-router-dom";
 import CCNPEnterpriseBadge from "../../../../../../assets/CCNPEnterprise.webp";
 import { useAuth } from "../../../../../../context/auth-context";
 import { canAccessEncorLatestAdditionPreview } from "../../../../../../utils/encorPreviewAccess";
-import { CCNP_ENCOR_EXAM_FORMATS, CCNP_ENCOR_EXAM_FORMAT_OPTIONS } from "./encorPart1ExamFormats";
+import { loadCcnpEncorQuestionBank } from "../../../../../../utils/ccnpEncorQuestionBankApi";
+import {
+	isCurrentProgramModuleQuizAttempt,
+	readProgramModuleQuizProgress,
+} from "../../../../../../utils/programModuleQuizProgress";
+import {
+	buildCcnpEncorExamFormats,
+	CCNP_ENCOR_EXAM_FORMATS,
+	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
+} from "./encorPart1ExamFormats";
+import { loadCcnpEncorModuleQuizzes } from "./ccnpEncorModuleQuizzes";
+import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
+import ProgramQuizControls from "../../../ProgramQuizControls";
 import ScoreRotationCard from "../../../ScoreRotationCard";
 
 const enterpriseTracks = [
@@ -16,6 +28,10 @@ const enterpriseTracks = [
 ];
 const enterpriseFocusAreas = ["Enterprise infrastructure", "Advanced routing", "SD-WAN"];
 const courseDetailsPath = "/training/cisco/ccnp/enterprise#services";
+const ccnpEncorQuizModules = CCNP_ENCOR_CURRICULUM.map((module) => ({
+	...module,
+	lessons: module.tutorials.map((tutorial) => ({ slug: tutorial.number })),
+}));
 const specializations = {
 	encor: {
 		title: "CCNP ENCOR",
@@ -79,11 +95,24 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const [isExamPickerOpen, setIsExamPickerOpen] = useState(false);
 	const [isSwitchConfirmationOpen, setIsSwitchConfirmationOpen] = useState(false);
 	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
+	const [liveEncorExamFormats, setLiveEncorExamFormats] = useState(null);
+	const [encorBankLoadError, setEncorBankLoadError] = useState(null);
+	const [isEncorQuizBankLoaded, setIsEncorQuizBankLoaded] = useState(false);
+	const [encorQuizLoadError, setEncorQuizLoadError] = useState(null);
 	const isEncorDashboard = specialization === "encor";
 	const nextSpecialization = isEncorDashboard ? "enarsi" : "encor";
 	const nextSpecializationTitle = isEncorDashboard ? "CCNP ENARSI" : "CCNP ENCOR";
 	const nextSpecializationPath = `/modules/programs/ccnp/enterprise/${nextSpecialization}`;
-	const latestAdditionFormat = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
+	const encorQuizProgress = isEncorDashboard && profile?.userId
+		? readProgramModuleQuizProgress("ccnp-encor", profile.userId)
+		: { modules: {} };
+	const completedEncorQuizCount = CCNP_ENCOR_CURRICULUM.filter((module) => {
+		const attempt = encorQuizProgress.modules[module.number];
+		return isCurrentProgramModuleQuizAttempt(attempt, "ccnp-encor", module.number) &&
+			["completed", "expired"].includes(attempt.status);
+	}).length;
+	const examFormats = liveEncorExamFormats ?? {};
+	const latestAdditionFormat = examFormats.latest_addition;
 	const canPreviewLatestAddition = isEncorDashboard &&
 		Boolean(latestAdditionFormat) &&
 		canAccessEncorLatestAdditionPreview(profile);
@@ -98,6 +127,42 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 			},
 		]
 		: CCNP_ENCOR_EXAM_FORMAT_OPTIONS;
+	const isEncorExamBankReady = Boolean(liveEncorExamFormats);
+	useEffect(() => {
+		if (!isEncorDashboard || !isOnline) return undefined;
+		let active = true;
+		loadCcnpEncorQuestionBank()
+			.then(({ questions }) => {
+				if (!questions.length) throw new Error("The Supabase CCNP ENCOR question bank is empty.");
+				const formats = buildCcnpEncorExamFormats(questions);
+				if (CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
+					formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
+				}
+				if (active) setLiveEncorExamFormats(formats);
+			})
+			.catch((error) => {
+				console.error("Unable to load the live CCNP ENCOR question count for the exam picker.", error);
+				if (active) {
+					setEncorBankLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR question bank could not be loaded.");
+				}
+			});
+		return () => { active = false; };
+	}, [isEncorDashboard, isOnline]);
+	useEffect(() => {
+		if (!isEncorDashboard || !isOnline) return undefined;
+		let active = true;
+		loadCcnpEncorModuleQuizzes()
+			.then(() => {
+				if (active) setIsEncorQuizBankLoaded(true);
+			})
+			.catch((error) => {
+				console.error("Unable to load the CCNP ENCOR module quizzes from Supabase.", error);
+				if (active) {
+					setEncorQuizLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR module quizzes could not be loaded.");
+				}
+			});
+		return () => { active = false; };
+	}, [isEncorDashboard, isOnline]);
 	useEffect(() => {
 		if (!isExamPickerOpen && !isSwitchConfirmationOpen) return undefined;
 		function closeOnEscape(event) {
@@ -157,23 +222,49 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						<div className="mt-8 flex flex-wrap gap-3">
 							<button
 								type="button"
-								disabled={!isEncorDashboard}
+								disabled={!isEncorDashboard || !isEncorExamBankReady}
 								aria-label={isEncorDashboard ? "Start CCNP ENCOR Exam" : "Start Exam (coming soon)"}
 								onClick={() => {
 									if (!isEncorDashboard) return;
 									setSelectedExamFormat(null);
 									setIsExamPickerOpen(true);
 								}}
-								className={`flex h-12 items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white sm:h-[58px] sm:px-7 sm:text-base ${isEncorDashboard ? "transition hover:-translate-y-0.5 hover:bg-[#004653]" : "cursor-not-allowed opacity-45"}`}
+								className={`flex h-12 items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white sm:h-[58px] sm:px-7 sm:text-base ${isEncorDashboard && isEncorExamBankReady ? "transition hover:-translate-y-0.5 hover:bg-[#004653]" : "cursor-not-allowed opacity-45"}`}
 							>
 								Start Exam <ArrowRight size={18} />
 							</button>
-							<button type="button" disabled aria-label="Start Quiz (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Quiz <ArrowRight size={18} /></button>
+							{isEncorDashboard && isEncorQuizBankLoaded ? (
+								<ProgramQuizControls
+									programKey="ccnp-encor"
+									basePath="/modules/programs/ccnp/enterprise/encor"
+									modules={ccnpEncorQuizModules}
+									modulesPath="/modules/programs/ccnp/enterprise/knowledge-hub"
+									showExamControl={false}
+									showModulesLink={false}
+									compactControls
+								/>
+							) : (
+								<button type="button" disabled aria-label="Start Quiz (unavailable until the Supabase bank loads)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full bg-[#005b6b] px-5 text-sm font-bold text-white opacity-45 sm:h-[58px] sm:px-7 sm:text-base">Start Quiz <ArrowRight size={18} /></button>
+							)}
 							{modulesButton}
+							{isEncorDashboard && encorQuizLoadError && (
+								<p role="alert" className="basis-full text-sm text-[#b42318]">{encorQuizLoadError}</p>
+							)}
+							{isEncorDashboard && isOnline && !isEncorExamBankReady && !encorBankLoadError && (
+								<p className="basis-full text-sm text-[#71819b]">Loading CCNP ENCOR exams from Supabase…</p>
+							)}
+							{isEncorDashboard && !isOnline && !isEncorQuizBankLoaded && (
+								<p className="basis-full text-sm text-[#71819b]">Connect to the internet to load CCNP ENCOR quizzes from Supabase.</p>
+							)}
+							{isEncorDashboard && (
+								<Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">
+									Practice Lab <ArrowRight size={18} />
+								</Link>
+							)}
 						</div>
 						<div className="mt-8 grid w-full max-w-[680px] grid-cols-3 overflow-hidden rounded-2xl border border-[#c9dfe2] bg-white shadow-[0_8px_24px_rgba(0,91,107,0.12)] sm:mt-11">
-							<Stat value="0/0" label="Quizzes completed" />
-							<Stat value={`0/${tracks.length}`} label="Exams completed" className="border-l border-[#c9dfe2]" />
+							<Stat value={isEncorDashboard ? `${completedEncorQuizCount}/${CCNP_ENCOR_CURRICULUM.length}` : "0/0"} label="Quizzes completed" />
+							<Stat value={`0/3`} label="Exams completed" className="border-l border-[#c9dfe2]" />
 							<Stat value={tracks.length} label="Modules left" className="border-l border-[#c9dfe2]" />
 						</div>
 					</div>
@@ -261,11 +352,15 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							</button>
 						</header>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">
-							Choose from {CCNP_ENCOR_EXAM_FORMATS.short.questionCount} unique questions or work through all {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount} questions in the current bank. Medium and Long are visible but disabled until the bank has enough unique questions.
+							{liveEncorExamFormats
+								? "The first three formats randomly select a set of questions. All Questions Exam goes through every question from the Supabase bank in random order, with no time limit."
+								: !isOnline
+									? "Connect to the internet to load the CCNP ENCOR questions from Supabase."
+									: encorBankLoadError ?? "Loading questions from the Supabase CCNP ENCOR bank…"}
 						</p>
 						<div className="mt-6 grid gap-3 sm:grid-cols-2">
 							{visibleExamFormatOptions.map((option) => {
-								const format = CCNP_ENCOR_EXAM_FORMATS[option.key];
+								const format = examFormats[option.key];
 								const isAvailable = Boolean(format);
 								const isSelected = selectedExamFormat === option.key;
 								const questionCount = format?.questionCount ?? option.questionCount;
@@ -289,14 +384,16 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 										}`}
 									>
 										<span className="block text-lg font-bold">{option.name}</span>
-										<span className="mt-3 block text-3xl font-extrabold">{questionCount}</span>
+										<span className="mt-3 block text-3xl font-extrabold">{option.key === "all_questions" ? "All" : questionCount}</span>
 										<span className="block text-sm font-medium text-[#71819b]">
 											{isAvailable ? "unique questions" : "unique questions required"}
 										</span>
 										<span className="mt-4 block text-sm font-semibold">{duration}</span>
 										{!isAvailable && (
 											<span className="mt-2 block text-xs font-semibold text-[#98a2b3]">
-												Coming soon · {CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount}/{questionCount} in bank
+												{liveEncorExamFormats
+													? `Not enough valid questions in the Supabase bank`
+													: "Unavailable until the Supabase bank loads"}
 											</span>
 										)}
 										{format?.isReviewPreview && (
@@ -311,15 +408,17 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						<div className="mt-5 flex justify-end rounded-xl bg-[#f5f9f9] p-4">
 							<button
 								type="button"
-								disabled={!selectedExamFormat}
+								disabled={!selectedExamFormat || !examFormats[selectedExamFormat]}
 								onClick={() => {
-									const exam = CCNP_ENCOR_EXAM_FORMATS[selectedExamFormat];
+									const exam = examFormats[selectedExamFormat];
 									setIsExamPickerOpen(false);
 									navigate(exam.path);
 								}}
 								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-50"
 							>
-								{selectedExamFormat ? `Start ${CCNP_ENCOR_EXAM_FORMATS[selectedExamFormat].name}` : "Choose a format"}
+								{selectedExamFormat && examFormats[selectedExamFormat]
+									? `Start ${examFormats[selectedExamFormat].name}`
+									: "Choose a format"}
 							</button>
 						</div>
 					</section>

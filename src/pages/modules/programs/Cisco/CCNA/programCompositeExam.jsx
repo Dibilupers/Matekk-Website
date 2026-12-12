@@ -21,8 +21,8 @@ import { ExhibitDiagram, ExhibitImage, ExhibitText } from "./ccnaExhibit";
 import {
 	loadCcnaAllQuestionsBank,
 	loadCcnaQuestionBank,
-	loadCcnpEncorQuestionBank,
 } from "../../../../../utils/ccnaQuestionBankApi";
+import { loadCcnpEncorQuestionBank } from "../../../../../utils/ccnpEncorQuestionBankApi";
 import { loadCachedCcnaAllQuestionsBank } from "../../../../../utils/ccnaOfflineQuestionBank";
 import { setDatabaseQuestions } from "./ccnaQuestionBank";
 import { getProgramExamFormats } from "../../programExamFormats";
@@ -58,6 +58,16 @@ function QuestionNativeExhibits({ question, className = "" }) {
 			{question.exhibitQuality === "partial" && (
 				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
 					This question&apos;s exhibit is incomplete; treat the item as unverified.
+				</p>
+			)}
+			{question.missingExhibit && (
+				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+					This question&apos;s exhibit image is missing. It appears only in All Questions and may be unverified.
+				</p>
+			)}
+			{question.incompleteReason && (
+				<p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+					This source question is shown for reference only: {question.incompleteReason}
 				</p>
 			)}
 			{question.exhibit && (
@@ -592,7 +602,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 							</div>
 
 							<div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
-								<h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[#17233d] sm:text-[2.65rem]">
+								<h1 className="text-xl font-semibold text-[#17233d] sm:text-2xl">
 									Question {currentIndex + 1} <span className="text-base font-normal text-[#64748b] sm:text-lg">of {questions.length}</span>
 								</h1>
 								<p className="text-sm text-[#64748b] sm:text-base">{answeredCount} answered <span aria-hidden="true">·</span> {answeredPercentage}%</p>
@@ -646,6 +656,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										question.exhibitDiagram ||
 										((question.exhibitImage || question.imageUrl) && !question.hideExhibitImage)
 									)}
+									compactExhibit
 									regularWeight={isCompTIAExam && !isOnline}
 								/>
 								<QuestionNativeExhibits question={question} className="mb-6" />
@@ -676,7 +687,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										disabled={!isQuestionAnswered(question, answers[currentIndex])}
 										className="rounded-full bg-[#005b6b] px-6 py-3 font-semibold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-40"
 									>
-										{currentIndex === questions.length - 1 ? "Submit" : "Next Question"}
+										{currentIndex === questions.length - 1 ? "Submit exam" : "Next Question"}
 									</button>
 								</div>
 								{exam.isReviewPreview && (
@@ -1020,7 +1031,9 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 		resolvedProgramKey !== "ccnp-encor"
 	) || status === "ready";
 	const hasValidExam = resolvedProgramKey
-		? Boolean(examFormats?.[examKey] ?? getProgramExamFormats(resolvedProgramKey)?.[examKey])
+		? resolvedProgramKey === "ccnp-encor"
+			? status !== "ready" || Boolean(programExamFormats?.[examKey])
+			: Boolean(examFormats?.[examKey] ?? getProgramExamFormats(resolvedProgramKey)?.[examKey])
 		: Boolean(CCNA_EXAMS[examKey]);
 	useEffect(() => {
 		let active = true;
@@ -1077,8 +1090,11 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 					setProgramExamFormats(liveFormats);
 					setStatus("ready");
 				} catch (error) {
-					console.error("Unable to load the live CCNP ENCOR question bank; using the bundled bank.", error);
-					if (active) setStatus("ready");
+					console.error("Unable to load the live Supabase CCNP ENCOR question bank.", error);
+					if (active) {
+						setLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR question bank could not be loaded.");
+						setStatus("error");
+					}
 				}
 			};
 			loadEncorQuestionBank();
@@ -1121,7 +1137,11 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 		return (
 			<main className="flex min-h-screen items-center justify-center bg-[#f5f9f9] px-4 text-[#17233d]">
 				<p role="status" className="rounded-2xl border border-[#d6e5e7] bg-white px-6 py-4 text-sm font-semibold text-[#005b6b] shadow-sm">
-					{isProgramExam ? "Loading and classifying CCNA question-bank questions…" : "Loading the CCNA question bank…"}
+					{resolvedProgramKey === "ccnp-encor"
+						? "Loading Supabase CCNP ENCOR questions…"
+						: isProgramExam
+							? "Loading and classifying CCNA question-bank questions…"
+							: "Loading the CCNA question bank…"}
 				</p>
 			</main>
 		);

@@ -13,6 +13,7 @@ import {
 	CCNA_AUTOMATION_MODULE_QUIZZES,
 	CCNA_CYBERSECURITY_MODULE_QUIZZES,
 } from "./programModuleQuizData";
+import { getCachedCcnpEncorModuleQuizQuestions } from "./Cisco/CCNP/CCNPEnterprise/ccnpEncorModuleQuizzes";
 import { getProgramExamFormats } from "./programExamFormats";
 
 export const PROGRAM_MODULE_QUIZ_DURATION_SECONDS = 20 * 60;
@@ -22,6 +23,9 @@ const PROGRAM_QUIZZES = {
 };
 
 function getProgramQuizQuestions(programKey, moduleNumber) {
+	if (programKey === "ccnp-encor") {
+		return getCachedCcnpEncorModuleQuizQuestions(moduleNumber);
+	}
 	return PROGRAM_QUIZZES[programKey]?.find((quiz) => quiz.number === moduleNumber)?.questions;
 }
 
