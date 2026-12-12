@@ -1,7 +1,7 @@
 import { Controller, Get, Header, Query } from '@nestjs/common';
 import { QuestionsService } from './questions.service.js';
 
-// The CCNA question bank (the "Questions" table) for students taking the exams.
+// The Supabase-backed course question bank for students taking exams.
 // No AdminGuard here: the app-wide guards already require a signed-in, approved account.
 @Controller('questions/bank')
 export class QuestionBankController {

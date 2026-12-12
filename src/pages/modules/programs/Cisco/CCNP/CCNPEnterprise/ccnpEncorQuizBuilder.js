@@ -1,0 +1,87 @@
+import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum.js";
+
+export const CCNP_ENCOR_MODULE_QUIZ_SIZE = 20;
+
+const MODULE_PATTERNS = [
+	{
+		number: "1.0",
+		pattern: /sd[ -]?wan|architecture|enterprise design|campus|control plane|data plane|design model|cisco dna|fabric|network design|catalyst center|vmanage|vbond|vsmart/gi,
+	},
+	{
+		number: "2.0",
+		pattern: /virtual|vrf|gre tunnel|vxlan|lisp|hypervisor|overlay|tunnel|nfv|virtual machine|vtep|vpn/gi,
+	},
+	{
+		number: "3.0",
+		pattern: /ospf|bgp|eigrp|routing|switching|vlan|stp|etherchannel|hsrp|nat|dhcp|ipv6|dns|fhrp|route|gateway|arp|ethernet|ppp/gi,
+	},
+	{
+		number: "4.0",
+		pattern: /netflow|snmp|telemetry|syslog|monitor|assurance|qos|span|rspan|packet capture|logging|troubleshoot|wireshark|ip sla|performance|latency|jitter|loss|utilization|ntp/gi,
+	},
+	{
+		number: "5.0",
+		pattern: /\bacl\b|access list|copp|aaa|tacacs|radius|macsec|ipsec|sgt|security|trustsec|firewall|authentication|authorization|encryption|ise|port security|dot1x/gi,
+	},
+	{
+		number: "6.0",
+		pattern: /python|json|\bapi\b|yang|eem|ansible|puppet|chef|docker|script|automation|programmability|rest api|sdk|configuration management|xml|yaml|git|netconf|restconf/gi,
+	},
+];
+
+function classifyQuestion(question) {
+	const text = [
+		question.prompt,
+		question.explanation,
+		...(Array.isArray(question.options) ? question.options : []),
+	].join(" ");
+	const scores = MODULE_PATTERNS.map(({ number, pattern }) => [
+		number,
+		[...text.matchAll(pattern)].length,
+	]);
+	scores.sort((first, second) => second[1] - first[1]);
+	return scores[0][1] > 0 ? scores[0][0] : null;
+}
+
+function questionRank(question, moduleNumber) {
+	const input = `${moduleNumber}:${question.bankId ?? question.prompt}`;
+	let hash = 2166136261;
+	for (let index = 0; index < input.length; index += 1) {
+		hash = Math.imul(hash ^ input.charCodeAt(index), 16777619);
+	}
+	return hash >>> 0;
+}
+
+export function buildCcnpEncorModuleQuizzes(bankQuestions) {
+	if (!Array.isArray(bankQuestions)) {
+		throw new TypeError("The Supabase CCNP ENCOR question bank must be a list.");
+	}
+
+	const eligibleQuestions = bankQuestions.filter((question) =>
+		(!question.type || question.type === "single") &&
+		!question.allQuestionsOnly &&
+		!question.missingExhibit &&
+		!question.incompleteReason &&
+		Array.isArray(question.options) &&
+		question.options.length >= 2 &&
+		Number.isInteger(question.answer),
+	);
+
+	return CCNP_ENCOR_CURRICULUM.map((module) => {
+		const questions = eligibleQuestions
+			.filter((question) => classifyQuestion(question) === module.number)
+			.sort((first, second) =>
+				questionRank(first, module.number) - questionRank(second, module.number) ||
+				String(first.bankId ?? first.prompt).localeCompare(String(second.bankId ?? second.prompt)),
+			)
+			.slice(0, CCNP_ENCOR_MODULE_QUIZ_SIZE);
+
+		if (questions.length !== CCNP_ENCOR_MODULE_QUIZ_SIZE) {
+			throw new Error(
+				`The Supabase CCNP ENCOR bank has only ${questions.length} gradable questions for module ${module.number} ${module.title}; ${CCNP_ENCOR_MODULE_QUIZ_SIZE} are required.`,
+			);
+		}
+
+		return { number: module.number, title: module.title, questions };
+	});
+}

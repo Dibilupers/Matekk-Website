@@ -960,7 +960,7 @@ export class QuestionsService {
     return shuffled;
   }
 
-  // The full CCNA question bank used by the exams
+  // The Supabase-backed question bank, optionally scoped to a course module.
   async findBank(module?: string) {
     const rows = await this.prisma.questions.findMany({
       ...(module !== undefined ? { where: this.getQuestionModuleFilter(module) } : {}),

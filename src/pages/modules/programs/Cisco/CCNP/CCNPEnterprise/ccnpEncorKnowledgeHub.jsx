@@ -193,7 +193,7 @@ export default function CCNPEncorKnowledgeHub() {
 			</header>
 
 			<div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-10 sm:py-10 lg:px-6 xl:px-8">
-				<Link ref={dashboardLinkRef} to="/modules/programs/ccnp/enterprise" className="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-[#005b6b] hover:underline"><ArrowLeft size={16} /> Back to dashboard</Link>
+				<Link ref={dashboardLinkRef} to="/modules/programs/ccnp/enterprise/encor" className="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-[#005b6b] hover:underline"><ArrowLeft size={16} /> Back to dashboard</Link>
 				<div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_180px]">
 					<aside className="hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] p-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:block">
 						<h2 className="mb-3 text-sm font-bold uppercase tracking-[0.1em] text-[#526584]">Jump to module</h2>
@@ -235,7 +235,7 @@ export default function CCNPEncorKnowledgeHub() {
 						document.body,
 					)}
 
-					{showFloatingBack && createPortal(<Link to="/modules/programs/ccnp/enterprise" aria-label="Back to dashboard" title="Back to dashboard" className="fixed left-4 top-24 z-[100] flex h-12 w-12 items-center justify-center rounded-full border border-[#9fc8ce] bg-white text-[#005b6b] shadow-[0_8px_24px_rgba(7,17,38,0.2)] transition hover:bg-[#e8f3f4] active:scale-95"><ArrowLeft size={21} /></Link>, document.body)}
+					{showFloatingBack && createPortal(<Link to="/modules/programs/ccnp/enterprise/encor" aria-label="Back to dashboard" title="Back to dashboard" className="fixed left-4 top-24 z-[100] flex h-12 w-12 items-center justify-center rounded-full border border-[#9fc8ce] bg-white text-[#005b6b] shadow-[0_8px_24px_rgba(7,17,38,0.2)] transition hover:bg-[#e8f3f4] active:scale-95"><ArrowLeft size={21} /></Link>, document.body)}
 
 					<div className="min-w-0 lg:col-start-1 lg:row-start-1">
 						<FeaturedLink {...featuredDestinationProps} onClick={() => handleTutorialOpen(featuredTutorial, featuredSection)} className="group grid overflow-hidden rounded-2xl border border-[#d6e5e7] bg-[#f5f9f9] transition hover:border-[#9dc4ca] hover:shadow-[0_12px_28px_rgba(0,91,107,0.12)] sm:grid-cols-[0.8fr_1.2fr]">

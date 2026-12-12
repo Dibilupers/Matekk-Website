@@ -11,6 +11,10 @@ import {
 	CCNA_CYBERSECURITY_MODULE_QUIZZES,
 } from "../../programModuleQuizData";
 import {
+	CCNP_ENCOR_MODULE_QUIZ_DURATION_SECONDS,
+	loadCcnpEncorModuleQuizzes,
+} from "../CCNP/CCNPEnterprise/ccnpEncorModuleQuizzes";
+import {
 	beginCcnaModuleQuiz,
 	CCNA_MODULE_QUIZ_DURATION_SECONDS,
 	isCurrentCcnaModuleQuizAttempt,
@@ -43,6 +47,12 @@ const PROGRAM_QUIZ_CONFIG = {
 		basePath: "/modules/programs/ccna-cybersecurity",
 		durationSeconds: 20 * 60,
 		quizzes: CCNA_CYBERSECURITY_MODULE_QUIZZES,
+	},
+	"ccnp-encor": {
+		title: "CCNP ENCOR",
+		basePath: "/modules/programs/ccnp/enterprise/encor",
+		durationSeconds: CCNP_ENCOR_MODULE_QUIZ_DURATION_SECONDS,
+		quizzes: [],
 	},
 };
 
@@ -145,12 +155,21 @@ export default function CCNAModuleQuiz() {
 	const userId = profile?.userId;
 	const { moduleNumber } = useParams();
 	const location = useLocation();
-	const programKey = Object.keys(PROGRAM_QUIZ_CONFIG).find((key) => location.pathname.startsWith(`/modules/programs/${key}/quiz/`));
+	const programKey = location.pathname.startsWith("/modules/programs/ccnp/enterprise/encor/quiz/")
+		? "ccnp-encor"
+		: Object.keys(PROGRAM_QUIZ_CONFIG)
+			.filter((key) => key !== "ccnp-encor")
+			.find((key) => location.pathname.startsWith(`/modules/programs/${key}/quiz/`));
 	const programConfig = programKey ? PROGRAM_QUIZ_CONFIG[programKey] : null;
 	const courseTitle = programConfig?.title ?? "CCNA";
 	const coursePath = programConfig?.basePath ?? "/modules/programs/ccna";
 	const quizDurationSeconds = programConfig?.durationSeconds ?? CCNA_MODULE_QUIZ_DURATION_SECONDS;
-	const moduleQuiz = (programConfig?.quizzes ?? CCNA_MODULE_QUIZZES).find((quiz) => quiz.number === moduleNumber);
+	const isCcnpEncorQuiz = programKey === "ccnp-encor";
+	const [encorQuizLoadState, setEncorQuizLoadState] = useState({ moduleNumber: null, quiz: null, error: null });
+	const [encorQuizLoadAttempt, setEncorQuizLoadAttempt] = useState(0);
+	const moduleQuiz = isCcnpEncorQuiz
+		? encorQuizLoadState.moduleNumber === moduleNumber ? encorQuizLoadState.quiz : null
+		: (programConfig?.quizzes ?? CCNA_MODULE_QUIZZES).find((quiz) => quiz.number === moduleNumber);
 	const [attemptState, setAttemptState] = useState({ userId: null, moduleNumber: null, attempt: null });
 	const [selectionState, setSelectionState] = useState({ userId: null, moduleNumber: null, answer: undefined });
 	const [isDark, setIsDark] = useState(false);
@@ -162,6 +181,27 @@ export default function CCNAModuleQuiz() {
 	const [gradebookSaveAttempt, setGradebookSaveAttempt] = useState(0);
 	const answerReviewRef = useRef(null);
 	const resultsTopRef = useRef(null);
+	useEffect(() => {
+		if (!isCcnpEncorQuiz) return undefined;
+		let active = true;
+		loadCcnpEncorModuleQuizzes()
+			.then((quizzes) => {
+				const quiz = quizzes.find((entry) => entry.number === moduleNumber);
+				if (!quiz) throw new Error(`No Supabase questions are available for CCNP ENCOR module ${moduleNumber}.`);
+				if (active) setEncorQuizLoadState({ moduleNumber, quiz, error: null });
+			})
+			.catch((error) => {
+				console.error(`Unable to load the Supabase CCNP ENCOR quiz for module ${moduleNumber}.`, error);
+				if (active) {
+					setEncorQuizLoadState({
+						moduleNumber,
+						quiz: null,
+						error: error instanceof Error ? error.message : "The Supabase module quiz could not be loaded.",
+					});
+				}
+			});
+		return () => { active = false; };
+	}, [encorQuizLoadAttempt, isCcnpEncorQuiz, moduleNumber]);
 	const attempt = useMemo(
 		() => attemptState.userId === userId && attemptState.moduleNumber === moduleNumber && attemptState.attempt
 			? attemptState.attempt
@@ -411,6 +451,35 @@ export default function CCNAModuleQuiz() {
 
 		return () => window.clearTimeout(timer);
 	}, [attempt, attemptAnswers, attemptDeadline, bestScore, hasStarted, moduleQuiz, programKey, quizDurationSeconds, userId]);
+
+	if (isCcnpEncorQuiz && encorQuizLoadState.moduleNumber !== moduleNumber) {
+		return (
+			<main className="ccna-page-enter flex min-h-screen items-center justify-center bg-[#f5f9f9] px-5 py-12 text-[#111a2d]">
+				<p role="status" className="rounded-2xl border border-[#d6e5e7] bg-white px-6 py-4 text-sm font-semibold text-[#005b6b] shadow-sm">
+					Loading the Supabase CCNP ENCOR module quiz…
+				</p>
+			</main>
+		);
+	}
+
+	if (isCcnpEncorQuiz && !moduleQuiz && encorQuizLoadState.error) {
+		return (
+			<main className="ccna-page-enter flex min-h-screen items-center justify-center bg-[#f5f9f9] px-5 py-12 text-[#111a2d]">
+				<section className="mx-auto max-w-2xl rounded-2xl border border-[#f2c6c3] bg-white p-8 text-center shadow-sm">
+					<h1 className="text-2xl font-bold">CCNP ENCOR quiz unavailable</h1>
+					<p role="alert" className="mt-3 text-sm leading-6 text-[#64748b]">{encorQuizLoadState.error}</p>
+					<div className="mt-6 flex flex-wrap justify-center gap-3">
+						<button type="button" onClick={() => setEncorQuizLoadAttempt((attempt) => attempt + 1)} className="rounded-full bg-[#005b6b] px-5 py-3 font-semibold text-white hover:bg-[#004653]">
+							Try again
+						</button>
+						<Link to={coursePath} className="rounded-full border border-[#c9dfe2] px-5 py-3 font-semibold text-[#005b6b] hover:bg-[#f5f9f9]">
+							Back to CCNP ENCOR
+						</Link>
+					</div>
+				</section>
+			</main>
+		);
+	}
 
 	if (!moduleQuiz) {
 		return (

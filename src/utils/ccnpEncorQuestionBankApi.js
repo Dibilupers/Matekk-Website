@@ -1,0 +1,82 @@
+import API_URL from "../config/api";
+import { convertBank } from "./ccnaBankConverter";
+import { isValidQuestion } from "./ccnaExamGrading";
+
+const ENCOR_MODULE = "CCNP ENCOR";
+let cachedQuestions = null;
+let pendingQuestions = null;
+
+export function loadCcnpEncorQuestionBank() {
+  if (cachedQuestions) return Promise.resolve(cachedQuestions);
+  pendingQuestions ??= fetch(
+    `${API_URL}/questions/bank?module=${encodeURIComponent(ENCOR_MODULE)}`,
+    { credentials: "include" },
+  )
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`ENCOR question bank request failed (${response.status}).`);
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new TypeError("ENCOR question bank response was not a list.");
+      const encorRows = rows.filter((row) =>
+        String(row.module ?? "").trim().toLocaleLowerCase() === ENCOR_MODULE.toLocaleLowerCase(),
+      );
+      const questions = [];
+      const problems = [];
+      for (let index = 0; index < encorRows.length; index += 1) {
+        const row = encorRows[index];
+        let missingExhibit = Boolean(row.afterExhibitNeedsCheck) &&
+          !row.imageUrl &&
+          !row.afterExhibitImageUrl &&
+          !row.afterExhibitText;
+        let converted = convertBank([row]);
+        let problem = converted.problems[0];
+        if (!converted.questions.length && problem?.problem === "referenced exhibit has no available text or image") {
+          converted = convertBank([{ ...row, imageUrl: "missing-encor-exhibit" }]);
+          missingExhibit = true;
+          problem = converted.problems[0];
+        }
+
+        const question = converted.questions[0];
+        if (question && isValidQuestion(question)) {
+          question.bankId = row.id;
+          if (missingExhibit || problem?.problem === "referenced exhibit has no available text or image") {
+            delete question.exhibitImage;
+            question.allQuestionsOnly = true;
+            question.missingExhibit = true;
+          }
+          questions.push(question);
+        } else {
+          problems.push({
+            id: row.id,
+            module: row.module,
+            problem: problem?.problem ?? "converted question did not pass exam validation",
+            text: String(row.question_text ?? "").slice(0, 160),
+          });
+          questions.push({
+            bankId: row.id,
+            moduleTitle: row.module,
+            topic: row.topic,
+            prompt: String(row.question_text ?? "").trim(),
+            explanation: String(row.explanation ?? "").trim(),
+            type: "study",
+            studyNote: "This source item could not be converted to a gradable question.",
+            allQuestionsOnly: true,
+            missingExhibit,
+            incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+          });
+        }
+
+        if ((index + 1) % 32 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+
+      cachedQuestions = { questions, problems, rowCount: encorRows.length };
+      if (problems.length) {
+        console.warn(
+          `ENCOR question bank: ${problems.length} question(s) could not be converted as scored items; they are included for reference in All Questions.`,
+          problems,
+        );
+      }
+      return cachedQuestions;
+    })
+    .finally(() => { pendingQuestions = null; });
+  return pendingQuestions;
+}

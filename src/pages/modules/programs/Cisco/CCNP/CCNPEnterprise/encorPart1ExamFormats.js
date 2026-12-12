@@ -1,4 +1,5 @@
 import { getExamRoute } from "../../../../../../utils/examRoutes.js";
+import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
@@ -13,7 +14,7 @@ const FORMAT_DETAILS = [
 	{ key: "short", name: "Short Exam", questionCount: 50, durationSeconds: 45 * 60 },
 	{ key: "medium", name: "Medium Exam", questionCount: 100, durationSeconds: 90 * 60 },
 	{ key: "long", name: "Long Exam", questionCount: 150, durationSeconds: 120 * 60 },
-	{ key: "all_questions", name: "All Questions", durationSeconds: null },
+	{ key: "all_questions", name: "All Questions Exam", durationSeconds: null },
 ];
 
 // Standard formats include reviewed parts; the newest unreviewed part stays preview-only.
@@ -39,43 +40,62 @@ function shuffle(items) {
 
 function getUniqueQuestions(questionBank) {
 	return [...new Map(
-		questionBank.map((question) => [
-			JSON.stringify([
-				question.type ?? "single",
-				String(question.prompt ?? "").trim().replace(/\s+/g, " ").toLowerCase(),
-				question.options ?? null,
-				question.items ?? null,
-				question.choices ?? null,
-				question.answer ?? null,
-				question.exhibit ?? null,
-				question.exhibitImage ?? null,
-				question.exhibitDiagram ?? null,
-				question.exhibitPanels ?? null,
-			]),
-			question,
-		]),
+		questionBank.map((question) => [getQuestionKey(question), question]),
 	).values()];
+}
+
+function normalizeQuestionValue(value) {
+	if (typeof value === "string") return value.trim().replace(/\s+/g, " ").toLowerCase();
+	if (Array.isArray(value)) return value.map(normalizeQuestionValue);
+	if (value && typeof value === "object") {
+		return Object.fromEntries(
+			Object.entries(value)
+				.sort(([left], [right]) => left.localeCompare(right))
+				.map(([key, entry]) => [key, normalizeQuestionValue(entry)]),
+		);
+	}
+	return value;
 }
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const uniqueQuestions = getUniqueQuestions(questionBank);
+	const gradableQuestions = questionBank.filter((question) =>
+		question.type !== "study" &&
+		!question.incompleteReason &&
+		isValidQuestion(question),
+	);
+	const completeQuestions = getUniqueQuestions(gradableQuestions
+		.filter((question) => !question.allQuestionsOnly));
+	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
+	const allQuestionsOnly = getUniqueQuestions(gradableQuestions.filter((question) => question.allQuestionsOnly))
+		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
+	const referenceOnlyQuestions = getUniqueQuestions(questionBank.filter((question) =>
+		question.type === "study" || question.incompleteReason,
+	));
+	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly, ...referenceOnlyQuestions];
 	const formats = {};
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
-		const count = key === "all_questions" ? uniqueQuestions.length : questionCount;
-		if (!count || count > uniqueQuestions.length) continue;
+		const isAllQuestions = key === "all_questions";
+		const count = isAllQuestions ? uniqueQuestions.length : questionCount;
+		const standardQuestionPool = completeQuestions.length >= questionCount
+			? completeQuestions
+			: [...completeQuestions, ...allQuestionsOnly];
+		const availableQuestionCount = isAllQuestions ? uniqueQuestions.length : standardQuestionPool.length;
+		if (!count || count > availableQuestionCount) continue;
 
 		formats[key] = {
 			name,
 			programName: PROGRAM_NAME,
-			subtitle: `${count} unique questions`,
+			subtitle: isAllQuestions ? "Every Supabase question in random order" : `${count} unique questions`,
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
-			questionBank: uniqueQuestions,
+			questionBank: isAllQuestions ? uniqueQuestions : standardQuestionPool,
 			path: getExamRoute(PROGRAM_KEY, key),
-			createQuestions: () => shuffle(uniqueQuestions).slice(0, count),
+			createQuestions: () => isAllQuestions
+				? [...shuffle(completeQuestions), ...allQuestionsOnly, ...referenceOnlyQuestions]
+				: shuffle(standardQuestionPool).slice(0, count),
 		};
 	}
 
@@ -95,6 +115,22 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 	}
 
 	return formats;
+}
+
+function getQuestionKey(question) {
+	return JSON.stringify({
+		prompt: normalizeQuestionValue(question.prompt),
+		type: normalizeQuestionValue(question.type),
+		options: normalizeQuestionValue(question.options),
+		items: normalizeQuestionValue(question.items),
+		choices: normalizeQuestionValue(question.choices),
+		answer: normalizeQuestionValue(question.answer),
+		exhibit: normalizeQuestionValue(question.exhibit),
+		exhibitImage: normalizeQuestionValue(question.exhibitImage),
+		exhibitDiagram: normalizeQuestionValue(question.exhibitDiagram),
+		exhibitPanels: normalizeQuestionValue(question.exhibitPanels),
+		studyNote: normalizeQuestionValue(question.studyNote),
+	});
 }
 
 const latestAdditionParts = ADDITIONAL_QUESTION_PARTS.filter((part) => !part.reviewed);

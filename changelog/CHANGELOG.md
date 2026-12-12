@@ -1,6 +1,98 @@
-# Push Change Log
+j# Push Change Log
+
+## 2026-12-12 - main
+
+Commits included in this push:
+
+- `3fbdb5f` - Routed the CCNP Enterprise catalog and legacy dashboard to ENCOR,
+  and added a confirmation switch between ENCOR and ENARSI.
+- `a9cd3a5` - Merged the latest `origin/main` updates while preserving the
+  course switch and integrating the live ENCOR exam and quiz bank.
+
+Validation before push: 90 focused ENCOR tests, targeted ESLint,
+`npm run build`, and `git diff --check` passed. The build reported the existing
+large-chunk warning.
 
 Tracking begins 2026-10-17.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `9d72d2f` - Corrected ENCOR Part 4 question exhibits, answer explanations,
+  and ambiguous or inaccurate question wording.
+
+Validation before push: ENCOR exam-format tests (83/83) and `git diff --check`
+passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `927617b` - Added the 83-question ENCOR Part 4 review preview with
+  interactive question types and eight redrawn exhibits, keeping Part 4 out of
+  standard exam formats.
+
+Validation before push: ENCOR exam-format tests (77/77), targeted ESLint,
+`npm run build`, and `git diff --check` passed. The build reported the existing
+large-chunk warning.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `a254a060` - Kept questions with missing exhibits or unparseable answers out
+  of timed ENCOR formats, appended them to All Questions with review warnings,
+  and preserved distinct variants while removing exact duplicates.
+
+Validation before push: ENCOR exam-format tests (75/75), targeted ESLint,
+production build, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `e7fd2b38` - Preserved the missing-exhibit marker when an item also has
+  unparseable choices, so those questions remain labeled in All Questions.
+
+Validation before push: ENCOR exam-format tests (75/75), targeted ESLint,
+production build, and live-bank verification confirmed all 240 flagged
+questions appear only at the end of All Questions.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `fcd116b5` - Connected the ENCOR exam picker to the usable live Supabase
+  question bank, so All Questions includes and shuffles the complete available
+  bank. Added regression coverage for all 624 imported questions.
+
+Validation before push: ENCOR exam-format tests (73/73), targeted ESLint,
+production build, and `git diff --check` passed.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `b0391d28` - Merged the latest remote `main` updates, including new ENCOR
+  modules, with the exam UI alignment.
+- `5ae11857` - Aligned the ENCOR question heading, exhibit spacing, and final
+  submit action with the shared CCNA exam UI.
+- `601715f8` - Added the live Supabase CCNP ENCOR question-bank loader to the
+  composite exam, with the bundled ENCOR bank retained as a fallback. Added
+  `multiple_select` support to the shared bank converter.
+
+- `6ddb8856` - Updated the ENCOR/CCNP module integration and local exhibit
+  coverage before the final main synchronization.
+- `fe3b69d2` - Added the complete staged CCNP ENCOR knowledge-hub resources,
+  tutorial articles, exhibit images, curriculum routes, and the main-branch
+  build configuration fix.
+- `249528df` - Merged the latest `origin/main` history with the ENCOR module
+  updates while preserving the newer remote ENCOR curriculum and routes.
+
+Validation before push: production `npm run build` passed after removing the
+missing `pandesal.html` build entry and resolving the merge. `git diff --check`
+passed before the merge commit.
 
 ## 2026-12-11 - main
 
@@ -416,6 +508,9 @@ Commits included in this push:
 - Pending commit - Added a React render error boundary and replaced the empty
   unknown-route page with a responsive 404 screen, preventing routing and
   hydration failures from leaving users on a blank view.
+- Pending commit - Fixed the online CCNA JSON-object exhibit by applying the
+  existing illustrative text replacement to database bank ID 682, preventing
+  the stale missing image URL from rendering.
 
 Validation before push: production build passed; targeted changes verify the
 application root and unknown-route fallback.
