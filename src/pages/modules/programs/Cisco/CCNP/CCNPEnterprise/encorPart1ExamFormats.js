@@ -54,10 +54,17 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 	const completeQuestions = getUniqueQuestions([...questionBank, ...latestAdditionQuestions]
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
-	const allQuestionsOnly = getUniqueQuestions(gradableQuestions.filter((question) => question.allQuestionsOnly))
+	const allQuestionsOnly = getUniqueQuestions([
+		...questionBank,
+		...latestAdditionQuestions,
+	].filter((question) => question.allQuestionsOnly))
 		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
+	const allQuestionsOnlyKeys = new Set(allQuestionsOnly.map(getQuestionKey));
 	const referenceOnlyQuestions = getUniqueQuestions(questionBank.filter((question) =>
 		question.type === "study" || question.incompleteReason,
+	).filter((question) =>
+		!completeQuestionKeys.has(getQuestionKey(question)) &&
+		!allQuestionsOnlyKeys.has(getQuestionKey(question)),
 	));
 	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly, ...referenceOnlyQuestions];
 	const formats = {};
