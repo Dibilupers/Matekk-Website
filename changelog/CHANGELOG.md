@@ -4,6 +4,22 @@ j# Push Change Log
 
 Commits included in this push:
 
+- `188037c` - Added the ENCOR Part 4 review preview with redrawn exhibits.
+- `8e5b7cb` - Corrected ENCOR Part 4 question content and validation.
+- `3eaa071` - Added ENCOR Parts 5-7, related exhibits and tests, updated the
+  course catalog and SEO metadata, and restored the CCNA page to its
+  pre-SEO version.
+- `26d6536` - Integrated current main updates with Noah's ENCOR changes.
+- `44dfcac` - Removed trailing whitespace from the restored CCNA page.
+
+Validation before push: ENCOR exam-format tests (88/88), `npm run build`, and
+`git diff --check origin/main..HEAD` passed. The build reported the existing
+large-chunk warning.
+
+## 2026-12-12 - main
+
+Commits included in this push:
+
 - `3fbdb5f` - Routed the CCNP Enterprise catalog and legacy dashboard to ENCOR,
   and added a confirmation switch between ENCOR and ENARSI.
 - `a9cd3a5` - Merged the latest `origin/main` updates while preserving the
