@@ -22,10 +22,12 @@ import {
 	loadCcnaAllQuestionsBank,
 	loadCcnaQuestionBank,
 } from "../../../../../utils/ccnaQuestionBankApi";
+import { loadCcnpEncorQuestionBank } from "../../../../../utils/ccnpEncorQuestionBankApi";
 import { loadCachedCcnaAllQuestionsBank } from "../../../../../utils/ccnaOfflineQuestionBank";
 import { setDatabaseQuestions } from "./ccnaQuestionBank";
 import { getProgramExamFormats } from "../../programExamFormats";
 import { getOfflineExamSessionKeys } from "../../../../../utils/offlineExamSession";
+import { buildCcnpEncorExamFormats } from "../CCNP/CCNPEnterprise/encorPart1ExamFormats";
 
 
 
@@ -1005,6 +1007,27 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 			loadProgramQuestionBank();
 			return () => { active = false; };
 		}
+		if (resolvedProgramKey === "ccnp-encor") {
+			const loadEncorQuestionBank = async () => {
+				try {
+					const bank = await loadCcnpEncorQuestionBank();
+					if (!bank.questions?.length) {
+						throw new Error("The Supabase CCNP ENCOR question bank is empty.");
+					}
+					if (!active) return;
+					setProgramExamFormats(buildCcnpEncorExamFormats(bank.questions));
+					setStatus("ready");
+				} catch (error) {
+					console.error("Unable to load the Supabase CCNP ENCOR question bank.", error);
+					if (active) {
+						setLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR question bank could not be loaded.");
+						setStatus("error");
+					}
+				}
+			};
+			loadEncorQuestionBank();
+			return () => { active = false; };
+		}
 		if (isProgramExam) return () => { active = false; };
 		loadCcnaQuestionBank()
 			.then(({ questions }) => {
@@ -1051,5 +1074,5 @@ export default function CCNACompositeExam({ programKey = null, examFormats = nul
 			</main>
 		);
 	}
-	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} dashboardPath={dashboardPath} examKey={examKey} programKey={resolvedProgramKey} examFormats={isCcnaSpecialtyExam ? programExamFormats : examFormats} theme={theme} />;
+	return <CCNACompositeExamPage key={`${resolvedProgramKey ?? "ccna"}-${examKey}`} {...props} dashboardPath={dashboardPath} examKey={examKey} programKey={resolvedProgramKey} examFormats={isCcnaSpecialtyExam || resolvedProgramKey === "ccnp-encor" ? programExamFormats : examFormats} theme={theme} />;
 }
