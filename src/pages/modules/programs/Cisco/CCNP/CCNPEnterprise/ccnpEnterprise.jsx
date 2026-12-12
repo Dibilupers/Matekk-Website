@@ -127,7 +127,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 			},
 		]
 		: CCNP_ENCOR_EXAM_FORMAT_OPTIONS;
-	const isEncorExamBankReady = Boolean(liveEncorExamFormats);
+	const isEncorExamBankReady = isEncorDashboard && Object.entries(examFormats).some(([key, format]) =>
+		Boolean(format?.path) && (key !== "latest_addition" || canPreviewLatestAddition),
+	);
 	useEffect(() => {
 		if (!isEncorDashboard || !isOnline) return undefined;
 		let active = true;
@@ -189,7 +191,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const concentrationCount = tracks.filter((track) => track.type === "Concentration exam").length;
 	const modulesButton = specialization === "encor"
 		? <Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">View All Modules <ArrowRight size={18} /></Link>
-		: <button type="button" disabled aria-label="View All Modules (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] opacity-45 sm:h-[58px] sm:px-7 sm:text-base">View All Modules <ArrowRight size={18} /></button>;
+		: <a href="#course-tracks" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">View Course Module <ArrowRight size={18} /></a>;
 
 	return (
 		<main className="program-faceted-page ccnp-program-page ccna-page-enter relative min-h-screen bg-white text-[#071126]">
@@ -330,6 +332,67 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						})}</div>
 					</div>
 					<aside className="space-y-5">
+						<div className="rounded-[18px] border border-[#d6e5e7] bg-white p-5 sm:p-6">
+							<div className="mb-4 flex items-center gap-3">
+								<ArrowRight className="text-[#005b6b]" size={21} />
+								<h2 className="text-xl font-bold">Quick shortcuts</h2>
+							</div>
+							<div className="space-y-3">
+								{isEncorDashboard ? (
+									<Link
+										to="/modules/programs/ccnp/enterprise/knowledge-hub"
+										className="group flex items-center gap-3 rounded-xl border border-[#d6e5e7] px-3 py-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#9fc8ce] hover:shadow-[0_8px_18px_rgba(0,91,107,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+									>
+										<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f3f4] text-[#005b6b]"><BookOpen size={19} /></span>
+										<span className="min-w-0 flex-1"><strong className="block text-sm text-[#111a2d]">Modules</strong><span className="mt-0.5 block text-xs text-[#7c89a1]">Browse ENCOR lessons</span></span>
+										<ArrowRight size={17} className="shrink-0 text-[#005b6b] transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+									</Link>
+								) : (
+									<a
+										href="#course-tracks"
+										className="group flex items-center gap-3 rounded-xl border border-[#d6e5e7] px-3 py-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#9fc8ce] hover:shadow-[0_8px_18px_rgba(0,91,107,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+									>
+										<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f3f4] text-[#005b6b]"><BookOpen size={19} /></span>
+										<span className="min-w-0 flex-1"><strong className="block text-sm text-[#111a2d]">Modules</strong><span className="mt-0.5 block text-xs text-[#7c89a1]">View the ENARSI course track</span></span>
+										<ArrowRight size={17} className="shrink-0 text-[#005b6b] transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+									</a>
+								)}
+								<div className="flex items-center gap-3 rounded-xl border border-[#d6e5e7] px-3 py-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#9fc8ce] hover:shadow-[0_8px_18px_rgba(0,91,107,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+									<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f3f4] text-[#005b6b]"><Check size={19} /></span>
+									<span className="min-w-0 flex-1"><strong className="block text-sm text-[#111a2d]">Practice quizzes</strong><span className="mt-0.5 block text-xs text-[#7c89a1]">{isEncorDashboard ? "Module-based ENCOR quizzes" : "Not available yet for ENARSI"}</span></span>
+									{isEncorDashboard && isEncorQuizBankLoaded ? (
+										<ProgramQuizControls
+											programKey="ccnp-encor"
+											basePath="/modules/programs/ccnp/enterprise/encor"
+											modules={ccnpEncorQuizModules}
+											modulesPath="/modules/programs/ccnp/enterprise/knowledge-hub"
+											showExamControl={false}
+											showModulesLink={false}
+											compactControls
+										/>
+									) : (
+										<button type="button" disabled className="shrink-0 cursor-not-allowed rounded-full border border-[#e2e8f0] bg-[#f7f9fc] px-3 py-2 text-xs font-bold text-[#98a2b3]">
+											{isEncorDashboard && isOnline && !encorQuizLoadError ? "Loading…" : "Coming soon"}
+										</button>
+									)}
+								</div>
+								<div className="flex items-center gap-3 rounded-xl border border-[#d6e5e7] px-3 py-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#9fc8ce] hover:shadow-[0_8px_18px_rgba(0,91,107,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+									<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f3f4] text-[#005b6b]"><FileQuestion size={19} /></span>
+									<span className="min-w-0 flex-1"><strong className="block text-sm text-[#111a2d]">Exams</strong><span className="mt-0.5 block text-xs text-[#7c89a1]">{isEncorDashboard ? "Practice exam formats" : "Not available yet for ENARSI"}</span></span>
+									<button
+										type="button"
+										disabled={!isEncorExamBankReady}
+										onClick={() => {
+											setSelectedExamFormat(null);
+											setIsExamPickerOpen(true);
+										}}
+										className={`shrink-0 rounded-full px-3 py-2 text-xs font-bold transition-all duration-200 ease-out motion-reduce:transition-none ${isEncorExamBankReady ? "bg-[#005b6b] text-white hover:-translate-y-0.5 hover:bg-[#004653] hover:shadow-md" : "cursor-not-allowed border border-[#e2e8f0] bg-[#f7f9fc] text-[#98a2b3]"}`}
+									>
+										{isEncorExamBankReady ? "Start" : isEncorDashboard && isOnline && !encorBankLoadError ? "Loading…" : "Coming soon"}
+									</button>
+								</div>
+							</div>
+						</div>
 						<div className="rounded-[18px] border border-[#d6e5e7] bg-white p-6">
 							<div className="mb-4 flex items-center gap-3"><BookOpen className="text-[#005b6b]" size={21} /><h2 className="text-xl font-bold">Learning focus</h2></div>
 							<ul className="space-y-3">{focusAreas.map((area) => <li key={area} className="flex items-center gap-3 text-sm font-medium text-[#334454]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e8f3f4] text-[#005b6b]"><Check size={17} /></span>{area}</li>)}</ul>
