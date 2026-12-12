@@ -1,5 +1,18 @@
 j# Push Change Log
 
+## 2026-12-12 - main
+
+Commits included in this push:
+
+- `3fbdb5f` - Routed the CCNP Enterprise catalog and legacy dashboard to ENCOR,
+  and added a confirmation switch between ENCOR and ENARSI.
+- `a9cd3a5` - Merged the latest `origin/main` updates while preserving the
+  course switch and integrating the live ENCOR exam and quiz bank.
+
+Validation before push: 90 focused ENCOR tests, targeted ESLint,
+`npm run build`, and `git diff --check` passed. The build reported the existing
+large-chunk warning.
+
 Tracking begins 2026-10-17.
 
 ## 2026-12-11 - main
