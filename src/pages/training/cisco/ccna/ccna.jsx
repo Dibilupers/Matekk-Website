@@ -147,8 +147,8 @@ export default function CCNA() {
         bgImage={ccnaHero}
         category="CISCO"
         title="CCNA"
-        description="Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0 is a 120-minute exam that tests a 
-        candidate’s knowledge and skills related to IP routing, switching and network access, network services and security, 
+        description="Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0 is a 120-minute exam that tests a
+        candidate’s knowledge and skills related to IP routing, switching and network access, network services and security,
         network infrastructure and connectivity, AI, and network operations and management."
       />
 
@@ -166,7 +166,7 @@ export default function CCNA() {
             {/* CHANGE: Course description paragraphs */}
             <p>
               This course is designed to help learners prepare for the updated CCNA 200-301 
-              v2.0 certification exam through instructor-led, face-to-face training. The program 
+              v2.0 certification exam through instructor-led, face-to-face training. The program
               includes guided instruction and targeted learning activities that reinforce key networking, 
               security, AI, and network operations concepts tested in the exam.
             </p>
