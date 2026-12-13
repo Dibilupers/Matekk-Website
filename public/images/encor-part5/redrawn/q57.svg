@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="title description">
+  <title id="title">Chef and SaltStack comparison</title>
+  <desc id="description">A side-by-side comparison summarizes Chef's Ruby-based cookbooks and client-server model, and SaltStack's state files and event-driven remote execution.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.chef{fill:#eef4fc;stroke:#6f88ad;stroke-width:2}.salt{fill:#e6f4f4;stroke:#197d8a;stroke-width:2}.title{font:700 22px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}.bullet{font:16px Arial,sans-serif;fill:#263654}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="410" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">Configuration automation tools</text>
+  <rect class="chef" x="65" y="85" width="410" height="275" rx="18"/>
+  <text class="title" x="270" y="125" text-anchor="middle">Chef</text>
+  <text class="label" x="270" y="153" text-anchor="middle">Ruby-based configuration management</text>
+  <text class="bullet" x="110" y="205">- Cookbooks and recipes</text>
+  <text class="bullet" x="110" y="244">- Chef server and client model</text>
+  <text class="bullet" x="110" y="283">- Desired state applied by nodes</text>
+  <rect class="salt" x="525" y="85" width="410" height="275" rx="18"/>
+  <text class="title" x="730" y="125" text-anchor="middle">SaltStack</text>
+  <text class="label" x="730" y="153" text-anchor="middle">Remote execution and configuration management</text>
+  <text class="bullet" x="570" y="205">- State files describe configuration</text>
+  <text class="bullet" x="570" y="244">- Master and minion architecture</text>
+  <text class="bullet" x="570" y="283">- Event-driven remote execution</text>
+  <text class="label" x="500" y="390" text-anchor="middle">Use the defining tool characteristics to classify each statement.</text>
+</svg>

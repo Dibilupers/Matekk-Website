@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="title description">
+  <title id="title">Puppet and Chef comparison</title>
+  <desc id="description">A side-by-side comparison identifies Puppet manifests and declarative resources, and Chef recipes and cookbooks written with Ruby.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.puppet{fill:#eef4fc;stroke:#6f88ad;stroke-width:2}.chef{fill:#e6f4f4;stroke:#197d8a;stroke-width:2}.title{font:700 22px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}.bullet{font:16px Arial,sans-serif;fill:#263654}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="410" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">Configuration management tools</text>
+  <rect class="puppet" x="65" y="85" width="410" height="275" rx="18"/>
+  <text class="title" x="270" y="125" text-anchor="middle">Puppet</text>
+  <text class="label" x="270" y="153" text-anchor="middle">Declarative resource management</text>
+  <text class="bullet" x="110" y="205">- Uses a proprietary configuration DSL</text>
+  <text class="bullet" x="110" y="244">- Enterprise supports multi-primary HA</text>
+  <text class="bullet" x="110" y="283">- Agent and server architecture</text>
+  <rect class="chef" x="525" y="85" width="410" height="275" rx="18"/>
+  <text class="title" x="730" y="125" text-anchor="middle">Chef</text>
+  <text class="label" x="730" y="153" text-anchor="middle">Ruby-based configuration management</text>
+  <text class="bullet" x="570" y="205">- Recipes are organized into cookbooks</text>
+  <text class="bullet" x="570" y="244">- Resources define desired state</text>
+  <text class="bullet" x="570" y="283">- Client-server management model</text>
+  <text class="label" x="500" y="390" text-anchor="middle">Classify each described behavior by the tool that provides it.</text>
+</svg>

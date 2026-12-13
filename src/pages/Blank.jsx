@@ -670,8 +670,8 @@ export default function Blank() {
 								className="group rounded-xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-[#1775EE] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1775EE]"
 							>
 								<span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1775EE]">Core exam</span>
-								<strong className="mt-2 block text-xl font-bold text-slate-950">CCNP ENCOR</strong>
-								<span className="mt-1 block text-sm text-slate-500">350-401 · Enterprise Core</span>
+								<strong className="mt-2 block text-lg font-bold text-slate-950">Implementing Cisco Enterprise Network Core Technologies</strong>
+								<span className="mt-1 block text-sm text-slate-500">350-401 ENCOR exam</span>
 								<span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1775EE] group-hover:text-[#1262c9]">
 									Choose ENCOR <ArrowRight size={16} />
 								</span>
@@ -681,8 +681,8 @@ export default function Blank() {
 								className="group rounded-xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-[#1775EE] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1775EE]"
 							>
 								<span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1775EE]">Specialization · Concentration exam</span>
-								<strong className="mt-2 block text-xl font-bold text-slate-950">CCNP ENARSI</strong>
-								<span className="mt-1 block text-sm text-slate-500">300-410 · Advanced Routing</span>
+								<strong className="mt-2 block text-lg font-bold text-slate-950">Implementing Cisco Enterprise Advanced Routing and Services</strong>
+								<span className="mt-1 block text-sm text-slate-500">300-410 ENARSI exam</span>
 								<span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1775EE] group-hover:text-[#1262c9]">
 									Choose ENARSI <ArrowRight size={16} />
 								</span>

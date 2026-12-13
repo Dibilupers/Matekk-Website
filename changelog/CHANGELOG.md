@@ -1,4 +1,31 @@
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `e90ae6f` - Audited ENCOR Part 7 exhibits, corrected question data and
+  redraws, removed unused exhibit assets and the duplicate question, and added
+  coverage checks.
+
+Validation before push: ENCOR exam-format tests (89/89), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
 j# Push Change Log
+
+## 2026-12-12 - main
+
+Commits included in this push:
+
+- `188037c` - Added the ENCOR Part 4 review preview with redrawn exhibits.
+- `8e5b7cb` - Corrected ENCOR Part 4 question content and validation.
+- `3eaa071` - Added ENCOR Parts 5-7, related exhibits and tests, updated the
+  course catalog and SEO metadata, and restored the CCNA page to its
+  pre-SEO version.
+- `26d6536` - Integrated current main updates with Noah's ENCOR changes.
+- `44dfcac` - Removed trailing whitespace from the restored CCNA page.
+
+Validation before push: ENCOR exam-format tests (88/88), `npm run build`, and
+`git diff --check origin/main..HEAD` passed. The build reported the existing
+large-chunk warning.
 
 ## 2026-12-12 - main
 

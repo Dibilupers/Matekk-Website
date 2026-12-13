@@ -6,6 +6,9 @@ import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
 import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
+import { CCNP_ENCOR_PART5_QUESTIONS } from "./encorPart5Questions.js";
+import { CCNP_ENCOR_PART6_QUESTIONS } from "./encorPart6Questions.js";
+import { CCNP_ENCOR_PART7_QUESTIONS } from "./encorPart7Questions.js";
 import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
@@ -142,11 +145,10 @@ test("Part 4 question 72 explains the role of Catalyst Center northbound APIs", 
 	assert.match(question.explanation, /intent-based capabilities to external applications/);
 });
 
-test("Latest Addition has local redraws for every image exhibit", () => {
+test("Part 4 has local redraws for every image exhibit", () => {
 	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
-	const latestQuestions = CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank;
-	const imageQuestions = latestQuestions.filter((question) => question.exhibitImage);
-	const promptsReferencingExhibits = latestQuestions.filter((question) =>
+	const imageQuestions = CCNP_ENCOR_PART4_QUESTIONS.filter((question) => question.exhibitImage);
+	const promptsReferencingExhibits = CCNP_ENCOR_PART4_QUESTIONS.filter((question) =>
 		/refer to (?:the )?(?:exhibit|terminal)/i.test(question.prompt),
 	);
 
@@ -168,6 +170,23 @@ test("Latest Addition has local redraws for every image exhibit", () => {
 		imageQuestions.map((question) => question.sourceQuestionNumber),
 		[3, 7, 14, 31, 39, 42, 77, 82],
 	);
+});
+
+test("Part 5 has local redraws for its image exhibits", () => {
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const imageQuestions = CCNP_ENCOR_PART5_QUESTIONS.filter((question) => question.exhibitImage);
+
+	assert.deepEqual(
+		imageQuestions.map((question) => question.sourceQuestionNumber),
+		[8, 21, 25, 30, 31, 38, 39, 46, 48, 53, 57, 60, 64, 71, 77],
+	);
+	assert.ok(imageQuestions.every((question) => {
+		assert.match(question.exhibitImage, /^\/images\/encor-part5\/redrawn\/q\d+\.svg$/);
+		const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+		assert.ok(existsSync(exhibitPath), question.exhibitImage);
+		assert.match(readFileSync(exhibitPath, "utf8"), /<svg\b[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/);
+		return true;
+	}));
 });
 
 test("Latest Addition NETCONF error exhibit identifies an unsupported namespace", () => {
@@ -468,7 +487,8 @@ test("keeps the newest part out of standard exams and isolates it in the review 
 	}));
 	const formats = buildCcnpEncorExamFormats(CCNP_ENCOR_PART1_QUESTIONS, latestPartQuestions);
 
-	for (const key of ["short"]) {
+	assert.equal(formats.all_questions.questionCount, CCNP_ENCOR_PART1_QUESTIONS.length);
+	for (const key of ["short", "all_questions"]) {
 		assert.equal(formats[key].questionBank.length, CCNP_ENCOR_PART1_QUESTIONS.length, `${key} excludes the newest part`);
 	}
 	assert.equal(formats.medium, undefined);
@@ -479,27 +499,36 @@ test("keeps the newest part out of standard exams and isolates it in the review 
 		new Set(latestPartQuestions.map((question) => question.id)),
 	);
 	assert.ok(latestPartQuestions.every((question) => !formats.short.questionBank.includes(question)));
+	assert.ok(latestPartQuestions.every((question) => !formats.all_questions.questionBank.includes(question)));
 	assert.equal(formats.latest_addition.isReviewPreview, true);
 	assert.equal(formats.latest_addition.durationSeconds, null);
 });
 
-test("Part 4 stays preview-only while reviewed Parts 2 and 3 remain in standard exams", () => {
+test("Parts 5, 6, and 7 share the Latest Addition preview while reviewed Parts 2-4 stay standard", () => {
 	const standardFormats = Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition);
 	const standardQuestionPrompts = new Set(
 		CCNP_ENCOR_EXAM_FORMATS.short.questionBank.map((question) => question.prompt),
 	);
-	const standardQuestionBank = CCNP_ENCOR_EXAM_FORMATS.short.questionBank;
+	const standardQuestionBank = CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank;
 
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.short.questionBank.length, 241);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, 83);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount,
+		CCNP_ENCOR_PART5_QUESTIONS.length +
+			CCNP_ENCOR_PART6_QUESTIONS.length +
+			CCNP_ENCOR_PART7_QUESTIONS.length);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
 	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
-		CCNP_ENCOR_PART4_QUESTIONS.includes(question),
+		CCNP_ENCOR_PART5_QUESTIONS.includes(question) ||
+			CCNP_ENCOR_PART6_QUESTIONS.includes(question) ||
+			CCNP_ENCOR_PART7_QUESTIONS.includes(question),
 	));
-	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
+	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => standardQuestionBank.includes(question)));
+	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
 	assert.ok(CCNP_ENCOR_PART2_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
 	assert.ok(CCNP_ENCOR_PART3_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
+	assert.ok(CCNP_ENCOR_PART5_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
+	assert.ok(CCNP_ENCOR_PART6_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
+	assert.ok(CCNP_ENCOR_PART7_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
 
 	for (const format of standardFormats) {
 		assert.ok(
@@ -509,6 +538,68 @@ test("Part 4 stays preview-only while reviewed Parts 2 and 3 remain in standard 
 			`${format.name} contains the reviewed Part 2 questions`,
 		);
 	}
+
+	for (const format of standardFormats) {
+		assert.ok(
+			CCNP_ENCOR_PART4_QUESTIONS.every((partQuestion) =>
+				format.questionBank.includes(partQuestion),
+			),
+			`${format.name} contains the reviewed Part 4 questions`,
+		);
+	}
+
+	assert.equal(CCNP_ENCOR_PART5_QUESTIONS.length, 78);
+	assert.equal(CCNP_ENCOR_PART6_QUESTIONS.length, 78);
+	assert.deepEqual(
+		CCNP_ENCOR_PART5_QUESTIONS.map((question) => question.sourceQuestionNumber),
+		Array.from({ length: 78 }, (_, index) => index + 1),
+	);
+	assert.equal(new Set(CCNP_ENCOR_PART5_QUESTIONS.map((question) => question.prompt)).size, 78);
+	assert.ok(CCNP_ENCOR_PART5_QUESTIONS.every(isValidQuestion));
+	assert.ok(CCNP_ENCOR_PART6_QUESTIONS.every(isValidQuestion));
+	assert.equal(CCNP_ENCOR_PART7_QUESTIONS.length, 108);
+	assert.deepEqual(
+		CCNP_ENCOR_PART7_QUESTIONS.map((question) => question.sourceQuestionNumber),
+		Array.from({ length: 108 }, (_, index) => index + 1),
+	);
+	assert.equal(new Set(CCNP_ENCOR_PART7_QUESTIONS.map((question) => question.id)).size, 108);
+	assert.ok(CCNP_ENCOR_PART7_QUESTIONS.every(isValidQuestion));
+});
+
+test("Part 7 referenced exhibits are present, local, and source-aligned", () => {
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const referencedQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) =>
+		/refer to (?:the )?(?:exhibit|terminal)|output in the exhibit|shown in the exhibit/i.test(question.prompt),
+	);
+	const imageQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) => question.exhibitImage);
+	const questionById = new Map(CCNP_ENCOR_PART7_QUESTIONS.map((question) => [question.id, question]));
+
+	assert.ok(referencedQuestions.length > 0);
+	assert.ok(referencedQuestions.every((question) =>
+		question.exhibit ||
+		question.exhibitImage ||
+		question.exhibitDiagram ||
+		question.exhibitPanels?.length,
+	));
+	assert.ok(imageQuestions.every((question) => {
+		assert.match(question.exhibitImage, /^\/images\/encor-part7\/redrawn\/q\d+\.svg$/);
+		const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+		assert.ok(existsSync(exhibitPath), question.exhibitImage);
+		assert.match(readFileSync(exhibitPath, "utf8"), /<svg\b[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/);
+		return true;
+	}));
+
+	const catalystCenterQuestion = questionById.get("ccnp-encor-part7-q87");
+	assert.match(catalystCenterQuestion.exhibit, /404 Not Found/);
+	assert.equal(catalystCenterQuestion.answer, 2);
+
+	const jsonAddressQuestion = questionById.get("ccnp-encor-part7-q78");
+	assert.match(jsonAddressQuestion.exhibit, /"address":\[\{/);
+	assert.equal(jsonAddressQuestion.answer, 3);
+
+	const jsonRpcQuestion = questionById.get("ccnp-encor-part7-q106");
+	assert.match(jsonRpcQuestion.exhibit, /"result":\{"body"/);
+	assert.equal(jsonRpcQuestion.answer, 2);
 });
 
 test("Part 2 question 1 remains valid and included in standard exams after review", () => {
@@ -524,7 +615,10 @@ test("Part 2 question 1 remains valid and included in standard exams after revie
 		"HTTPS and SSL",
 	]);
 	assert.equal(question.answer, 3);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.short.questionBank.length, 241);
+	assert.equal(
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount,
+		324,
+	);
 	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition)
 		.every((format) => format.questionBank.some((entry) => entry.prompt === question.prompt),

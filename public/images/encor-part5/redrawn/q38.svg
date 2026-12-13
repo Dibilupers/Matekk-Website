@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-labelledby="title description">
+  <title id="title">Cisco SD-Access fabric roles</title>
+  <desc id="description">Control-plane nodes maintain endpoint mappings, edge nodes connect endpoints, border nodes connect external Layer 3 networks, and a fabric wireless controller connects access points.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.fabric{fill:#f7fbff;stroke:#6f88ad;stroke-width:3;stroke-dasharray:10 7}.node{fill:#e6f4f4;stroke:#197d8a;stroke-width:2}.external{fill:#eff8f1;stroke:#64a17a;stroke-width:2}.link{stroke:#526584;stroke-width:4}.title{font:700 21px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="480" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">SD-Access fabric architecture</text>
+  <rect class="fabric" x="195" y="85" width="610" height="320" rx="24"/>
+  <text class="label" x="500" y="115" text-anchor="middle">Fabric</text>
+  <rect class="node" x="365" y="145" width="270" height="70" rx="14"/>
+  <text class="title" x="500" y="175" text-anchor="middle">Control-plane node</text>
+  <text class="label" x="500" y="198" text-anchor="middle">endpoint-to-location mappings</text>
+  <rect class="node" x="245" y="280" width="220" height="82" rx="14"/>
+  <text class="title" x="355" y="314" text-anchor="middle">Edge node</text>
+  <text class="label" x="355" y="340" text-anchor="middle">wired endpoints</text>
+  <rect class="node" x="535" y="280" width="220" height="82" rx="14"/>
+  <text class="title" x="645" y="314" text-anchor="middle">Border node</text>
+  <text class="label" x="645" y="340" text-anchor="middle">external Layer 3 networks</text>
+  <path class="link" d="M500 215V245M500 245L355 280M500 245L645 280M755 320H890"/>
+  <rect class="external" x="835" y="285" width="130" height="70" rx="14"/>
+  <text class="label" x="900" y="315" text-anchor="middle">WAN / data</text>
+  <text class="label" x="900" y="338" text-anchor="middle">center</text>
+  <rect class="external" x="35" y="285" width="125" height="70" rx="14"/>
+  <text class="label" x="97" y="315" text-anchor="middle">APs and</text>
+  <text class="label" x="97" y="338" text-anchor="middle">wireless clients</text>
+  <path class="link" d="M160 320H245"/>
+  <text class="label" x="500" y="440" text-anchor="middle">A fabric wireless controller provides the WLC function for APs and wireless endpoints.</text>
+</svg>
