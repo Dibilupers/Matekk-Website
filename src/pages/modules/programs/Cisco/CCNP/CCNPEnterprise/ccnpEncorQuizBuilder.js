@@ -55,6 +55,14 @@ function scoreModules(text) {
 	]).sort((first, second) => second[1] - first[1]);
 }
 
+function getQuizQuestionKey(question) {
+	return JSON.stringify([
+		String(question.prompt ?? "").trim().replace(/\s+/g, " ").toLowerCase(),
+		question.options.map((option) => String(option).trim().replace(/\s+/g, " ").toLowerCase()),
+		question.answer,
+	]);
+}
+
 function questionRank(question, moduleNumber) {
 	const input = `${moduleNumber}:${question.bankId ?? question.prompt}`;
 	let hash = 2166136261;
@@ -64,33 +72,47 @@ function questionRank(question, moduleNumber) {
 	return hash >>> 0;
 }
 
-export function buildCcnpEncorModuleQuizzes(bankQuestions) {
+export function buildCcnpEncorModuleQuizzes(bankQuestions, fallbackQuestions = []) {
 	if (!Array.isArray(bankQuestions)) {
 		throw new TypeError("The Supabase CCNP ENCOR question bank must be a list.");
 	}
+	if (!Array.isArray(fallbackQuestions)) {
+		throw new TypeError("The bundled CCNP ENCOR fallback bank must be a list.");
+	}
 
-	const eligibleQuestions = bankQuestions.filter((question) =>
+	const isGradableQuestion = (question) =>
 		(!question.type || question.type === "single") &&
 		!question.allQuestionsOnly &&
 		!question.missingExhibit &&
 		!question.incompleteReason &&
 		Array.isArray(question.options) &&
 		question.options.length >= 2 &&
-		Number.isInteger(question.answer),
-	);
+		Number.isInteger(question.answer);
+	const eligibleQuestions = bankQuestions.filter(isGradableQuestion);
+	const eligibleFallbackQuestions = fallbackQuestions.filter(isGradableQuestion);
 
 	return CCNP_ENCOR_CURRICULUM.map((module) => {
-		const questions = eligibleQuestions
+		const sortForModule = (questions) => questions
 			.filter((question) => classifyQuestion(question) === module.number)
 			.sort((first, second) =>
 				questionRank(first, module.number) - questionRank(second, module.number) ||
 				String(first.bankId ?? first.prompt).localeCompare(String(second.bankId ?? second.prompt)),
-			)
-			.slice(0, CCNP_ENCOR_MODULE_QUIZ_SIZE);
+			);
+		const liveQuestions = sortForModule(eligibleQuestions).slice(0, CCNP_ENCOR_MODULE_QUIZ_SIZE);
+		const questions = [...liveQuestions];
+		const usedQuestions = new Set(liveQuestions.map(getQuizQuestionKey));
+
+		for (const question of sortForModule(eligibleFallbackQuestions)) {
+			if (questions.length === CCNP_ENCOR_MODULE_QUIZ_SIZE) break;
+			const key = getQuizQuestionKey(question);
+			if (usedQuestions.has(key)) continue;
+			usedQuestions.add(key);
+			questions.push(question);
+		}
 
 		if (questions.length !== CCNP_ENCOR_MODULE_QUIZ_SIZE) {
 			throw new Error(
-				`The Supabase CCNP ENCOR bank has only ${questions.length} gradable questions for module ${module.number} ${module.title}; ${CCNP_ENCOR_MODULE_QUIZ_SIZE} are required.`,
+				`The CCNP ENCOR banks have only ${questions.length} gradable questions for module ${module.number} ${module.title}; ${CCNP_ENCOR_MODULE_QUIZ_SIZE} are required.`,
 			);
 		}
 

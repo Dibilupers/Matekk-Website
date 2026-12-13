@@ -175,7 +175,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 			.catch((error) => {
 				console.error("Unable to load the CCNP ENCOR module quizzes from Supabase.", error);
 				if (active) {
-					setEncorQuizLoadError(error instanceof Error ? error.message : "The Supabase CCNP ENCOR module quizzes could not be loaded.");
+					setEncorQuizLoadError("ENCOR quizzes could not be loaded. Please try again in a moment.");
 				}
 			});
 		return () => { active = false; };
