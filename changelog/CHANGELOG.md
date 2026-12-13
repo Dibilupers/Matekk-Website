@@ -2,6 +2,16 @@
 
 Commits included in this push:
 
+- `6019d63` - Fixed ENCOR drag-and-drop question formats, matching direction,
+  answer mappings, and a RESTCONF response exhibit across Parts 5-7.
+
+Validation before push: ENCOR exam-format tests (92/92), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
 - `e90ae6f` - Audited ENCOR Part 7 exhibits, corrected question data and
   redraws, removed unused exhibit assets and the duplicate question, and added
   coverage checks.
