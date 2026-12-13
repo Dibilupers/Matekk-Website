@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><rect width="960" height="760" fill="#f8fafc"/><rect x="24" y="24" width="912" height="712" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="48" y="72" fill="#0f172a" font-size="24" font-weight="700" font-family="Arial">ENCOR Part 7 - Redrawn Exhibit Q86</text><text x="48" y="110" fill="#1f2937" font-size="18" font-family="Arial">An engineer wants a router to periodically check the reachability of</text><text x="48" y="140" fill="#1f2937" font-size="18" font-family="Arial">several IP addresses that are stored in a text file named</text><text x="48" y="170" fill="#1f2937" font-size="18" font-family="Arial">“server_list.txt” on the local flash of the device. If the ping fails, a</text><text x="48" y="200" fill="#1f2937" font-size="18" font-family="Arial">message must be logged. Drag and drop the command snippets from the</text><text x="48" y="230" fill="#1f2937" font-size="18" font-family="Arial">right onto the boxes to complete the applet.</text><text x="48" y="708" fill="#64748b" font-size="14" font-family="Arial">Recreated locally for the MGKK website exam format</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" role="img" aria-labelledby="title description">
+  <title id="title">EEM periodic server reachability exercise</title>
+  <desc id="description">A newly drawn EEM applet exercise with four command blanks and a separate list of snippets.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.heading{font:700 25px Arial,sans-serif;fill:#0f172a}.label{font:17px Arial,sans-serif;fill:#475569}.codebox{fill:#0f172a}.code{font:16px Consolas,monospace;fill:#e2e8f0}.token{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.5}.token-text{font:16px Consolas,monospace;fill:#1e3a8a}.footer{font:14px Arial,sans-serif;fill:#64748b}
+    </style>
+  </defs>
+  <rect class="bg" width="1040" height="700"/>
+  <rect class="panel" x="22" y="22" width="996" height="656" rx="14"/>
+  <text class="heading" x="50" y="66">Periodic server reachability check</text>
+  <text class="label" x="50" y="100">Complete the applet to read addresses from flash:server_list.txt, ping each address, and log failures.</text>
+  <rect class="codebox" x="50" y="126" width="940" height="380" rx="10"/>
+  <g class="code">
+    <text x="76" y="164">event manager applet CHECK-SERVERS</text>
+    <text x="76" y="200"> event timer [ 1 ] time 300</text>
+    <text x="76" y="236"> action 1.0 cli command "more flash:server_list.txt"</text>
+    <text x="76" y="272"> action 2.0 regexp "[0-9.]+" "$_cli_result" match ip_address</text>
+    <text x="76" y="308"> action 3.0 [ 2 ] ip "$ip_address"</text>
+    <text x="76" y="344"> action 3.1 cli command "ping $ip"</text>
+    <text x="76" y="380"> action 3.2 [ 3 ] "Success rate is 0 percent" "$_cli_result" match result</text>
+    <text x="76" y="416"> action 3.3 if $result eq "Success rate is 0 percent"</text>
+    <text x="76" y="452"> action 3.4 [ 4 ] "Ping to IP address $ip failed"</text>
+    <text x="76" y="488"> action 3.5 end</text>
+  </g>
+  <text class="label" x="50" y="534">Command snippets</text>
+  <rect class="token" x="50" y="550" width="200" height="48" rx="8"/>
+  <text class="token-text" x="68" y="580">watchdog</text>
+  <rect class="token" x="264" y="550" width="200" height="48" rx="8"/>
+  <text class="token-text" x="282" y="580">foreach</text>
+  <rect class="token" x="478" y="550" width="200" height="48" rx="8"/>
+  <text class="token-text" x="496" y="580">regexp</text>
+  <rect class="token" x="692" y="550" width="250" height="48" rx="8"/>
+  <text class="token-text" x="710" y="580">syslog msg</text>
+  <text class="footer" x="50" y="650">Original illustrative layout; use the result of the latest ping when checking for failure</text>
+</svg>

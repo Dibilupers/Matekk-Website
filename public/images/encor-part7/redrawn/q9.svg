@@ -1,1 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><rect width="960" height="760" fill="#f8fafc"/><rect x="24" y="24" width="912" height="712" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="48" y="72" fill="#0f172a" font-size="24" font-weight="700" font-family="Arial">ENCOR Part 7 - Redrawn Exhibit Q9</text><text x="48" y="110" fill="#1f2937" font-size="18" font-family="Arial">Drag and drop the characteristics from the left onto the configuration</text><text x="48" y="140" fill="#1f2937" font-size="18" font-family="Arial">models on the right.</text><text x="48" y="708" fill="#64748b" font-size="14" font-family="Arial">Recreated locally for the MGKK website exam format</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="610" viewBox="0 0 1040 610" role="img" aria-labelledby="title description">
+  <title id="title">Configuration model matching exercise</title>
+  <desc id="description">Match four configuration characteristics with the procedural and declarative models.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.heading{font:700 27px Arial,sans-serif;fill:#0f172a}.label{font:17px Arial,sans-serif;fill:#1f2937}.subheading{font:700 15px Arial,sans-serif;fill:#475569}.card{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}.slot{fill:#fff;stroke:#64748b;stroke-width:2;stroke-dasharray:6 4}.hint{font:14px Arial,sans-serif;fill:#64748b}.number{font:700 14px Arial,sans-serif;fill:#fff}.number-bg{fill:#475569}
+    </style>
+  </defs>
+  <rect class="bg" width="1040" height="610"/>
+  <rect class="panel" x="18" y="18" width="1004" height="574" rx="14"/>
+  <text class="heading" x="42" y="60">Configuration model characteristics</text>
+  <text class="label" x="42" y="92">Match each characteristic to the model it describes.</text>
+  <text class="subheading" x="42" y="130">CHARACTERISTIC</text>
+  <text class="subheading" x="665" y="130">MODEL</text>
+  <g>
+    <rect class="card" x="40" y="150" width="560" height="78" rx="9"/>
+    <circle class="number-bg" cx="66" cy="189" r="15"/>
+    <text class="number" x="66" y="194" text-anchor="middle">1</text>
+    <text class="label" x="94" y="184">Requires deep syntax and context knowledge</text>
+    <rect class="card" x="40" y="240" width="560" height="78" rx="9"/>
+    <circle class="number-bg" cx="66" cy="279" r="15"/>
+    <text class="number" x="66" y="284" text-anchor="middle">2</text>
+    <text class="label" x="94" y="274">Defines commands that run in a specified order</text>
+    <rect class="card" x="40" y="330" width="560" height="78" rx="9"/>
+    <circle class="number-bg" cx="66" cy="369" r="15"/>
+    <text class="number" x="66" y="374" text-anchor="middle">3</text>
+    <text class="label" x="94" y="364">States the desired outcome, not how to achieve it</text>
+    <rect class="card" x="40" y="420" width="560" height="78" rx="9"/>
+    <circle class="number-bg" cx="66" cy="459" r="15"/>
+    <text class="number" x="66" y="464" text-anchor="middle">4</text>
+    <text class="label" x="94" y="454">Puppet is an example of this model</text>
+  </g>
+  <g>
+    <rect class="card" x="630" y="150" width="360" height="158" rx="10"/>
+    <text class="subheading" x="654" y="184">PROCEDURAL</text>
+    <rect class="slot" x="654" y="202" width="312" height="36" rx="7"/>
+    <text class="hint" x="810" y="226" text-anchor="middle">Drop characteristic</text>
+    <rect class="slot" x="654" y="252" width="312" height="36" rx="7"/>
+    <text class="hint" x="810" y="276" text-anchor="middle">Drop characteristic</text>
+    <rect class="card" x="630" y="330" width="360" height="168" rx="10"/>
+    <text class="subheading" x="654" y="364">DECLARATIVE</text>
+    <rect class="slot" x="654" y="382" width="312" height="36" rx="7"/>
+    <text class="hint" x="810" y="406" text-anchor="middle">Drop characteristic</text>
+    <rect class="slot" x="654" y="432" width="312" height="36" rx="7"/>
+    <text class="hint" x="810" y="456" text-anchor="middle">Drop characteristic</text>
+  </g>
+  <text class="hint" x="42" y="552">Characteristics are shown in a separate list to keep the matching exercise readable.</text>
+</svg>

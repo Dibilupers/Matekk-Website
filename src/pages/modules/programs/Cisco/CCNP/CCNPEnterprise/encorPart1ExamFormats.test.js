@@ -557,8 +557,49 @@ test("Parts 5, 6, and 7 share the Latest Addition preview while reviewed Parts 2
 	assert.equal(new Set(CCNP_ENCOR_PART5_QUESTIONS.map((question) => question.prompt)).size, 78);
 	assert.ok(CCNP_ENCOR_PART5_QUESTIONS.every(isValidQuestion));
 	assert.ok(CCNP_ENCOR_PART6_QUESTIONS.every(isValidQuestion));
-	assert.equal(CCNP_ENCOR_PART7_QUESTIONS.length, 109);
+	assert.equal(CCNP_ENCOR_PART7_QUESTIONS.length, 108);
+	assert.deepEqual(
+		CCNP_ENCOR_PART7_QUESTIONS.map((question) => question.sourceQuestionNumber),
+		Array.from({ length: 108 }, (_, index) => index + 1),
+	);
+	assert.equal(new Set(CCNP_ENCOR_PART7_QUESTIONS.map((question) => question.id)).size, 108);
 	assert.ok(CCNP_ENCOR_PART7_QUESTIONS.every(isValidQuestion));
+});
+
+test("Part 7 referenced exhibits are present, local, and source-aligned", () => {
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const referencedQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) =>
+		/refer to (?:the )?(?:exhibit|terminal)|output in the exhibit|shown in the exhibit/i.test(question.prompt),
+	);
+	const imageQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) => question.exhibitImage);
+	const questionById = new Map(CCNP_ENCOR_PART7_QUESTIONS.map((question) => [question.id, question]));
+
+	assert.ok(referencedQuestions.length > 0);
+	assert.ok(referencedQuestions.every((question) =>
+		question.exhibit ||
+		question.exhibitImage ||
+		question.exhibitDiagram ||
+		question.exhibitPanels?.length,
+	));
+	assert.ok(imageQuestions.every((question) => {
+		assert.match(question.exhibitImage, /^\/images\/encor-part7\/redrawn\/q\d+\.svg$/);
+		const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+		assert.ok(existsSync(exhibitPath), question.exhibitImage);
+		assert.match(readFileSync(exhibitPath, "utf8"), /<svg\b[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/);
+		return true;
+	}));
+
+	const catalystCenterQuestion = questionById.get("ccnp-encor-part7-q87");
+	assert.match(catalystCenterQuestion.exhibit, /404 Not Found/);
+	assert.equal(catalystCenterQuestion.answer, 2);
+
+	const jsonAddressQuestion = questionById.get("ccnp-encor-part7-q78");
+	assert.match(jsonAddressQuestion.exhibit, /"address":\[\{/);
+	assert.equal(jsonAddressQuestion.answer, 3);
+
+	const jsonRpcQuestion = questionById.get("ccnp-encor-part7-q106");
+	assert.match(jsonRpcQuestion.exhibit, /"result":\{"body"/);
+	assert.equal(jsonRpcQuestion.answer, 2);
 });
 
 test("Part 2 question 1 remains valid and included in standard exams after review", () => {

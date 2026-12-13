@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><rect width="960" height="760" fill="#f8fafc"/><rect x="24" y="24" width="912" height="712" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="48" y="72" fill="#0f172a" font-size="24" font-weight="700" font-family="Arial">ENCOR Part 7 - Redrawn Exhibit Q47</text><text x="48" y="110" fill="#1f2937" font-size="18" font-family="Arial">Drag and drop the snippets onto the blanks within the code to construct</text><text x="48" y="140" fill="#1f2937" font-size="18" font-family="Arial">a script that brings up the failover Ethernet port if the primary port</text><text x="48" y="170" fill="#1f2937" font-size="18" font-family="Arial">goes down and also shuts down the failover port when the primary returns</text><text x="48" y="200" fill="#1f2937" font-size="18" font-family="Arial">to service. Not all options are used.</text><text x="48" y="708" fill="#64748b" font-size="14" font-family="Arial">Recreated locally for the MGKK website exam format</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" role="img" aria-labelledby="title description">
+  <title id="title">EEM failover interface exercise</title>
+  <desc id="description">A newly drawn two-event EEM exercise showing a primary interface and a failover interface with command blanks.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.heading{font:700 25px Arial,sans-serif;fill:#0f172a}.label{font:17px Arial,sans-serif;fill:#475569}.codebox{fill:#0f172a}.code{font:17px Consolas,monospace;fill:#e2e8f0}.token{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.5}.token-text{font:16px Consolas,monospace;fill:#1e3a8a}.footer{font:14px Arial,sans-serif;fill:#64748b}
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="650"/>
+  <rect class="panel" x="22" y="22" width="916" height="606" rx="14"/>
+  <text class="heading" x="50" y="66">EEM Ethernet failover behavior</text>
+  <text class="label" x="50" y="100">Primary: GigabitEthernet4/0/9  |  Failover: GigabitEthernet3/0/10</text>
+  <rect class="codebox" x="50" y="128" width="860" height="204" rx="10"/>
+  <g class="code">
+    <text x="76" y="166">event manager applet SRV-1-Up</text>
+    <text x="76" y="202"> event interface name [ 2 ] parameter [ 1 ]</text>
+    <text x="76" y="238"> action 1.0 cli command "interface GigabitEthernet3/0/10"</text>
+    <text x="76" y="274"> action 2.0 cli command "no shutdown"</text>
+    <text x="76" y="310">!</text>
+  </g>
+  <rect class="codebox" x="50" y="348" width="860" height="132" rx="10"/>
+  <g class="code">
+    <text x="76" y="386">event manager applet SRV-1-Down</text>
+    <text x="76" y="422"> event interface name [ 2 ] parameter Up</text>
+    <text x="76" y="458"> action 1.0 cli command "interface GigabitEthernet3/0/10"</text>
+    <text x="76" y="476"> action 2.0 cli command "[ 3 ]"</text>
+  </g>
+  <text class="label" x="50" y="518">Command snippets</text>
+  <rect class="token" x="50" y="534" width="180" height="42" rx="8"/>
+  <text class="token-text" x="72" y="561">Down</text>
+  <rect class="token" x="244" y="534" width="320" height="42" rx="8"/>
+  <text class="token-text" x="260" y="561">GigabitEthernet4/0/9</text>
+  <rect class="token" x="578" y="534" width="180" height="42" rx="8"/>
+  <text class="token-text" x="600" y="561">Shutdown</text>
+  <text class="footer" x="50" y="606">Original illustrative layout; primary interface triggers the failover actions</text>
+</svg>

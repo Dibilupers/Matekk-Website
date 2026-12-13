@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><rect width="960" height="760" fill="#f8fafc"/><rect x="24" y="24" width="912" height="712" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="48" y="72" fill="#0f172a" font-size="24" font-weight="700" font-family="Arial">ENCOR Part 7 - Redrawn Exhibit Q4</text><text x="48" y="110" fill="#1f2937" font-size="18" font-family="Arial">Drag and drop the command snippets from the bottom onto the boxes to</text><text x="48" y="140" fill="#1f2937" font-size="18" font-family="Arial">configure an EEM applet to only allow important traffic on interface</text><text x="48" y="170" fill="#1f2937" font-size="18" font-family="Arial">GigabitEthernet1/0 when rxload exceeds 70%.</text><text x="48" y="708" fill="#64748b" font-size="14" font-family="Arial">Recreated locally for the MGKK website exam format</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="630" viewBox="0 0 640 420" role="img" aria-labelledby="title description">
+  <title id="title">Rxload event threshold</title>
+  <desc id="description">Cisco rxload uses a scale from 0 to 255. A threshold of 127 is approximately half of full scale.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.heading{font:700 25px Arial,sans-serif;fill:#0f172a}.label{font:19px Arial,sans-serif;fill:#334155}.small{font:16px Arial,sans-serif;fill:#475569}.scale{stroke:#64748b;stroke-width:12;stroke-linecap:round}.tick{stroke:#334155;stroke-width:3}.threshold{stroke:#b42318;stroke-width:4}.threshold-dot{fill:#b42318}.value{font:700 18px Arial,sans-serif;fill:#b42318}.code{font:16px Consolas,monospace;fill:#0f172a}.footer{font:12px Arial,sans-serif;fill:#64748b}
+    </style>
+  </defs>
+  <rect class="bg" width="640" height="420"/>
+  <rect class="panel" x="16" y="16" width="608" height="388" rx="14"/>
+  <text class="heading" x="38" y="58">Interface rxload event threshold</text>
+  <text class="label" x="38" y="98">Cisco IOS reports rxload on a scale from 0 to 255.</text>
+  <line class="scale" x1="76" y1="192" x2="564" y2="192"/>
+  <line class="tick" x1="76" y1="177" x2="76" y2="208"/>
+  <line class="tick" x1="320" y1="177" x2="320" y2="208"/>
+  <line class="tick" x1="564" y1="177" x2="564" y2="208"/>
+  <line class="threshold" x1="320" y1="148" x2="320" y2="219"/>
+  <circle class="threshold-dot" cx="320" cy="192" r="10"/>
+  <text class="small" x="76" y="238" text-anchor="middle">0</text>
+  <text class="value" x="320" y="134" text-anchor="middle">127</text>
+  <text class="small" x="320" y="238" text-anchor="middle">about 50%</text>
+  <text class="small" x="564" y="238" text-anchor="middle">255</text>
+  <rect x="38" y="278" width="564" height="66" rx="9" fill="#fff1f0" stroke="#f0aaa5" stroke-width="2"/>
+  <text class="label" x="54" y="305">Trigger condition: rxload greater than 127</text>
+  <text class="code" x="54" y="330">entry-op gt   entry-val 127   entry-type value</text>
+  <text class="footer" x="38" y="378">Recreated locally for the MGKK website exam format</text>
+</svg>
