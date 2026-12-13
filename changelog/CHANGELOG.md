@@ -4,6 +4,16 @@
 
 Commits included in this push:
 
+- `5c9574bd` - Restore choices for incomplete Supabase ENCOR questions when a
+  unique matching bundled question is available.
+
+Validation before push: ENCOR exam-format tests (92/92), targeted ESLint,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
 - `70707b72` - Fill ENCOR module quizzes from the bundled bank when Supabase
   has insufficient questions for a module, and show a friendlier load error.
 
