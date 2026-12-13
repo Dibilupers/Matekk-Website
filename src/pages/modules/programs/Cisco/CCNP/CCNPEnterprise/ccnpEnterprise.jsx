@@ -82,9 +82,9 @@ const specializations = {
 
 function Stat({ value, label, className = "", highlight = false }) {
 	return (
-		<div className={`program-stat-item flex min-w-0 flex-col items-center gap-1 px-2 py-4 text-center sm:flex-row sm:justify-center sm:gap-3 sm:px-3 sm:py-5 sm:text-left ${highlight ? "ccnp-stat-highlight bg-[#c6283d]" : ""} ${className}`}>
-			<strong className={`text-xl leading-none tracking-tight sm:text-[2rem] ${highlight ? "text-white" : "text-[#071126]"}`}>{value}</strong>
-			<span className={`text-[11px] leading-tight sm:max-w-24 sm:text-sm ${highlight ? "text-white" : "text-[#6f7d99]"}`}>{label}</span>
+		<div className={`program-stat-item flex min-w-0 flex-col items-center gap-1 px-2 py-4 text-center sm:flex-row sm:justify-center sm:gap-3 sm:px-3 sm:py-5 sm:text-left ${highlight ? "ccnp-stat-highlight" : ""} ${className}`}>
+			<strong className="text-xl leading-none tracking-tight text-[#071126] sm:text-[2rem]">{value}</strong>
+			<span className="text-[11px] leading-tight text-[#6f7d99] sm:max-w-24 sm:text-sm">{label}</span>
 		</div>
 	);
 }
@@ -344,9 +344,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 									const lessonProgress = module.tutorials.length
 										? (completedLessons / module.tutorials.length) * 100
 										: 0;
-									const isRedCompletedModule = module.tutorials.length > 0 &&
-										completedLessons === module.tutorials.length &&
-										(index + 1) % 2 === 0;
+									const usesRedProgress = (index + 1) % 2 === 0;
 									const moduleStatus = completedLessons === module.tutorials.length
 										? "Completed"
 										: completedLessons > 0
@@ -367,9 +365,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 														aria-valuemin={0}
 														aria-valuemax={module.tutorials.length}
 														aria-valuenow={completedLessons}
-														className={`relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border bg-[#edf5f6] text-sm font-bold ${isRedCompletedModule ? "border-[#c6283d]" : "border-[#c9dfe2]"}`}
+														className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#c9dfe2] bg-[#edf5f6] text-sm font-bold"
 													>
-														<span aria-hidden="true" className={`absolute inset-x-0 bottom-0 transition-[height] duration-500 ease-out ${isRedCompletedModule ? "bg-[#c6283d]" : "bg-[#005b6b]"}`} style={{ height: `${lessonProgress}%` }} />
+														<span aria-hidden="true" className={`absolute inset-x-0 bottom-0 transition-[height] duration-500 ease-out ${usesRedProgress ? "bg-[#c6283d]" : "bg-[#005b6b]"}`} style={{ height: `${lessonProgress}%` }} />
 														<span className={`relative z-10 transition-colors duration-300 ${lessonProgress > 50 ? "text-white" : "text-[#005b6b]"}`}>{index + 1}</span>
 													</span>
 													<span className="min-w-0 flex-1">
