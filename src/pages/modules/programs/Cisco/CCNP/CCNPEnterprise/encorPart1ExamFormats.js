@@ -1,4 +1,5 @@
 import { getExamRoute } from "../../../../../../utils/examRoutes.js";
+import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
@@ -57,14 +58,28 @@ function normalizeQuestionValue(value) {
 }
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
+	const recoveredQuestionBank = questionBank.map((question) => {
+		if (question.type !== "study") return question;
+		const candidates = recoverableQuestionsByPrompt.get(normalizeQuestionValue(question.prompt));
+		if (!candidates || candidates.size !== 1) return question;
+		const [fallbackQuestion] = candidates.values();
+		return {
+			...fallbackQuestion,
+			...(question.bankId !== undefined ? { bankId: question.bankId } : {}),
+			...(question.topic ? { topic: question.topic } : {}),
+			explanation: typeof question.explanation === "string" && question.explanation.trim()
+				? question.explanation
+				: fallbackQuestion.explanation,
+		};
+	});
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const completeQuestions = getUniqueQuestions(questionBank
+	const completeQuestions = getUniqueQuestions(recoveredQuestionBank
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
-	const allQuestionsOnly = getUniqueQuestions(questionBank.filter((question) => question.allQuestionsOnly))
+	const allQuestionsOnly = getUniqueQuestions(recoveredQuestionBank.filter((question) => question.allQuestionsOnly))
 		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
 	const allQuestionsOnlyKeys = new Set(allQuestionsOnly.map(getQuestionKey));
-	const referenceOnlyQuestions = getUniqueQuestions(questionBank.filter((question) =>
+	const referenceOnlyQuestions = getUniqueQuestions(recoveredQuestionBank.filter((question) =>
 		question.type === "study" || question.incompleteReason,
 	).filter((question) =>
 		!completeQuestionKeys.has(getQuestionKey(question)) &&
@@ -138,5 +153,20 @@ const previousPartQuestions = [
 	...reviewedParts.flatMap((part) => part.questions),
 ];
 const latestAdditionQuestions = latestAdditionParts.flatMap((part) => part.questions);
+const recoverableQuestionsByPrompt = new Map();
+for (const question of previousPartQuestions) {
+	if (
+		question.type === "study" ||
+		question.allQuestionsOnly ||
+		question.missingExhibit ||
+		question.incompleteReason ||
+		!isValidQuestion(question)
+	) continue;
+
+	const prompt = normalizeQuestionValue(question.prompt);
+	const candidates = recoverableQuestionsByPrompt.get(prompt) ?? new Map();
+	candidates.set(getQuestionKey(question), question);
+	recoverableQuestionsByPrompt.set(prompt, candidates);
+}
 
 export const CCNP_ENCOR_EXAM_FORMATS = buildCcnpEncorExamFormats(previousPartQuestions, latestAdditionQuestions);
