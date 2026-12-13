@@ -116,10 +116,19 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 9,
 		"id": "ccnp-encor-part7-q9",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the characteristics from the left onto the configuration models on the right.",
 		"exhibitImage": "/images/encor-part7/redrawn/q9.svg",
-		"answer": "Procedural: administrators require deep syntax and context knowledge; commands must run in a specified order. Declarative: states the desired outcome without specifying how to achieve it; Puppet is an example.",
+		"items": [
+			"Requires deep syntax and context knowledge",
+			"Defines commands that run in a specified order",
+			"States the desired outcome, not how to achieve it",
+			"Puppet is an example of this model"
+		],
+		"choices": ["Procedural", "Declarative"],
+		"answer": [0, 0, 1, 1],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true,
 		"explanation": "Procedural configuration describes the ordered steps to reach a state. Declarative configuration describes the desired state and leaves the implementation steps to the tool."
 	},
 	{
@@ -396,10 +405,12 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 29,
 		"id": "ccnp-encor-part7-q29",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the command snippets from the bottom onto the boxes to configure an EEM applet to enable a previously shutdown interface and send an alert to alert@cisco.com.",
 		"exhibitImage": "/images/encor-part7/redrawn/q29.svg",
-		"answer": "From top to bottom: event manager; applet; event syslog; pattern; mail server.",
+		"items": ["Blank 1", "Blank 2", "Blank 3", "Blank 4", "Blank 5"],
+		"choices": ["event manager", "applet", "event syslog", "pattern", "mail server"],
+		"answer": [0, 1, 2, 3, 4],
 		"explanation": "The applet uses an EEM syslog event to detect the interface-down message, then runs the interface recovery action and sends an email alert."
 	},
 	{
@@ -558,11 +569,18 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 40,
 		"id": "ccnp-encor-part7-q40",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the YANG nodes from the left onto the corresponding definitions on the right.",
-		"exhibit": "Match each definition to a YANG node:\n\nA. Used to define an array of values of one type\nB. Defines an interior data node in the schema tree\nC. Contains a single simple value such as an integer or string\nD. Groups related nodes into a subtree",
-		"exhibitLabel": "YANG node definitions",
-		"answer": "A: leaf-list; B: list; C: leaf; D: container",
+		"items": ["leaf-list", "list", "leaf", "container"],
+		"choices": [
+			"Used to define an array of values of one type",
+			"Defines an interior data node in the schema tree",
+			"Contains a single simple value such as an integer or string",
+			"Groups related nodes into a subtree"
+		],
+		"answer": [0, 1, 2, 3],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": false,
 		"explanation": "A `leaf-list` holds multiple values of one type, a `list` holds repeating entries, a `leaf` holds a single value, and a `container` groups related nodes."
 	},
 	{
@@ -614,10 +632,15 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 44,
 		"id": "ccnp-encor-part7-q44",
-		"type": "text",
-		"prompt": "An engineer applies an ERSPAN configuration to CR1 and captures data. Which configuration did the engineer apply?",
-		"exhibitImage": "/images/encor-part7/redrawn/q44.svg",
-		"answer": "Option D",
+		"type": "single",
+		"prompt": "An engineer configures an ERSPAN session on CR1. A captured packet has source IP 172.30.120.2 and destination IP 172.30.130.2. Each option uses source interface GigabitEthernet0/2 and ERSPAN ID 100. Which configuration did the engineer apply?",
+		"options": [
+			"destination ip address 172.30.130.2; origin ip address 172.30.130.1",
+			"destination ip address 192.168.1.10; origin ip address 172.30.120.2",
+			"destination ip address 192.168.1.10; origin ip address 172.30.130.1",
+			"destination ip address 172.30.130.2; origin ip address 172.30.120.2"
+		],
+		"answer": 3,
 		"explanation": "The captured packet has source `172.30.120.2` and destination `172.30.130.2`. Option D configures the ERSPAN origin address and destination IP to match."
 	},
 	{
@@ -651,10 +674,12 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 47,
 		"id": "ccnp-encor-part7-q47",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the snippets onto the blanks within the code to construct a script that brings up the failover Ethernet port if the primary port goes down and also shuts down the failover port when the primary returns to service. Not all options are used.",
 		"exhibitImage": "/images/encor-part7/redrawn/q47.svg",
-		"answer": "Top to bottom: Down; GigabitEthernet4/0/9; Shutdown.",
+		"items": ["Blank 1", "Blank 2", "Blank 3"],
+		"choices": ["Down", "GigabitEthernet4/0/9", "Shutdown"],
+		"answer": [0, 1, 2],
 		"explanation": "The EEM applets monitor the primary interface: when it goes down, the backup interface is enabled; when the primary returns, the backup interface is shut down."
 	},
 	{
@@ -867,10 +892,15 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 62,
 		"id": "ccnp-encor-part7-q62",
-		"type": "text",
-		"prompt": "An engineer must enable IPsec encryption between subnet 172.16.1.0/24 and 172.16.2.0/24 via an ISP. Which command set is needed on R1 to finalize this configuration?",
-		"exhibitImage": "/images/encor-part7/redrawn/q62.svg",
-		"answer": "Option C",
+		"type": "single",
+		"prompt": "An engineer must enable IPsec encryption between subnets 172.16.1.0/24 and 172.16.2.0/24 via an ISP. R1's peer is 10.0.2.1, the crypto map is CRYPTOMAP 10, and ACL 100 identifies the protected traffic. Which command set finalizes the configuration?",
+		"options": [
+			"set peer 10.0.1.2; match ip access-list 100",
+			"set peer 10.0.2.1; match ip access-list 100",
+			"set peer 10.0.2.1; match address 100",
+			"set peer 10.0.1.2; match address 100"
+		],
+		"answer": 2,
 		"explanation": "The peer address is `10.0.2.1`, and the crypto map references access list 100 with `match address 100`."
 	},
 	{
@@ -1022,11 +1052,17 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 73,
 		"id": "ccnp-encor-part7-q73",
-		"type": "text",
-		"prompt": "An engineer is monitoring the ToS field on Gi0/0, Gi0/1, and Gi0/2 on router. Which additional command set must be applied?",
-		"exhibit": "R2# show running-config\nflow record R2_v4\n match ipv4 tos\n collect counter bytes long\n collect counter packets long\nflow monitor ToS_MONITOR\n record R2_v4\n exporter EXPORTER-1\n cache type normal\n cache entries 8192\ninterface GigabitEthernet0/0\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/1\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/2\n ip flow monitor ToS_MONITOR input\nflow exporter EXPORTER-1\n destination 172.16.10.2\n transport udp 90\n\nOption A: match ipv6 traffic-class; match ipv6 protocol\nOption B: match interface input; match interface output\nOption C: match transport source-port; match transport destination-port\nOption D: match ipv4 source address; match ipv4 destination address",
+		"type": "single",
+		"prompt": "An engineer is monitoring the ToS field on Gi0/0, Gi0/1, and Gi0/2 on R2. Which additional command set must be applied?",
 		"exhibitLabel": "Flexible NetFlow configuration",
-		"answer": "Option B",
+		"exhibit": "R2# show running-config\nflow record R2_v4\n match ipv4 tos\n collect counter bytes long\n collect counter packets long\nflow monitor ToS_MONITOR\n record R2_v4\n exporter EXPORTER-1\n cache type normal\n cache entries 8192\ninterface GigabitEthernet0/0\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/1\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/2\n ip flow monitor ToS_MONITOR input\nflow exporter EXPORTER-1\n destination 172.16.10.2\n transport udp 90",
+		"options": [
+			"match ipv6 traffic-class; match ipv6 protocol",
+			"match interface input; match interface output",
+			"match transport source-port; match transport destination-port",
+			"match ipv4 source address; match ipv4 destination address"
+		],
+		"answer": 1,
 		"explanation": "The flow record already matches IPv4 ToS. Add `match interface input` and `match interface output` so the record can identify the interface associated with each flow."
 	},
 	{
@@ -1207,10 +1243,12 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 86,
 		"id": "ccnp-encor-part7-q86",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "An engineer wants a router to periodically check the reachability of several IP addresses that are stored in a text file named “server_list.txt” on the local flash of the device. If the ping fails, a message must be logged. Drag and drop the command snippets from the right onto the boxes to complete the applet.",
 		"exhibitImage": "/images/encor-part7/redrawn/q86.svg",
-		"answer": "Top to bottom: watchdog; foreach; regexp; syslog msg.",
+		"items": ["Blank 1", "Blank 2", "Blank 3", "Blank 4"],
+		"choices": ["watchdog", "foreach", "regexp", "syslog msg"],
+		"answer": [0, 1, 2, 3],
 		"explanation": "The applet runs periodically, iterates through the loaded IP addresses, checks the ping result, and logs a message when a ping fails. The check must use the result of the ping command."
 	},
 	{
@@ -1261,11 +1299,18 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 90,
 		"id": "ccnp-encor-part7-q90",
-		"type": "text",
+		"type": "single",
 		"prompt": "The administrator is writing a script to fetch the configuration of all VRFs on a device and report whether the IPv6 address family is enabled. Which variant of the IPv6Status() function accomplishes this goal without raising an exception?",
 		"exhibit": "VRF = {\n    \"name\": \"RED\",\n    \"rd\": \"65000:1\",\n    \"address-family\": {\"ipv6\": {}}\n}\n\nOption A\nif (\"address-family\" in VRF) and (\"ipv6\" in VRF[\"address-family\"]):\n\nOption B\nif \"ipv6\" in VRF:\n\nOption C\nif (\"ipv6\" in VRF[\"address-family\"]) and (\"address-family\" in VRF):\n\nOption D\nif \"ipv6\" in VRF[\"address-family\"]:",
-		"exhibitLabel": "VRF JSON and function choices",
-		"answer": "Option A",
+		"exhibit": "VRF = {\n    \"name\": \"RED\",\n    \"rd\": \"65000:1\",\n    \"address-family\": {\"ipv6\": {}}\n}",
+		"exhibitLabel": "VRF JSON",
+		"options": [
+			"if (\"address-family\" in VRF) and (\"ipv6\" in VRF[\"address-family\"]):",
+			"if \"ipv6\" in VRF:",
+			"if (\"ipv6\" in VRF[\"address-family\"]) and (\"address-family\" in VRF):",
+			"if \"ipv6\" in VRF[\"address-family\"]:"
+		],
+		"answer": 0,
 		"explanation": "Option A checks that `address-family` exists before indexing into it, preventing a `KeyError` for VRFs without that field."
 	},
 	{

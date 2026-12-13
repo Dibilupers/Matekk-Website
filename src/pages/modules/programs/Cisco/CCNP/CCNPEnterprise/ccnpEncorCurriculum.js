@@ -61,14 +61,9 @@ export const CCNP_ENCOR_CURRICULUM = [
 		title: "Automation",
 		description: "Use Python, APIs, data formats, and event-driven tools to automate enterprise network operations.",
 		tutorials: [
-			{ number: "6.1", title: "Connect Python to GNS3 for Automation in Windows 10", summary: "Set up a Python workflow to interact with a GNS3 lab.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/connect-python-to-gns3" },
-			{ number: "6.2", title: "Python for ENCOR", summary: "Use Python dictionaries and the json module to serialize data and work with JSON files.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/python-for-encor" },
-			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use EEM applets, CLI events, syslog, synchronous command control, and IP SLA triggers.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/embedded-event-manager-eem" },
-			{ number: "6.4", title: "REST API Tutorial", summary: "Review REST principles, HTTP methods, CRUD operations, request bodies, and response codes.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/rest-api-tutorial" },
-			{ number: "6.5", title: "Puppet Tutorial", summary: "Study Puppet architecture, manifests, modules, catalogs, agents, and configuration workflows.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/puppet-tutorial" },
-			{ number: "6.6", title: "Chef Tutorial", summary: "Learn Chef infrastructure automation with workstations, cookbooks, recipes, and managed nodes.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/chef-tutorial" },
-			{ number: "6.7", title: "Ansible Tutorial", summary: "Explore agentless automation, inventories, playbooks, tasks, modules, and Cisco IOS examples.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/ansible-tutorial" },
-			{ number: "6.8", title: "JSON Tutorial", summary: "Review JSON syntax, objects, arrays, and parsing JSON data with Python.", path: "/modules/programs/ccnp/enterprise/knowledge-hub/json-tutorial" },
+			{ number: "6.1", title: "Connect Python to GNS3 for Automation in Windows 10", summary: "Set up a Python workflow to interact with a GNS3 lab." },
+			{ number: "6.2", title: "Python for ENCOR", summary: "Practice Python fundamentals relevant to enterprise network automation." },
+			{ number: "6.3", title: "Embedded Event Manager (EEM) Tutorial", summary: "Use event-driven policies to automate Cisco IOS actions." },
 		],
 	},
 ];

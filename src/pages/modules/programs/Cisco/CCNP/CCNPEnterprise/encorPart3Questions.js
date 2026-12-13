@@ -78,7 +78,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"CoreSW-1(config)# interface vlan 10 CoreSW-1(config-if)# standby 10 priority 100"
 		],
 		"answer": 2,
-		"exhibitImage": "/images/encor-part3/redrawn/q5.svg"
+		"exhibitImage": "/images/encor-part3/q5.png"
 	},
 	{
 		"sourceQuestionNumber": 6,
@@ -169,7 +169,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			0,
 			3
 		],
-		"exhibitImage": "/images/encor-part3/redrawn/q11.svg"
+		"exhibitImage": "/images/encor-part3/q11.png"
 	},
 	{
 		"sourceQuestionNumber": 12,
@@ -210,6 +210,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"operates over DTLS/TLS authenticated and secured tunnels"
 		],
 		"answer": 0,
+		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
 	},
 	{
 		"sourceQuestionNumber": 15,
@@ -346,7 +347,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Option D\nip sla 6\nicmp-echo 10.0.1.3 source-ip 10.0.0.3\nfrequency 300\nip sla schedule 6 life forever start-time now\nshow ip protocol"
 		],
 		"answer": 2,
-		"exhibitQuality": "partial"
+		"exhibit": "R1(config)# ip nat inside source static 192.168.10.17 192.168.27.42"
 	},
 	{
 		"sourceQuestionNumber": 24,
@@ -523,7 +524,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"(config-mon-erspan-src-dst)#ip address 10.10.10.10"
 		],
 		"answer": 3,
-		"exhibitImage": "/images/encor-part3/redrawn/q37.svg"
+		"exhibitImage": "/images/encor-part3/q37.png"
 	},
 	{
 		"sourceQuestionNumber": 38,
@@ -568,8 +569,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Apply a policy to filter OSPF packets on R2."
 		],
 		"answer": 2,
-		"exhibitQuality": "partial",
-		"exhibitImage": "/images/encor-part3/redrawn/q40.svg"
+		"exhibitImage": "/images/encor-part3/q40.png"
 	},
 	{
 		"sourceQuestionNumber": 41,
@@ -636,7 +636,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R4(config-router)#neighbor 10.2.2.2 weight 200"
 		],
 		"answer": 0,
-		"exhibitImage": "/images/encor-part3/redrawn/q45.svg"
+		"exhibitImage": "/images/encor-part3/q45.png"
 	},
 	{
 		"sourceQuestionNumber": 46,
@@ -750,7 +750,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"implement Wi-Fi direct policy"
 		],
 		"answer": 0,
-		"exhibitImage": "/images/encor-part3/redrawn/q53.svg"
+		"exhibitImage": "/images/encor-part3/q53.png"
 	},
 	{
 		"sourceQuestionNumber": 54,
@@ -827,7 +827,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R1# username admin privilege 15 aaa authorization exec default local"
 		],
 		"answer": 1,
-		"exhibitImage": "/images/encor-part3/redrawn/q58.svg"
+		"exhibitImage": "/images/encor-part3/q58.png"
 	},
 	{
 		"sourceQuestionNumber": 59,
@@ -911,16 +911,15 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"sourceQuestionNumber": 64,
 		"id": "ccnp-encor-part3-q64",
 		"type": "single",
-		"prompt": "Refer to the NETCONF error reply. What does the unknown-namespace error indicate?",
+		"prompt": "Refer to the exhibit. What does the error message relay to the administrator who is trying to configure a Cisco IOS device?",
 		"options": [
-			"The request uses a namespace for a data model the device does not support.",
-			"The device received a valid NETCONF request and completed it successfully.",
-			"The request uses a supported data model, but the operation failed for another reason.",
+			"A NETCONF request was made for a data model that does not exist.",
+			"The device received a valid NETCONF request and serviced it without error.",
+			"A NETCONF message with valid content based on the YANG data models was made, but the request failed.",
 			"The NETCONF running datastore is currently locked."
 		],
 		"answer": 0,
-		"exhibitQuality": "illustrative",
-		"exhibitImage": "/images/encor-part3/redrawn/q64.svg"
+		"exhibitImage": "/images/encor-part3/q64.png"
 	},
 	{
 		"sourceQuestionNumber": 65,
@@ -1007,7 +1006,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R4(config)# router bgp 65020 R4(config-router)# bgp default local-preference 200 R5(config)# router bgp 65020 R5(config-router)# bgp default local-preference 300"
 		],
 		"answer": 1,
-		"exhibitImage": "/images/encor-part3/redrawn/q69.svg"
+		"exhibitImage": "/images/encor-part3/q69.png"
 	},
 	{
 		"sourceQuestionNumber": 70,
@@ -1037,7 +1036,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		],
 		"dragDropMode": "items-to-choices",
 		"dragDropAllowChoiceReuse": true,
-		"exhibitImage": "/images/encor-part3/redrawn/q70.svg"
+		"exhibitImage": "/images/encor-part3/q70.png"
 	},
 	{
 		"sourceQuestionNumber": 71,

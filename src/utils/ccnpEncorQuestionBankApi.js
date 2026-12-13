@@ -6,6 +6,56 @@ const ENCOR_MODULE = "CCNP ENCOR";
 let cachedQuestions = null;
 let pendingQuestions = null;
 
+function splitEmbeddedOptions(row) {
+  if (row.choices?.trim() || typeof row.question_text !== "string") return row;
+  const marker = /Options \(not separable\):/i.exec(row.question_text);
+  if (!marker) return row;
+
+  const optionText = row.question_text.slice(marker.index + marker[0].length).trim();
+  const options = [];
+  let start = -1;
+  const stack = [];
+  let quote = null;
+  let escaped = false;
+  const matchingOpen = { "}": "{", "]": "[" };
+
+  for (let index = 0; index < optionText.length; index += 1) {
+    const character = optionText[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === quote) quote = null;
+      continue;
+    }
+
+    if (character === "'" || character === '"') {
+      quote = character;
+      continue;
+    }
+    if (character === "{" || character === "[") {
+      if (stack.length === 0) start = index;
+      stack.push(character);
+      continue;
+    }
+    if (character !== "}" && character !== "]") continue;
+    if (stack.pop() !== matchingOpen[character]) return row;
+    if (stack.length === 0 && start >= 0) {
+      options.push(optionText.slice(start, index + 1).trim());
+      start = -1;
+    }
+  }
+
+  if (stack.length || options.length < 2) return row;
+  const choices = Object.fromEntries(
+    options.map((option, index) => [String.fromCharCode(65 + index), option]),
+  );
+  return {
+    ...row,
+    question_text: row.question_text.slice(0, marker.index).trim(),
+    choices: JSON.stringify(choices),
+  };
+}
+
 export function loadCcnpEncorQuestionBank() {
   if (cachedQuestions) return Promise.resolve(cachedQuestions);
   pendingQuestions ??= fetch(
@@ -18,7 +68,7 @@ export function loadCcnpEncorQuestionBank() {
       if (!Array.isArray(rows)) throw new TypeError("ENCOR question bank response was not a list.");
       const encorRows = rows.filter((row) =>
         String(row.module ?? "").trim().toLocaleLowerCase() === ENCOR_MODULE.toLocaleLowerCase(),
-      );
+      ).map(splitEmbeddedOptions);
       const questions = [];
       const problems = [];
       for (let index = 0; index < encorRows.length; index += 1) {
@@ -38,6 +88,12 @@ export function loadCcnpEncorQuestionBank() {
         const question = converted.questions[0];
         if (question && isValidQuestion(question)) {
           question.bankId = row.id;
+          if (row.afterExhibitText?.trim()) {
+            delete question.afterExhibit;
+            question.exhibit = row.afterExhibitText.trim();
+            question.exhibitLabel = "Exhibit";
+            question.hideExhibitImage = true;
+          }
           if (missingExhibit || problem?.problem === "referenced exhibit has no available text or image") {
             delete question.exhibitImage;
             question.allQuestionsOnly = true;

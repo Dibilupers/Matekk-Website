@@ -1,5 +1,4 @@
 import { getExamRoute } from "../../../../../../utils/examRoutes.js";
-import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
@@ -17,7 +16,7 @@ const FORMAT_DETAILS = [
 	{ key: "all_questions", name: "All Questions Exam", durationSeconds: null },
 ];
 
-// Standard formats include reviewed parts; the newest unreviewed part stays preview-only.
+// Standard formats include all parts; the newest unreviewed part also gets a review preview.
 const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
 	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: true },
@@ -59,18 +58,17 @@ function normalizeQuestionValue(value) {
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const gradableQuestions = questionBank.filter((question) =>
-		question.type !== "study" &&
-		!question.incompleteReason &&
-		isValidQuestion(question),
-	);
-	const completeQuestions = getUniqueQuestions(gradableQuestions
+	const completeQuestions = getUniqueQuestions(questionBank
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
-	const allQuestionsOnly = getUniqueQuestions(gradableQuestions.filter((question) => question.allQuestionsOnly))
+	const allQuestionsOnly = getUniqueQuestions(questionBank.filter((question) => question.allQuestionsOnly))
 		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
+	const allQuestionsOnlyKeys = new Set(allQuestionsOnly.map(getQuestionKey));
 	const referenceOnlyQuestions = getUniqueQuestions(questionBank.filter((question) =>
 		question.type === "study" || question.incompleteReason,
+	).filter((question) =>
+		!completeQuestionKeys.has(getQuestionKey(question)) &&
+		!allQuestionsOnlyKeys.has(getQuestionKey(question)),
 	));
 	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly, ...referenceOnlyQuestions];
 	const formats = {};

@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
@@ -14,6 +13,7 @@ import {
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
 	CCNP_ENCOR_EXAM_FORMATS,
 } from "./encorPart1ExamFormats.js";
+import { existsSync, readFileSync } from "node:fs";
 
 test("Part 3 contains 77 valid source questions with its intended interactive types", () => {
 	assert.equal(CCNP_ENCOR_PART3_QUESTIONS.length, 77);
@@ -79,15 +79,15 @@ test("Part 4 question 20 has an executable-looking Python exhibit with sample in
 	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 20);
 
 	assert.match(question.exhibit, /^vlan_list = "VLAN 10 => active"/);
-	assert.match(question.exhibit, /for line in vlan_list\.split\("\\n"\):\n        if not line\.strip\(\):\n            continue/);
-	assert.match(question.exhibit, /    return vlan_list_dict/);
+	assert.match(question.exhibit, /for line in vlan_list\.split\("\\n"\):\n {8}if not line\.strip\(\):\n {12}continue/);
+	assert.match(question.exhibit, /\n {4}return vlan_list_dict/);
 	assert.equal(question.options[question.answer], "dictionary with a key-value pair");
 });
 
 test("Part 4 question 46 prints two correctly formatted dictionary entries", () => {
 	const question = CCNP_ENCOR_PART4_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 46);
 
-	assert.match(question.exhibit, /for key, value in args_dict\.items\(\):\n    txt = .+\n    print\(txt\)/);
+	assert.match(question.exhibit, /for key, value in args_dict\.items\(\):\n {4}txt = .+\n {4}print\(txt\)/);
 	assert.equal(
 		question.options[question.answer],
 		"1st_item####### : 645298791871446\n2nd_item_that_must_display : jlugyydt##",
@@ -187,38 +187,6 @@ test("Part 5 has local redraws for its image exhibits", () => {
 		assert.match(readFileSync(exhibitPath, "utf8"), /<svg\b[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/);
 		return true;
 	}));
-});
-
-test("Latest Addition NETCONF error exhibit identifies an unsupported namespace", () => {
-	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 64);
-	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
-	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
-	const exhibit = readFileSync(exhibitPath, "utf8");
-
-	assert.equal(question.exhibitQuality, "illustrative");
-	assert.match(question.exhibitImage, /\/redrawn\/q64\.svg$/);
-	assert.match(question.prompt, /unknown-namespace/i);
-	assert.match(question.options[question.answer], /namespace.*data model.*device does not support/i);
-	assert.match(exhibit, /&lt;error-tag&gt;unknown-namespace&lt;\/error-tag&gt;/);
-	assert.match(exhibit, /&lt;bad-namespace&gt;urn:example:missing-model&lt;\/bad-namespace&gt;/);
-	assert.doesNotMatch(exhibit, /source exhibit ends here|no error response is included/i);
-});
-
-test("Part 3 removes unrelated exhibits and flags incomplete exhibits", () => {
-	const questionByNumber = new Map(
-		CCNP_ENCOR_PART3_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
-	);
-	const wanQuestion = questionByNumber.get(14);
-	const ipSlaQuestion = questionByNumber.get(23);
-	const ospfQuestion = questionByNumber.get(40);
-
-	assert.equal(wanQuestion.exhibit, undefined);
-	assert.equal(ipSlaQuestion.answer, 2);
-	assert.equal(ipSlaQuestion.exhibit, undefined);
-	assert.equal(ipSlaQuestion.exhibitQuality, "partial");
-	assert.match(ipSlaQuestion.prompt, /measure the response time/i);
-	assert.equal(ospfQuestion.exhibitQuality, "partial");
-	assert.match(ospfQuestion.exhibitImage, /\/redrawn\/q40\.svg$/);
 });
 
 test("Part 3 matching and drag-and-drop questions preserve their answer mappings", () => {
@@ -477,7 +445,7 @@ test("deduplicates identical questions without dropping distinct answer variants
 	assert.equal(formats.short, undefined);
 });
 
-test("keeps the newest part out of standard exams and isolates it in the review preview", () => {
+test("isolates the newest part in the review preview", () => {
 	const latestPartQuestions = Array.from({ length: 64 }, (_, index) => ({
 		id: `ccnp-encor-part2-q${index + 1}`,
 		type: "single",
@@ -491,8 +459,6 @@ test("keeps the newest part out of standard exams and isolates it in the review 
 	for (const key of ["short", "all_questions"]) {
 		assert.equal(formats[key].questionBank.length, CCNP_ENCOR_PART1_QUESTIONS.length, `${key} excludes the newest part`);
 	}
-	assert.equal(formats.medium, undefined);
-	assert.equal(formats.long, undefined);
 	assert.equal(formats.latest_addition.questionCount, latestPartQuestions.length);
 	assert.deepEqual(
 		new Set(formats.latest_addition.questionBank.map((question) => question.id)),
@@ -600,6 +566,200 @@ test("Part 7 referenced exhibits are present, local, and source-aligned", () => 
 	const jsonRpcQuestion = questionById.get("ccnp-encor-part7-q106");
 	assert.match(jsonRpcQuestion.exhibit, /"result":\{"body"/);
 	assert.equal(jsonRpcQuestion.answer, 2);
+});
+
+test("ENCOR A-D choices are native options, not embedded exhibits", () => {
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const encorBanks = [
+		CCNP_ENCOR_PART1_QUESTIONS,
+		CCNP_ENCOR_PART2_QUESTIONS,
+		CCNP_ENCOR_PART3_QUESTIONS,
+		CCNP_ENCOR_PART4_QUESTIONS,
+		CCNP_ENCOR_PART5_QUESTIONS,
+		CCNP_ENCOR_PART6_QUESTIONS,
+		CCNP_ENCOR_PART7_QUESTIONS,
+	];
+	const exhibitChoiceQuestions = encorBanks.flat().filter((question) => {
+		const exhibitParts = [
+			question.exhibit,
+			JSON.stringify(question.exhibitPanels ?? ""),
+			JSON.stringify(question.exhibitDiagram ?? ""),
+		];
+		if (question.exhibitImage && /\.svg$/i.test(question.exhibitImage)) {
+			const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+			if (existsSync(exhibitPath)) exhibitParts.push(readFileSync(exhibitPath, "utf8"));
+		}
+		const exhibitContent = exhibitParts.join("\n");
+		return /\bOption [A-D]\b/.test(exhibitContent) ||
+			/(?:^|\n)\s*[A-D][.):]\s+\S/m.test(exhibitContent);
+	});
+	const optionLabelAnswers = encorBanks.flat().filter((question) =>
+		typeof question.answer === "string" && /^Option [A-D]$/.test(question.answer),
+	);
+	const placeholderOptionQuestions = encorBanks.flat().filter((question) =>
+		Array.isArray(question.options) &&
+		question.options.some((option) => /^Use Option [A-D]$/i.test(option)),
+	);
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART7_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const erspanQuestion = questionByNumber.get(44);
+	const ipsecQuestion = questionByNumber.get(62);
+	const netflowQuestion = questionByNumber.get(73);
+	const vrfQuestion = questionByNumber.get(90);
+	const samplerQuestion = CCNP_ENCOR_PART2_QUESTIONS.find((question) =>
+		question.sourceQuestionNumber === 80,
+	);
+
+	assert.deepEqual(exhibitChoiceQuestions, []);
+	assert.deepEqual(optionLabelAnswers, []);
+	assert.deepEqual(placeholderOptionQuestions, []);
+	assert.ok([erspanQuestion, ipsecQuestion].every((question) =>
+		question.type === "single" &&
+		question.options.length === 4 &&
+		isValidQuestion(question) &&
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question) &&
+		question.exhibitImage === undefined,
+	));
+	assert.equal(erspanQuestion.answer, 3);
+	assert.match(erspanQuestion.prompt, /source IP 172\.30\.120\.2 and destination IP 172\.30\.130\.2/);
+	assert.match(erspanQuestion.options[3], /destination ip address 172\.30\.130\.2; origin ip address 172\.30\.120\.2/);
+	assert.equal(ipsecQuestion.answer, 2);
+	assert.match(ipsecQuestion.prompt, /peer is 10\.0\.2\.1.*crypto map is CRYPTOMAP 10.*ACL 100/s);
+	assert.match(ipsecQuestion.options[2], /set peer 10\.0\.2\.1; match address 100/);
+	assert.equal(netflowQuestion.type, "single");
+	assert.ok(isValidQuestion(netflowQuestion));
+	assert.equal(netflowQuestion.answer, 1);
+	assert.deepEqual(netflowQuestion.options, [
+		"match ipv6 traffic-class; match ipv6 protocol",
+		"match interface input; match interface output",
+		"match transport source-port; match transport destination-port",
+		"match ipv4 source address; match ipv4 destination address",
+	]);
+	assert.match(netflowQuestion.exhibit, /transport udp 90$/);
+	assert.equal(vrfQuestion.type, "single");
+	assert.ok(isValidQuestion(vrfQuestion));
+	assert.equal(vrfQuestion.answer, 0);
+	assert.match(vrfQuestion.exhibit, /"address-family": \{"ipv6": \{\}\}/);
+	assert.deepEqual(vrfQuestion.options, [
+		"if (\"address-family\" in VRF) and (\"ipv6\" in VRF[\"address-family\"]):",
+		"if \"ipv6\" in VRF:",
+		"if (\"ipv6\" in VRF[\"address-family\"]) and (\"address-family\" in VRF):",
+		"if \"ipv6\" in VRF[\"address-family\"]:",
+	]);
+	assert.equal(samplerQuestion.type, "single");
+	assert.ok(isValidQuestion(samplerQuestion));
+	assert.equal(samplerQuestion.answer, 2);
+	assert.equal(samplerQuestion.exhibitPanels, undefined);
+	assert.deepEqual(samplerQuestion.options, [
+		"sampler SAMPLER-1\n mode random 1-out-of 2\n flow FLOW-MONITOR-1\n\ninterface GigabitEthernet0/0/0\n ip flow monitor SAMPLER-1 input",
+		"sampler SAMPLER-1\n no mode random 1-out-of 2\n mode percent 50\n\ninterface GigabitEthernet0/0/0\n ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input",
+		"interface GigabitEthernet0/0/0\n ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input",
+		"flow monitor FLOW-MONITOR-1\n record v4_r1\n sampler SAMPLER-1\n\ninterface GigabitEthernet0/0/0\n ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input",
+	]);
+});
+
+test("Part 7 drag-and-drop questions use the interactive matching format", () => {
+	const dragDropQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) =>
+		/drag and drop/i.test(question.prompt),
+	);
+	const questionByNumber = new Map(
+		dragDropQuestions.map((question) => [question.sourceQuestionNumber, question]),
+	);
+
+	assert.deepEqual(
+		dragDropQuestions.map((question) => question.sourceQuestionNumber),
+		[9, 29, 40, 47, 86],
+	);
+	assert.ok(dragDropQuestions.every((question) =>
+		question.type === "drag_drop" && isValidQuestion(question),
+	));
+	assert.ok(dragDropQuestions.every((question) =>
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question),
+	));
+
+	assert.deepEqual(questionByNumber.get(9).answer, [0, 0, 1, 1]);
+	assert.equal(questionByNumber.get(9).dragDropAllowChoiceReuse, true);
+	assert.deepEqual(questionByNumber.get(29).answer, [0, 1, 2, 3, 4]);
+	assert.deepEqual(questionByNumber.get(40).items, ["leaf-list", "list", "leaf", "container"]);
+	assert.deepEqual(questionByNumber.get(40).answer, [0, 1, 2, 3]);
+	assert.deepEqual(questionByNumber.get(47).answer, [0, 1, 2]);
+	assert.deepEqual(questionByNumber.get(86).answer, [0, 1, 2, 3]);
+});
+
+test("Part 5 drag-and-drop questions align draggable sides with their prompts", () => {
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART5_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const codeBlankQuestions = [30, 39, 60].map((number) => questionByNumber.get(number));
+
+	assert.ok(codeBlankQuestions.every((question) =>
+		question.type === "drag_drop" &&
+		question.dragDropMode === undefined &&
+		question.items.length === question.answer.length &&
+		question.choices.length > question.items.length &&
+		isValidQuestion(question),
+	));
+	assert.equal(questionByNumber.get(30).items.length, 3);
+	assert.equal(questionByNumber.get(30).choices.length, 5);
+	assert.deepEqual(questionByNumber.get(30).answer, [0, 1, 2]);
+
+	const sdAccessQuestion = questionByNumber.get(38);
+	assert.deepEqual(sdAccessQuestion.items, ["Control-plane node", "Border node", "Edge node"]);
+	assert.deepEqual(sdAccessQuestion.choices, [
+		"Maintains endpoint-ID to location mappings",
+		"Connects the fabric to external Layer 3 networks",
+		"Connects wired endpoints to the fabric",
+		"Provides wireless-controller services for APs and wireless endpoints",
+	]);
+	assert.equal(sdAccessQuestion.dragDropMode, "items-to-choices");
+	assert.equal(sdAccessQuestion.dragDropAllowChoiceReuse, false);
+	assert.deepEqual(sdAccessQuestion.answer, [0, 1, 2]);
+	assert.deepEqual(questionByNumber.get(47).items, ["VNID", "NVE", "VTEP", "VXLAN"]);
+	assert.deepEqual(questionByNumber.get(47).answer, [0, 2, 1, 3]);
+	assert.deepEqual(questionByNumber.get(67).items, [
+		"Secure Network Analytics",
+		"Secure Email Gateway",
+		"Secure Endpoint",
+		"Umbrella",
+		"Firepower Threat Defense",
+	]);
+});
+
+test("Part 6 drag-and-drop questions preserve source options and mappings", () => {
+	const dragDropQuestions = CCNP_ENCOR_PART6_QUESTIONS.filter((question) =>
+		/drag and drop/i.test(question.prompt),
+	);
+	const questionByNumber = new Map(
+		dragDropQuestions.map((question) => [question.sourceQuestionNumber, question]),
+	);
+
+	assert.deepEqual(
+		dragDropQuestions.map((question) => question.sourceQuestionNumber),
+		[16, 25, 29, 43, 62, 77],
+	);
+	assert.ok(dragDropQuestions.every((question) =>
+		question.type === "drag_drop" && isValidQuestion(question),
+	));
+	assert.ok(dragDropQuestions.every((question) =>
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question),
+	));
+	assert.deepEqual(questionByNumber.get(16).answer, [1, 1, 0]);
+	assert.deepEqual(questionByNumber.get(25).answer, [0, 1, 1, 0]);
+	assert.deepEqual(questionByNumber.get(29).answer, [0, 2, 1, 0]);
+	assert.deepEqual(questionByNumber.get(43).answer, [2, 4, 5]);
+	assert.deepEqual(questionByNumber.get(62).answer, [1, 4, 5]);
+
+	const restconfQuestion = questionByNumber.get(77);
+	assert.equal(restconfQuestion.items.length, 3);
+	assert.equal(restconfQuestion.choices.length, 6);
+	assert.deepEqual(restconfQuestion.answer, [5, 3, 2]);
+	assert.equal(restconfQuestion.exhibitLabel, "RESTCONF response");
+	const response = JSON.parse(restconfQuestion.exhibit);
+	assert.equal(
+		response["Cisco-IOS-XE-native:GigabitEthernet"].ip.address.primary.address,
+		"10.0.0.151",
+	);
 });
 
 test("Part 2 question 1 remains valid and included in standard exams after review", () => {
@@ -1202,7 +1362,8 @@ test("Part 2 questions 62 through 83 preserve their source answers, exhibits, an
 	assert.ok(questions.find((question) => question.sourceQuestionNumber === 62).exhibitDiagram);
 	assert.ok(questions.find((question) => question.sourceQuestionNumber === 78).exhibitPanels.length);
 	assert.ok(questions.find((question) => question.sourceQuestionNumber === 79).exhibitDiagram);
-	assert.ok(questions.find((question) => question.sourceQuestionNumber === 80).exhibitPanels.length);
+	assert.equal(questions.find((question) => question.sourceQuestionNumber === 80).options.length, 4);
+	assert.equal(questions.find((question) => question.sourceQuestionNumber === 80).exhibitPanels, undefined);
 	assert.ok(questions.find((question) => question.sourceQuestionNumber === 81).exhibit);
 	assert.ok(questions.find((question) => question.sourceQuestionNumber === 82).exhibitDiagram);
 });

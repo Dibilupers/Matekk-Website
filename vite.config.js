@@ -185,6 +185,9 @@ export default defineConfig({
     cssCodeSplit: true,
     
     rollupOptions: {
+      input: {
+        index: resolve('index.html'),
+      },
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],

@@ -1,3 +1,53 @@
+# Push Change Log
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `1f6a4f4f` - Reverted the ENCOR Part 4 review preview.
+- `e760ab86` - Reverted the Supabase-backed ENCOR exam loader.
+- `d54b32aa` - Reverted ENCOR module resources and exhibits.
+- `804d21b8` - Reverted ENCOR preview exhibit fixes.
+- `bcbd7809` - Reverted ENCOR preview exhibit polish.
+- `822f6ebf` - Reverted the ENCOR module 6.2 addition.
+- `856bcdee` - Reverted the ENCOR module 6.1 addition.
+- `988f8ff9` - Reverted ENCOR preview redraws and early-finish behavior.
+- `5f620f52` - Reverted ENCOR modules 6.4-6.8.
+- `995b6916` - Removed a stale build entry.
+- `d78edc31` - Connected ENCOR exams to the live Supabase question bank.
+- `dd2ad39d` - Initialized live ENCOR exam formats.
+- `45194334` - Waited for live exam formats before rendering the exam UI.
+- `494c74b2` - Separated CCNP exam implementation from shared code.
+- `a72ece4c` - Rendered Supabase exhibit content.
+- `98818caf` - Split embedded ENCOR choices into structured options.
+- `a5a60170` - Merged origin/main and resolved CCNP ENCOR route, question-bank,
+  and exhibit conflicts.
+
+Validation before push: ENCOR tests (93/93), targeted ESLint, `npm run build`,
+and `git diff --check` passed. The build reported the existing chunk-size
+warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `83d5a45` - Moved embedded ENCOR A-D choices into native single-choice
+  questions, corrected drag-and-drop matching behavior, and added a
+  cross-bank regression audit.
+
+Validation before push: ENCOR exam-format tests (93/93), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `6019d63` - Fixed ENCOR drag-and-drop question formats, matching direction,
+  answer mappings, and a RESTCONF response exhibit across Parts 5-7.
+
+Validation before push: ENCOR exam-format tests (92/92), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
 ## 2026-12-13 - main
 
 Commits included in this push:
@@ -8,8 +58,6 @@ Commits included in this push:
 
 Validation before push: ENCOR exam-format tests (89/89), `npm run build`, and
 `git diff --check` passed. The build reported the existing chunk-size warning.
-
-j# Push Change Log
 
 ## 2026-12-12 - main
 
