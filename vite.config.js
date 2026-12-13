@@ -4,7 +4,12 @@ import { basename, dirname, resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { PAGE_SEO_OVERRIDES, SITE_ORIGIN } from './src/components/seo/pageSeoMetadata.js'
+import {
+  DEFAULT_KEYWORDS,
+  PAGE_KEYWORDS,
+  PAGE_SEO_OVERRIDES,
+  SITE_ORIGIN,
+} from './src/components/seo/pageSeoMetadata.js'
 
 const serviceWorkerTemplate = readFileSync(
   new URL('./src/pwa/service-worker.js', import.meta.url),
@@ -50,6 +55,12 @@ function staticRouteSeo() {
           /<meta\s+name="description"[\s\S]*?>/,
           `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
           'description',
+        )
+        html = replaceSeoTag(
+          html,
+          /<meta\s+name="keywords"[\s\S]*?>/,
+          `<meta name="keywords" content="${escapeHtml(PAGE_KEYWORDS[route] || DEFAULT_KEYWORDS)}" />`,
+          'keywords',
         )
         html = replaceSeoTag(
           html,
