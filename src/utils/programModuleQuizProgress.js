@@ -2,13 +2,13 @@ import {
 	CCNA_MODULE_QUIZ_VERSION,
 	getCcnaModuleQuizAttemptHistory,
 	recordCcnaModuleQuizAttempt,
-} from "./ccnaModuleQuizProgress";
+} from "./ccnaModuleQuizProgress.js";
 
 const PROGRAM_QUIZ_PROGRESS_KEY = "matekk-program-module-quiz-progress";
 const CCNA_CYBERSECURITY_MODULE_2_QUIZ_VERSION = CCNA_MODULE_QUIZ_VERSION + 1;
 
 function getProgressKey(programKey, userId) {
-	if (!["ccna-automation", "ccna-cybersecurity", "ccnp-encor", "comptia-network-plus", "comptia-security-plus", "fortinet-fortios"].includes(programKey)) {
+	if (!["ccna-automation", "ccna-cybersecurity", "ccnp-encor", "ccnp-enarsi", "comptia-network-plus", "comptia-security-plus", "fortinet-fortios"].includes(programKey)) {
 		throw new TypeError(`Unsupported program quiz key: ${programKey}`);
 	}
 	if ((typeof userId !== "string" && typeof userId !== "number") || String(userId).trim() === "") {
@@ -25,7 +25,7 @@ export function getProgramModuleQuizVersion(programKey, moduleNumber) {
 	if (programKey === "ccna-cybersecurity" && moduleNumber === "2.0") {
 		return CCNA_CYBERSECURITY_MODULE_2_QUIZ_VERSION;
 	}
-	if (programKey === "ccnp-encor") return 1;
+	if (programKey === "ccnp-encor" || programKey === "ccnp-enarsi") return 1;
 	return CCNA_MODULE_QUIZ_VERSION;
 }
 

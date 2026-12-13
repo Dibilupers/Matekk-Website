@@ -368,7 +368,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 														className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#c9dfe2] bg-[#edf5f6] text-sm font-bold"
 													>
 														<span aria-hidden="true" className={`absolute inset-x-0 bottom-0 transition-[height] duration-500 ease-out ${usesRedProgress ? "bg-[#c6283d]" : "bg-[#005b6b]"}`} style={{ height: `${lessonProgress}%` }} />
-														<span className={`relative z-10 transition-colors duration-300 ${lessonProgress > 50 ? "text-white" : "text-[#005b6b]"}`}>{index + 1}</span>
+														<span className={`relative z-10 transition-colors duration-300 ${lessonProgress > 50 ? "text-white" : usesRedProgress ? "text-[#c6283d]" : "text-[#005b6b]"}`}>{index + 1}</span>
 													</span>
 													<span className="min-w-0 flex-1">
 														<strong className="block text-base text-[#111a2d] sm:text-[17px]">{module.title}</strong>
