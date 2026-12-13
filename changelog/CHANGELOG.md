@@ -4,6 +4,16 @@
 
 Commits included in this push:
 
+- `0364abf` - Added editable comma-separated keyword metadata for Cisco,
+  CompTIA, and Fortinet course pages, including runtime and static page tags.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
 - `70707b72` - Fill ENCOR module quizzes from the bundled bank when Supabase
   has insufficient questions for a module, and show a friendlier load error.
 
