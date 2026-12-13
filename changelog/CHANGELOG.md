@@ -6,6 +6,7 @@ Commits included in this push:
 
 - `ba4053e1` - Classify ENCOR module quiz questions using Supabase topic labels
   before falling back to prompt keywords.
+- `c3b98293` - Merged the latest origin/main updates with the ENCOR quiz fix.
 
 Validation before push: ENCOR module quiz tests (3/3), targeted ESLint,
 `npm run build`, and `git diff --check` passed. The build reported the
