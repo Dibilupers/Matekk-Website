@@ -53,6 +53,20 @@ test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank"
           correct_answer: "A",
           question_type: "single",
         },
+        {
+          id: 7003,
+          module: "CCNP ENCOR",
+          topic: "ENCOR Part 8",
+          question_text: "Refer to the exhibit. Which JSON structure represents this data as a named Person collection containing hobby arrays? Options (not separable): {[{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': 'Running', 'Hobbies': 'Video games'}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': 'Napping', 'Hobbies': 'Reading'}]} {'Person': [{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': 'Running', 'Video games'}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': 'Napping', 'Reading'}]} {'Person': [{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': ['Running', 'Video games']}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': ['Napping', 'Reading']}]} {[{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': ['Running', 'Video games']}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': ['Napping', 'Reading']}]}",
+          choices: "",
+          correct_answer: "C",
+          explanation: "Option C is correct.",
+          question_type: "single",
+          match_items: null,
+          afterExhibitTitle: "Exhibit",
+          afterExhibitText: "Person#1: First Name is Johnny",
+          afterExhibitNeedsCheck: true,
+        },
       ],
     };
   };
@@ -61,10 +75,20 @@ test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank"
 
   assert.equal(new URL(requestUrl, "http://localhost").pathname, "/api/questions/bank");
   assert.equal(new URL(requestUrl, "http://localhost").searchParams.get("module"), "CCNP ENCOR");
-  assert.equal(bank.rowCount, 1);
-  assert.deepEqual(bank.questions.map((question) => question.bankId), [7001]);
+  assert.equal(bank.rowCount, 2);
+  assert.deepEqual(bank.questions.map((question) => question.bankId), [7001, 7003]);
   const question = bank.questions[0];
   assert.equal(question.exhibitLabel, "Exhibit");
   assert.match(question.exhibit, /\[root@HostTime\]#ip route/);
   assert.equal(question.afterExhibit, undefined);
+
+  const recoveredQuestion = bank.questions[1];
+  assert.equal(recoveredQuestion.studyNote, undefined);
+  assert.equal(recoveredQuestion.allQuestionsOnly, undefined);
+  assert.match(recoveredQuestion.prompt, /named Person collection/);
+  assert.doesNotMatch(recoveredQuestion.prompt, /Options \(not separable\)/);
+  assert.equal(recoveredQuestion.options.length, 4);
+  assert.match(recoveredQuestion.options[2], /'Hobbies': \['Running', 'Video games'\]/);
+  assert.equal(recoveredQuestion.answer, 2);
+  assert.match(recoveredQuestion.exhibit, /Person#1/);
 });
