@@ -406,6 +406,23 @@ test("places incomplete study items at the end of All Questions only", () => {
 	assert.equal(formats.all_questions.questionBank.at(-1).type, "study");
 });
 
+test("recovers answer choices for an incomplete Supabase item with a unique bundled match", () => {
+	const question = {
+		bankId: 7001,
+		type: "study",
+		prompt: "Which two security mechanisms are used by Cisco Threat Defense to gain visibility into the most dangerous cyber threats? (Choose two)",
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const formats = buildCcnpEncorExamFormats([question]);
+	const [recoveredQuestion] = formats.all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 7001);
+	assert.equal(recoveredQuestion.type, "multi");
+	assert.equal(recoveredQuestion.options.length, 5);
+	assert.deepEqual(recoveredQuestion.answer, [1, 3]);
+	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
 test("makes standard formats available from the full valid bank when complete-only questions are insufficient", () => {
 	const questions = Array.from({ length: 589 }, (_, index) => ({
 		id: `ccnp-encor-reference-${index + 1}`,
