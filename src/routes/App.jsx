@@ -32,6 +32,34 @@ import CCNPSecurity from "../pages/training/cisco/ccnp/security";
 import CCNPCollaboration from "../pages/training/cisco/ccnp/collaboration";
 import CCNPEnterpriseDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEnterprise";
 import CCNPEncorKnowledgeHub from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorKnowledgeHub";
+import CCNPEncorKnowledgeArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorKnowledgeArticle";
+import CCNPEncorTutorialProgress from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorTutorialProgress";
+import CCNPEncorGns3Article from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorGns3Article";
+import CCNPEncorPythonArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorPythonArticle";
+import CCNPEncorEemArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorEemArticle";
+import CCNPEncorSharedAutomationArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSharedAutomationArticle";
+import CCNPEncorRestconfArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorRestconfArticle";
+import CCNPEncorNetflowArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorNetflowArticle";
+import CCNPEncorSnmpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSnmpArticle";
+import CCNPEncorSyslogArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSyslogArticle";
+import CCNPEncorAclArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorAclArticle";
+import CCNPEncorCoppArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorCoppArticle";
+import CCNPEncorAaaArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorAaaArticle";
+import CCNPEncorMacsecArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorMacsecArticle";
+import CCNPEncorSdwanArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorSdwanArticle";
+import CCNPEncorGreTunnelArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorGreTunnelArticle";
+import CCNPEncorLispArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorLispArticle";
+import CCNPEncorVxlanArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorVxlanArticle";
+import CCNPEncorHypervisorArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorHypervisorArticle";
+import CCNPEncorPppArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorPppArticle";
+import CCNPEncorGlbpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorGlbpArticle";
+import CCNPEncorBgpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorBgpArticle";
+import CCNPEncorOspfLsaArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorOspfLsaArticle";
+import CCNPEncorNatArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorNatArticle";
+import CCNPEncorNtpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorNtpArticle";
+import CCNPEncorHsrpArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorHsrpArticle";
+import CCNPEncorEtherChannelArticle from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorEtherChannelArticle";
+import CCNPEncorLessonLayout from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorLessonLayout";
 import CCNPSecurityDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPSecurity/ccnpSecurity";
 import CCNPDataCenterDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPDataCenter/ccnpDataCenter";
 import CCNPCollaborationDashboard from "../pages/modules/programs/Cisco/CCNP/CCNPCollaboration/ccnpCollaboration";
@@ -454,8 +482,38 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><CCNPEnterpriseDashboard /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><Navigate to="/modules/programs/ccnp/enterprise/encor" replace /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub" element={<ProtectedRoute><CCNPEncorKnowledgeHub /></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorKnowledgeArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/connect-python-to-gns3" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGns3Article /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/python-for-encor" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorPythonArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/embedded-event-manager-eem" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorEemArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/rest-api-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="rest-api" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/puppet-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="puppet" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/chef-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="chef" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/ansible-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="ansible" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/json-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSharedAutomationArticle lessonId="json" /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/restconf-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorRestconfArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netflow-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorNetflowArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/snmp-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorSnmpArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/syslog-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorSyslogArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/access-list-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorAclArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/copp-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorCoppArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/aaa-tacacs-radius-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorAaaArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/macsec-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorMacsecArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/sd-wan-architecture-overview" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorSdwanArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/gre-tunnel-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGreTunnelArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/lisp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorLispArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/vxlan-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorVxlanArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/hypervisor-type-1-and-2" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorHypervisorArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/point-to-point-protocol-ppp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorPppArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/gateway-load-balancing-protocol-glbp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGlbpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/border-gateway-protocol-bgp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorBgpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/ospf-lsa-types-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorOspfLsaArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/network-address-translation-nat-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorNatArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/network-time-protocol-ntp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorNtpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/hot-standby-router-protocol-hsrp-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorHsrpArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
+        <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/etherchannel-tutorial" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorEtherChannelArticle /></CCNPEncorLessonLayout></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/encor" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="encor" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/enarsi" element={<ProtectedRoute><CCNPEnterpriseDashboard specialization="enarsi" /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/security" element={<ProtectedRoute><CCNPSecurityDashboard /></ProtectedRoute>} />

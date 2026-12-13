@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title description">
+  <title id="title">HSRP tracked interface failover</title>
+  <desc id="description">R1 has HSRP priority 105 and tracks a serial interface. When that interface fails, its priority decreases; R2 must be configured to preempt and take over the virtual IP address.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.router{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.wan{fill:#eef7ff;stroke:#4e82aa;stroke-width:3}.vip{fill:#fff4e8;stroke:#d69b59;stroke-width:2}.takeover{fill:#eff8f1;stroke:#64a17a;stroke-width:2}.link{stroke:#465b76;stroke-width:5}.title{font:700 21px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}.mono{font:14px Consolas,monospace;fill:#263654}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="430" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">HSRP - interface tracking and failover</text>
+  <rect class="router" x="110" y="105" width="290" height="125" rx="16"/>
+  <text class="title" x="255" y="145" text-anchor="middle">R1 - active</text>
+  <text class="label" x="255" y="175" text-anchor="middle">priority 105 - track serial 0/0</text>
+  <text class="label" x="255" y="202" text-anchor="middle">failure lowers effective priority</text>
+  <rect class="router" x="600" y="105" width="290" height="125" rx="16"/>
+  <text class="title" x="745" y="145" text-anchor="middle">R2 - standby</text>
+  <text class="label" x="745" y="175" text-anchor="middle">configure preemption</text>
+  <text class="label" x="745" y="202" text-anchor="middle">to take over when preferred</text>
+  <path class="link" d="M400 167H600"/>
+  <path class="link" d="M255 230V275M745 230V275"/>
+  <path class="link" d="M255 275H745"/>
+  <rect class="vip" x="335" y="285" width="330" height="55" rx="14"/>
+  <text class="title" x="500" y="320" text-anchor="middle">HSRP virtual IP - 209.165.201.30</text>
+  <rect class="takeover" x="210" y="360" width="580" height="48" rx="12"/>
+  <text class="mono" x="500" y="390" text-anchor="middle">R2: standby 100 preempt</text>
+</svg>

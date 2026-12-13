@@ -1,6 +1,102 @@
-j# Push Change Log
+# Push Change Log
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `1f6a4f4f` - Reverted the ENCOR Part 4 review preview.
+- `e760ab86` - Reverted the Supabase-backed ENCOR exam loader.
+- `d54b32aa` - Reverted ENCOR module resources and exhibits.
+- `804d21b8` - Reverted ENCOR preview exhibit fixes.
+- `bcbd7809` - Reverted ENCOR preview exhibit polish.
+- `822f6ebf` - Reverted the ENCOR module 6.2 addition.
+- `856bcdee` - Reverted the ENCOR module 6.1 addition.
+- `988f8ff9` - Reverted ENCOR preview redraws and early-finish behavior.
+- `5f620f52` - Reverted ENCOR modules 6.4-6.8.
+- `995b6916` - Removed a stale build entry.
+- `d78edc31` - Connected ENCOR exams to the live Supabase question bank.
+- `dd2ad39d` - Initialized live ENCOR exam formats.
+- `45194334` - Waited for live exam formats before rendering the exam UI.
+- `494c74b2` - Separated CCNP exam implementation from shared code.
+- `a72ece4c` - Rendered Supabase exhibit content.
+- `98818caf` - Split embedded ENCOR choices into structured options.
+
+Validation before push: ENCOR tests (93/93), targeted ESLint, `npm run build`,
+and `git diff --check` passed. The build reported the existing chunk-size
+warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `83d5a45` - Moved embedded ENCOR A-D choices into native single-choice
+  questions, corrected drag-and-drop matching behavior, and added a
+  cross-bank regression audit.
+
+Validation before push: ENCOR exam-format tests (93/93), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `6019d63` - Fixed ENCOR drag-and-drop question formats, matching direction,
+  answer mappings, and a RESTCONF response exhibit across Parts 5-7.
+
+Validation before push: ENCOR exam-format tests (92/92), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `e90ae6f` - Audited ENCOR Part 7 exhibits, corrected question data and
+  redraws, removed unused exhibit assets and the duplicate question, and added
+  coverage checks.
+
+Validation before push: ENCOR exam-format tests (89/89), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
+## 2026-12-12 - main
+
+Commits included in this push:
+
+- `188037c` - Added the ENCOR Part 4 review preview with redrawn exhibits.
+- `8e5b7cb` - Corrected ENCOR Part 4 question content and validation.
+- `3eaa071` - Added ENCOR Parts 5-7, related exhibits and tests, updated the
+  course catalog and SEO metadata, and restored the CCNA page to its
+  pre-SEO version.
+- `26d6536` - Integrated current main updates with Noah's ENCOR changes.
+- `44dfcac` - Removed trailing whitespace from the restored CCNA page.
+
+Validation before push: ENCOR exam-format tests (88/88), `npm run build`, and
+`git diff --check origin/main..HEAD` passed. The build reported the existing
+large-chunk warning.
+
+## 2026-12-12 - main
+
+Commits included in this push:
+
+- `3fbdb5f` - Routed the CCNP Enterprise catalog and legacy dashboard to ENCOR,
+  and added a confirmation switch between ENCOR and ENARSI.
+- `a9cd3a5` - Merged the latest `origin/main` updates while preserving the
+  course switch and integrating the live ENCOR exam and quiz bank.
+
+Validation before push: 90 focused ENCOR tests, targeted ESLint,
+`npm run build`, and `git diff --check` passed. The build reported the existing
+large-chunk warning.
 
 Tracking begins 2026-10-17.
+
+## 2026-12-11 - main
+
+Commits included in this push:
+
+- `9d72d2f` - Corrected ENCOR Part 4 question exhibits, answer explanations,
+  and ambiguous or inaccurate question wording.
+
+Validation before push: ENCOR exam-format tests (83/83) and `git diff --check`
+passed.
 
 ## 2026-12-11 - main
 

@@ -1,8 +1,11 @@
 import { getExamRoute } from "../../../../../../utils/examRoutes.js";
-import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
+import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
+import { CCNP_ENCOR_PART5_QUESTIONS } from "./encorPart5Questions.js";
+import { CCNP_ENCOR_PART6_QUESTIONS } from "./encorPart6Questions.js";
+import { CCNP_ENCOR_PART7_QUESTIONS } from "./encorPart7Questions.js";
 
 const PROGRAM_KEY = "ccnp-encor";
 const PROGRAM_NAME = "CCNP ENCOR";
@@ -16,7 +19,11 @@ const FORMAT_DETAILS = [
 // Standard formats include all parts; the newest unreviewed part also gets a review preview.
 const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
-	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: false },
+	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: true },
+	{ partNumber: 4, questions: CCNP_ENCOR_PART4_QUESTIONS, reviewed: true },
+	{ partNumber: 5, questions: CCNP_ENCOR_PART5_QUESTIONS, reviewed: false },
+	{ partNumber: 6, questions: CCNP_ENCOR_PART6_QUESTIONS, reviewed: false },
+	{ partNumber: 7, questions: CCNP_ENCOR_PART7_QUESTIONS, reviewed: false },
 ];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
@@ -51,13 +58,10 @@ function normalizeQuestionValue(value) {
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
-	const completeQuestions = getUniqueQuestions([...questionBank, ...latestAdditionQuestions]
+	const completeQuestions = getUniqueQuestions(questionBank
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
-	const allQuestionsOnly = getUniqueQuestions([
-		...questionBank,
-		...latestAdditionQuestions,
-	].filter((question) => question.allQuestionsOnly))
+	const allQuestionsOnly = getUniqueQuestions(questionBank.filter((question) => question.allQuestionsOnly))
 		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
 	const allQuestionsOnlyKeys = new Set(allQuestionsOnly.map(getQuestionKey));
 	const referenceOnlyQuestions = getUniqueQuestions(questionBank.filter((question) =>
@@ -127,12 +131,12 @@ function getQuestionKey(question) {
 	});
 }
 
-const latestPart = ADDITIONAL_QUESTION_PARTS.at(-1);
-const reviewedParts = latestPart?.reviewed ? ADDITIONAL_QUESTION_PARTS : ADDITIONAL_QUESTION_PARTS.slice(0, -1);
+const latestAdditionParts = ADDITIONAL_QUESTION_PARTS.filter((part) => !part.reviewed);
+const reviewedParts = ADDITIONAL_QUESTION_PARTS.filter((part) => part.reviewed);
 const previousPartQuestions = [
 	...CCNP_ENCOR_PART1_QUESTIONS,
 	...reviewedParts.flatMap((part) => part.questions),
 ];
-const latestAdditionQuestions = latestPart?.reviewed ? [] : latestPart?.questions ?? [];
+const latestAdditionQuestions = latestAdditionParts.flatMap((part) => part.questions);
 
 export const CCNP_ENCOR_EXAM_FORMATS = buildCcnpEncorExamFormats(previousPartQuestions, latestAdditionQuestions);

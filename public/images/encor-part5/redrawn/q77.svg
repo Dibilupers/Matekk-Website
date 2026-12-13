@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title description">
+  <title id="title">Configuration management and orchestration</title>
+  <desc id="description">Configuration management maintains the desired configuration state of systems, while orchestration coordinates ordered actions and workflows across multiple systems.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.config{fill:#eef4fc;stroke:#6f88ad;stroke-width:2}.orchestration{fill:#e6f4f4;stroke:#197d8a;stroke-width:2}.system{fill:#fff;stroke:#9eb3ce;stroke-width:2}.arrow{stroke:#465b76;stroke-width:4}.title{font:700 22px Arial,sans-serif;fill:#17324a}.label{font:15px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="420" rx="18"/>
+  <text class="title" x="500" y="42" text-anchor="middle">Automation responsibilities</text>
+  <rect class="config" x="55" y="85" width="420" height="280" rx="18"/>
+  <text class="title" x="265" y="126" text-anchor="middle">Configuration management</text>
+  <text class="label" x="265" y="155" text-anchor="middle">maintains desired system state</text>
+  <rect class="system" x="115" y="195" width="300" height="55" rx="12"/>
+  <text class="label" x="265" y="229" text-anchor="middle">Package, service, and file settings</text>
+  <rect class="system" x="115" y="275" width="300" height="55" rx="12"/>
+  <text class="label" x="265" y="309" text-anchor="middle">Detect and correct configuration drift</text>
+  <rect class="orchestration" x="525" y="85" width="420" height="280" rx="18"/>
+  <text class="title" x="735" y="126" text-anchor="middle">Orchestration</text>
+  <text class="label" x="735" y="155" text-anchor="middle">coordinates multi-system workflows</text>
+  <rect class="system" x="585" y="195" width="115" height="55" rx="12"/>
+  <text class="label" x="642" y="229" text-anchor="middle">Deploy</text>
+  <path class="arrow" d="M700 222H755"/>
+  <path fill="#465b76" d="M755 222l-13-8v16z"/>
+  <rect class="system" x="770" y="195" width="115" height="55" rx="12"/>
+  <text class="label" x="827" y="229" text-anchor="middle">Configure</text>
+  <path class="arrow" d="M700 302H755"/>
+  <path fill="#465b76" d="M755 302l-13-8v16z"/>
+  <text class="label" x="735" y="330" text-anchor="middle">Ordered actions across services</text>
+</svg>

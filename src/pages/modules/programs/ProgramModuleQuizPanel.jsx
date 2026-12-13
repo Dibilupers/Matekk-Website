@@ -236,7 +236,15 @@ function getModuleResults(modules, attempts, programKey) {
 	});
 }
 
-export default function ProgramModuleQuizPanel({ programKey, basePath, modules }) {
+export default function ProgramModuleQuizPanel({
+	programKey,
+	basePath,
+	modules,
+	examFormats: suppliedExamFormats,
+	quizBankAvailable = true,
+	quizUnavailableMessage = "Practice quizzes will be available soon.",
+	examUnavailableMessage = "Exam formats will be available soon.",
+}) {
 	const { profile } = useAuth();
 	const userId = profile?.userId;
 	const navigate = useNavigate();
@@ -250,7 +258,7 @@ export default function ProgramModuleQuizPanel({ programKey, basePath, modules }
 		(attempt?.status === "in-progress" && Object.keys(attempt.answers ?? {}).length > 0),
 	).length;
 	const coverage = modules.length ? Math.round((attemptedCount / modules.length) * 100) : 0;
-	const examFormats = getProgramExamFormats(programKey) ?? {};
+	const examFormats = suppliedExamFormats ?? getProgramExamFormats(programKey) ?? {};
 	const examRuns = Object.entries(examFormats).map(([examKey, exam]) => ({
 		examKey,
 		exam,
@@ -307,12 +315,25 @@ export default function ProgramModuleQuizPanel({ programKey, basePath, modules }
 				{progressSlide === 0 ? (
 					<>
 						<h2 className="mb-5 text-xl font-bold">Practice quizzes</h2>
-						{moduleResults.map(({ module, attempt }) => (
+						{moduleResults.length === 0 ? (
+							<p role="status" className="rounded-xl border border-dashed border-[#cfd9e8] bg-[#f8fafc] px-4 py-6 text-center text-sm text-[#71819b]">
+								{quizUnavailableMessage}
+							</p>
+						) : (
+							<>
+								{!quizBankAvailable && (
+									<p role="status" className="mb-3 rounded-xl border border-dashed border-[#cfd9e8] bg-[#f8fafc] px-4 py-3 text-center text-sm text-[#71819b]">
+										{quizUnavailableMessage}
+									</p>
+								)}
+								{moduleResults.map(({ module, attempt }) => (
 					<div key={module.number} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-[#e2ecec] py-3 text-sm last:border-0">
 						<div className="min-w-0">
 							<span className="block truncate font-medium">{module.number} {module.title}</span>
 							<strong className={`mt-1 block ${attempt?.status === "expired" ? "text-[#b42318]" : ["completed", "in-progress"].includes(attempt?.status) ? "text-[#005b6b]" : "text-[#8b96a9]"}`}>
-								{["completed", "expired"].includes(attempt?.status)
+								{!quizBankAvailable
+									? "Quiz bank unavailable"
+									: ["completed", "expired"].includes(attempt?.status)
 									? `${attempt.score ?? 0}/20`
 									: attempt?.status === "in-progress"
 										? `${Object.keys(attempt.answers ?? {}).length}/20 answered`
@@ -323,7 +344,7 @@ export default function ProgramModuleQuizPanel({ programKey, basePath, modules }
 							<div className="flex h-6 items-center justify-end">
 								{attempt?.status === "completed" ? (
 									<span className="text-xs font-semibold text-[#287849]">Completed</span>
-								) : attempt?.status === "in-progress" && Number.isFinite(attempt.deadline) ? (
+								) : quizBankAvailable && attempt?.status === "in-progress" && Number.isFinite(attempt.deadline) ? (
 									<QuizTimeRemaining
 										deadline={attempt.deadline}
 										onExpire={() => {
@@ -340,20 +361,32 @@ export default function ProgramModuleQuizPanel({ programKey, basePath, modules }
 									<span className="whitespace-nowrap rounded-full bg-[#fff0ed] px-3 py-1 text-[11px] font-bold text-[#b42318]">Time expired</span>
 								) : null}
 							</div>
-							<ProgramModuleQuizAction
-								programKey={programKey}
-								basePath={basePath}
-								module={module}
-								compact
-							/>
+							{quizBankAvailable ? (
+								<ProgramModuleQuizAction
+									programKey={programKey}
+									basePath={basePath}
+									module={module}
+									compact
+								/>
+							) : (
+								<button type="button" disabled className="cursor-not-allowed rounded-full border border-[#e2e8f0] bg-[#f7f9fc] px-3 py-1.5 text-xs font-semibold text-[#98a2b3]">
+									Unavailable
+								</button>
+							)}
 						</div>
 					</div>
-						))}
+								))}
+							</>
+						)}
 					</>
 				) : (
 					<>
 						<h2 className="mb-5 text-xl font-bold">Exam progress</h2>
-						{examRuns.map(({ examKey, exam, progress: examProgress }) => {
+						{examRuns.length === 0 ? (
+							<p role="status" className="rounded-xl border border-dashed border-[#cfd9e8] bg-[#f8fafc] px-4 py-6 text-center text-sm text-[#71819b]">
+								{examUnavailableMessage}
+							</p>
+						) : examRuns.map(({ examKey, exam, progress: examProgress }) => {
 							const answeredCount = examProgress.answeredCount;
 							const statusText = examProgress.status === "completed"
 								? `Completed · Score ${examProgress.score}/${exam.questionCount}`

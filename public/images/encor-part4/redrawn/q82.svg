@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-labelledby="title description">
+  <title id="title">Static NAT topology</title>
+  <desc id="description">Inside host 10.70.5.1 connects to R1 through GigabitEthernet0/1. R1 connects to the outside network through GigabitEthernet0/0 and maps the host to 10.45.1.7.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.router{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.link{stroke:#465b76;stroke-width:6}.title{font:700 23px Arial,sans-serif;fill:#17324a}.label{font:16px Arial,sans-serif;fill:#526584}.inside{fill:#e9f8ed;stroke:#67b67d;stroke-width:3}.outside{fill:#fff5e3;stroke:#d69c3d;stroke-width:3}
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="400" rx="18"/>
+  <text class="title" x="550" y="42" text-anchor="middle">Static NAT · inside-to-outside translation</text>
+  <path class="link" d="M310 220H425M675 220H790"/>
+  <rect class="inside" x="80" y="150" width="230" height="140" rx="18"/>
+  <text class="title" x="195" y="195" text-anchor="middle">Inside network</text>
+  <text class="label" x="195" y="230" text-anchor="middle">Host 10.70.5.1</text>
+  <text class="label" x="195" y="260" text-anchor="middle">Gi0/1 · NAT inside</text>
+  <rect class="router" x="425" y="150" width="250" height="140" rx="20"/>
+  <text class="title" x="550" y="195" text-anchor="middle">Router R1</text>
+  <text class="label" x="550" y="230" text-anchor="middle">Static mapping</text>
+  <text class="label" x="550" y="260" text-anchor="middle">10.70.5.1 → 10.45.1.7</text>
+  <rect class="outside" x="790" y="150" width="230" height="140" rx="18"/>
+  <text class="title" x="905" y="195" text-anchor="middle">Outside network</text>
+  <text class="label" x="905" y="230" text-anchor="middle">Translated address</text>
+  <text class="label" x="905" y="260" text-anchor="middle">Gi0/0 · NAT outside</text>
+  <text class="label" x="550" y="340" text-anchor="middle">Configure inside on Gi0/1 and outside on Gi0/0</text>
+</svg>

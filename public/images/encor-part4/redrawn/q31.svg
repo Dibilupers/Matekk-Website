@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title description">
+  <title id="title">NETCONF save-config topology</title>
+  <desc id="description">An administrator, RADIUS server, PC1, PC2, and router R2 share a LAN. R2 connects to the Internet and is the NETCONF target.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.router{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.cloud{fill:#eef7ff;stroke:#4e82aa;stroke-width:3}.link{stroke:#465b76;stroke-width:5;fill:none}.title{font:700 23px Arial,sans-serif;fill:#17324a}.label{font:16px Arial,sans-serif;fill:#526584}.small{font:14px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="570" rx="18"/>
+  <text class="title" x="600" y="45" text-anchor="middle">NETCONF target · router R2</text>
+  <path class="link" d="M600 170V280M600 170L970 170M145 310H1050M210 310V380M420 310V380M790 310V380"/>
+  <rect class="router" x="485" y="105" width="230" height="90" rx="18"/>
+  <text class="title" x="600" y="143" text-anchor="middle">Router R2</text>
+  <text class="label" x="600" y="172" text-anchor="middle">NETCONF over SSH</text>
+  <ellipse class="cloud" cx="1020" cy="170" rx="100" ry="52"/>
+  <text class="title" x="1020" y="178" text-anchor="middle">Internet</text>
+  <rect class="node" x="90" y="245" width="1020" height="34" rx="12"/>
+  <text class="small" x="600" y="268" text-anchor="middle">Shared LAN · PC1 network 10.0.1.0/24</text>
+  <rect class="node" x="105" y="380" width="210" height="90" rx="16"/>
+  <text class="title" x="210" y="418" text-anchor="middle">Administrator</text>
+  <text class="label" x="210" y="446" text-anchor="middle">NETCONF client</text>
+  <rect class="node" x="355" y="380" width="210" height="90" rx="16"/>
+  <text class="title" x="460" y="418" text-anchor="middle">RADIUS server</text>
+  <text class="label" x="460" y="446" text-anchor="middle">Authentication</text>
+  <rect class="node" x="685" y="380" width="210" height="90" rx="16"/>
+  <text class="title" x="790" y="418" text-anchor="middle">PC1</text>
+  <text class="label" x="790" y="446" text-anchor="middle">10.0.1.0/24</text>
+  <rect class="node" x="935" y="380" width="210" height="90" rx="16"/>
+  <text class="title" x="1040" y="418" text-anchor="middle">PC2</text>
+  <text class="label" x="1040" y="446" text-anchor="middle">Shared LAN</text>
+</svg>

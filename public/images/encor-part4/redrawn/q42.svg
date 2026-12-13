@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title description">
+  <title id="title">Directly connected eBGP neighbors</title>
+  <desc id="description">R1 in AS 1 and R2 in AS 2 connect over 192.168.10.0/24 and advertise their loopback networks.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.as1{fill:#e9f8ed;stroke:#67b67d;stroke-width:3}.as2{fill:#fff5e3;stroke:#d69c3d;stroke-width:3}.link{stroke:#465b76;stroke-width:6}.title{font:700 24px Arial,sans-serif;fill:#17324a}.label{font:16px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="420" rx="18"/>
+  <ellipse class="as1" cx="275" cy="220" rx="230" ry="150"/>
+  <ellipse class="as2" cx="825" cy="220" rx="230" ry="150"/>
+  <text class="title" x="275" y="105" text-anchor="middle">AS 1</text>
+  <text class="title" x="825" y="105" text-anchor="middle">AS 2</text>
+  <text class="label" x="275" y="335" text-anchor="middle">Loopback 10.1.1.0/24</text>
+  <text class="label" x="825" y="335" text-anchor="middle">Loopback 10.2.2.0/24</text>
+  <path class="link" d="M365 220H735"/>
+  <rect class="node" x="205" y="170" width="160" height="100" rx="50"/>
+  <text class="title" x="285" y="212" text-anchor="middle">R1</text>
+  <text class="label" x="285" y="242" text-anchor="middle">Fa0/0 · .1</text>
+  <rect class="node" x="735" y="170" width="160" height="100" rx="50"/>
+  <text class="title" x="815" y="212" text-anchor="middle">R2</text>
+  <text class="label" x="815" y="242" text-anchor="middle">Fa0/0 · .2</text>
+  <text class="label" x="550" y="202" text-anchor="middle">192.168.10.0/24</text>
+  <text class="label" x="550" y="245" text-anchor="middle">eBGP · AS 1 ↔ AS 2</text>
+</svg>

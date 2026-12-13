@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, FileQuestion, X } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, FileQuestion, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import CCNPEnterpriseBadge from "../../../../../../assets/CCNPEnterprise.webp";
@@ -17,7 +17,9 @@ import {
 } from "./encorPart1ExamFormats";
 import { loadCcnpEncorModuleQuizzes } from "./ccnpEncorModuleQuizzes";
 import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum";
+import { readCcnpEncorTutorialProgress } from "../../../../../../utils/ccnpEncorTutorialProgress";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
+import ProgramModuleQuizPanel from "../../../ProgramModuleQuizPanel";
 import ProgramQuizControls from "../../../ProgramQuizControls";
 import ScoreRotationCard from "../../../ScoreRotationCard";
 
@@ -91,17 +93,26 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const { isOnline, profile } = useAuth();
 	const navigate = useNavigate();
 	const [activeTrackIndex, setActiveTrackIndex] = useState(0);
+	const [openModuleIndex, setOpenModuleIndex] = useState(null);
 	const [isResultsNoticeOpen, setIsResultsNoticeOpen] = useState(true);
 	const [isExamPickerOpen, setIsExamPickerOpen] = useState(false);
+	const [isSwitchConfirmationOpen, setIsSwitchConfirmationOpen] = useState(false);
+	const [hasScrolled, setHasScrolled] = useState(false);
 	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
 	const [liveEncorExamFormats, setLiveEncorExamFormats] = useState(null);
 	const [encorBankLoadError, setEncorBankLoadError] = useState(null);
 	const [isEncorQuizBankLoaded, setIsEncorQuizBankLoaded] = useState(false);
 	const [encorQuizLoadError, setEncorQuizLoadError] = useState(null);
 	const isEncorDashboard = specialization === "encor";
+	const nextSpecialization = isEncorDashboard ? "enarsi" : "encor";
+	const nextSpecializationTitle = isEncorDashboard ? "CCNP ENARSI" : "CCNP ENCOR";
+	const nextSpecializationPath = `/modules/programs/ccnp/enterprise/${nextSpecialization}`;
 	const encorQuizProgress = isEncorDashboard && profile?.userId
 		? readProgramModuleQuizProgress("ccnp-encor", profile.userId)
 		: { modules: {} };
+	const encorTutorialProgress = isEncorDashboard && profile?.userId
+		? readCcnpEncorTutorialProgress(profile.userId)
+		: new Set();
 	const completedEncorQuizCount = CCNP_ENCOR_CURRICULUM.filter((module) => {
 		const attempt = encorQuizProgress.modules[module.number];
 		return isCurrentProgramModuleQuizAttempt(attempt, "ccnp-encor", module.number) &&
@@ -123,7 +134,17 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 			},
 		]
 		: CCNP_ENCOR_EXAM_FORMAT_OPTIONS;
-	const isEncorExamBankReady = Boolean(liveEncorExamFormats);
+	const isEncorExamBankReady = isEncorDashboard && Object.entries(examFormats).some(([key, format]) =>
+		Boolean(format?.path) && (key !== "latest_addition" || canPreviewLatestAddition),
+	);
+	useEffect(() => {
+		function updateScrollState() {
+			setHasScrolled(window.scrollY > 120);
+		}
+		updateScrollState();
+		window.addEventListener("scroll", updateScrollState, { passive: true });
+		return () => window.removeEventListener("scroll", updateScrollState);
+	}, []);
 	useEffect(() => {
 		if (!isEncorDashboard || !isOnline) return undefined;
 		let active = true;
@@ -160,13 +181,16 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 		return () => { active = false; };
 	}, [isEncorDashboard, isOnline]);
 	useEffect(() => {
-		if (!isExamPickerOpen) return undefined;
+		if (!isExamPickerOpen && !isSwitchConfirmationOpen) return undefined;
 		function closeOnEscape(event) {
-			if (event.key === "Escape") setIsExamPickerOpen(false);
+			if (event.key === "Escape") {
+				setIsExamPickerOpen(false);
+				setIsSwitchConfirmationOpen(false);
+			}
 		}
 		window.addEventListener("keydown", closeOnEscape);
 		return () => window.removeEventListener("keydown", closeOnEscape);
-	}, [isExamPickerOpen]);
+	}, [isExamPickerOpen, isSwitchConfirmationOpen]);
 	const selectedSpecialization = specializations[specialization];
 	const tracks = selectedSpecialization ? [selectedSpecialization.track] : enterpriseTracks;
 	const focusAreas = selectedSpecialization ? selectedSpecialization.focusAreas : enterpriseFocusAreas;
@@ -182,14 +206,40 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const concentrationCount = tracks.filter((track) => track.type === "Concentration exam").length;
 	const modulesButton = specialization === "encor"
 		? <Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">View All Modules <ArrowRight size={18} /></Link>
-		: <button type="button" disabled aria-label="View All Modules (coming soon)" className="flex h-12 cursor-not-allowed items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] opacity-45 sm:h-[58px] sm:px-7 sm:text-base">View All Modules <ArrowRight size={18} /></button>;
+		: <a href="#course-tracks" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">View Course Module <ArrowRight size={18} /></a>;
 
 	return (
 		<main className="program-faceted-page ccnp-program-page ccna-page-enter relative min-h-screen bg-white text-[#071126]">
 			{createPortal(
-				<Link to={isOnline ? "/pages/blank" : "/modules/programs"} className={`fixed left-4 ${isOnline ? "top-24" : "top-5"} z-40 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-2 text-sm font-bold text-[#005b6b] shadow-md backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-[#004653]`}>
-					<ArrowLeft size={20} strokeWidth={2.5} /> Back to Courses
-				</Link>,
+				<>
+					<Link to={isOnline ? "/pages/blank" : "/modules/programs"} className={`fixed left-4 ${isOnline ? "top-24" : "top-5"} z-40 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-2 text-sm font-bold text-[#005b6b] shadow-md backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-[#004653]`}>
+						<ArrowLeft size={20} strokeWidth={2.5} /> Back to Courses
+					</Link>
+					{!hasScrolled && <div className={`fixed ${isOnline ? "top-24" : "top-5"} right-4 left-auto z-40 translate-x-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2`}>
+						<div role="group" aria-label="Switch CCNP course" className="flex items-center rounded-full border border-[#9fc8ce] bg-white p-1 shadow-md">
+							<button
+								type="button"
+								aria-pressed={isEncorDashboard}
+								onClick={() => {
+									if (!isEncorDashboard) setIsSwitchConfirmationOpen(true);
+								}}
+								className={`rounded-full px-3 py-2 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 sm:px-5 sm:text-sm ${isEncorDashboard ? "bg-[#005b6b] text-white shadow-sm" : "text-[#005b6b] hover:bg-[#e8f3f4]"}`}
+							>
+								ENCOR
+							</button>
+							<button
+								type="button"
+								aria-pressed={!isEncorDashboard}
+								onClick={() => {
+									if (isEncorDashboard) setIsSwitchConfirmationOpen(true);
+								}}
+								className={`rounded-full px-3 py-2 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 sm:px-5 sm:text-sm ${!isEncorDashboard ? "bg-[#005b6b] text-white shadow-sm" : "text-[#005b6b] hover:bg-[#e8f3f4]"}`}
+							>
+								ENARSI
+							</button>
+						</div>
+					</div>}
+				</>,
 				document.body,
 			)}
 			<ProgramBackgroundParticles className="mx-auto max-w-[1440px] px-6 pb-16 pt-14 sm:px-10 lg:px-14 lg:pb-20 lg:pt-16">
@@ -279,24 +329,115 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						<div className="mb-6 flex flex-wrap items-center justify-between gap-2">
 							<h2 className="text-xl font-bold sm:text-[21px]">Course modules</h2>
 							<span className="text-sm text-[#7c89a1]">
-								{selectedSpecialization
+								{isEncorDashboard
+									? `${CCNP_ENCOR_CURRICULUM.length} modules · curriculum outline`
+									: selectedSpecialization
 									? `${trackCountLabel} · ${tracks[0].type}`
 									: `${trackCountLabel} · 1 core · ${concentrationCount} concentration`}
 							</span>
 						</div>
-						<div className="space-y-3">{tracks.map((track, index) => {
-							const isActive = activeTrackIndex === index;
-							return <article key={track.code} className={`overflow-hidden rounded-[18px] border bg-white transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,91,107,0.1)] ${isActive ? "border-[#c6283d]/50 shadow-[0_8px_20px_rgba(198,40,61,0.08)]" : "border-[#d6e5e7]"}`}>
-								<button type="button" onClick={() => setActiveTrackIndex(index)} aria-expanded={isActive} className="flex min-h-[92px] w-full items-center gap-4 px-5 py-4 text-left sm:px-6">
-									<span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border text-sm font-bold ${isActive ? "border-[#005b6b] bg-[#005b6b] text-white" : "border-[#c9dfe2] bg-[#edf5f6] text-[#005b6b]"}`}>{index + 1}</span>
-									<span className="min-w-0 flex-1"><strong className="block text-base text-[#111a2d] sm:text-[17px]">{track.name}</strong><span className="mt-1 block text-sm text-[#8a96aa]">{track.code} · {track.type}</span></span>
-									{isActive ? <Check className="shrink-0 text-[#c6283d]" size={19} /> : <ChevronRight className="shrink-0 text-[#91a0b9]" size={19} />}
-								</button>
-								{isActive && <div className="border-t border-[#e2ecec] px-6 pb-5 pt-4 sm:pl-[91px]"><p className="text-sm leading-6 text-[#66738d]">{selectedSpecialization ? <><strong className="text-[#111a2d]">What it is: </strong>{selectedSpecialization.whatItIs}</> : track.summary}</p><Link to={selectedCourseDetailsPath} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#005b6b] hover:text-[#b42335]"><BookOpen size={16} /> Explore course content <ArrowRight size={15} /></Link></div>}
-							</article>;
-						})}</div>
+						{isEncorDashboard ? (
+							<div className="space-y-3">
+								{CCNP_ENCOR_CURRICULUM.map((module, index) => {
+									const isOpen = openModuleIndex === index;
+									const completedLessons = module.tutorials.filter((tutorial) => encorTutorialProgress.has(tutorial.number)).length;
+									const lessonProgress = module.tutorials.length
+										? (completedLessons / module.tutorials.length) * 100
+										: 0;
+									const moduleStatus = completedLessons === module.tutorials.length
+										? "Completed"
+										: completedLessons > 0
+											? `${completedLessons} of ${module.tutorials.length} read`
+											: "Not started";
+									return (
+											<div key={module.number} className="overflow-hidden rounded-[18px] border border-[#d6e5e7] bg-white transition-[transform,box-shadow,border-color] duration-200 ease-out hover:z-10 hover:scale-[1.01] hover:border-[#b5d4d9] hover:shadow-[0_10px_24px_rgba(0,91,107,0.1)] motion-reduce:transition-none motion-reduce:hover:scale-100">
+												<button
+													type="button"
+													onClick={() => setOpenModuleIndex(isOpen ? null : index)}
+													aria-expanded={isOpen}
+													aria-controls={`ccnp-encor-module-content-${index}`}
+													className="flex min-h-[92px] w-full items-center gap-4 px-5 py-4 text-left sm:px-6"
+												>
+													<span
+														role="progressbar"
+														aria-label={`${module.title} lesson progress`}
+														aria-valuemin={0}
+														aria-valuemax={module.tutorials.length}
+														aria-valuenow={completedLessons}
+														className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#c9dfe2] bg-[#edf5f6] text-sm font-bold"
+													>
+														<span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-[#005b6b] transition-[height] duration-500 ease-out" style={{ height: `${lessonProgress}%` }} />
+														<span className={`relative z-10 transition-colors duration-300 ${lessonProgress > 50 ? "text-white" : "text-[#005b6b]"}`}>{index + 1}</span>
+													</span>
+													<span className="min-w-0 flex-1">
+														<strong className="block text-base text-[#111a2d] sm:text-[17px]">{module.title}</strong>
+														<span className="mt-1 block text-sm text-[#8a96aa]">{module.number} · {module.tutorials.length} {module.tutorials.length === 1 ? "lesson" : "lessons"} · {moduleStatus}</span>
+													</span>
+													{isOpen ? <ChevronDown className="text-[#005b6b]" size={19} /> : <ChevronRight className="text-[#91a0b9]" size={19} />}
+												</button>
+												<div id={`ccnp-encor-module-content-${index}`} aria-hidden={!isOpen} inert={!isOpen} className={`course-module-fold${isOpen ? " is-open" : ""}`}>
+													<div className="course-module-fold-inner">
+														<div className="space-y-4 border-t border-[#e2ecec] px-6 pb-6 pt-5 sm:pl-[91px]">
+															<p className="text-sm leading-6 text-[#66738d]">{module.description}</p>
+															<div className="space-y-4">
+																{module.tutorials.map((tutorial) => {
+																	const isComplete = encorTutorialProgress.has(tutorial.number);
+																	return (
+																		<Link key={tutorial.number} to={tutorial.path} className="group flex items-center gap-3 text-[15px] text-[#66738d] hover:text-[#005b6b]">
+																			<span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${isComplete ? "border-[#005b6b] bg-[#005b6b] text-white" : "border-[#dce5f2] bg-white text-transparent group-hover:border-[#8bb8bf]"}`}>
+																				{isComplete ? <Check size={13} strokeWidth={3} /> : <ArrowRight size={12} />}
+																			</span>
+																			<span className="min-w-0 flex-1 transition-colors group-hover:text-[#005b6b]">
+																				<span className="mr-2 text-xs font-semibold text-[#8a96aa]">{tutorial.number}</span>
+																				{tutorial.title}
+																			</span>
+																		</Link>
+																	);
+																})}
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+									);
+								})}
+							</div>
+						) : (
+							<div className="space-y-3">{tracks.map((track, index) => {
+								const isActive = activeTrackIndex === index;
+								return <article key={track.code} className={`overflow-hidden rounded-[18px] border bg-white transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,91,107,0.1)] ${isActive ? "border-[#c6283d]/50 shadow-[0_8px_20px_rgba(198,40,61,0.08)]" : "border-[#d6e5e7]"}`}>
+									<button type="button" onClick={() => setActiveTrackIndex(index)} aria-expanded={isActive} className="flex min-h-[92px] w-full items-center gap-4 px-5 py-4 text-left sm:px-6">
+										<span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border text-sm font-bold ${isActive ? "border-[#005b6b] bg-[#005b6b] text-white" : "border-[#c9dfe2] bg-[#edf5f6] text-[#005b6b]"}`}>{index + 1}</span>
+										<span className="min-w-0 flex-1"><strong className="block text-base text-[#111a2d] sm:text-[17px]">{track.name}</strong><span className="mt-1 block text-sm text-[#8a96aa]">{track.code} · {track.type}</span></span>
+										{isActive ? <Check className="shrink-0 text-[#c6283d]" size={19} /> : <ChevronRight className="shrink-0 text-[#91a0b9]" size={19} />}
+									</button>
+									{isActive && <div className="border-t border-[#e2ecec] px-6 pb-5 pt-4 sm:pl-[91px]"><p className="text-sm leading-6 text-[#66738d]">{selectedSpecialization ? <><strong className="text-[#111a2d]">What it is: </strong>{selectedSpecialization.whatItIs}</> : track.summary}</p><Link to={selectedCourseDetailsPath} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#005b6b] hover:text-[#b42335]"><BookOpen size={16} /> Explore course content <ArrowRight size={15} /></Link></div>}
+								</article>;
+							})}</div>
+						)}
 					</div>
 					<aside className="space-y-5">
+						<ProgramModuleQuizPanel
+							programKey={isEncorDashboard ? "ccnp-encor" : "ccnp-enarsi"}
+							basePath={`/modules/programs/ccnp/enterprise/${specialization}`}
+							modules={isEncorDashboard ? ccnpEncorQuizModules : []}
+							examFormats={isEncorDashboard ? examFormats : {}}
+							quizBankAvailable={isEncorDashboard && isEncorQuizBankLoaded}
+							quizUnavailableMessage={encorQuizLoadError
+								? "ENCOR quiz questions are currently unavailable."
+								: isEncorDashboard && isOnline
+									? "Loading CCNP ENCOR quizzes from Supabase…"
+									: isEncorDashboard
+										? "Connect to the internet to load CCNP ENCOR quizzes."
+										: "CCNP ENARSI practice quizzes are coming soon."}
+							examUnavailableMessage={encorBankLoadError
+								? "ENCOR exams are currently unavailable."
+								: isEncorDashboard && isOnline
+									? "Loading CCNP ENCOR exam formats from Supabase…"
+									: isEncorDashboard
+										? "Connect to the internet to load CCNP ENCOR exams."
+										: "CCNP ENARSI exam formats are coming soon."}
+						/>
 						<div className="rounded-[18px] border border-[#d6e5e7] bg-white p-6">
 							<div className="mb-4 flex items-center gap-3"><BookOpen className="text-[#005b6b]" size={21} /><h2 className="text-xl font-bold">Learning focus</h2></div>
 							<ul className="space-y-3">{focusAreas.map((area) => <li key={area} className="flex items-center gap-3 text-sm font-medium text-[#334454]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e8f3f4] text-[#005b6b]"><Check size={17} /></span>{area}</li>)}</ul>
@@ -402,6 +543,51 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 								{selectedExamFormat && examFormats[selectedExamFormat]
 									? `Start ${examFormats[selectedExamFormat].name}`
 									: "Choose a format"}
+							</button>
+						</div>
+					</section>
+				</div>,
+				document.body,
+			)}
+			{isSwitchConfirmationOpen && createPortal(
+				<div
+					className="fixed inset-0 z-[110] flex items-center justify-center bg-[#071126]/55 p-4 backdrop-blur-sm"
+					onMouseDown={(event) => {
+						if (event.target === event.currentTarget) setIsSwitchConfirmationOpen(false);
+					}}
+				>
+					<section
+						role="dialog"
+						aria-modal="true"
+						aria-labelledby="ccnp-switch-confirmation-title"
+						className="w-full max-w-md rounded-3xl border border-[#d6e5e7] bg-white p-6 shadow-2xl sm:p-8"
+					>
+						<div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8f3f4] text-[#005b6b]">
+							<ArrowLeftRight size={23} />
+						</div>
+						<h2 id="ccnp-switch-confirmation-title" className="mt-5 text-2xl font-bold text-[#071126]">Switch course?</h2>
+						<p className="mt-3 text-sm leading-6 text-[#66738d]">
+							Are you sure you want to switch to <strong className="text-[#005b6b]">{nextSpecializationTitle}</strong>?
+							You can switch back any time.
+						</p>
+						<div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+							<button
+								type="button"
+								onClick={() => setIsSwitchConfirmationOpen(false)}
+								className="rounded-full border border-[#c9dfe2] px-5 py-3 text-sm font-bold text-[#526584] transition hover:border-[#9fc8ce] hover:bg-[#f5f9f9]"
+							>
+								Stay on this course
+							</button>
+							<button
+								type="button"
+								onClick={() => {
+									setIsSwitchConfirmationOpen(false);
+									navigate(nextSpecializationPath);
+									window.scrollTo({ top: 0, behavior: "smooth" });
+								}}
+								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#004653] hover:shadow-md"
+							>
+								Switch to {nextSpecialization === "enarsi" ? "ENARSI" : "ENCOR"}
 							</button>
 						</div>
 					</section>

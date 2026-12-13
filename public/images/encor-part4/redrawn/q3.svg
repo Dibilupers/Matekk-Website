@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">IP SLA reachability topology</title>
+  <desc id="description">A CPE connects to ISP 1 and ISP 2, each with a DNS server, and both providers connect to the Internet.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#d6e0ec;stroke-width:2}.title{font:700 24px Arial,sans-serif;fill:#17324a}.label{font:16px Arial,sans-serif;fill:#526584}.node{fill:#eaf0fb;stroke:#4e6d9a;stroke-width:3}.cloud{fill:#eef7ff;stroke:#4e82aa;stroke-width:3}.router{fill:#e6f4f4;stroke:#197d8a;stroke-width:3}.link{stroke:#465b76;stroke-width:5;fill:none}.small{font:14px Arial,sans-serif;fill:#526584}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="620" rx="18"/>
+  <text class="title" x="600" y="46" text-anchor="middle">ACME Co. · Dual-ISP DNS reachability</text>
+  <path class="link" d="M600 145L300 240M600 145L900 240M300 350L510 440M900 350L690 440"/>
+  <path class="link" d="M300 180L500 110M900 180L700 110"/>
+  <ellipse class="cloud" cx="600" cy="112" rx="115" ry="48"/>
+  <text class="title" x="600" y="120" text-anchor="middle">Internet</text>
+  <ellipse class="cloud" cx="300" cy="294" rx="190" ry="78"/>
+  <text class="title" x="300" y="275" text-anchor="middle">ISP 1</text>
+  <text class="label" x="300" y="305" text-anchor="middle">DNS 198.51.100.252</text>
+  <text class="small" x="300" y="335" text-anchor="middle">CPE-facing address 198.51.100.1/30</text>
+  <ellipse class="cloud" cx="900" cy="294" rx="190" ry="78"/>
+  <text class="title" x="900" y="275" text-anchor="middle">ISP 2</text>
+  <text class="label" x="900" y="305" text-anchor="middle">DNS 203.0.113.201</text>
+  <text class="small" x="900" y="335" text-anchor="middle">CPE-facing address 203.0.113.1/30</text>
+  <rect class="router" x="480" y="430" width="240" height="105" rx="18"/>
+  <text class="title" x="600" y="470" text-anchor="middle">CPE</text>
+  <text class="label" x="600" y="500" text-anchor="middle">Gi0/0 · ISP 1</text>
+  <text class="label" x="600" y="522" text-anchor="middle">Gi0/1 · ISP 2</text>
+  <text class="small" x="600" y="580" text-anchor="middle">ACME Co.</text>
+</svg>
