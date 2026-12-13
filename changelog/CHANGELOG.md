@@ -2,6 +2,17 @@
 
 Commits included in this push:
 
+- `83d5a45` - Moved embedded ENCOR A-D choices into native single-choice
+  questions, corrected drag-and-drop matching behavior, and added a
+  cross-bank regression audit.
+
+Validation before push: ENCOR exam-format tests (93/93), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
 - `6019d63` - Fixed ENCOR drag-and-drop question formats, matching direction,
   answer mappings, and a RESTCONF response exhibit across Parts 5-7.
 
