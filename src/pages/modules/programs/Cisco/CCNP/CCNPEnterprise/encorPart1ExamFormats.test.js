@@ -602,6 +602,99 @@ test("Part 7 referenced exhibits are present, local, and source-aligned", () => 
 	assert.equal(jsonRpcQuestion.answer, 2);
 });
 
+test("Part 7 drag-and-drop questions use the interactive matching format", () => {
+	const dragDropQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) =>
+		/drag and drop/i.test(question.prompt),
+	);
+	const questionByNumber = new Map(
+		dragDropQuestions.map((question) => [question.sourceQuestionNumber, question]),
+	);
+
+	assert.deepEqual(
+		dragDropQuestions.map((question) => question.sourceQuestionNumber),
+		[9, 29, 40, 47, 86],
+	);
+	assert.ok(dragDropQuestions.every((question) =>
+		question.type === "drag_drop" && isValidQuestion(question),
+	));
+	assert.ok(dragDropQuestions.every((question) =>
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question),
+	));
+
+	assert.deepEqual(questionByNumber.get(9).answer, [0, 0, 1, 1]);
+	assert.equal(questionByNumber.get(9).dragDropAllowChoiceReuse, true);
+	assert.deepEqual(questionByNumber.get(29).answer, [0, 1, 2, 3, 4]);
+	assert.deepEqual(questionByNumber.get(40).items, ["leaf-list", "list", "leaf", "container"]);
+	assert.deepEqual(questionByNumber.get(40).answer, [0, 1, 2, 3]);
+	assert.deepEqual(questionByNumber.get(47).answer, [0, 1, 2]);
+	assert.deepEqual(questionByNumber.get(86).answer, [0, 1, 2, 3]);
+});
+
+test("Part 5 drag-and-drop questions align draggable sides with their prompts", () => {
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART5_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const codeBlankQuestions = [30, 39, 60].map((number) => questionByNumber.get(number));
+
+	assert.ok(codeBlankQuestions.every((question) =>
+		question.type === "drag_drop" &&
+		question.dragDropMode === undefined &&
+		question.items.length === question.answer.length &&
+		question.choices.length > question.items.length &&
+		isValidQuestion(question),
+	));
+	assert.equal(questionByNumber.get(30).items.length, 3);
+	assert.equal(questionByNumber.get(30).choices.length, 5);
+	assert.deepEqual(questionByNumber.get(30).answer, [0, 1, 2]);
+
+	assert.deepEqual(questionByNumber.get(38).items, ["Control-plane node", "Border node", "Edge node"]);
+	assert.deepEqual(questionByNumber.get(47).items, ["VNID", "NVE", "VTEP", "VXLAN"]);
+	assert.deepEqual(questionByNumber.get(47).answer, [0, 2, 1, 3]);
+	assert.deepEqual(questionByNumber.get(67).items, [
+		"Secure Network Analytics",
+		"Secure Email Gateway",
+		"Secure Endpoint",
+		"Umbrella",
+		"Firepower Threat Defense",
+	]);
+});
+
+test("Part 6 drag-and-drop questions preserve source options and mappings", () => {
+	const dragDropQuestions = CCNP_ENCOR_PART6_QUESTIONS.filter((question) =>
+		/drag and drop/i.test(question.prompt),
+	);
+	const questionByNumber = new Map(
+		dragDropQuestions.map((question) => [question.sourceQuestionNumber, question]),
+	);
+
+	assert.deepEqual(
+		dragDropQuestions.map((question) => question.sourceQuestionNumber),
+		[16, 25, 29, 43, 62, 77],
+	);
+	assert.ok(dragDropQuestions.every((question) =>
+		question.type === "drag_drop" && isValidQuestion(question),
+	));
+	assert.ok(dragDropQuestions.every((question) =>
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question),
+	));
+	assert.deepEqual(questionByNumber.get(16).answer, [1, 1, 0]);
+	assert.deepEqual(questionByNumber.get(25).answer, [0, 1, 1, 0]);
+	assert.deepEqual(questionByNumber.get(29).answer, [0, 2, 1, 0]);
+	assert.deepEqual(questionByNumber.get(43).answer, [2, 4, 5]);
+	assert.deepEqual(questionByNumber.get(62).answer, [1, 4, 5]);
+
+	const restconfQuestion = questionByNumber.get(77);
+	assert.equal(restconfQuestion.items.length, 3);
+	assert.equal(restconfQuestion.choices.length, 6);
+	assert.deepEqual(restconfQuestion.answer, [5, 3, 2]);
+	assert.equal(restconfQuestion.exhibitLabel, "RESTCONF response");
+	const response = JSON.parse(restconfQuestion.exhibit);
+	assert.equal(
+		response["Cisco-IOS-XE-native:GigabitEthernet"].ip.address.primary.address,
+		"10.0.0.151",
+	);
+});
+
 test("Part 2 question 1 remains valid and included in standard exams after review", () => {
 	const [question] = CCNP_ENCOR_PART2_QUESTIONS;
 

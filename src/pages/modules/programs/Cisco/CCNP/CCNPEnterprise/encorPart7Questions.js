@@ -116,10 +116,19 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 9,
 		"id": "ccnp-encor-part7-q9",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the characteristics from the left onto the configuration models on the right.",
 		"exhibitImage": "/images/encor-part7/redrawn/q9.svg",
-		"answer": "Procedural: administrators require deep syntax and context knowledge; commands must run in a specified order. Declarative: states the desired outcome without specifying how to achieve it; Puppet is an example.",
+		"items": [
+			"Requires deep syntax and context knowledge",
+			"Defines commands that run in a specified order",
+			"States the desired outcome, not how to achieve it",
+			"Puppet is an example of this model"
+		],
+		"choices": ["Procedural", "Declarative"],
+		"answer": [0, 0, 1, 1],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true,
 		"explanation": "Procedural configuration describes the ordered steps to reach a state. Declarative configuration describes the desired state and leaves the implementation steps to the tool."
 	},
 	{
@@ -396,10 +405,12 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 29,
 		"id": "ccnp-encor-part7-q29",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the command snippets from the bottom onto the boxes to configure an EEM applet to enable a previously shutdown interface and send an alert to alert@cisco.com.",
 		"exhibitImage": "/images/encor-part7/redrawn/q29.svg",
-		"answer": "From top to bottom: event manager; applet; event syslog; pattern; mail server.",
+		"items": ["Blank 1", "Blank 2", "Blank 3", "Blank 4", "Blank 5"],
+		"choices": ["event manager", "applet", "event syslog", "pattern", "mail server"],
+		"answer": [0, 1, 2, 3, 4],
 		"explanation": "The applet uses an EEM syslog event to detect the interface-down message, then runs the interface recovery action and sends an email alert."
 	},
 	{
@@ -558,11 +569,18 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 40,
 		"id": "ccnp-encor-part7-q40",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the YANG nodes from the left onto the corresponding definitions on the right.",
-		"exhibit": "Match each definition to a YANG node:\n\nA. Used to define an array of values of one type\nB. Defines an interior data node in the schema tree\nC. Contains a single simple value such as an integer or string\nD. Groups related nodes into a subtree",
-		"exhibitLabel": "YANG node definitions",
-		"answer": "A: leaf-list; B: list; C: leaf; D: container",
+		"items": ["leaf-list", "list", "leaf", "container"],
+		"choices": [
+			"Used to define an array of values of one type",
+			"Defines an interior data node in the schema tree",
+			"Contains a single simple value such as an integer or string",
+			"Groups related nodes into a subtree"
+		],
+		"answer": [0, 1, 2, 3],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": false,
 		"explanation": "A `leaf-list` holds multiple values of one type, a `list` holds repeating entries, a `leaf` holds a single value, and a `container` groups related nodes."
 	},
 	{
@@ -651,10 +669,12 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 47,
 		"id": "ccnp-encor-part7-q47",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the snippets onto the blanks within the code to construct a script that brings up the failover Ethernet port if the primary port goes down and also shuts down the failover port when the primary returns to service. Not all options are used.",
 		"exhibitImage": "/images/encor-part7/redrawn/q47.svg",
-		"answer": "Top to bottom: Down; GigabitEthernet4/0/9; Shutdown.",
+		"items": ["Blank 1", "Blank 2", "Blank 3"],
+		"choices": ["Down", "GigabitEthernet4/0/9", "Shutdown"],
+		"answer": [0, 1, 2],
 		"explanation": "The EEM applets monitor the primary interface: when it goes down, the backup interface is enabled; when the primary returns, the backup interface is shut down."
 	},
 	{
@@ -1207,10 +1227,12 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 86,
 		"id": "ccnp-encor-part7-q86",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "An engineer wants a router to periodically check the reachability of several IP addresses that are stored in a text file named “server_list.txt” on the local flash of the device. If the ping fails, a message must be logged. Drag and drop the command snippets from the right onto the boxes to complete the applet.",
 		"exhibitImage": "/images/encor-part7/redrawn/q86.svg",
-		"answer": "Top to bottom: watchdog; foreach; regexp; syslog msg.",
+		"items": ["Blank 1", "Blank 2", "Blank 3", "Blank 4"],
+		"choices": ["watchdog", "foreach", "regexp", "syslog msg"],
+		"answer": [0, 1, 2, 3],
 		"explanation": "The applet runs periodically, iterates through the loaded IP addresses, checks the ping result, and logs a message when a ping fails. The check must use the result of the ping command."
 	},
 	{

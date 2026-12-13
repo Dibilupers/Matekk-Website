@@ -215,9 +215,13 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 16,
 		"id": "ccnp-encor-part6-q16",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the configuration management tools from the left onto the configuration styles they use on the right.",
-		"answer": "Procedural"
+		"items": ["Puppet", "SaltStack", "Chef"],
+		"choices": ["Procedural", "Declarative"],
+		"answer": [1, 1, 0],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true
 	},
 	{
 		"sourceQuestionNumber": 17,
@@ -335,9 +339,18 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 25,
 		"id": "ccnp-encor-part6-q25",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the characteristics from the left onto the corresponding orchestration tool on the right.",
-		"answer": "Puppet"
+		"items": [
+			"Managed hosts pull configuration from the main node",
+			"Configuration files are procedural",
+			"Uses SSH",
+			"Requires an agent to be installed on hosts"
+		],
+		"choices": ["Puppet", "Ansible"],
+		"answer": [0, 1, 1, 0],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true
 	},
 	{
 		"sourceQuestionNumber": 26,
@@ -384,9 +397,18 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 29,
 		"id": "ccnp-encor-part6-q29",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the automation characteristics from the left to the corresponding tools on the right.",
-		"answer": "Ansible"
+		"items": [
+			"Uses playbooks and plays",
+			"Uses modules and manifests",
+			"Uses cookbooks and recipes",
+			"Does not require an admin account on the client"
+		],
+		"choices": ["Ansible", "Chef", "Puppet"],
+		"answer": [0, 2, 1, 0],
+		"dragDropMode": "items-to-choices",
+		"dragDropAllowChoiceReuse": true
 	},
 	{
 		"sourceQuestionNumber": 30,
@@ -576,9 +598,18 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 43,
 		"id": "ccnp-encor-part6-q43",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the characteristics of PIM Sparse Mode from the left to the right. Not all options are used.",
-		"answer": "PIM Sparse Mode"
+		"items": ["Blank 1", "Blank 2", "Blank 3"],
+		"choices": [
+			"Builds source-based distribution trees",
+			"Uses a push model to distribute multicast traffic",
+			"Uses a pull model to distribute multicast traffic",
+			"Uses prune mechanisms to stop unwanted multicast traffic",
+			"Builds shared distribution trees",
+			"Requires a rendezvous point to deliver multicast traffic"
+		],
+		"answer": [2, 4, 5]
 	},
 	{
 		"sourceQuestionNumber": 44,
@@ -837,9 +868,18 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 62,
 		"id": "ccnp-encor-part6-q62",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the Cisco Catalyst Center (formerly DNA Center) southbound API characteristics from the left to the right. Not all options are used.",
-		"answer": "Cisco DNA Center southbound API"
+		"items": ["Blank 1", "Blank 2", "Blank 3"],
+		"choices": [
+			"Uses XML exclusively",
+			"Multivendor focus",
+			"Uses JSON exclusively",
+			"Referred to as Intent API",
+			"Supports NETCONF, SSH, SNMP, and others",
+			"Extendable by device packages"
+		],
+		"answer": [1, 4, 5]
 	},
 	{
 		"sourceQuestionNumber": 63,
@@ -1043,9 +1083,13 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 77,
 		"id": "ccnp-encor-part6-q77",
-		"type": "text",
+		"type": "drag_drop",
 		"prompt": "Drag and drop the snippets into the RESTCONF request to form the request that returns this response. Not all options are used.",
-		"answer": "1 – interface/GigabitEthernet/1/"
+		"exhibit": "{\n  \"Cisco-IOS-XE-native:GigabitEthernet\": {\n    \"name\": \"1\",\n    \"vrf\": { \"forwarding\": \"MANAGEMENT\" },\n    \"ip\": { \"address\": { \"primary\": { \"address\": \"10.0.0.151\", \"mask\": \"255.255.255.0\" } } },\n    \"mop\": { \"enabled\": false },\n    \"Cisco-IOS-XE-ethernet:negotiation\": { \"auto\": true }\n  }\n}",
+		"exhibitLabel": "RESTCONF response",
+		"items": ["URL path", "HTTP verb", "Accept header"],
+		"choices": ["POST", "PUT", "Accept", "GET", "Cisco-IOS-XE", "interface/GigabitEthernet/1/"],
+		"answer": [5, 3, 2]
 	},
 	{
 		"sourceQuestionNumber": 78,

@@ -325,7 +325,6 @@ export const CCNP_ENCOR_PART5_QUESTIONS = [
 	createPart5Question(30, "drag_drop", "Complete the EEM applet by placing the event timer, interface pattern, and match value in the blanks.", [0, 1, 2], {
 		items: ["Timer event type", "GigabitEthernet interface pattern", "Regular-expression match result"],
 		choices: ["watchdog", "(Gi...)", "1", "periodic", "(Fa...)"],
-		dragDropMode: "items-to-choices",
 		exhibit: "event manager applet BLOCK_MAC\n event timer <BLANK 1> time 60\n action 02 cli command \"show mac address-table 0050.7966.6800\"\n action 04 regexp <BLANK 2> match Ports\n action 05 if $_regexp_result eq <BLANK 3>",
 		exhibitImage: "/images/encor-part5/redrawn/q30.svg",
 		exhibitLabel: "EEM applet",
@@ -393,18 +392,22 @@ export const CCNP_ENCOR_PART5_QUESTIONS = [
 	createPart5Question(38, "drag_drop", "Match each Cisco SD-Access fabric role to its function.", [0, 1, 2], {
 		exhibitImage: "/images/encor-part5/redrawn/q38.svg",
 		items: [
+			"Control-plane node",
+			"Border node",
+			"Edge node",
+		],
+		choices: [
 			"Maintains endpoint-ID to location mappings",
 			"Connects the fabric to external Layer 3 networks",
 			"Connects wired endpoints to the fabric",
+			"Provides wireless-controller services for APs and wireless endpoints",
 		],
-		choices: ["Control-plane node", "Border node", "Edge node", "Fabric wireless controller"],
 		dragDropMode: "items-to-choices",
 		explanation: "The control-plane node maintains endpoint mappings, border nodes connect external Layer 3 networks, and edge nodes provide wired endpoint attachment.",
 	}),
 	createPart5Question(39, "drag_drop", "Complete the route-map command sequence used to set a policy-based routing next hop.", [0, 1, 2, 3], {
 		items: ["Route-map action", "Action keyword", "Next-hop keyword", "Next-hop address"],
 		choices: ["permit", "set", "ip next-hop", "192.0.2.1", "deny", "match"],
-		dragDropMode: "items-to-choices",
 		exhibit: "route-map PBR <BLANK 1> 10\n match ip address 101\n <BLANK 2> <BLANK 3> <BLANK 4>",
 		exhibitImage: "/images/encor-part5/redrawn/q39.svg",
 		exhibitLabel: "Route-map configuration",
@@ -478,12 +481,17 @@ export const CCNP_ENCOR_PART5_QUESTIONS = [
 	}),
 	createPart5Question(47, "drag_drop", "Match each VXLAN term to its definition.", [0, 2, 1, 3], {
 		items: [
+			"VNID",
+			"NVE",
+			"VTEP",
+			"VXLAN",
+		],
+		choices: [
 			"A 24-bit identifier for a broadcast domain",
 			"Performs encapsulation and decapsulation",
 			"Logical interface where encapsulation and decapsulation occur",
 			"Provides extensible Layer 2 services across an overlay",
 		],
-		choices: ["VNID", "NVE", "VTEP", "VXLAN"],
 		dragDropMode: "items-to-choices",
 		explanation: "VNID identifies a VXLAN segment, VTEPs encapsulate and decapsulate, and the NVE is the logical interface that performs those operations.",
 	}),
@@ -599,7 +607,6 @@ export const CCNP_ENCOR_PART5_QUESTIONS = [
 	createPart5Question(60, "drag_drop", "Complete the Python script that reads device entries until interrupted, then updates a JSON file.", [0, 1, 2, 3, 4], {
 		items: ["JSON module import", "Input loop", "Keyboard interrupt handler", "Open the data file", "Close the file"],
 		choices: ["import json", "while True:", "except KeyboardInterrupt:", "File = open", "File.close()", "pass"],
-		dragDropMode: "items-to-choices",
 		exhibit: "import <BLANK 1>\n\ntry:\n    <BLANK 2>\n        # collect a device entry\n        pass\n<BLANK 3>:\n    File = <BLANK 4>(\"devicesData.json\", \"w\")\n    # write the updated JSON data\n    <BLANK 5>",
 		exhibitImage: "/images/encor-part5/redrawn/q60.svg",
 		exhibitLabel: "Python script",
@@ -654,13 +661,20 @@ export const CCNP_ENCOR_PART5_QUESTIONS = [
 	}),
 	createPart5Question(67, "drag_drop", "Match each Cisco security solution to its primary function.", [0, 1, 2, 3, 4], {
 		items: [
+			"Secure Network Analytics",
+			"Secure Email Gateway",
+			"Secure Endpoint",
+			"Umbrella",
+			"Firepower Threat Defense",
+		],
+		choices: [
 			"Analyzes network flows for security events",
 			"Protects against email-delivered threats",
 			"Provides malware protection on endpoints",
 			"Blocks malicious destinations using DNS",
 			"Provides firewall, IDS, and IPS capabilities",
 		],
-		choices: ["Secure Network Analytics", "Secure Email Gateway", "Secure Endpoint", "Umbrella", "Firepower Threat Defense"],
+		answer: [0, 1, 2, 3, 4],
 		dragDropMode: "items-to-choices",
 		matchStyle: "assign",
 		explanation: "The five products provide flow analytics, email security, endpoint malware protection, DNS security, and network firewall/IPS functions respectively.",
