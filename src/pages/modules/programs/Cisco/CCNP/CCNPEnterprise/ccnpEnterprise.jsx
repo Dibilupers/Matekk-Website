@@ -17,6 +17,7 @@ import {
 } from "./encorPart1ExamFormats";
 import { loadCcnpEncorModuleQuizzes } from "./ccnpEncorModuleQuizzes";
 import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum";
+import { readCcnpEncorTutorialProgress } from "../../../../../../utils/ccnpEncorTutorialProgress";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
 import ProgramModuleQuizPanel from "../../../ProgramModuleQuizPanel";
 import ProgramQuizControls from "../../../ProgramQuizControls";
@@ -109,6 +110,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const encorQuizProgress = isEncorDashboard && profile?.userId
 		? readProgramModuleQuizProgress("ccnp-encor", profile.userId)
 		: { modules: {} };
+	const encorTutorialProgress = isEncorDashboard && profile?.userId
+		? readCcnpEncorTutorialProgress(profile.userId)
+		: new Set();
 	const completedEncorQuizCount = CCNP_ENCOR_CURRICULUM.filter((module) => {
 		const attempt = encorQuizProgress.modules[module.number];
 		return isCurrentProgramModuleQuizAttempt(attempt, "ccnp-encor", module.number) &&
@@ -336,6 +340,15 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							<div className="space-y-3">
 								{CCNP_ENCOR_CURRICULUM.map((module, index) => {
 									const isOpen = openModuleIndex === index;
+									const completedLessons = module.tutorials.filter((tutorial) => encorTutorialProgress.has(tutorial.number)).length;
+									const lessonProgress = module.tutorials.length
+										? (completedLessons / module.tutorials.length) * 100
+										: 0;
+									const moduleStatus = completedLessons === module.tutorials.length
+										? "Completed"
+										: completedLessons > 0
+											? `${completedLessons} of ${module.tutorials.length} read`
+											: "Not started";
 									return (
 											<div key={module.number} className="overflow-hidden rounded-[18px] border border-[#d6e5e7] bg-white transition-[transform,box-shadow,border-color] duration-200 ease-out hover:z-10 hover:scale-[1.01] hover:border-[#b5d4d9] hover:shadow-[0_10px_24px_rgba(0,91,107,0.1)] motion-reduce:transition-none motion-reduce:hover:scale-100">
 												<button
@@ -345,10 +358,20 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 													aria-controls={`ccnp-encor-module-content-${index}`}
 													className="flex min-h-[92px] w-full items-center gap-4 px-5 py-4 text-left sm:px-6"
 												>
-													<span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#c9dfe2] bg-[#edf5f6] text-sm font-bold text-[#005b6b]">{index + 1}</span>
+													<span
+														role="progressbar"
+														aria-label={`${module.title} lesson progress`}
+														aria-valuemin={0}
+														aria-valuemax={module.tutorials.length}
+														aria-valuenow={completedLessons}
+														className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#c9dfe2] bg-[#edf5f6] text-sm font-bold"
+													>
+														<span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-[#005b6b] transition-[height] duration-500 ease-out" style={{ height: `${lessonProgress}%` }} />
+														<span className={`relative z-10 transition-colors duration-300 ${lessonProgress > 50 ? "text-white" : "text-[#005b6b]"}`}>{index + 1}</span>
+													</span>
 													<span className="min-w-0 flex-1">
 														<strong className="block text-base text-[#111a2d] sm:text-[17px]">{module.title}</strong>
-														<span className="mt-1 block text-sm text-[#8a96aa]">{module.number} · {module.tutorials.length} {module.tutorials.length === 1 ? "lesson" : "lessons"}</span>
+														<span className="mt-1 block text-sm text-[#8a96aa]">{module.number} · {module.tutorials.length} {module.tutorials.length === 1 ? "lesson" : "lessons"} · {moduleStatus}</span>
 													</span>
 													{isOpen ? <ChevronDown className="text-[#005b6b]" size={19} /> : <ChevronRight className="text-[#91a0b9]" size={19} />}
 												</button>
@@ -357,17 +380,20 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 														<div className="space-y-4 border-t border-[#e2ecec] px-6 pb-6 pt-5 sm:pl-[91px]">
 															<p className="text-sm leading-6 text-[#66738d]">{module.description}</p>
 															<div className="space-y-4">
-																{module.tutorials.map((tutorial) => (
-																	<Link key={tutorial.number} to={tutorial.path} className="group flex items-center gap-3 text-[15px] text-[#66738d] hover:text-[#005b6b]">
-																		<span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#dce5f2] bg-white text-transparent transition-colors group-hover:border-[#8bb8bf]">
-																			<ArrowRight size={12} />
-																		</span>
-																		<span className="min-w-0 flex-1 transition-colors group-hover:text-[#005b6b]">
-																			<span className="mr-2 text-xs font-semibold text-[#8a96aa]">{tutorial.number}</span>
-																			{tutorial.title}
-																		</span>
-																	</Link>
-																))}
+																{module.tutorials.map((tutorial) => {
+																	const isComplete = encorTutorialProgress.has(tutorial.number);
+																	return (
+																		<Link key={tutorial.number} to={tutorial.path} className="group flex items-center gap-3 text-[15px] text-[#66738d] hover:text-[#005b6b]">
+																			<span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${isComplete ? "border-[#005b6b] bg-[#005b6b] text-white" : "border-[#dce5f2] bg-white text-transparent group-hover:border-[#8bb8bf]"}`}>
+																				{isComplete ? <Check size={13} strokeWidth={3} /> : <ArrowRight size={12} />}
+																			</span>
+																			<span className="min-w-0 flex-1 transition-colors group-hover:text-[#005b6b]">
+																				<span className="mr-2 text-xs font-semibold text-[#8a96aa]">{tutorial.number}</span>
+																				{tutorial.title}
+																			</span>
+																		</Link>
+																	);
+																})}
 															</div>
 														</div>
 													</div>
