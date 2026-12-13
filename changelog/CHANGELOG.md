@@ -20,6 +20,8 @@ Commits included in this push:
 - `494c74b2` - Separated CCNP exam implementation from shared code.
 - `a72ece4c` - Rendered Supabase exhibit content.
 - `98818caf` - Split embedded ENCOR choices into structured options.
+- `a5a60170` - Merged origin/main and resolved CCNP ENCOR route, question-bank,
+  and exhibit conflicts.
 
 Validation before push: ENCOR tests (93/93), targeted ESLint, `npm run build`,
 and `git diff --check` passed. The build reported the existing chunk-size
