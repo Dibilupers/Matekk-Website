@@ -1,3 +1,14 @@
+## 2026-12-13 - main
+
+Commits included in this push:
+
+- `e90ae6f` - Audited ENCOR Part 7 exhibits, corrected question data and
+  redraws, removed unused exhibit assets and the duplicate question, and added
+  coverage checks.
+
+Validation before push: ENCOR exam-format tests (89/89), `npm run build`, and
+`git diff --check` passed. The build reported the existing chunk-size warning.
+
 j# Push Change Log
 
 ## 2026-12-12 - main
