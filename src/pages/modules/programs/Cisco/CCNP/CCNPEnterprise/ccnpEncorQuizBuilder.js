@@ -30,17 +30,29 @@ const MODULE_PATTERNS = [
 ];
 
 function classifyQuestion(question) {
+	const topic = String(question.topic ?? "");
+	const explicitModule = /(?:^|[^\d])([1-6]\.0)(?:\b|$)/.exec(topic)?.[1];
+	if (explicitModule) return explicitModule;
+
+	const topicScores = scoreModules(topic);
+	if (topicScores[0][1] > 0 && topicScores[0][1] > topicScores[1][1]) {
+		return topicScores[0][0];
+	}
+
 	const text = [
 		question.prompt,
 		question.explanation,
 		...(Array.isArray(question.options) ? question.options : []),
 	].join(" ");
-	const scores = MODULE_PATTERNS.map(({ number, pattern }) => [
-		number,
-		[...text.matchAll(pattern)].length,
-	]);
-	scores.sort((first, second) => second[1] - first[1]);
+	const scores = scoreModules(text);
 	return scores[0][1] > 0 ? scores[0][0] : null;
+}
+
+function scoreModules(text) {
+	return MODULE_PATTERNS.map(({ number, pattern }) => [
+		number,
+		[...String(text).matchAll(pattern)].length,
+	]).sort((first, second) => second[1] - first[1]);
 }
 
 function questionRank(question, moduleNumber) {

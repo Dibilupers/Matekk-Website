@@ -61,6 +61,33 @@ test("builds a separate 20-question Supabase quiz for each ENCOR curriculum modu
 	));
 });
 
+test("uses explicit Supabase topic tags before prompt keywords to classify module quizzes", () => {
+	const topics = [
+		"1.0 Architecture",
+		"Virtualization",
+		"3.0 Infrastructure",
+		"Network Assurance",
+		"5.0 Security",
+		"Automation",
+	];
+	const bank = topics.flatMap((topic, moduleIndex) =>
+		Array.from({ length: 20 }, (_, index) => ({
+			bankId: `${moduleIndex}-${index}`,
+			topic,
+			prompt: "How does OSPF select a route?",
+			options: ["Correct", "Incorrect"],
+			answer: 0,
+		})),
+	);
+
+	const quizzes = buildCcnpEncorModuleQuizzes(bank);
+
+	assert.deepEqual(
+		quizzes.map(({ number, questions }) => [number, questions.length]),
+		[["1.0", 20], ["2.0", 20], ["3.0", 20], ["4.0", 20], ["5.0", 20], ["6.0", 20]],
+	);
+});
+
 test("reports a module with fewer than 20 gradable bank questions instead of borrowing another module's items", () => {
 	assert.throws(
 		() => buildCcnpEncorModuleQuizzes([]),
