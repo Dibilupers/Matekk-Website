@@ -4,6 +4,17 @@
 
 Commits included in this push:
 
+- `ba4053e1` - Classify ENCOR module quiz questions using Supabase topic labels
+  before falling back to prompt keywords.
+
+Validation before push: ENCOR module quiz tests (3/3), targeted ESLint,
+`npm run build`, and `git diff --check` passed. The build reported the
+existing chunk-size warning.
+
+## 2026-12-13 - main
+
+Commits included in this push:
+
 - `1f6a4f4f` - Reverted the ENCOR Part 4 review preview.
 - `e760ab86` - Reverted the Supabase-backed ENCOR exam loader.
 - `d54b32aa` - Reverted ENCOR module resources and exhibits.
