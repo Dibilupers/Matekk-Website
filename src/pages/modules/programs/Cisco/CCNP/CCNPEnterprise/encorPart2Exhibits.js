@@ -529,34 +529,6 @@ CPE#
 			],
 		},
 	},
-	80: {
-		exhibitPanels: [
-			`Option A
-sampler SAMPLER-1
- mode random 1-out-of 2
- flow FLOW-MONITOR-1
-
-interface GigabitEthernet0/0/0
- ip flow monitor SAMPLER-1 input`,
-			`Option B
-sampler SAMPLER-1
- no mode random 1-out-of 2
- mode percent 50
-
-interface GigabitEthernet0/0/0
- ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input`,
-			`Option C
-interface GigabitEthernet0/0/0
- ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input`,
-			`Option D
-flow monitor FLOW-MONITOR-1
- record v4_r1
- sampler SAMPLER-1
-
-interface GigabitEthernet0/0/0
- ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input`,
-		],
-	},
 	82: {
 		exhibitDiagram: {
 			title: "EBGP peering between R1 and R2",

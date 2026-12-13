@@ -403,6 +403,7 @@ export const CCNP_ENCOR_PART5_QUESTIONS = [
 			"Provides wireless-controller services for APs and wireless endpoints",
 		],
 		dragDropMode: "items-to-choices",
+		dragDropAllowChoiceReuse: false,
 		explanation: "The control-plane node maintains endpoint mappings, border nodes connect external Layer 3 networks, and edge nodes provide wired endpoint attachment.",
 	}),
 	createPart5Question(39, "drag_drop", "Complete the route-map command sequence used to set a policy-based routing next hop.", [0, 1, 2, 3], {

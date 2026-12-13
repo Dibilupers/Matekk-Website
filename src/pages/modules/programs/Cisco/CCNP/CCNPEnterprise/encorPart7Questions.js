@@ -632,10 +632,15 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 44,
 		"id": "ccnp-encor-part7-q44",
-		"type": "text",
-		"prompt": "An engineer applies an ERSPAN configuration to CR1 and captures data. Which configuration did the engineer apply?",
-		"exhibitImage": "/images/encor-part7/redrawn/q44.svg",
-		"answer": "Option D",
+		"type": "single",
+		"prompt": "An engineer configures an ERSPAN session on CR1. A captured packet has source IP 172.30.120.2 and destination IP 172.30.130.2. Each option uses source interface GigabitEthernet0/2 and ERSPAN ID 100. Which configuration did the engineer apply?",
+		"options": [
+			"destination ip address 172.30.130.2; origin ip address 172.30.130.1",
+			"destination ip address 192.168.1.10; origin ip address 172.30.120.2",
+			"destination ip address 192.168.1.10; origin ip address 172.30.130.1",
+			"destination ip address 172.30.130.2; origin ip address 172.30.120.2"
+		],
+		"answer": 3,
 		"explanation": "The captured packet has source `172.30.120.2` and destination `172.30.130.2`. Option D configures the ERSPAN origin address and destination IP to match."
 	},
 	{
@@ -887,10 +892,15 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 62,
 		"id": "ccnp-encor-part7-q62",
-		"type": "text",
-		"prompt": "An engineer must enable IPsec encryption between subnet 172.16.1.0/24 and 172.16.2.0/24 via an ISP. Which command set is needed on R1 to finalize this configuration?",
-		"exhibitImage": "/images/encor-part7/redrawn/q62.svg",
-		"answer": "Option C",
+		"type": "single",
+		"prompt": "An engineer must enable IPsec encryption between subnets 172.16.1.0/24 and 172.16.2.0/24 via an ISP. R1's peer is 10.0.2.1, the crypto map is CRYPTOMAP 10, and ACL 100 identifies the protected traffic. Which command set finalizes the configuration?",
+		"options": [
+			"set peer 10.0.1.2; match ip access-list 100",
+			"set peer 10.0.2.1; match ip access-list 100",
+			"set peer 10.0.2.1; match address 100",
+			"set peer 10.0.1.2; match address 100"
+		],
+		"answer": 2,
 		"explanation": "The peer address is `10.0.2.1`, and the crypto map references access list 100 with `match address 100`."
 	},
 	{
@@ -1042,11 +1052,17 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 73,
 		"id": "ccnp-encor-part7-q73",
-		"type": "text",
-		"prompt": "An engineer is monitoring the ToS field on Gi0/0, Gi0/1, and Gi0/2 on router. Which additional command set must be applied?",
-		"exhibit": "R2# show running-config\nflow record R2_v4\n match ipv4 tos\n collect counter bytes long\n collect counter packets long\nflow monitor ToS_MONITOR\n record R2_v4\n exporter EXPORTER-1\n cache type normal\n cache entries 8192\ninterface GigabitEthernet0/0\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/1\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/2\n ip flow monitor ToS_MONITOR input\nflow exporter EXPORTER-1\n destination 172.16.10.2\n transport udp 90\n\nOption A: match ipv6 traffic-class; match ipv6 protocol\nOption B: match interface input; match interface output\nOption C: match transport source-port; match transport destination-port\nOption D: match ipv4 source address; match ipv4 destination address",
+		"type": "single",
+		"prompt": "An engineer is monitoring the ToS field on Gi0/0, Gi0/1, and Gi0/2 on R2. Which additional command set must be applied?",
 		"exhibitLabel": "Flexible NetFlow configuration",
-		"answer": "Option B",
+		"exhibit": "R2# show running-config\nflow record R2_v4\n match ipv4 tos\n collect counter bytes long\n collect counter packets long\nflow monitor ToS_MONITOR\n record R2_v4\n exporter EXPORTER-1\n cache type normal\n cache entries 8192\ninterface GigabitEthernet0/0\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/1\n ip flow monitor ToS_MONITOR input\ninterface GigabitEthernet0/2\n ip flow monitor ToS_MONITOR input\nflow exporter EXPORTER-1\n destination 172.16.10.2\n transport udp 90",
+		"options": [
+			"match ipv6 traffic-class; match ipv6 protocol",
+			"match interface input; match interface output",
+			"match transport source-port; match transport destination-port",
+			"match ipv4 source address; match ipv4 destination address"
+		],
+		"answer": 1,
 		"explanation": "The flow record already matches IPv4 ToS. Add `match interface input` and `match interface output` so the record can identify the interface associated with each flow."
 	},
 	{
@@ -1283,11 +1299,18 @@ export const CCNP_ENCOR_PART7_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 90,
 		"id": "ccnp-encor-part7-q90",
-		"type": "text",
+		"type": "single",
 		"prompt": "The administrator is writing a script to fetch the configuration of all VRFs on a device and report whether the IPv6 address family is enabled. Which variant of the IPv6Status() function accomplishes this goal without raising an exception?",
 		"exhibit": "VRF = {\n    \"name\": \"RED\",\n    \"rd\": \"65000:1\",\n    \"address-family\": {\"ipv6\": {}}\n}\n\nOption A\nif (\"address-family\" in VRF) and (\"ipv6\" in VRF[\"address-family\"]):\n\nOption B\nif \"ipv6\" in VRF:\n\nOption C\nif (\"ipv6\" in VRF[\"address-family\"]) and (\"address-family\" in VRF):\n\nOption D\nif \"ipv6\" in VRF[\"address-family\"]:",
-		"exhibitLabel": "VRF JSON and function choices",
-		"answer": "Option A",
+		"exhibit": "VRF = {\n    \"name\": \"RED\",\n    \"rd\": \"65000:1\",\n    \"address-family\": {\"ipv6\": {}}\n}",
+		"exhibitLabel": "VRF JSON",
+		"options": [
+			"if (\"address-family\" in VRF) and (\"ipv6\" in VRF[\"address-family\"]):",
+			"if \"ipv6\" in VRF:",
+			"if (\"ipv6\" in VRF[\"address-family\"]) and (\"address-family\" in VRF):",
+			"if \"ipv6\" in VRF[\"address-family\"]:"
+		],
+		"answer": 0,
 		"explanation": "Option A checks that `address-family` exists before indexing into it, preventing a `KeyError` for VRFs without that field."
 	},
 	{

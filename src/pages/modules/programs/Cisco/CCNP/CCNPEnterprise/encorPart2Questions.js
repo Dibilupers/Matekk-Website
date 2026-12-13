@@ -1040,8 +1040,13 @@ Hobbies are:
 		sourceQuestionNumber: 80,
 		id: "ccnp-encor-part2-q80",
 		type: "single",
-		prompt: "Refer to the exhibit. Which command set must be added to the configuration to analyze 50 packets out of every 100?",
-		options: ["Use Option A", "Use Option B", "Use Option C", "Use Option D"],
+		prompt: "A network engineer needs to configure a sampler to analyze 50 packets out of every 100. Which command set should be added to the configuration?",
+		options: [
+			"sampler SAMPLER-1\n mode random 1-out-of 2\n flow FLOW-MONITOR-1\n\ninterface GigabitEthernet0/0/0\n ip flow monitor SAMPLER-1 input",
+			"sampler SAMPLER-1\n no mode random 1-out-of 2\n mode percent 50\n\ninterface GigabitEthernet0/0/0\n ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input",
+			"interface GigabitEthernet0/0/0\n ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input",
+			"flow monitor FLOW-MONITOR-1\n record v4_r1\n sampler SAMPLER-1\n\ninterface GigabitEthernet0/0/0\n ip flow monitor FLOW-MONITOR-1 sampler SAMPLER-1 input",
+		],
 		answer: 2,
 	},
 	{
