@@ -4,6 +4,20 @@
 
 Commits included in this push:
 
+- `ad3519d6` - Added Network+ page-specific SEO, added Smart Home to the
+  sitemap, clarified Smart Home service copy, added CCNA FAQs, and removed the
+  CCNP location section.
+- `2186c709` - Merged the latest main updates, including CCNP switching and
+  router-password lab changes.
+
+Validation before push: `npm run build`, targeted ESLint for changed source and
+test files, 8 focused CCNP tests, generated SEO/canonical and sitemap checks,
+and `git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `740bf8e` - Added unique Philippines-focused SEO titles and descriptions for
   all six Fortinet training pages.
 
