@@ -290,8 +290,13 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 								<p className="basis-full text-sm text-[#71819b]">Connect to the internet to load CCNP ENCOR quizzes from Supabase.</p>
 							)}
 							{isEncorDashboard && (
-								<Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">
+								<Link to="/modules/programs/ccnp/enterprise/practice-lab" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">
 									Practice Lab <ArrowRight size={18} />
+								</Link>
+							)}
+							{isEncorDashboard && (
+								<Link to="/modules/programs/ccnp/enterprise/encor-lab-challenges" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f3f4] hover:shadow-sm sm:h-[58px] sm:px-7 sm:text-base">
+									ENCOR Lab Challenges <ArrowRight size={18} />
 								</Link>
 							)}
 						</div>
@@ -368,7 +373,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 														className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#c9dfe2] bg-[#edf5f6] text-sm font-bold"
 													>
 														<span aria-hidden="true" className={`absolute inset-x-0 bottom-0 transition-[height] duration-500 ease-out ${usesRedProgress ? "bg-[#c6283d]" : "bg-[#005b6b]"}`} style={{ height: `${lessonProgress}%` }} />
-														<span className={`relative z-10 transition-colors duration-300 ${lessonProgress > 50 ? "text-white" : "text-[#005b6b]"}`}>{index + 1}</span>
+														<span className={`relative z-10 transition-colors duration-300 ${lessonProgress > 50 ? "text-white" : usesRedProgress ? "text-[#c6283d]" : "text-[#005b6b]"}`}>{index + 1}</span>
 													</span>
 													<span className="min-w-0 flex-1">
 														<strong className="block text-base text-[#111a2d] sm:text-[17px]">{module.title}</strong>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">ERSPAN tunnel path and session details</title>
+  <desc id="description">A source host sends mirrored traffic through a source switch and routed network to a collector switch and destination host. Source and destination session configurations are shown below.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f1f5fa}.header{fill:#14253f}.panel{fill:#fff;stroke:#cbd6e5;stroke-width:2}.source{fill:#eaf3ff;stroke:#4084c5;stroke-width:2}.network{fill:#e9f8f6;stroke:#249286;stroke-width:2}.collector{fill:#f2efff;stroke:#7868b4;stroke-width:2}.title{font:700 29px Arial,sans-serif;fill:#fff}.subtitle{font:16px Arial,sans-serif;fill:#d7e5f6}.section{font:700 20px Arial,sans-serif;fill:#1e4268}.label{font:700 16px Arial,sans-serif;fill:#20324c}.small{font:14px Arial,sans-serif;fill:#5a6e88}.mono{font:16px Consolas,monospace;fill:#24364e}.line{stroke:#52708e;stroke-width:5;fill:none}.missing{fill:#fff7e6;stroke:#e6a736;stroke-width:2;stroke-dasharray:7 5}.missingText{font:700 15px Arial,sans-serif;fill:#8a5a00}.icon{fill:#fff;stroke:#405c7e;stroke-width:3}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#52708e"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="760" rx="22"/>
+  <path class="header" d="M22 0h1156a22 22 0 0 1 22 22v82H0V22A22 22 0 0 1 22 0z"/>
+  <text class="title" x="48" y="52">ERSPAN tunnel map</text>
+  <text class="subtitle" x="48" y="80">Mirrored traffic travels from a monitored host to a remote collector.</text>
+
+  <rect class="panel" x="36" y="126" width="1128" height="218" rx="18"/>
+  <path class="line" marker-end="url(#arrow)" d="M180 224H285"/>
+  <path class="line" marker-end="url(#arrow)" d="M400 224H495"/>
+  <path class="line" marker-end="url(#arrow)" d="M650 224H745"/>
+  <path class="line" marker-end="url(#arrow)" d="M860 224H965"/>
+
+  <rect class="icon" x="78" y="183" width="74" height="52" rx="8"/>
+  <path d="M94 245h42l10 10H84z" fill="#405c7e"/>
+  <text class="label" x="115" y="281" text-anchor="middle">Linux1</text>
+  <text class="small" x="115" y="303" text-anchor="middle">monitored host</text>
+
+  <rect class="source" x="285" y="177" width="115" height="94" rx="16"/>
+  <path d="M309 207h67m-67 13h67" stroke="#4084c5" stroke-width="5" stroke-linecap="round"/>
+  <text class="label" x="342" y="253" text-anchor="middle">Switch1</text>
+  <text class="small" x="342" y="303" text-anchor="middle">origin 172.16.10.10</text>
+
+  <rect class="network" x="495" y="177" width="155" height="94" rx="28"/>
+  <circle cx="535" cy="219" r="18" fill="#fff" stroke="#249286" stroke-width="3"/>
+  <circle cx="573" cy="205" r="22" fill="#fff" stroke="#249286" stroke-width="3"/>
+  <circle cx="610" cy="221" r="18" fill="#fff" stroke="#249286" stroke-width="3"/>
+  <path d="M519 230h105" stroke="#249286" stroke-width="3"/>
+  <text class="label" x="572" y="297" text-anchor="middle">Routed ERSPAN path</text>
+
+  <rect class="collector" x="745" y="177" width="115" height="94" rx="16"/>
+  <path d="M769 207h67m-67 13h67" stroke="#7868b4" stroke-width="5" stroke-linecap="round"/>
+  <text class="label" x="802" y="253" text-anchor="middle">Switch2</text>
+  <text class="small" x="802" y="303" text-anchor="middle">collector 10.10.10.10</text>
+
+  <rect class="icon" x="1000" y="183" width="74" height="52" rx="8"/>
+  <path d="M1016 245h42l10 10h-62z" fill="#405c7e"/>
+  <text class="label" x="1037" y="281" text-anchor="middle">Linux2</text>
+  <text class="small" x="1037" y="303" text-anchor="middle">capture host</text>
+
+  <rect class="panel" x="36" y="372" width="548" height="350" rx="18"/>
+  <rect class="source" x="36" y="372" width="548" height="54" rx="18"/>
+  <text class="section" x="62" y="407">Source session · Switch1</text>
+  <text class="mono" x="62" y="466">monitor session 1 type erspan-source</text>
+  <text class="mono" x="62" y="499">source interface GigabitEthernet1</text>
+  <text class="mono" x="62" y="532">destination</text>
+  <text class="mono" x="62" y="565">erspan-id 110</text>
+  <rect class="missing" x="54" y="584" width="512" height="43" rx="8"/>
+  <text class="missingText" x="72" y="611">configuration line to be supplied</text>
+  <text class="mono" x="62" y="661">origin ip address 172.16.10.10</text>
+
+  <rect class="panel" x="616" y="372" width="548" height="350" rx="18"/>
+  <rect class="collector" x="616" y="372" width="548" height="54" rx="18"/>
+  <text class="section" x="642" y="407">Collector session · Switch2</text>
+  <text class="mono" x="642" y="466">monitor session 1 type erspan-destination</text>
+  <text class="mono" x="642" y="499">destination interface GigabitEthernet2</text>
+  <text class="mono" x="642" y="532">source</text>
+  <text class="mono" x="642" y="565">erspan-id 110</text>
+  <text class="mono" x="642" y="598">ip address 10.10.10.10</text>
+  <text class="small" x="642" y="661">The session IDs pair the two ends of the mirror path.</text>
+</svg>

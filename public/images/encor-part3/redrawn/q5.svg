@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title description">
+  <title id="title">HSRP gateway and spanning-tree topology</title>
+  <desc id="description">Internet-connected core switches share a VLAN 10 HSRP gateway. CoreSW1 is the spanning-tree root, and CoreSW2's direct edge-switch link is alternate and blocked.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f1f5fa}.header{fill:#14253f}.panel{fill:#fff;stroke:#cbd6e5;stroke-width:2}.core1{fill:#eaf3ff;stroke:#4084c5;stroke-width:3}.core2{fill:#f1efff;stroke:#7868b4;stroke-width:3}.edge{fill:#edf7f6;stroke:#3d968a;stroke-width:3}.host{fill:#fff;stroke:#9db0c8;stroke-width:2}.path{stroke:#52708e;stroke-width:5;fill:none}.activePath{stroke:#178b80;stroke-width:6;fill:none}.blockedPath{stroke:#c37b43;stroke-width:5;fill:none;stroke-dasharray:10 8}.title{font:700 29px Arial,sans-serif;fill:#fff}.subtitle{font:16px Arial,sans-serif;fill:#d7e5f6}.section{font:700 20px Arial,sans-serif;fill:#1e4268}.label{font:700 18px Arial,sans-serif;fill:#20324c}.small{font:14px Arial,sans-serif;fill:#5a6e88}.mono{font:15px Consolas,monospace;fill:#31445f}.badge{font:700 13px Arial,sans-serif;fill:#fff}.badgeGreen{fill:#178b80}.badgeAmber{fill:#b36b2e}.chip{fill:#e6f4f4;stroke:#82c3bc;stroke-width:2}.chipText{font:700 14px Arial,sans-serif;fill:#16776e}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#52708e"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="850" rx="22"/>
+  <path class="header" d="M22 0h1156a22 22 0 0 1 22 22v82H0V22A22 22 0 0 1 22 0z"/>
+  <text class="title" x="48" y="52">HSRP gateway and spanning tree</text>
+  <text class="subtitle" x="48" y="80">VLAN 10 · shared virtual gateway 192.168.1.254</text>
+
+  <rect class="panel" x="40" y="128" width="1120" height="378" rx="20"/>
+  <ellipse cx="600" cy="184" rx="82" ry="31" fill="#eaf3ff" stroke="#90aac8" stroke-width="2"/>
+  <text class="label" x="600" y="190" text-anchor="middle">Internet</text>
+
+  <path class="path" marker-end="url(#arrow)" d="M548 208L422 262"/>
+  <path class="path" marker-end="url(#arrow)" d="M652 208L778 262"/>
+
+  <rect class="core1" x="300" y="260" width="180" height="82" rx="16"/>
+  <text class="label" x="390" y="295" text-anchor="middle">CoreSW-1</text>
+  <text class="small" x="390" y="321" text-anchor="middle">STP root bridge</text>
+
+  <rect class="core2" x="720" y="260" width="180" height="82" rx="16"/>
+  <text class="label" x="810" y="295" text-anchor="middle">CoreSW-2</text>
+  <text class="small" x="810" y="321" text-anchor="middle">HSRP peer</text>
+
+  <path class="path" d="M480 284H720"/>
+  <rect class="chip" x="520" y="253" width="160" height="42" rx="21"/>
+  <text class="chipText" x="600" y="279" text-anchor="middle">Gi3/3 ↔ Gi3/3</text>
+
+  <path class="activePath" marker-end="url(#arrow)" d="M352 342L508 403"/>
+  <path class="blockedPath" d="M858 342L692 403"/>
+  <rect class="badgeGreen" x="344" y="351" width="112" height="28" rx="14"/>
+  <text class="badge" x="400" y="370" text-anchor="middle">Gi0/0 · FWD</text>
+  <rect class="badgeAmber" x="746" y="351" width="134" height="28" rx="14"/>
+  <text class="badge" x="813" y="370" text-anchor="middle">Gi0/1 · ALT / BLK</text>
+
+  <rect class="edge" x="490" y="396" width="220" height="58" rx="16"/>
+  <text class="label" x="600" y="432" text-anchor="middle">EdgeSW-1</text>
+  <path class="path" marker-end="url(#arrow)" d="M600 454V470"/>
+  <rect class="host" x="542" y="466" width="116" height="34" rx="8"/>
+  <text class="small" x="600" y="489" text-anchor="middle">PC-1 · 192.168.1.1</text>
+
+  <rect class="panel" x="40" y="532" width="548" height="278" rx="18"/>
+  <rect class="core1" x="40" y="532" width="548" height="54" rx="18"/>
+  <text class="section" x="64" y="567">CoreSW-1 · VLAN 10</text>
+  <text class="mono" x="68" y="625">interface Vlan10</text>
+  <text class="mono" x="68" y="656">ip address 192.168.1.252 255.255.255.0</text>
+  <text class="mono" x="68" y="687">standby 10 ip 192.168.1.254</text>
+  <text class="small" x="68" y="749">Gi0/0: designated, forwarding</text>
+  <text class="small" x="68" y="774">Bridge ID matches the VLAN 10 root ID</text>
+
+  <rect class="panel" x="612" y="532" width="548" height="278" rx="18"/>
+  <rect class="core2" x="612" y="532" width="548" height="54" rx="18"/>
+  <text class="section" x="636" y="567">CoreSW-2 · VLAN 10</text>
+  <text class="mono" x="640" y="625">interface Vlan10</text>
+  <text class="mono" x="640" y="656">ip address 192.168.1.253 255.255.255.0</text>
+  <text class="mono" x="640" y="687">standby 10 ip 192.168.1.254</text>
+  <text class="small" x="640" y="749">Gi3/3: root, forwarding</text>
+  <text class="small" x="640" y="774">Gi0/1: alternate, blocking</text>
+</svg>

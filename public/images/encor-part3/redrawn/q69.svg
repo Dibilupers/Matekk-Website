@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">BGP path choices between two autonomous systems</title>
+  <desc id="description">Two candidate eBGP paths connect AS 65010 to AS 65020. The upper path uses routers R2 and R4, and the lower path uses routers R1 and R5.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f1f5fa}.header{fill:#14253f}.panel{fill:#fff;stroke:#cbd6e5;stroke-width:2}.as1{fill:#edf5ff;stroke:#4d8ac2;stroke-width:2}.as2{fill:#f1efff;stroke:#7d70b4;stroke-width:2}.router{fill:#fff;stroke:#456788;stroke-width:3}.pathA{stroke:#178b80;stroke-width:7;fill:none}.pathB{stroke:#8b6db1;stroke-width:7;fill:none}.title{font:700 29px Arial,sans-serif;fill:#fff}.subtitle{font:16px Arial,sans-serif;fill:#d7e5f6}.section{font:700 23px Arial,sans-serif;fill:#203b5e}.label{font:700 20px Arial,sans-serif;fill:#20324c}.small{font:15px Arial,sans-serif;fill:#5a6e88}.pathLabelA{font:700 16px Arial,sans-serif;fill:#11776e}.pathLabelB{font:700 16px Arial,sans-serif;fill:#725495}.arrowA{fill:#178b80}.arrowB{fill:#8b6db1}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="700" rx="22"/>
+  <path class="header" d="M22 0h1156a22 22 0 0 1 22 22v82H0V22A22 22 0 0 1 22 0z"/>
+  <text class="title" x="48" y="52">BGP path choices</text>
+  <text class="subtitle" x="48" y="80">Two eBGP connections carry routes from AS 65010 toward AS 65020.</text>
+
+  <rect class="as1" x="48" y="136" width="420" height="410" rx="24"/>
+  <rect class="as2" x="732" y="136" width="420" height="410" rx="24"/>
+  <text class="section" x="258" y="180" text-anchor="middle">AS 65010</text>
+  <text class="section" x="942" y="180" text-anchor="middle">AS 65020</text>
+  <text class="small" x="258" y="205" text-anchor="middle">local routing domain</text>
+  <text class="small" x="942" y="205" text-anchor="middle">remote routing domain</text>
+
+  <path class="pathA" d="M414 292C530 292 670 292 786 292"/>
+  <path class="arrowA" d="M786 292l-18-11v22z"/>
+  <path class="pathB" d="M414 432C530 432 670 432 786 432"/>
+  <path class="arrowB" d="M786 432l-18-11v22z"/>
+
+  <rect class="router" x="296" y="252" width="118" height="80" rx="18"/>
+  <text class="label" x="355" y="286" text-anchor="middle">R2</text>
+  <text class="small" x="355" y="311" text-anchor="middle">border router</text>
+  <rect class="router" x="296" y="392" width="118" height="80" rx="18"/>
+  <text class="label" x="355" y="426" text-anchor="middle">R1</text>
+  <text class="small" x="355" y="451" text-anchor="middle">border router</text>
+
+  <rect class="router" x="786" y="252" width="118" height="80" rx="18"/>
+  <text class="label" x="845" y="286" text-anchor="middle">R4</text>
+  <text class="small" x="845" y="311" text-anchor="middle">border router</text>
+  <rect class="router" x="786" y="392" width="118" height="80" rx="18"/>
+  <text class="label" x="845" y="426" text-anchor="middle">R5</text>
+  <text class="small" x="845" y="451" text-anchor="middle">border router</text>
+
+  <rect x="520" y="263" width="160" height="58" rx="29" fill="#e5f6f3" stroke="#8ac9c1" stroke-width="2"/>
+  <text class="pathLabelA" x="600" y="299" text-anchor="middle">eBGP · Path A</text>
+  <rect x="520" y="403" width="160" height="58" rx="29" fill="#f2edf8" stroke="#c1add5" stroke-width="2"/>
+  <text class="pathLabelB" x="600" y="439" text-anchor="middle">eBGP · Path B</text>
+
+  <rect class="panel" x="48" y="580" width="1104" height="76" rx="16"/>
+  <circle cx="87" cy="618" r="13" fill="#178b80"/>
+  <text class="label" x="116" y="614">Path A</text>
+  <text class="small" x="116" y="638">R2 → R4</text>
+  <circle cx="360" cy="618" r="13" fill="#8b6db1"/>
+  <text class="label" x="389" y="614">Path B</text>
+  <text class="small" x="389" y="638">R1 → R5</text>
+  <text class="small" x="735" y="623">Traffic direction: AS 65010 → AS 65020</text>
+</svg>

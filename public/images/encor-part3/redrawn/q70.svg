@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">VLAN 10 switch and host topology</title>
+  <desc id="description">Switch SW1 and switch SW2 connect over GigabitEthernet 0/1. Host A and Host B connect to GigabitEthernet 0/2 on their local switches and share VLAN 10.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f1f5fa}.header{fill:#14253f}.panel{fill:#fff;stroke:#cbd6e5;stroke-width:2}.switch{fill:#eaf3ff;stroke:#4084c5;stroke-width:3}.host{fill:#fff;stroke:#9db0c8;stroke-width:2}.vlan{fill:#eef7ff;stroke:#80a9d1;stroke-width:2}.line{stroke:#52708e;stroke-width:6;fill:none}.title{font:700 29px Arial,sans-serif;fill:#fff}.subtitle{font:16px Arial,sans-serif;fill:#d7e5f6}.section{font:700 21px Arial,sans-serif;fill:#1e4268}.label{font:700 20px Arial,sans-serif;fill:#20324c}.small{font:15px Arial,sans-serif;fill:#5a6e88}.mono{font:16px Consolas,monospace;fill:#31445f}.port{font:700 15px Arial,sans-serif;fill:#405d7a}.trunk{fill:#e6f4f4;stroke:#82c3bc;stroke-width:2}.trunkText{font:700 16px Arial,sans-serif;fill:#16776e}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="700" rx="22"/>
+  <path class="header" d="M22 0h1156a22 22 0 0 1 22 22v82H0V22A22 22 0 0 1 22 0z"/>
+  <text class="title" x="48" y="52">VLAN 10 switch topology</text>
+  <text class="subtitle" x="48" y="80">Two access hosts communicate through their local switches and an inter-switch link.</text>
+
+  <rect class="panel" x="44" y="132" width="1112" height="530" rx="22"/>
+  <rect class="switch" x="170" y="190" width="250" height="96" rx="18"/>
+  <text class="label" x="295" y="231" text-anchor="middle">SW1</text>
+  <text class="small" x="295" y="258" text-anchor="middle">access switch</text>
+
+  <rect class="switch" x="780" y="190" width="250" height="96" rx="18"/>
+  <text class="label" x="905" y="231" text-anchor="middle">SW2</text>
+  <text class="small" x="905" y="258" text-anchor="middle">access switch</text>
+
+  <path class="line" d="M420 238H780"/>
+  <rect class="trunk" x="502" y="208" width="196" height="60" rx="30"/>
+  <text class="trunkText" x="600" y="234" text-anchor="middle">G0/1 ↔ G0/1</text>
+  <text class="small" x="600" y="254" text-anchor="middle">inter-switch link</text>
+
+  <rect class="vlan" x="86" y="354" width="1028" height="258" rx="20"/>
+  <text class="section" x="600" y="391" text-anchor="middle">VLAN 10</text>
+
+  <path class="line" d="M295 286V435"/>
+  <path class="line" d="M905 286V435"/>
+  <text class="port" x="316" y="340">G0/2</text>
+  <text class="port" x="926" y="340">G0/2</text>
+
+  <rect class="host" x="142" y="435" width="360" height="140" rx="18"/>
+  <rect x="174" y="468" width="48" height="38" rx="5" fill="#d9e8f7" stroke="#52708e" stroke-width="2"/>
+  <path d="M184 514h28l8 7h-44z" fill="#52708e"/>
+  <text class="label" x="248" y="484">Host A</text>
+  <text class="mono" x="248" y="519">10.1.1.10/24</text>
+  <text class="small" x="248" y="546">MAC  aaaa.bbbb.cccc</text>
+
+  <rect class="host" x="698" y="435" width="360" height="140" rx="18"/>
+  <rect x="730" y="468" width="48" height="38" rx="5" fill="#d9e8f7" stroke="#52708e" stroke-width="2"/>
+  <path d="M740 514h28l8 7h-44z" fill="#52708e"/>
+  <text class="label" x="804" y="484">Host B</text>
+  <text class="mono" x="804" y="519">10.1.1.20/24</text>
+  <text class="small" x="804" y="546">MAC  aaaa.bbbb.dddd</text>
+</svg>

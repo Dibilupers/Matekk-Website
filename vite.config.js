@@ -15,6 +15,7 @@ const serviceWorkerTemplate = readFileSync(
   new URL('./src/pwa/service-worker.js', import.meta.url),
   'utf8',
 )
+const apiProxyTarget = 'https://matekk-website1.vercel.app'
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -255,9 +256,14 @@ export default defineConfig({
     strictPort: false,
     proxy: {
       '/api': {
-        target: 'http://localhost:3000',
+        target: apiProxyTarget,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyRequest) => {
+            proxyRequest.removeHeader('origin')
+          })
+        },
       },
     },
     hmr: {
