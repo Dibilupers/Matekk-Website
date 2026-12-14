@@ -4,6 +4,18 @@
 
 Commits included in this push:
 
+- `816e5d8` - Recovered repeated ENCOR prompts using their part and choice
+  data, rejected ungradable bank rows, and prevented review-only questions in
+  v1.1 and v1.2 exam sessions.
+
+Validation before push: 111 focused tests, targeted ESLint, `npm run build`,
+`git diff --check`, and direct Supabase validation (v1.1: 73 questions;
+v1.2: 680 exam questions; all gradable).
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `ad3519d6` - Added Network+ page-specific SEO, added Smart Home to the
   sitemap, clarified Smart Home service copy, added CCNA FAQs, and removed the
   CCNP location section.
