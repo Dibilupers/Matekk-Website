@@ -4,6 +4,18 @@
 
 Commits included in this push:
 
+- `d25d509` - Generated self-canonical static pages for every sitemap URL,
+  added route-specific SEO metadata, and redirected the obsolete Fortinet NSE4
+  URL to the current FortiOS page.
+
+Validation before push: targeted SEO ESLint, `npm run build`, static canonical
+checks for 45 sitemap/service routes, Vercel rewrite coverage (44/44 sitemap
+routes), and `git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `3755883` - Added CCNP ENCOR v1.1/v1.2 exam-version selection and renamed the
   Supabase ENCOR bank to `CCNP ENCOR v1.2`.
 - Resolved the merge with `origin/main` while preserving the promoted Part 8
