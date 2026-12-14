@@ -57,12 +57,44 @@ function normalizeQuestionValue(value) {
 	return value;
 }
 
+function getPromptWords(prompt) {
+	return normalizeQuestionValue(prompt).match(/[a-z0-9]+/g) ?? [];
+}
+
+function getPromptEdgesKey(prompt) {
+	const words = getPromptWords(prompt);
+	if (words.length < 12) return null;
+	return JSON.stringify([words.slice(0, 5), words.slice(-5)]);
+}
+
+function containsPromptWords(candidatePrompt, partialPrompt) {
+	const candidateWords = getPromptWords(candidatePrompt);
+	let candidateIndex = 0;
+	for (const word of getPromptWords(partialPrompt)) {
+		candidateIndex = candidateWords.indexOf(word, candidateIndex);
+		if (candidateIndex < 0) return false;
+		candidateIndex += 1;
+	}
+	return true;
+}
+
+function findRecoverableQuestion(prompt) {
+	const exactMatches = recoverableQuestionsByPrompt.get(normalizeQuestionValue(prompt));
+	if (exactMatches?.size === 1) return exactMatches.values().next().value;
+
+	const edgeKey = getPromptEdgesKey(prompt);
+	const edgeMatches = edgeKey ? recoverableQuestionsByPromptEdges.get(edgeKey) : null;
+	if (!edgeMatches || edgeMatches.size !== 1) return null;
+
+	const [candidate] = edgeMatches.values();
+	return containsPromptWords(candidate.prompt, prompt) ? candidate : null;
+}
+
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const recoveredQuestionBank = questionBank.map((question) => {
 		if (question.type !== "study") return question;
-		const candidates = recoverableQuestionsByPrompt.get(normalizeQuestionValue(question.prompt));
-		if (!candidates || candidates.size !== 1) return question;
-		const [fallbackQuestion] = candidates.values();
+		const fallbackQuestion = findRecoverableQuestion(question.prompt);
+		if (!fallbackQuestion) return question;
 		return {
 			...fallbackQuestion,
 			...(question.bankId !== undefined ? { bankId: question.bankId } : {}),
@@ -153,8 +185,10 @@ const previousPartQuestions = [
 	...reviewedParts.flatMap((part) => part.questions),
 ];
 const latestAdditionQuestions = latestAdditionParts.flatMap((part) => part.questions);
+const recoverableQuestionSources = [...previousPartQuestions, ...latestAdditionQuestions];
 const recoverableQuestionsByPrompt = new Map();
-for (const question of previousPartQuestions) {
+const recoverableQuestionsByPromptEdges = new Map();
+for (const question of recoverableQuestionSources) {
 	if (
 		question.type === "study" ||
 		question.allQuestionsOnly ||
@@ -165,8 +199,16 @@ for (const question of previousPartQuestions) {
 
 	const prompt = normalizeQuestionValue(question.prompt);
 	const candidates = recoverableQuestionsByPrompt.get(prompt) ?? new Map();
-	candidates.set(getQuestionKey(question), question);
+	const questionKey = getQuestionKey(question);
+	candidates.set(questionKey, question);
 	recoverableQuestionsByPrompt.set(prompt, candidates);
+
+	const edgeKey = getPromptEdgesKey(prompt);
+	if (edgeKey) {
+		const edgeCandidates = recoverableQuestionsByPromptEdges.get(edgeKey) ?? new Map();
+		edgeCandidates.set(questionKey, question);
+		recoverableQuestionsByPromptEdges.set(edgeKey, edgeCandidates);
+	}
 }
 
 export const CCNP_ENCOR_EXAM_FORMATS = buildCcnpEncorExamFormats(previousPartQuestions, latestAdditionQuestions);

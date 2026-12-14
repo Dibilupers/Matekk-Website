@@ -290,8 +290,13 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 								<p className="basis-full text-sm text-[#71819b]">Connect to the internet to load CCNP ENCOR quizzes from Supabase.</p>
 							)}
 							{isEncorDashboard && (
-								<Link to="/modules/programs/ccnp/enterprise/knowledge-hub" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">
+								<Link to="/modules/programs/ccnp/enterprise/practice-lab" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition hover:bg-[#e8f3f4] sm:h-[58px] sm:px-7 sm:text-base">
 									Practice Lab <ArrowRight size={18} />
+								</Link>
+							)}
+							{isEncorDashboard && (
+								<Link to="/modules/programs/ccnp/enterprise/encor-lab-challenges" className="flex h-12 items-center gap-2 rounded-full border border-[#005b6b] px-5 text-sm font-bold text-[#005b6b] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f3f4] hover:shadow-sm sm:h-[58px] sm:px-7 sm:text-base">
+									ENCOR Lab Challenges <ArrowRight size={18} />
 								</Link>
 							)}
 						</div>

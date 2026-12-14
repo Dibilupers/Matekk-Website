@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title description">
+  <title id="title">Customer guest WLAN peer policy</title>
+  <desc id="description">Two guest devices share a WLAN and can communicate directly because the WLAN's peer-to-peer blocking action is disabled.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f1f5fa}.header{fill:#14253f}.panel{fill:#fff;stroke:#cbd6e5;stroke-width:2}.client{fill:#eaf3ff;stroke:#5685b2;stroke-width:2}.ap{fill:#e9f8f6;stroke:#329487;stroke-width:3}.line{stroke:#7188a2;stroke-width:5;fill:none}.peer{stroke:#c46d56;stroke-width:5;fill:none;stroke-dasharray:10 8}.title{font:700 29px Arial,sans-serif;fill:#fff}.subtitle{font:16px Arial,sans-serif;fill:#d7e5f6}.section{font:700 21px Arial,sans-serif;fill:#1e4268}.label{font:700 18px Arial,sans-serif;fill:#20324c}.small{font:15px Arial,sans-serif;fill:#5a6e88}.value{font:700 18px Arial,sans-serif;fill:#a24531}.muted{font:14px Arial,sans-serif;fill:#71829a}.status{fill:#fff1ed;stroke:#e2a08e;stroke-width:2}.radio{fill:none;stroke:#329487;stroke-width:4;stroke-linecap:round}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#c46d56"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="680" rx="22"/>
+  <path class="header" d="M22 0h1156a22 22 0 0 1 22 22v82H0V22A22 22 0 0 1 22 0z"/>
+  <text class="title" x="48" y="52">Customer guest WLAN</text>
+  <text class="subtitle" x="48" y="80">Guest devices are associated with the same wireless network.</text>
+
+  <rect class="panel" x="40" y="132" width="650" height="500" rx="20"/>
+  <text class="section" x="68" y="174">Guest network view</text>
+  <rect class="client" x="86" y="260" width="178" height="104" rx="18"/>
+  <rect x="108" y="280" width="42" height="58" rx="6" fill="#fff" stroke="#5685b2" stroke-width="2"/>
+  <circle cx="129" cy="329" r="3" fill="#5685b2"/>
+  <text class="label" x="178" y="304" text-anchor="middle">Guest device A</text>
+  <text class="small" x="178" y="332" text-anchor="middle">WLAN client</text>
+
+  <rect class="ap" x="330" y="244" width="130" height="136" rx="24"/>
+  <circle cx="395" cy="300" r="9" fill="#329487"/>
+  <path class="radio" d="M373 284a31 31 0 0 1 44 0M360 270a49 49 0 0 1 70 0M373 316a31 31 0 0 0 44 0"/>
+  <text class="label" x="395" y="351" text-anchor="middle">Wireless AP</text>
+
+  <rect class="client" x="526" y="260" width="132" height="104" rx="18"/>
+  <rect x="542" y="280" width="36" height="58" rx="6" fill="#fff" stroke="#5685b2" stroke-width="2"/>
+  <circle cx="560" cy="329" r="3" fill="#5685b2"/>
+  <text class="label" x="615" y="304" text-anchor="middle">Guest B</text>
+  <text class="small" x="615" y="332" text-anchor="middle">WLAN client</text>
+
+  <path class="line" d="M264 312H326"/>
+  <path class="line" d="M460 312H522"/>
+  <path class="peer" marker-end="url(#arrow)" d="M176 412C250 474 489 474 590 412"/>
+  <text class="value" x="382" y="463" text-anchor="middle">Peer traffic is not blocked</text>
+  <text class="muted" x="382" y="496" text-anchor="middle">Clients can reach one another on this WLAN.</text>
+  <rect x="185" y="546" width="394" height="48" rx="24" fill="#edf4fb" stroke="#b9c9dc" stroke-width="2"/>
+  <text class="small" x="382" y="576" text-anchor="middle">SSID: Customer Guest</text>
+
+  <rect class="panel" x="720" y="132" width="440" height="500" rx="20"/>
+  <text class="section" x="750" y="174">WLAN policy snapshot</text>
+  <text class="small" x="750" y="216">Advanced settings</text>
+
+  <rect class="status" x="750" y="250" width="380" height="132" rx="16"/>
+  <text class="small" x="776" y="290">P2P Blocking Action</text>
+  <text class="value" x="776" y="330">Disabled</text>
+  <text class="muted" x="776" y="358">Peer-to-peer client isolation is off.</text>
+
+  <rect x="750" y="410" width="380" height="70" rx="14" fill="#f7f9fc" stroke="#d7e0eb" stroke-width="2"/>
+  <text class="small" x="776" y="439">Layer 2 ACL</text>
+  <text class="label" x="1104" y="439" text-anchor="end">None</text>
+  <text class="muted" x="776" y="461">No WLAN ACL is assigned.</text>
+
+  <rect x="750" y="500" width="380" height="70" rx="14" fill="#f7f9fc" stroke="#d7e0eb" stroke-width="2"/>
+  <text class="small" x="776" y="529">Coverage Hole Detection</text>
+  <text class="label" x="1104" y="529" text-anchor="end">Enabled</text>
+  <text class="muted" x="776" y="551">Radio coverage monitoring setting.</text>
+</svg>

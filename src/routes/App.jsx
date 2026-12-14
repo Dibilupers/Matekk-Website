@@ -27,6 +27,7 @@ import CCNAPracticeLab from "../pages/training/cisco/ccna/practiceLab";
 import CCNAAutomation from "../pages/training/cisco/ccna/automation";
 import CCNACybersecurity from "../pages/training/cisco/ccna/cybersecurity";
 import CCNPEnterprise from "../pages/training/cisco/ccnp/enterprise";
+import CCNPPracticeLab from "../pages/training/cisco/ccnp/practiceLab";
 import CCNPDatacenter from "../pages/training/cisco/ccnp/datacenter";
 import CCNPSecurity from "../pages/training/cisco/ccnp/security";
 import CCNPCollaboration from "../pages/training/cisco/ccnp/collaboration";
@@ -483,6 +484,14 @@ export default function App() {
           }
         />
         <Route path="/modules/programs/ccnp/enterprise" element={<ProtectedRoute><Navigate to="/modules/programs/ccnp/enterprise/encor" replace /></ProtectedRoute>} />
+        <Route
+          path="/modules/programs/ccnp/enterprise/practice-lab"
+          element={<ProtectedRoute><CCNPPracticeLab key="ccnp-practice-labs" /></ProtectedRoute>}
+        />
+        <Route
+          path="/modules/programs/ccnp/enterprise/encor-lab-challenges"
+          element={<ProtectedRoute><CCNPPracticeLab key="encor-lab-challenges" challengeOnly /></ProtectedRoute>}
+        />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub" element={<ProtectedRoute><CCNPEncorKnowledgeHub /></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/netconf-tutorial" element={<ProtectedRoute><CCNPEncorTutorialProgress><CCNPEncorKnowledgeArticle /></CCNPEncorTutorialProgress></ProtectedRoute>} />
         <Route path="/modules/programs/ccnp/enterprise/knowledge-hub/connect-python-to-gns3" element={<ProtectedRoute><CCNPEncorLessonLayout><CCNPEncorGns3Article /></CCNPEncorLessonLayout></ProtectedRoute>} />

@@ -31,6 +31,56 @@ test("Part 3 contains 77 valid source questions with its intended interactive ty
 	);
 });
 
+test("Part 3 ERSPAN question uses its local original exhibit", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 37);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+
+	assert.equal(question.exhibitImage, "/images/encor-part3/redrawn/q37.svg");
+	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+	assert.ok(existsSync(exhibitPath));
+	assert.match(readFileSync(exhibitPath, "utf8"), /<title id="title">ERSPAN tunnel path and session details<\/title>/);
+});
+
+test("Part 3 BGP path question uses its local original exhibit", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 69);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+
+	assert.equal(question.exhibitImage, "/images/encor-part3/redrawn/q69.svg");
+	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+	assert.ok(existsSync(exhibitPath));
+	assert.match(readFileSync(exhibitPath, "utf8"), /<title id="title">BGP path choices between two autonomous systems<\/title>/);
+});
+
+test("Part 3 VACL question uses its local original exhibit", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 70);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+
+	assert.equal(question.exhibitImage, "/images/encor-part3/redrawn/q70.svg");
+	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+	assert.ok(existsSync(exhibitPath));
+	assert.match(readFileSync(exhibitPath, "utf8"), /<title id="title">VLAN 10 switch and host topology<\/title>/);
+});
+
+test("Part 3 HSRP question uses its local original exhibit", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 5);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+
+	assert.equal(question.exhibitImage, "/images/encor-part3/redrawn/q5.svg");
+	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+	assert.ok(existsSync(exhibitPath));
+	assert.match(readFileSync(exhibitPath, "utf8"), /<title id="title">HSRP gateway and spanning-tree topology<\/title>/);
+});
+
+test("Part 3 guest WLAN question uses its local original exhibit", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 53);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+
+	assert.equal(question.exhibitImage, "/images/encor-part3/redrawn/q53.svg");
+	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+	assert.ok(existsSync(exhibitPath));
+	assert.match(readFileSync(exhibitPath, "utf8"), /<title id="title">Customer guest WLAN peer policy<\/title>/);
+});
+
 test("Part 4 contains 83 valid questions with the expected interactive types", () => {
 	assert.equal(CCNP_ENCOR_PART4_QUESTIONS.length, 83);
 	assert.deepEqual(
@@ -421,6 +471,45 @@ test("recovers answer choices for an incomplete Supabase item with a unique bund
 	assert.equal(recoveredQuestion.options.length, 5);
 	assert.deepEqual(recoveredQuestion.answer, [1, 3]);
 	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
+test("recovers a Supabase prompt with a missing middle section only when the match is unique", () => {
+	const question = {
+		bankId: 7002,
+		type: "study",
+		prompt: "Refer to the exhibit. A network engineer must log in to the Which credentials allow console access?",
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 7002);
+	assert.equal(recoveredQuestion.type, "single");
+	assert.equal(recoveredQuestion.options.length, 4);
+	assert.equal(recoveredQuestion.answer, 2);
+	assert.match(recoveredQuestion.exhibit, /aaa authentication login group2 group radius local/);
+
+	const unmatchedQuestion = {
+		...question,
+		bankId: 7003,
+		prompt: "Refer to the exhibit. A network engineer must log in to the switch. Which credentials allow console access?",
+	};
+	const [unmatchedRecovery] = buildCcnpEncorExamFormats([unmatchedQuestion]).all_questions.createQuestions();
+	assert.equal(unmatchedRecovery.type, "study");
+});
+
+test("recovers incomplete prompts from bundled latest-addition questions", () => {
+	const question = {
+		bankId: 7004,
+		type: "study",
+		prompt: "A router already has AAA and HTTPS configured. Which two additions enable RESTCONF access and exec authorization? (Choose two)",
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 7004);
+	assert.equal(recoveredQuestion.type, "multi");
+	assert.equal(recoveredQuestion.options.length, 4);
+	assert.deepEqual(recoveredQuestion.answer, [0, 1]);
 });
 
 test("makes standard formats available from the full valid bank when complete-only questions are insufficient", () => {
