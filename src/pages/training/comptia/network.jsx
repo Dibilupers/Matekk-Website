@@ -156,12 +156,8 @@ export default function NetworkPlus() {
       <TrainingHeroBanner
         bgImage={comptiaHero}
         category="COMPTIA"
-        title="Network+"
-        description="CompTIA Network+ provides the knowledge and skills needed to
-              configure, manage, and secure networks of any scale. Recognized
-              worldwide, it opens doors to careers in IT support, operations,
-              and administration, offering flexibility across various
-              technologies and platforms."
+        title="CompTIA Network+ Training"
+        description="Build practical networking and troubleshooting skills in MATEKK's five-day CompTIA Network+ course, available face-to-face in Marikina or online. Ask about schedules."
       />
 
       {/* ==================== CONTENT SECTION - Training Informations/Content ==================== */}

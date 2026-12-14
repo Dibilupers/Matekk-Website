@@ -411,6 +411,25 @@ export default function CCNA() {
               management.
             </p>
           </details>
+          <details className="rounded-2xl border border-[#dbe5f5] bg-[#f7fbff] p-5">
+            <summary className="cursor-pointer font-bold text-[#294968]">
+              How much does CCNA training in the Philippines cost?
+            </summary>
+            <p className="mt-3">
+              Contact MATEKK for the current training fee and upcoming batch. Ask for an itemized
+              quote showing what is included and whether a Cisco exam voucher is included.
+            </p>
+          </details>
+          <details className="rounded-2xl border border-[#dbe5f5] bg-[#f7fbff] p-5">
+            <summary className="cursor-pointer font-bold text-[#294968]">
+              Does completing the course give me the CCNA certification?
+            </summary>
+            <p className="mt-3">
+              No. The course helps you prepare, but Cisco awards the CCNA certification after you
+              pass its official exam. An exam voucher is a prepaid code or credit for booking the
+              exam; confirm whether one is included in your course quote.
+            </p>
+          </details>
         </div>
       </section>
 

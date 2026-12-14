@@ -44,12 +44,12 @@ export default function SMARTHome() {
       // Hero
       heroBgImage={ICTConsultancyHero}
       category="ICT Consultancy (PBOOT)"
-      heroTitle="SMART Home"
-      heroDescription="MATEKK delivers intelligent smart home solutions that enhance comfort, convenience, security, and energy efficiency through seamless automation and connected technologies."
+      heroTitle="Smart Home Automation"
+      heroDescription="MATEKK integrates smart lighting, appliances, locks, cameras, and connected systems for remote control, improved energy management, and ongoing support."
       // Building section
       buildingTitle="Intelligent, Connected, and Convenient"
       buildingTitleHighlight="Living Solutions"
-      buildingDescription="Our smart home services integrate IoT devices and automation systems to give you full control over lighting, security, appliances, and environment from a single platform. MGKK creates personalized smart environments that improve lifestyle, increase safety, and optimize energy usage."
+      buildingDescription="Our smart home services integrate IoT devices and automation systems to give you control over lighting, security, appliances, and home environments from a single platform. MATEKK creates connected spaces that improve convenience, safety, and energy use."
       // Challenges section
       challengesHighlight="Challenges Addressed"
       challengesSuffix="by This Service"
@@ -61,7 +61,7 @@ export default function SMARTHome() {
       footerBgImage={ICTConsultancyFooter}
       footerTitle="Contact Us Today To"
       footerHighlightText="Request a Consultation"
-      footerDescription="Secure your organization's network with MGKK Information Communication Technology Services."
+      footerDescription="Discuss smart-home automation for lighting, security, appliances, and energy management with MATEKK. Contact us to request a consultation."
     >
     </SolutionsTemplate>
   );

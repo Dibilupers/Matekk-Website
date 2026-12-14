@@ -65,6 +65,11 @@ export const PAGE_SEO_OVERRIDES = {
     description:
       "Cisco CCNP Enterprise training for 350-401 ENCOR and 300-410 ENARSI in the Philippines. Hands-on labs; face-to-face in Marikina or online. Ask about schedules and fees.",
   },
+  "/training/comptia/network": {
+    title: "CompTIA Network+ Training Philippines | MATEKK",
+    description:
+      "Five-day CompTIA Network+ training in Marikina or online, covering networking, troubleshooting, cloud, security and operations. Ask MATEKK about schedules.",
+  },
   "/training/fortinet/fortios": {
     title: "FortiGate Training Philippines | FortiOS | MATEKK",
     description:
@@ -98,7 +103,7 @@ export const PAGE_SEO_OVERRIDES = {
   "/solutions/ict/smart/home": {
     title: "Smart Home Automation Services | MATEKK Cybercore Academy",
     description:
-      "MATEKK designs smart home automation for lighting, security, appliances, and remote control, with energy management and ongoing support.",
+      "Plan smart-home automation with MATEKK: integrate lighting, appliances, locks and cameras, enable remote control, and improve energy management with ongoing support.",
   },
 };
 
