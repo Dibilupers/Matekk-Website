@@ -4,6 +4,21 @@
 
 Commits included in this push:
 
+- `9cafd11` - Organized CCNP ENCOR materials under `CCNPEncor` and added the
+  separate `CCNPEnarsi` folder.
+- `e20f05d` - Matched the ENCOR Start Quiz button sizing to the other hero
+  buttons and updated imports for the new folder structure.
+- `803862f` - Merged current `origin/main`, moved the newly added Part 8
+  question bank into the ENCOR folder, and fixed static SEO generation to read
+  the newly written build output.
+
+Validation before push: `npm run build`, ENCOR/CCNA focused tests (113/113),
+targeted ESLint, and `git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `0364abf` - Added editable keyword metadata for Cisco, CompTIA, and Fortinet
   course pages.
 - `48745e7` - Recorded the SEO keyword metadata changes in the changelog.
