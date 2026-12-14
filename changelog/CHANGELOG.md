@@ -4,6 +4,16 @@
 
 Commits included in this push:
 
+- `22ebd87` - Reverted the ENCOR scoring and exam-availability fixes from
+  `bf895cc` and `816e5d8`, restoring the prior question-handling behavior.
+
+Validation before push: 107 focused ENCOR and question-bank tests, targeted
+ESLint, `npm run build`, and `git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `bf895cc` - Kept CCNP ENCOR exams available when a Supabase row cannot be
   scored, excluded ungradable rows from exams, and surfaced their IDs and
   bank-load errors on the dashboard.
