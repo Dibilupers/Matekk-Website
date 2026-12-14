@@ -26,6 +26,7 @@ import { loadCachedCcnaAllQuestionsBank } from "../../../../../utils/ccnaOffline
 import { setDatabaseQuestions } from "./ccnaQuestionBank";
 import { getProgramExamFormats } from "../../programExamFormats";
 import { getOfflineExamSessionKeys } from "../../../../../utils/offlineExamSession";
+import { shouldHideEncorRedundantMatchingImage } from "../CCNP/CCNPEnterprise/encorPart1ExamFormats";
 
 
 
@@ -55,6 +56,13 @@ function QuestionNativeExhibits({ question, className = "" }) {
 			)}
 			{question.exhibit && <ExhibitText text={question.exhibit} className={className} />}
 		</>
+	);
+}
+
+function shouldHideQuestionExhibitImage(question, programKey) {
+	return Boolean(
+		question?.hideExhibitImage ||
+		(programKey === "ccnp-encor" && shouldHideEncorRedundantMatchingImage(question)),
 	);
 }
 
@@ -220,6 +228,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 			currentLocation.hash !== nextLocation.hash),
 	);
 	const question = questions[currentIndex];
+	const hideQuestionExhibitImage = shouldHideQuestionExhibitImage(question, programKey);
 	const answeredCount = questions.filter((item, index) =>
 		isQuestionAnswered(item, answers[index]),
 	).length;
@@ -629,12 +638,12 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 								<QuestionPrompt
 									prompt={question.prompt}
 									imageUrl={question.exhibitImage || question.imageUrl}
-									hideExhibitImage={question.hideExhibitImage}
+									hideExhibitImage={hideQuestionExhibitImage}
 									hasSeparateExhibit={Boolean(
 										question.exhibit ||
 										question.exhibitPanels?.length ||
 										question.exhibitDiagram ||
-										((question.exhibitImage || question.imageUrl) && !question.hideExhibitImage)
+										((question.exhibitImage || question.imageUrl) && !hideQuestionExhibitImage)
 									)}
 									compactExhibit
 									regularWeight={isCompTIAExam && !isOnline}
@@ -812,7 +821,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 												>
 													{item.prompt}
 												</h3>
-												{item.exhibitImage && !item.hideExhibitImage && (
+												{item.exhibitImage && !shouldHideQuestionExhibitImage(item, programKey) && (
 													<ExhibitImage src={item.exhibitImage} lazy className="mt-4" imageClassName="max-h-[26rem]" />
 												)}
 												<QuestionNativeExhibits question={item} className="mt-4" />

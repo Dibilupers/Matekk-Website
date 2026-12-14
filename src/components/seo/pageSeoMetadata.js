@@ -5,9 +5,9 @@ export const DEFAULT_KEYWORDS =
 
 export const PAGE_SEO_OVERRIDES = {
   "/training/cisco/ccna/ccna": {
-    title: "CCNA 200-301 Certification Training Philippines | MATEKK",
+    title: "CCNA Training Philippines | Marikina 200-301 v2.0 | MATEKK",
     description:
-      "CCNA 200-301 v2.0 training in the Philippines with hands-on practice using real Cisco equipment in Marikina, plus an online option. Ask about schedule and fees.",
+      "CCNA 200-301 v2.0 training in Marikina, Philippines, with hands-on practice using real Cisco equipment. Choose 7-day face-to-face or online classes; ask about schedules and fees.",
   },
   "/training/cisco/ccnp/enterprise": {
     title: "CCNP Enterprise Training Philippines | ENCOR & ENARSI | MATEKK",

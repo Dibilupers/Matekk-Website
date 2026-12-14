@@ -252,7 +252,7 @@ export default function CCNA() {
             {/* Cert Badge - Change/Update Image */}
             <img
               src={ccnaBadge}
-              alt="CCNA Automation Certification Badge"
+              alt="Cisco CCNA certification badge"
               className="w-55 h-55 lg:w-100 lg:h-100 object-contain"
             />
           </div>
@@ -378,6 +378,41 @@ export default function CCNA() {
           </div>
         </aside>
       </div>
+
+      <section aria-labelledby="ccna-faq-title" className="flex flex-col gap-y-5">
+        <h3 id="ccna-faq-title">
+          CCNA Training <span className="text-[#1775EE]">FAQs</span>
+        </h3>
+        <div className="flex flex-col gap-3">
+          <details className="rounded-2xl border border-[#dbe5f5] bg-[#f7fbff] p-5">
+            <summary className="cursor-pointer font-bold text-[#294968]">
+              How long is the CCNA course, and what formats are available?
+            </summary>
+            <p className="mt-3">
+              Training runs for 7 days and is available face-to-face in Marikina or online.
+              Contact us for upcoming schedules and fees.
+            </p>
+          </details>
+          <details className="rounded-2xl border border-[#dbe5f5] bg-[#f7fbff] p-5">
+            <summary className="cursor-pointer font-bold text-[#294968]">
+              Does the training include hands-on practice with real Cisco equipment?
+            </summary>
+            <p className="mt-3">
+              Yes. The course includes guided hands-on practice using real Cisco equipment.
+            </p>
+          </details>
+          <details className="rounded-2xl border border-[#dbe5f5] bg-[#f7fbff] p-5">
+            <summary className="cursor-pointer font-bold text-[#294968]">
+              What topics does the CCNA 200-301 v2.0 training cover?
+            </summary>
+            <p className="mt-3">
+              The course covers network infrastructure and connectivity, switching and network
+              access, IP routing, network services and security, and network operations and
+              management.
+            </p>
+          </details>
+        </div>
+      </section>
 
       {/* ==================== CALL TO ACTION BANNER - UPDATE IMAGE ====================*/}
       <TrainingTemplateFooter

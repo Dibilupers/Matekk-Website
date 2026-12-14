@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title description">
+  <title id="title">LISP ETR map registration</title>
+  <desc id="description">An ETR registers an EID prefix and RLOC with a map server using Map-Register; the map server responds with Map-Notify.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.heading{font:700 26px Arial,sans-serif;fill:#0f172a}.label{font:16px Arial,sans-serif;fill:#1f2937}.small{font:14px Arial,sans-serif;fill:#475569}.node{fill:#eff6ff;stroke:#64748b;stroke-width:2}.server{fill:#e0f2f1;stroke:#0f766e;stroke-width:2}.tag{fill:#fff;stroke:#94a3b8;stroke-width:1.5}.link{stroke:#64748b;stroke-width:3}.register{stroke:#15803d;stroke-width:3}.notify{stroke:#2563eb;stroke-width:3}.arrow-register{fill:#15803d}.arrow-notify{fill:#2563eb}
+    </style>
+    <marker id="register" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" class="arrow-register"/>
+    </marker>
+    <marker id="notify" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" class="arrow-notify"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1120" height="520"/>
+  <rect class="panel" x="18" y="18" width="1084" height="484" rx="14"/>
+  <text class="heading" x="48" y="62">LISP map registration</text>
+  <rect class="server" x="180" y="150" width="300" height="132" rx="14"/>
+  <text class="label" x="330" y="190" text-anchor="middle" font-weight="700">Map Server</text>
+  <text class="small" x="330" y="220" text-anchor="middle">Mapping database</text>
+  <text class="small" x="330" y="248" text-anchor="middle">EID 5.5.5.0/24 → RLOC 20.20.20.1</text>
+  <rect class="node" x="690" y="150" width="250" height="132" rx="14"/>
+  <text class="label" x="815" y="190" text-anchor="middle" font-weight="700">ETR</text>
+  <text class="small" x="815" y="220" text-anchor="middle">RLOC 20.20.20.1</text>
+  <text class="small" x="815" y="248" text-anchor="middle">Publishes the site's EID prefix</text>
+  <line class="register" x1="690" y1="185" x2="485" y2="185" marker-end="url(#register)"/>
+  <text class="small" x="585" y="165" text-anchor="middle">1 · Map-Register</text>
+  <line class="notify" x1="485" y1="248" x2="690" y2="248" marker-end="url(#notify)"/>
+  <text class="small" x="585" y="277" text-anchor="middle">2 · Map-Notify</text>
+  <line class="link" x1="815" y1="282" x2="815" y2="360"/>
+  <rect class="tag" x="710" y="360" width="210" height="74" rx="10"/>
+  <text class="label" x="815" y="390" text-anchor="middle" font-weight="700">Endpoint · PC2</text>
+  <text class="small" x="815" y="416" text-anchor="middle">EID 5.5.5.5</text>
+</svg>

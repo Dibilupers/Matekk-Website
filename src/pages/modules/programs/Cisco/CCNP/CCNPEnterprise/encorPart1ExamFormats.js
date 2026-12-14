@@ -7,6 +7,7 @@ import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
 import { CCNP_ENCOR_PART5_QUESTIONS } from "./encorPart5Questions.js";
 import { CCNP_ENCOR_PART6_QUESTIONS } from "./encorPart6Questions.js";
 import { CCNP_ENCOR_PART7_QUESTIONS } from "./encorPart7Questions.js";
+import { CCNP_ENCOR_PART8_QUESTIONS } from "./encorPart8Questions.js";
 
 const PROGRAM_KEY = "ccnp-encor";
 const PROGRAM_NAME = "CCNP ENCOR";
@@ -22,12 +23,25 @@ const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
 	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: true },
 	{ partNumber: 4, questions: CCNP_ENCOR_PART4_QUESTIONS, reviewed: true },
-	{ partNumber: 5, questions: CCNP_ENCOR_PART5_QUESTIONS, reviewed: false },
-	{ partNumber: 6, questions: CCNP_ENCOR_PART6_QUESTIONS, reviewed: false },
-	{ partNumber: 7, questions: CCNP_ENCOR_PART7_QUESTIONS, reviewed: false },
+	{ partNumber: 5, questions: CCNP_ENCOR_PART5_QUESTIONS, reviewed: true },
+	{ partNumber: 6, questions: CCNP_ENCOR_PART6_QUESTIONS, reviewed: true },
+	{ partNumber: 7, questions: CCNP_ENCOR_PART7_QUESTIONS, reviewed: true },
+	{ partNumber: 8, questions: CCNP_ENCOR_PART8_QUESTIONS, reviewed: false },
 ];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
+
+const REVERSED_LEFT_TO_RIGHT_PROMPT_PATTERNS = [
+	/lisp components from the left onto the function they perform/,
+	/methods from the left onto the actions that they are used for/,
+	/solutions that comprise cisco cyber threat defense from the left onto the objectives/,
+	/virtual components from the left onto their descriptions/,
+	/lisp components on the left to the correct description/,
+	/authentication methods from the left into the order of priority/,
+	/ntp elements from the left onto the correct descriptions/,
+	/rest api authentication method from the left to the description/,
+	/qos mechanisms from the left onto their descriptions/,
+];
 
 function shuffle(items) {
 	const shuffled = [...items];
@@ -57,22 +71,151 @@ function normalizeQuestionValue(value) {
 	return value;
 }
 
+function normalizeCharacteristicSelectionQuestion(question) {
+	const prompt = typeof question?.prompt === "string"
+		? question.prompt.trim().replace(/\s+/g, " ")
+		: "";
+	const multiMatch = prompt.match(/^select all characteristics of (.+?) that apply\.?$/i);
+	const dragDropMatch = prompt.match(
+		/^drag and drop the (.+?) from the left to the right\.\s*not all options are used\.?$/i,
+	);
+	const isLegacyBlankQuestion =
+		question?.type === "drag_drop" &&
+		dragDropMatch &&
+		Array.isArray(question.items) &&
+		question.items.length > 0 &&
+		question.items.every((item, index) =>
+			typeof item === "string" && item.trim().toLowerCase() === `blank ${index + 1}`,
+		);
+	if ((!multiMatch || question?.type !== "multi") && !isLegacyBlankQuestion) return null;
+
+	const label = multiMatch ? multiMatch[1] : dragDropMatch[1];
+	const topic = label
+		.replace(/^characteristics\s+of\s+/i, "")
+		.replace(/\s+characteristics$/i, "")
+		.replace(/^the\s+/i, "")
+		.trim();
+	const options = question.type === "multi" ? question.options : question.choices;
+	const selectedIndexes = question.answer;
+	if (
+		!topic ||
+		!Array.isArray(options) ||
+		options.length === 0 ||
+		options.length > 9 ||
+		!options.every((option) => typeof option === "string") ||
+		!Array.isArray(selectedIndexes) ||
+		selectedIndexes.length === 0 ||
+		new Set(selectedIndexes).size !== selectedIndexes.length ||
+		selectedIndexes.some((index) =>
+			!Number.isInteger(index) || index < 0 || index >= options.length,
+		)
+	) return null;
+
+	const normalizedQuestion = { ...question };
+	delete normalizedQuestion.options;
+	delete normalizedQuestion.dragDropMode;
+	delete normalizedQuestion.dragDropAllowChoiceReuse;
+	return {
+		...normalizedQuestion,
+		type: "match",
+		matchStyle: "numbers",
+		prompt: `Select the characteristics of ${topic} that apply.`,
+		items: options,
+		choices: ["Characteristics that apply"],
+		answer: options.map((_, index) => selectedIndexes.includes(index) ? 0 : null),
+	};
+}
+
+export function normalizeEncorNumberedLeftToRightQuestion(question) {
+	const characteristicSelection = normalizeCharacteristicSelectionQuestion(question);
+	if (characteristicSelection) return characteristicSelection;
+
+	const normalizedPrompt = normalizeQuestionValue(question?.prompt ?? "");
+	if (
+		!["drag_drop", "match"].includes(question?.type) ||
+		!/\bdrag and drop\b/.test(normalizedPrompt) ||
+		!/\bleft\b/.test(normalizedPrompt) ||
+		!/\bright\b/.test(normalizedPrompt) ||
+		!Array.isArray(question.items) ||
+		!Array.isArray(question.choices) ||
+		question.items.length === 0 ||
+		question.items.length > 9 ||
+		question.choices.length === 0 ||
+		!question.items.every((item) => typeof item === "string") ||
+		question.items.some((item) => /^\s*blank(?:\s|:|$)/i.test(item)) ||
+		!question.choices.every((choice) => typeof choice === "string") ||
+		!Array.isArray(question.answer) ||
+		question.answer.length !== question.items.length ||
+		question.answer.some((answer) =>
+			!Number.isInteger(answer) || answer < 0 || answer >= question.choices.length,
+		)
+	) return question;
+
+	const isReversed = REVERSED_LEFT_TO_RIGHT_PROMPT_PATTERNS.some((pattern) =>
+		pattern.test(normalizedPrompt),
+	);
+	let items = question.items;
+	let choices = question.choices;
+	let answer = question.answer;
+
+	if (isReversed) {
+		if (question.choices.length > 9 || new Set(question.answer).size !== question.answer.length) return question;
+		items = question.choices;
+		choices = question.items;
+		answer = Array.from({ length: items.length }, () => null);
+		question.answer.forEach((choiceIndex, itemIndex) => {
+			answer[choiceIndex] = itemIndex;
+		});
+	}
+
+	const normalizedQuestion = { ...question };
+	delete normalizedQuestion.dragDropMode;
+	delete normalizedQuestion.dragDropAllowChoiceReuse;
+	return {
+		...normalizedQuestion,
+		type: "match",
+		matchStyle: "numbers",
+		prompt: question.prompt.replace(/\bdrag and drop\b/i, "Match"),
+		items,
+		choices,
+		answer,
+	};
+}
+
+export function shouldHideEncorRedundantMatchingImage(question) {
+	if (
+		!(question?.type === "drag_drop" ||
+			question?.type === "match" && question.matchStyle === "numbers") ||
+		!(question.exhibitImage || question.imageUrl) ||
+		!Array.isArray(question.items) ||
+		question.items.length === 0 ||
+		!Array.isArray(question.choices) ||
+		question.choices.length === 0 ||
+		!question.items.every((item) => typeof item === "string")
+	) return false;
+
+	return !question.items.some((item) => /^\s*blank(?:\s|:|$)/i.test(item));
+}
+
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
-	const recoveredQuestionBank = questionBank.map((question) => {
+	const normalizedQuestionBank = questionBank.map(normalizeEncorNumberedLeftToRightQuestion);
+	const recoveredQuestionBank = normalizedQuestionBank.map((question) => {
 		if (question.type !== "study") return question;
 		const candidates = recoverableQuestionsByPrompt.get(normalizeQuestionValue(question.prompt));
 		if (!candidates || candidates.size !== 1) return question;
 		const [fallbackQuestion] = candidates.values();
-		return {
+		return normalizeEncorNumberedLeftToRightQuestion({
 			...fallbackQuestion,
 			...(question.bankId !== undefined ? { bankId: question.bankId } : {}),
 			...(question.topic ? { topic: question.topic } : {}),
 			explanation: typeof question.explanation === "string" && question.explanation.trim()
 				? question.explanation
 				: fallbackQuestion.explanation,
-		};
+		});
 	});
-	const uniqueLatestAdditionQuestions = getUniqueQuestions(latestAdditionQuestions);
+	const uniqueLatestAdditionQuestions = getUniqueQuestions(
+		latestAdditionQuestions.map(normalizeEncorNumberedLeftToRightQuestion),
+	);
 	const completeQuestions = getUniqueQuestions(recoveredQuestionBank
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));

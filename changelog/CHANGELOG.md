@@ -6,6 +6,7 @@ Commits included in this push:
 
 - `0364abf` - Added editable comma-separated keyword metadata for Cisco,
   CompTIA, and Fortinet course pages, including runtime and static page tags.
+- `0ac73e5` - Merged the latest main updates before the SEO push.
 
 Validation before push: targeted ESLint, `npm run build`, and
 `git diff --check` passed.

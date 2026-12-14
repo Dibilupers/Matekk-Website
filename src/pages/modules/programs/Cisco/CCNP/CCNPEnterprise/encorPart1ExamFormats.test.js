@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
+import {
+	isAnswerCorrect,
+	isQuestionAnswered,
+	isValidQuestion,
+	matchMode,
+	parseGroupCode,
+} from "../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
@@ -8,8 +14,11 @@ import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
 import { CCNP_ENCOR_PART5_QUESTIONS } from "./encorPart5Questions.js";
 import { CCNP_ENCOR_PART6_QUESTIONS } from "./encorPart6Questions.js";
 import { CCNP_ENCOR_PART7_QUESTIONS } from "./encorPart7Questions.js";
+import { CCNP_ENCOR_PART8_QUESTIONS } from "./encorPart8Questions.js";
 import {
 	buildCcnpEncorExamFormats,
+	normalizeEncorNumberedLeftToRightQuestion,
+	shouldHideEncorRedundantMatchingImage,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
 	CCNP_ENCOR_EXAM_FORMATS,
 } from "./encorPart1ExamFormats.js";
@@ -487,36 +496,44 @@ test("isolates the newest part in the review preview", () => {
 	assert.equal(formats.latest_addition.durationSeconds, null);
 });
 
-test("Parts 5, 6, and 7 share the Latest Addition preview while reviewed Parts 2-4 stay standard", () => {
+test("Parts 5-7 are reviewed and Part 8 alone is the Latest Addition preview", () => {
 	const standardFormats = Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition);
-	const standardQuestionPrompts = new Set(
-		CCNP_ENCOR_EXAM_FORMATS.short.questionBank.map((question) => question.prompt),
-	);
 	const standardQuestionBank = CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank;
+	const standardQuestionIds = new Set(standardQuestionBank.map((question) => question.id));
+	const normalizePrompt = (prompt) => prompt
+		.replace(/\bdrag and drop\b/i, "Match")
+		.trim()
+		.replace(/\s+/g, " ")
+		.toLowerCase();
+	const standardQuestionPrompts = new Set(standardQuestionBank.map((question) => normalizePrompt(question.prompt)));
+	const latestSourceIds = new Set(CCNP_ENCOR_PART8_QUESTIONS.map((question) => question.id));
 
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount,
-		CCNP_ENCOR_PART5_QUESTIONS.length +
-			CCNP_ENCOR_PART6_QUESTIONS.length +
-			CCNP_ENCOR_PART7_QUESTIONS.length);
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, CCNP_ENCOR_PART8_QUESTIONS.length);
 	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
 	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
-		CCNP_ENCOR_PART5_QUESTIONS.includes(question) ||
-			CCNP_ENCOR_PART6_QUESTIONS.includes(question) ||
-			CCNP_ENCOR_PART7_QUESTIONS.includes(question),
+		latestSourceIds.has(question.id),
 	));
-	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => standardQuestionBank.includes(question)));
-	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
-	assert.ok(CCNP_ENCOR_PART2_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
-	assert.ok(CCNP_ENCOR_PART3_QUESTIONS.every((question) => standardQuestionPrompts.has(question.prompt)));
-	assert.ok(CCNP_ENCOR_PART5_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
-	assert.ok(CCNP_ENCOR_PART6_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
-	assert.ok(CCNP_ENCOR_PART7_QUESTIONS.every((question) => !standardQuestionBank.includes(question)));
+	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => standardQuestionIds.has(question.id)));
+	assert.ok(CCNP_ENCOR_PART2_QUESTIONS.every((question) => standardQuestionPrompts.has(normalizePrompt(question.prompt))));
+	assert.ok(CCNP_ENCOR_PART3_QUESTIONS.every((question) => standardQuestionPrompts.has(normalizePrompt(question.prompt))));
+	assert.ok(CCNP_ENCOR_PART5_QUESTIONS.every((question) => standardQuestionPrompts.has(
+		normalizePrompt(normalizeEncorNumberedLeftToRightQuestion(question).prompt),
+	)));
+	assert.ok(CCNP_ENCOR_PART6_QUESTIONS.every((question) => standardQuestionPrompts.has(
+		normalizePrompt(normalizeEncorNumberedLeftToRightQuestion(question).prompt),
+	)));
+	assert.ok(CCNP_ENCOR_PART7_QUESTIONS.every((question) => standardQuestionPrompts.has(
+		normalizePrompt(normalizeEncorNumberedLeftToRightQuestion(question).prompt),
+	)));
+	assert.ok(CCNP_ENCOR_PART8_QUESTIONS.every((question) => !standardQuestionIds.has(question.id)));
 
 	for (const format of standardFormats) {
 		assert.ok(
 			CCNP_ENCOR_PART2_QUESTIONS.every((partQuestion) =>
-				format.questionBank.some((question) => question.prompt === partQuestion.prompt),
+				format.questionBank.some((question) =>
+					normalizePrompt(question.prompt) === normalizePrompt(partQuestion.prompt),
+				),
 			),
 			`${format.name} contains the reviewed Part 2 questions`,
 		);
@@ -525,7 +542,9 @@ test("Parts 5, 6, and 7 share the Latest Addition preview while reviewed Parts 2
 	for (const format of standardFormats) {
 		assert.ok(
 			CCNP_ENCOR_PART4_QUESTIONS.every((partQuestion) =>
-				format.questionBank.includes(partQuestion),
+				format.questionBank.some((question) =>
+					normalizePrompt(question.prompt) === normalizePrompt(partQuestion.prompt),
+				),
 			),
 			`${format.name} contains the reviewed Part 4 questions`,
 		);
@@ -547,6 +566,105 @@ test("Parts 5, 6, and 7 share the Latest Addition preview while reviewed Parts 2
 	);
 	assert.equal(new Set(CCNP_ENCOR_PART7_QUESTIONS.map((question) => question.id)).size, 108);
 	assert.ok(CCNP_ENCOR_PART7_QUESTIONS.every(isValidQuestion));
+	assert.equal(CCNP_ENCOR_PART8_QUESTIONS.length, 50);
+	assert.deepEqual(
+		CCNP_ENCOR_PART8_QUESTIONS.map((question) => question.sourceQuestionNumber),
+		Array.from({ length: 50 }, (_, index) => index + 1),
+	);
+	assert.equal(new Set(CCNP_ENCOR_PART8_QUESTIONS.map((question) => question.id)).size, 50);
+	assert.ok(CCNP_ENCOR_PART8_QUESTIONS.every(isValidQuestion));
+});
+
+test("Part 8 uses numbered matching, preserves code blanks, and redraws exhibits locally", () => {
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART8_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const runtimeQuestionByNumber = new Map(
+		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.map((question) => [
+			question.sourceQuestionNumber,
+			question,
+		]),
+	);
+	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const imageQuestions = CCNP_ENCOR_PART8_QUESTIONS.filter((question) => question.exhibitImage);
+	const matchQuestions = [5, 10, 31, 32].map((number) => questionByNumber.get(number));
+
+	assert.deepEqual(
+		CCNP_ENCOR_PART8_QUESTIONS.reduce((counts, question) => {
+			counts[question.type] = (counts[question.type] ?? 0) + 1;
+			return counts;
+		}, {}),
+		{ single: 37, multi: 7, match: 4, drag_drop: 2 },
+	);
+	assert.ok(matchQuestions.every((question) =>
+		question.type === "match" &&
+		question.matchStyle === "numbers" &&
+		isValidQuestion(question) &&
+		runtimeQuestionByNumber.get(question.sourceQuestionNumber)?.matchStyle === "numbers",
+	));
+	assert.deepEqual(questionByNumber.get(5).answer, [0, 1, 2]);
+	assert.deepEqual(questionByNumber.get(6).answer, [0, 2, 5]);
+	assert.deepEqual(questionByNumber.get(10).answer, [0, 1, 2]);
+	assert.deepEqual(questionByNumber.get(28).answer, [2, 1, 0]);
+	assert.deepEqual(questionByNumber.get(31).answer, [0, 1, 2, 3]);
+	assert.deepEqual(questionByNumber.get(32).answer, [0, 0, 1, 1]);
+	assert.ok([6, 28].every((number) =>
+		questionByNumber.get(number).type === "drag_drop" &&
+		/Blank 1/.test(questionByNumber.get(number).exhibit) &&
+		isValidQuestion(questionByNumber.get(number)),
+	));
+	assert.equal(questionByNumber.get(17).answer, 3);
+	assert.equal(questionByNumber.get(41).answer, 1);
+	assert.deepEqual(imageQuestions.map((question) => question.sourceQuestionNumber), [17, 18]);
+	assert.ok(imageQuestions.every((question) => {
+		assert.match(question.exhibitImage, /^\/images\/encor-part8\/redrawn\/q\d+\.svg$/);
+		const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
+		assert.ok(existsSync(exhibitPath), question.exhibitImage);
+		assert.match(readFileSync(exhibitPath, "utf8"), /<svg\b[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/);
+		return true;
+	}));
+});
+
+test("hides redundant drag-and-drop images but keeps image-only blank layouts", () => {
+	const imageBackedDragDropQuestions = [
+		...CCNP_ENCOR_PART3_QUESTIONS.map((question) => [3, question]),
+		...CCNP_ENCOR_PART5_QUESTIONS.map((question) => [5, question]),
+		...CCNP_ENCOR_PART7_QUESTIONS.map((question) => [7, question]),
+	]
+		.map(([part, question]) => ({ part, question }))
+		.filter(({ question }) => question.type === "drag_drop" && question.exhibitImage);
+	const hiddenQuestionIds = imageBackedDragDropQuestions
+		.filter(({ question }) => shouldHideEncorRedundantMatchingImage(question))
+		.map(({ question }) => question.id)
+		.sort();
+	const preservedQuestionIds = imageBackedDragDropQuestions
+		.filter(({ question }) => !shouldHideEncorRedundantMatchingImage(question))
+		.map(({ question }) => question.id)
+		.sort();
+
+	assert.deepEqual(hiddenQuestionIds, [
+		"ccnp-encor-part5-q30",
+		"ccnp-encor-part5-q38",
+		"ccnp-encor-part5-q39",
+		"ccnp-encor-part5-q46",
+		"ccnp-encor-part5-q48",
+		"ccnp-encor-part5-q57",
+		"ccnp-encor-part5-q60",
+		"ccnp-encor-part5-q64",
+		"ccnp-encor-part5-q77",
+		"ccnp-encor-part7-q9",
+	].sort());
+	assert.deepEqual(preservedQuestionIds, [
+		"ccnp-encor-part3-q70",
+		"ccnp-encor-part7-q29",
+		"ccnp-encor-part7-q47",
+		"ccnp-encor-part7-q86",
+	].sort());
+	const numberedPart7Match = CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.find(
+		(question) => question.id === "ccnp-encor-part7-q9",
+	);
+	assert.equal(numberedPart7Match.type, "match");
+	assert.equal(shouldHideEncorRedundantMatchingImage(numberedPart7Match), true);
 });
 
 test("Part 7 referenced exhibits are present, local, and source-aligned", () => {
@@ -595,6 +713,7 @@ test("ENCOR A-D choices are native options, not embedded exhibits", () => {
 		CCNP_ENCOR_PART5_QUESTIONS,
 		CCNP_ENCOR_PART6_QUESTIONS,
 		CCNP_ENCOR_PART7_QUESTIONS,
+		CCNP_ENCOR_PART8_QUESTIONS,
 	];
 	const exhibitChoiceQuestions = encorBanks.flat().filter((question) => {
 		const exhibitParts = [
@@ -635,7 +754,7 @@ test("ENCOR A-D choices are native options, not embedded exhibits", () => {
 		question.type === "single" &&
 		question.options.length === 4 &&
 		isValidQuestion(question) &&
-		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question) &&
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.includes(question) &&
 		question.exhibitImage === undefined,
 	));
 	assert.equal(erspanQuestion.answer, 3);
@@ -676,12 +795,17 @@ test("ENCOR A-D choices are native options, not embedded exhibits", () => {
 	]);
 });
 
-test("Part 7 drag-and-drop questions use the interactive matching format", () => {
+test("Part 7 keeps code drags and numbers its left-to-right matches", () => {
 	const dragDropQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) =>
 		/drag and drop/i.test(question.prompt),
 	);
 	const questionByNumber = new Map(
 		dragDropQuestions.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const runtimeQuestionByNumber = new Map(
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank
+			.filter((question) => question.id.startsWith("ccnp-encor-part7-"))
+			.map((question) => [question.sourceQuestionNumber, question]),
 	);
 
 	assert.deepEqual(
@@ -692,16 +816,23 @@ test("Part 7 drag-and-drop questions use the interactive matching format", () =>
 		question.type === "drag_drop" && isValidQuestion(question),
 	));
 	assert.ok(dragDropQuestions.every((question) =>
-		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question),
+		runtimeQuestionByNumber.has(question.sourceQuestionNumber),
 	));
 
 	assert.deepEqual(questionByNumber.get(9).answer, [0, 0, 1, 1]);
 	assert.equal(questionByNumber.get(9).dragDropAllowChoiceReuse, true);
+	assert.equal(runtimeQuestionByNumber.get(9).type, "match");
+	assert.equal(runtimeQuestionByNumber.get(9).matchStyle, "numbers");
 	assert.deepEqual(questionByNumber.get(29).answer, [0, 1, 2, 3, 4]);
+	assert.equal(runtimeQuestionByNumber.get(29).type, "drag_drop");
 	assert.deepEqual(questionByNumber.get(40).items, ["leaf-list", "list", "leaf", "container"]);
 	assert.deepEqual(questionByNumber.get(40).answer, [0, 1, 2, 3]);
+	assert.equal(runtimeQuestionByNumber.get(40).type, "match");
+	assert.equal(runtimeQuestionByNumber.get(40).matchStyle, "numbers");
 	assert.deepEqual(questionByNumber.get(47).answer, [0, 1, 2]);
+	assert.equal(runtimeQuestionByNumber.get(47).type, "drag_drop");
 	assert.deepEqual(questionByNumber.get(86).answer, [0, 1, 2, 3]);
+	assert.equal(runtimeQuestionByNumber.get(86).type, "drag_drop");
 });
 
 test("Part 5 drag-and-drop questions align draggable sides with their prompts", () => {
@@ -745,7 +876,7 @@ test("Part 5 drag-and-drop questions align draggable sides with their prompts", 
 
 test("Part 6 drag-and-drop questions preserve source options and mappings", () => {
 	const dragDropQuestions = CCNP_ENCOR_PART6_QUESTIONS.filter((question) =>
-		/drag and drop/i.test(question.prompt),
+		question.type === "drag_drop",
 	);
 	const questionByNumber = new Map(
 		dragDropQuestions.map((question) => [question.sourceQuestionNumber, question]),
@@ -753,20 +884,24 @@ test("Part 6 drag-and-drop questions preserve source options and mappings", () =
 
 	assert.deepEqual(
 		dragDropQuestions.map((question) => question.sourceQuestionNumber),
-		[16, 25, 29, 43, 62, 77],
+		[16, 25, 29, 77],
 	);
 	assert.ok(dragDropQuestions.every((question) =>
 		question.type === "drag_drop" && isValidQuestion(question),
 	));
 	assert.ok(dragDropQuestions.every((question) =>
-		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.includes(question),
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.some((entry) => entry.id === question.id),
+	));
+	assert.ok([16, 25, 29].every((number) =>
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.some((question) =>
+			question.id === `ccnp-encor-part6-q${number}` &&
+			question.type === "match" &&
+			question.matchStyle === "numbers",
+		),
 	));
 	assert.deepEqual(questionByNumber.get(16).answer, [1, 1, 0]);
 	assert.deepEqual(questionByNumber.get(25).answer, [0, 1, 1, 0]);
 	assert.deepEqual(questionByNumber.get(29).answer, [0, 2, 1, 0]);
-	assert.deepEqual(questionByNumber.get(43).answer, [2, 4, 5]);
-	assert.deepEqual(questionByNumber.get(62).answer, [1, 4, 5]);
-
 	const restconfQuestion = questionByNumber.get(77);
 	assert.equal(restconfQuestion.items.length, 3);
 	assert.equal(restconfQuestion.choices.length, 6);
@@ -777,6 +912,157 @@ test("Part 6 drag-and-drop questions preserve source options and mappings", () =
 		response["Cisco-IOS-XE-native:GigabitEthernet"].ip.address.primary.address,
 		"10.0.0.151",
 	);
+});
+
+test("converts every ENCOR left-to-right question to numbered matching", () => {
+	const sourceQuestions = [
+		CCNP_ENCOR_PART1_QUESTIONS,
+		CCNP_ENCOR_PART2_QUESTIONS,
+		CCNP_ENCOR_PART3_QUESTIONS,
+		CCNP_ENCOR_PART4_QUESTIONS,
+		CCNP_ENCOR_PART5_QUESTIONS,
+		CCNP_ENCOR_PART6_QUESTIONS,
+		CCNP_ENCOR_PART7_QUESTIONS,
+		CCNP_ENCOR_PART8_QUESTIONS,
+		CCNP_ENCOR_PART8_QUESTIONS,
+	].flat();
+	const selectionIds = new Set(["ccnp-encor-part6-q43", "ccnp-encor-part6-q62"]);
+	const sourceMatches = sourceQuestions.filter((question) =>
+		selectionIds.has(question.id) ||
+		question.type === "match" && question.matchStyle === "numbers" ||
+		/drag and drop/i.test(question.prompt) && /\bleft\b[\s\S]*\bright\b/i.test(question.prompt),
+	);
+	const builtQuestions = buildCcnpEncorExamFormats(sourceQuestions).all_questions.questionBank;
+	const builtQuestionsById = new Map(builtQuestions.map((question) => [question.id, question]));
+
+	assert.equal(sourceMatches.length, 38);
+	for (const sourceQuestion of sourceMatches) {
+		const question = builtQuestionsById.get(sourceQuestion.id);
+		assert.ok(question, `${sourceQuestion.id} should remain in the exam`);
+		assert.equal(question.type, "match", `${sourceQuestion.id} should use the numbered matching input`);
+		assert.equal(question.matchStyle, "numbers", `${sourceQuestion.id} should explicitly use numbered mode`);
+		assert.doesNotMatch(question.prompt, /drag and drop/i, `${sourceQuestion.id} should not instruct dragging`);
+		assert.ok(isValidQuestion(question), `${sourceQuestion.id} should remain gradable`);
+	}
+
+	const reversedIds = [
+		"ccnp-encor-part1-q30",
+		"ccnp-encor-part1-q48",
+		"ccnp-encor-part1-q81",
+		"ccnp-encor-part2-q75",
+		"ccnp-encor-part3-q46",
+		"ccnp-encor-part4-q21",
+		"ccnp-encor-part4-q40",
+		"ccnp-encor-part4-q48",
+		"ccnp-encor-part4-q78",
+	];
+	for (const id of reversedIds) {
+		const sourceQuestion = sourceQuestions.find((question) => question.id === id);
+		const question = builtQuestionsById.get(id);
+		const expectedAnswer = Array.from({ length: sourceQuestion.choices.length }, () => null);
+		sourceQuestion.answer.forEach((choiceIndex, itemIndex) => {
+			expectedAnswer[choiceIndex] = itemIndex;
+		});
+		assert.deepEqual(question.items, sourceQuestion.choices, `${id} left-side items`);
+		assert.deepEqual(question.choices, sourceQuestion.items, `${id} right-side targets`);
+		assert.deepEqual(question.answer, expectedAnswer, `${id} inverted answer mapping`);
+	}
+
+	const directSource = sourceQuestions.find((question) => question.id === "ccnp-encor-part1-q5");
+	const directMatch = builtQuestionsById.get(directSource.id);
+	assert.deepEqual(directMatch.items, directSource.items);
+	assert.deepEqual(directMatch.choices, directSource.choices);
+	assert.deepEqual(directMatch.answer, directSource.answer);
+
+	const prioritySource = sourceQuestions.find((question) => question.id === "ccnp-encor-part4-q21");
+	const priorityMatch = builtQuestionsById.get(prioritySource.id);
+	assert.deepEqual(priorityMatch.items, prioritySource.choices);
+	assert.deepEqual(priorityMatch.choices, prioritySource.items);
+	assert.deepEqual(priorityMatch.answer, [1, null, 0, null, 2, 3]);
+});
+
+test("converts Part 6 choose-three questions and live blank-slot records to numbered selection", () => {
+	const questionByNumber = new Map(
+		CCNP_ENCOR_PART6_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
+	);
+	const staticQuestions = [43, 62].map((number) => questionByNumber.get(number));
+	assert.ok(staticQuestions.every((question) =>
+		question.type === "multi" &&
+		isValidQuestion(question) &&
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.some((entry) =>
+			entry.id === question.id && entry.type === "match" && entry.matchStyle === "numbers",
+		),
+	));
+
+	const makeLiveBlankQuestion = (question, legacyPrompt) => {
+		const { options, ...fields } = question;
+		return {
+			...fields,
+			type: "drag_drop",
+			prompt: legacyPrompt,
+			items: ["Blank 1", "Blank 2", "Blank 3"],
+			choices: options,
+		};
+	};
+	const pimQuestion = makeLiveBlankQuestion(
+		questionByNumber.get(43),
+		"Drag and drop the characteristics of PIM Sparse Mode from the left to the right. Not all options are used.",
+	);
+	const apiQuestion = makeLiveBlankQuestion(
+		questionByNumber.get(62),
+		"Drag and drop the Cisco Catalyst Center (formerly DNA Center) southbound API characteristics from the left to the right. Not all options are used.",
+	);
+	const liveExamQuestions = buildCcnpEncorExamFormats([pimQuestion, apiQuestion])
+		.all_questions.questionBank;
+	assert.ok(liveExamQuestions.every((question) =>
+		question.type === "match" &&
+		question.matchStyle === "numbers" &&
+		question.items.length === 6 &&
+		question.choices.length === 1,
+	));
+
+	for (const sourceQuestion of [pimQuestion, apiQuestion]) {
+		const normalized = normalizeEncorNumberedLeftToRightQuestion(sourceQuestion);
+		assert.equal(normalized.type, "match");
+		assert.equal(normalized.matchStyle, "numbers");
+		assert.match(normalized.prompt, /^Select the characteristics of .+ that apply\.$/);
+		assert.deepEqual(normalized.items, sourceQuestion.choices);
+		assert.deepEqual(normalized.choices, ["Characteristics that apply"]);
+		assert.equal(normalized.answer.filter(Number.isInteger).length, sourceQuestion.answer.length);
+		assert.ok(isValidQuestion(normalized));
+	}
+
+	const withExhibit = normalizeEncorNumberedLeftToRightQuestion({
+		...pimQuestion,
+		exhibitImage: "/needed.svg",
+	});
+	assert.equal(withExhibit.type, "match");
+	assert.equal(withExhibit.exhibitImage, "/needed.svg");
+	assert.equal(
+		normalizeEncorNumberedLeftToRightQuestion({ ...pimQuestion, items: ["Blank 1", "Blank 3", "Blank 3"] }).type,
+		"drag_drop",
+	);
+});
+
+test("numbered matching supports unused left-side distractors and grades typed item numbers", () => {
+	const question = {
+		type: "match",
+		matchStyle: "numbers",
+		prompt: "Match each item.",
+		items: ["First", "Unused", "Third", "Unused"],
+		choices: ["Group A", "Group B"],
+		answer: [0, null, 1, null],
+	};
+	const parsed = parseGroupCode(question, "13");
+
+	assert.ok(isValidQuestion(question));
+	assert.equal(matchMode(question), "group");
+	assert.deepEqual(parsed, { value: [0, null, 1, null], error: "" });
+	assert.equal(isQuestionAnswered(question, parsed.value), true);
+	assert.equal(isAnswerCorrect(question, parsed.value), true);
+	assert.equal(isQuestionAnswered(question, parseGroupCode(question, "1").value), false);
+	assert.match(parseGroupCode(question, "123").error, /no more than 2 item numbers/);
+	assert.equal(isValidQuestion({ ...question, matchStyle: undefined }), false);
 });
 
 test("Part 2 question 1 remains valid and included in standard exams after review", () => {
@@ -794,7 +1080,7 @@ test("Part 2 question 1 remains valid and included in standard exams after revie
 	assert.equal(question.answer, 3);
 	assert.equal(
 		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount,
-		324,
+		588,
 	);
 	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition)
