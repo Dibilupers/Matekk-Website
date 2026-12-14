@@ -155,9 +155,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 				if (!questions.length) throw new Error(`The Supabase CCNP ENCOR ${selectedEncorVersion} question bank is empty.`);
 				const formats = buildCcnpEncorExamFormats([
 					...questions,
-					...CCNP_ENCOR_PART8_QUESTIONS,
+					...(selectedEncorVersion === "v1.2" ? CCNP_ENCOR_PART8_QUESTIONS : []),
 				]);
-				if (CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
+				if (selectedEncorVersion === "v1.2" && CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
 					formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
 				}
 				if (active) setLiveEncorExamFormats(formats);
