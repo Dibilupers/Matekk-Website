@@ -4,6 +4,16 @@
 
 Commits included in this push:
 
+- `c3363b22` - Removed arrows from CCNP practice lab cards and made each full
+  card clickable.
+
+Validation before push: targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `d25d509` - Generated self-canonical static pages for every sitemap URL,
   added route-specific SEO metadata, and redirected the obsolete Fortinet NSE4
   URL to the current FortiOS page.
