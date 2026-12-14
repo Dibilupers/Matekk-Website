@@ -4,6 +4,16 @@
 
 Commits included in this push:
 
+- `740bf8e` - Added unique Philippines-focused SEO titles and descriptions for
+  all six Fortinet training pages.
+
+Validation before push: `npm run build`, targeted SEO ESLint, generated metadata
+and canonical checks for all six Fortinet routes, and `git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `c3363b22` - Removed arrows from CCNP practice lab cards and made each full
   card clickable.
 
