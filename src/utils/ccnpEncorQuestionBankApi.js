@@ -2,9 +2,9 @@ import API_URL from "../config/api";
 import { convertBank } from "./ccnaBankConverter";
 import { isValidQuestion } from "./ccnaExamGrading";
 
-const ENCOR_MODULE = "CCNP ENCOR";
-let cachedQuestions = null;
-let pendingQuestions = null;
+const DEFAULT_ENCOR_MODULE = "CCNP ENCOR v1.2";
+const cachedQuestions = new Map();
+const pendingQuestions = new Map();
 
 function splitEmbeddedOptions(row) {
   if (row.choices?.trim() || typeof row.question_text !== "string") return row;
@@ -56,10 +56,12 @@ function splitEmbeddedOptions(row) {
   };
 }
 
-export function loadCcnpEncorQuestionBank() {
-  if (cachedQuestions) return Promise.resolve(cachedQuestions);
-  pendingQuestions ??= fetch(
-    `${API_URL}/questions/bank?module=${encodeURIComponent(ENCOR_MODULE)}`,
+export function loadCcnpEncorQuestionBank(module = DEFAULT_ENCOR_MODULE) {
+  const encorModule = String(module ?? "").trim() || DEFAULT_ENCOR_MODULE;
+  if (cachedQuestions.has(encorModule)) return Promise.resolve(cachedQuestions.get(encorModule));
+  if (pendingQuestions.has(encorModule)) return pendingQuestions.get(encorModule);
+  const pending = fetch(
+    `${API_URL}/questions/bank?module=${encodeURIComponent(encorModule)}`,
     { credentials: "include" },
   )
     .then(async (response) => {
@@ -67,7 +69,7 @@ export function loadCcnpEncorQuestionBank() {
       const rows = await response.json();
       if (!Array.isArray(rows)) throw new TypeError("ENCOR question bank response was not a list.");
       const encorRows = rows.filter((row) =>
-        String(row.module ?? "").trim().toLocaleLowerCase() === ENCOR_MODULE.toLocaleLowerCase(),
+        String(row.module ?? "").trim().toLocaleLowerCase() === encorModule.toLocaleLowerCase(),
       ).map(splitEmbeddedOptions);
       const questions = [];
       const problems = [];
@@ -124,15 +126,17 @@ export function loadCcnpEncorQuestionBank() {
         if ((index + 1) % 32 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
       }
 
-      cachedQuestions = { questions, problems, rowCount: encorRows.length };
+      const result = { questions, problems, rowCount: encorRows.length };
+      cachedQuestions.set(encorModule, result);
       if (problems.length) {
         console.warn(
           `ENCOR question bank: ${problems.length} question(s) could not be converted as scored items; they are included for reference in All Questions.`,
           problems,
         );
       }
-      return cachedQuestions;
+      return result;
     })
-    .finally(() => { pendingQuestions = null; });
-  return pendingQuestions;
+    .finally(() => { pendingQuestions.delete(encorModule); });
+  pendingQuestions.set(encorModule, pending);
+  return pending;
 }

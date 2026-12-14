@@ -22,7 +22,7 @@ after(async () => {
   await vite.close();
 });
 
-test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank", async () => {
+test("loads only the selected Supabase CCNP ENCOR v1.2 module instead of the shared CCNA bank", async () => {
   let requestUrl;
   globalThis.fetch = async (url, options) => {
     requestUrl = String(url);
@@ -32,7 +32,7 @@ test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank"
       json: async () => [
         {
           id: 7001,
-          module: "CCNP ENCOR",
+          module: "CCNP ENCOR v1.2",
           topic: "Routing",
           question_text: "Which route is selected?",
           choices: JSON.stringify({ A: "Route A", B: "Route B" }),
@@ -55,7 +55,7 @@ test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank"
         },
         {
           id: 7003,
-          module: "CCNP ENCOR",
+          module: "CCNP ENCOR v1.2",
           topic: "ENCOR Part 8",
           question_text: "Refer to the exhibit. Which JSON structure represents this data as a named Person collection containing hobby arrays? Options (not separable): {[{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': 'Running', 'Hobbies': 'Video games'}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': 'Napping', 'Hobbies': 'Reading'}]} {'Person': [{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': 'Running', 'Video games'}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': 'Napping', 'Reading'}]} {'Person': [{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': ['Running', 'Video games']}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': ['Napping', 'Reading']}]} {[{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': ['Running', 'Video games']}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': ['Napping', 'Reading']}]}",
           choices: "",
@@ -71,10 +71,10 @@ test("loads only the Supabase CCNP ENCOR module instead of the shared CCNA bank"
     };
   };
 
-  const bank = await loadCcnpEncorQuestionBank();
+  const bank = await loadCcnpEncorQuestionBank("CCNP ENCOR v1.2");
 
   assert.equal(new URL(requestUrl, "http://localhost").pathname, "/api/questions/bank");
-  assert.equal(new URL(requestUrl, "http://localhost").searchParams.get("module"), "CCNP ENCOR");
+  assert.equal(new URL(requestUrl, "http://localhost").searchParams.get("module"), "CCNP ENCOR v1.2");
   assert.equal(bank.rowCount, 2);
   assert.deepEqual(bank.questions.map((question) => question.bankId), [7001, 7003]);
   const question = bank.questions[0];

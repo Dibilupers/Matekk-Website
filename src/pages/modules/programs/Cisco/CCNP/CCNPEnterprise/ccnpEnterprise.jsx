@@ -99,6 +99,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	const [isSwitchConfirmationOpen, setIsSwitchConfirmationOpen] = useState(false);
 	const [hasScrolled, setHasScrolled] = useState(false);
 	const [selectedExamFormat, setSelectedExamFormat] = useState(null);
+	const [selectedEncorVersion, setSelectedEncorVersion] = useState("v1.2");
 	const [liveEncorExamFormats, setLiveEncorExamFormats] = useState(null);
 	const [encorBankLoadError, setEncorBankLoadError] = useState(null);
 	const [isEncorQuizBankLoaded, setIsEncorQuizBankLoaded] = useState(false);
@@ -148,9 +149,9 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 	useEffect(() => {
 		if (!isEncorDashboard || !isOnline) return undefined;
 		let active = true;
-		loadCcnpEncorQuestionBank()
+		loadCcnpEncorQuestionBank(`CCNP ENCOR ${selectedEncorVersion}`)
 			.then(({ questions }) => {
-				if (!questions.length) throw new Error("The Supabase CCNP ENCOR question bank is empty.");
+				if (!questions.length) throw new Error(`The Supabase CCNP ENCOR ${selectedEncorVersion} question bank is empty.`);
 				const formats = buildCcnpEncorExamFormats(questions);
 				if (CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
 					formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
@@ -164,7 +165,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 				}
 			});
 		return () => { active = false; };
-	}, [isEncorDashboard, isOnline]);
+	}, [isEncorDashboard, isOnline, selectedEncorVersion]);
 	useEffect(() => {
 		if (!isEncorDashboard || !isOnline) return undefined;
 		let active = true;
@@ -488,6 +489,28 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 									? "Connect to the internet to load the CCNP ENCOR questions from Supabase."
 									: encorBankLoadError ?? "Loading questions from the Supabase CCNP ENCOR bank…"}
 						</p>
+						<div className="mt-5 flex gap-2" role="group" aria-label="Choose CCNP ENCOR exam version">
+							{["v1.1", "v1.2"].map((version) => (
+								<button
+									key={version}
+									type="button"
+									aria-pressed={selectedEncorVersion === version}
+									onClick={() => {
+										setSelectedEncorVersion(version);
+										setSelectedExamFormat(null);
+										setLiveEncorExamFormats(null);
+										setEncorBankLoadError(null);
+									}}
+									className={`rounded-full border px-4 py-2 text-sm font-bold transition ${
+										selectedEncorVersion === version
+											? "border-[#005b6b] bg-[#005b6b] text-white"
+											: "border-[#d6e5e7] bg-white text-[#263654] hover:border-[#a9cdd2]"
+									}`}
+								>
+									{version}
+								</button>
+							))}
+						</div>
 						<div className="mt-6 grid gap-3 sm:grid-cols-2">
 							{visibleExamFormatOptions.map((option) => {
 								const format = examFormats[option.key];
