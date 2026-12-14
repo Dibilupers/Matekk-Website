@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../../../../../../context/auth-context";
-import { loadCcnpEncorQuestionBank } from "../../../../../../utils/ccnpEncorQuestionBankApi";
-import ProgramCompositeExam from "../../CCNA/programCompositeExam";
+import { useAuth } from "../../../../../../../context/auth-context";
+import { loadCcnpEncorQuestionBank } from "../../../../../../../utils/ccnpEncorQuestionBankApi";
+import ProgramCompositeExam from "../../../CCNA/programCompositeExam";
 import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMATS,

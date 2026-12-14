@@ -1,4 +1,4 @@
-import { CCNP_ENCOR_CURRICULUM } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/ccnpEncorCurriculum.js";
+import { CCNP_ENCOR_CURRICULUM } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/CCNPEncor/ccnpEncorCurriculum.js";
 
 const CCNP_ENCOR_TUTORIAL_PROGRESS_KEY = "matekk-ccnp-encor-tutorial-progress";
 

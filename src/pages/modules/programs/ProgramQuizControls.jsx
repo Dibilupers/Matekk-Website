@@ -66,9 +66,7 @@ export default function ProgramQuizControls({
 	const [examResultsError, setExamResultsError] = useState("");
 	const [examClockNow, setExamClockNow] = useState(Date.now);
 	const progress = userId ? readProgramModuleQuizProgress(programKey, userId) : { modules: {} };
-	const buttonClass = compactControls
-		? "flex h-12 items-center gap-2 rounded-full px-5 text-sm font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0"
-		: "flex h-12 items-center gap-2 rounded-full px-5 text-sm font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 sm:h-[58px] sm:px-7 sm:text-base";
+	const buttonClass = "flex h-12 items-center gap-2 rounded-full px-5 text-sm font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 sm:h-[58px] sm:px-7 sm:text-base";
 	const examFormats = useMemo(() => getProgramExamFormats(programKey), [programKey]);
 	const programTitle = {
 		"ccna-automation": "CCNA Automation",

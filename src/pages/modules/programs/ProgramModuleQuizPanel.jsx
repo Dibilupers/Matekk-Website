@@ -13,7 +13,7 @@ import {
 	CCNA_AUTOMATION_MODULE_QUIZZES,
 	CCNA_CYBERSECURITY_MODULE_QUIZZES,
 } from "./programModuleQuizData";
-import { getCachedCcnpEncorModuleQuizQuestions } from "./Cisco/CCNP/CCNPEnterprise/ccnpEncorModuleQuizzes";
+import { getCachedCcnpEncorModuleQuizQuestions } from "./Cisco/CCNP/CCNPEnterprise/CCNPEncor/ccnpEncorModuleQuizzes";
 import { getProgramExamFormats } from "./programExamFormats";
 
 export const PROGRAM_MODULE_QUIZ_DURATION_SECONDS = 20 * 60;

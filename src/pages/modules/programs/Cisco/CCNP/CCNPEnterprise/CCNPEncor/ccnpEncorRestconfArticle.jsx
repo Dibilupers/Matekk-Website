@@ -1,6 +1,6 @@
 import { AlertTriangle, ArrowRight, BookOpen, Clock, Folder, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
-import { TutorialDiagramFrame } from "../../CCNA/ccnaTutorialDiagramFrame";
+import { TutorialDiagramFrame } from "../../../CCNA/ccnaTutorialDiagramFrame";
 import CCNPEncorTutorialSidebar from "./ccnpEncorTutorialSidebar";
 
 const hubPath = "/modules/programs/ccnp/enterprise/knowledge-hub";

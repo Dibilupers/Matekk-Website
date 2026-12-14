@@ -1,4 +1,4 @@
-import { loadCcnpEncorQuestionBank } from "../../../../../../utils/ccnpEncorQuestionBankApi";
+import { loadCcnpEncorQuestionBank } from "../../../../../../../utils/ccnpEncorQuestionBankApi";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions";

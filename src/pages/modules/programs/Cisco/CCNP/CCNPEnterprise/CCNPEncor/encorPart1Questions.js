@@ -1,4 +1,4 @@
-import { splitPromptExhibit } from "../../../../../../utils/splitPromptExhibit.js";
+import { splitPromptExhibit } from "../../../../../../../utils/splitPromptExhibit.js";
 import { ENCOR_PART1_EXHIBITS } from "./encorPart1Exhibits.js";
 
 const rawPart1Questions = [

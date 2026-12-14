@@ -1,10 +1,10 @@
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
-import CcnaAnsibleTutorial from "../../CCNA/ccnaAnsibleTutorial";
-import CcnaChefTutorial from "../../CCNA/ccnaChefTutorial";
-import CcnaJsonTutorial from "../../CCNA/ccnaJsonTutorial";
-import CcnaPuppetTutorial from "../../CCNA/ccnaPuppetTutorial";
-import CcnaRestApiTutorial from "../../CCNA/ccnaRestApiTutorial";
+import CcnaAnsibleTutorial from "../../../CCNA/ccnaAnsibleTutorial";
+import CcnaChefTutorial from "../../../CCNA/ccnaChefTutorial";
+import CcnaJsonTutorial from "../../../CCNA/ccnaJsonTutorial";
+import CcnaPuppetTutorial from "../../../CCNA/ccnaPuppetTutorial";
+import CcnaRestApiTutorial from "../../../CCNA/ccnaRestApiTutorial";
 
 const LESSONS = {
 	"rest-api": { number: "6.4", title: "REST API Tutorial", Lesson: CcnaRestApiTutorial },

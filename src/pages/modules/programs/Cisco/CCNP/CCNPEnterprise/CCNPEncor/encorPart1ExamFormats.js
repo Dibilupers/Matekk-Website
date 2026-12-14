@@ -1,5 +1,5 @@
-import { getExamRoute } from "../../../../../../utils/examRoutes.js";
-import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
+import { getExamRoute } from "../../../../../../../utils/examRoutes.js";
+import { isValidQuestion } from "../../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";

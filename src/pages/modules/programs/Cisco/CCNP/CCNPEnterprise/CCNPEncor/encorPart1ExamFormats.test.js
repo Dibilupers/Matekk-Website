@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isValidQuestion } from "../../../../../../utils/ccnaExamGrading.js";
+import { isValidQuestion } from "../../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
@@ -146,7 +146,7 @@ test("Part 4 question 72 explains the role of Catalyst Center northbound APIs", 
 });
 
 test("Part 4 has local redraws for every image exhibit", () => {
-	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const publicDirectory = new URL("../../../../../../../../public/", import.meta.url);
 	const imageQuestions = CCNP_ENCOR_PART4_QUESTIONS.filter((question) => question.exhibitImage);
 	const promptsReferencingExhibits = CCNP_ENCOR_PART4_QUESTIONS.filter((question) =>
 		/refer to (?:the )?(?:exhibit|terminal)/i.test(question.prompt),
@@ -173,7 +173,7 @@ test("Part 4 has local redraws for every image exhibit", () => {
 });
 
 test("Part 5 has local redraws for its image exhibits", () => {
-	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const publicDirectory = new URL("../../../../../../../../public/", import.meta.url);
 	const imageQuestions = CCNP_ENCOR_PART5_QUESTIONS.filter((question) => question.exhibitImage);
 
 	assert.deepEqual(
@@ -550,7 +550,7 @@ test("Parts 5, 6, and 7 share the Latest Addition preview while reviewed Parts 2
 });
 
 test("Part 7 referenced exhibits are present, local, and source-aligned", () => {
-	const publicDirectory = new URL("../../../../../../../public/", import.meta.url);
+	const publicDirectory = new URL("../../../../../../../../public/", import.meta.url);
 	const referencedQuestions = CCNP_ENCOR_PART7_QUESTIONS.filter((question) =>
 		/refer to (?:the )?(?:exhibit|terminal)|output in the exhibit|shown in the exhibit/i.test(question.prompt),
 	);

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { useAuth } from "../../../../../../context/auth-context";
-import { markCcnpEncorTutorialCompleted, readCcnpEncorTutorialProgress } from "../../../../../../utils/ccnpEncorTutorialProgress";
+import { useAuth } from "../../../../../../../context/auth-context";
+import { markCcnpEncorTutorialCompleted, readCcnpEncorTutorialProgress } from "../../../../../../../utils/ccnpEncorTutorialProgress";
 import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum";
 
 export default function CCNPEncorTutorialProgress({ children }) {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { refreshSavedExamQuestion } from "./ccnaExamSession.js";
-import { CCNP_ENCOR_PART1_QUESTIONS } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/encorPart1Questions.js";
+import { CCNP_ENCOR_PART1_QUESTIONS } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/CCNPEncor/encorPart1Questions.js";
 
 test("restores the HSRP question prompt from the current bank in a saved exam", () => {
 	const currentBankQuestion = CCNP_ENCOR_PART1_QUESTIONS.find((question) => question.sourceQuestionNumber === 20);

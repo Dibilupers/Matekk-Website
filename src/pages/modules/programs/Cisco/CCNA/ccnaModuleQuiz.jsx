@@ -13,7 +13,7 @@ import {
 import {
 	CCNP_ENCOR_MODULE_QUIZ_DURATION_SECONDS,
 	loadCcnpEncorModuleQuizzes,
-} from "../CCNP/CCNPEnterprise/ccnpEncorModuleQuizzes";
+} from "../CCNP/CCNPEnterprise/CCNPEncor/ccnpEncorModuleQuizzes";
 import {
 	beginCcnaModuleQuiz,
 	CCNA_MODULE_QUIZ_DURATION_SECONDS,

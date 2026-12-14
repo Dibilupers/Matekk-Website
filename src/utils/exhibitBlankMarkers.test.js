@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { tokenizeExhibitBlankMarkers } from "./exhibitBlankMarkers.js";
-import { CCNP_ENCOR_PART1_QUESTIONS } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/encorPart1Questions.js";
+import { CCNP_ENCOR_PART1_QUESTIONS } from "../pages/modules/programs/Cisco/CCNP/CCNPEnterprise/CCNPEncor/encorPart1Questions.js";
 
 test("identifies adjacent numbered blank markers without changing surrounding terminal text", () => {
 	assert.deepEqual(

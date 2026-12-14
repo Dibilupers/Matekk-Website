@@ -1,6 +1,6 @@
 import { ArrowLeft, BookOpen, Clock, Folder } from "lucide-react";
 import { Link } from "react-router-dom";
-import packetPlanesImage from "../../../../../../assets/ccnp-encor-copp-packet-planes.jpg";
+import packetPlanesImage from "../../../../../../../assets/ccnp-encor-copp-packet-planes.jpg";
 import CCNPEncorTutorialSidebar from "./ccnpEncorTutorialSidebar";
 
 const hubPath = "/modules/programs/ccnp/enterprise/knowledge-hub";

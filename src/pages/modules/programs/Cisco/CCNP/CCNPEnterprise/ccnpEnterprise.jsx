@@ -14,9 +14,9 @@ import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMATS,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
-} from "./encorPart1ExamFormats";
-import { loadCcnpEncorModuleQuizzes } from "./ccnpEncorModuleQuizzes";
-import { CCNP_ENCOR_CURRICULUM } from "./ccnpEncorCurriculum";
+} from "./CCNPEncor/encorPart1ExamFormats";
+import { loadCcnpEncorModuleQuizzes } from "./CCNPEncor/ccnpEncorModuleQuizzes";
+import { CCNP_ENCOR_CURRICULUM } from "./CCNPEncor/ccnpEncorCurriculum";
 import { readCcnpEncorTutorialProgress } from "../../../../../../utils/ccnpEncorTutorialProgress";
 import ProgramBackgroundParticles from "../../../ProgramBackgroundParticles";
 import ProgramModuleQuizPanel from "../../../ProgramModuleQuizPanel";

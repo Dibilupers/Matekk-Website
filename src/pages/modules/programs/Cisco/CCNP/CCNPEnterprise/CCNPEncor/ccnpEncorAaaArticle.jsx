@@ -1,7 +1,7 @@
 import { ArrowLeft, BookOpen, Clock, Folder } from "lucide-react";
 import { Link } from "react-router-dom";
-import aaaWithImage from "../../../../../../assets/ccnp-encor-aaa-with-aaa.jpg";
-import aaaWithoutImage from "../../../../../../assets/ccnp-encor-aaa-without-aaa.jpg";
+import aaaWithImage from "../../../../../../../assets/ccnp-encor-aaa-with-aaa.jpg";
+import aaaWithoutImage from "../../../../../../../assets/ccnp-encor-aaa-without-aaa.jpg";
 import CCNPEncorTutorialSidebar from "./ccnpEncorTutorialSidebar";
 
 const hubPath = "/modules/programs/ccnp/enterprise/knowledge-hub";
