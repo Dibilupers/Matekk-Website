@@ -4,6 +4,17 @@
 
 Commits included in this push:
 
+- `b017ae5` - Added IndexNow notifications for changed pages and moved ENCOR
+  Part 8 into standard exams, including Supabase-loaded exam formats.
+
+Validation before push: ENCOR exam-format tests (104/104), `npm run build`,
+targeted ESLint (with the existing `react-hooks/set-state-in-effect` finding
+suppressed), and `git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `9cafd11` - Organized CCNP ENCOR materials under `CCNPEncor` and added the
   separate `CCNPEnarsi` folder.
 - `e20f05d` - Matched the ENCOR Start Quiz button sizing to the other hero
