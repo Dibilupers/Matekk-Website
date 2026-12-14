@@ -142,4 +142,16 @@ All training materials, course content, and proprietary documentation developed 
 
 ---
 
+## Search Engine Notifications (Maintainers)
+
+The site publishes a sitemap and an IndexNow verification key. After deploying changed pages, notify Bing and participating IndexNow search engines with their canonical URLs:
+
+```sh
+npm run seo:indexnow -- https://www.matekkcybercore.com/path-to-updated-page
+```
+
+Run this only after the key file is live, and submit only URLs that have actually changed. IndexNow notifies crawlers but does not guarantee crawling, indexing, or ranking; it does not directly submit pages to Brave Search.
+
+---
+
 *MATEKK Cybercore Academy — Building Competence. Driving Connectivity. Securing the Future.*

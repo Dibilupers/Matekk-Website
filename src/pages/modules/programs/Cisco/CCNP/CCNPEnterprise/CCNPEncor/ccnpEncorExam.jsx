@@ -6,6 +6,7 @@ import {
 	buildCcnpEncorExamFormats,
 	CCNP_ENCOR_EXAM_FORMATS,
 } from "./encorPart1ExamFormats";
+import { CCNP_ENCOR_PART8_QUESTIONS } from "./encorPart8Questions.js";
 
 export default function CcnpEncorExam() {
 	const { isOnline } = useAuth();
@@ -30,7 +31,10 @@ export default function CcnpEncorExam() {
 				if (!questions.length) {
 					throw new Error("The Supabase CCNP ENCOR question bank is empty.");
 				}
-				const formats = buildCcnpEncorExamFormats(questions);
+				const formats = buildCcnpEncorExamFormats([
+					...questions,
+					...CCNP_ENCOR_PART8_QUESTIONS,
+				]);
 				if (CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
 					formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
 				}
