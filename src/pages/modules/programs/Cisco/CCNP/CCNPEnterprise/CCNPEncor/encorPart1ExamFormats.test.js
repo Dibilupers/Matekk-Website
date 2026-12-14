@@ -452,7 +452,7 @@ test("every live-bank format creates a complete, valid, deduplicated exam", () =
 	}
 });
 
-test("rejects ungradable items instead of adding them to ENCOR exam formats", () => {
+test("keeps exams available and reports ungradable rows without adding them", () => {
 	const completeQuestions = Array.from({ length: 150 }, (_, index) => ({
 		id: `ccnp-encor-complete-${index + 1}`,
 		type: "single",
@@ -475,7 +475,11 @@ test("rejects ungradable items instead of adding them to ENCOR exam formats", ()
 		prompt: "ENCOR source question with unparsed choices",
 		allQuestionsOnly: true,
 	};
-	const formats = buildCcnpEncorExamFormats([...completeQuestions, missingExhibitQuestion]);
+	const formats = buildCcnpEncorExamFormats([
+		...completeQuestions,
+		missingExhibitQuestion,
+		ungradableQuestion,
+	]);
 	assert.equal(formats.short.questionCount, 50);
 	assert.equal(formats.medium.questionCount, 100);
 	assert.equal(formats.long.questionCount, 150);
@@ -485,10 +489,7 @@ test("rejects ungradable items instead of adding them to ENCOR exam formats", ()
 	assert.ok(formats.all_questions.createQuestions().every(isScoredQuestion));
 	assert.equal(formats.all_questions.questionBank.at(-1).id, "ccnp-encor-missing-exhibit");
 	assert.equal(formats.all_questions.requiresScoredQuestions, true);
-	assert.throws(
-		() => buildCcnpEncorExamFormats([...completeQuestions, missingExhibitQuestion, ungradableQuestion]),
-		/row IDs: ccnp-encor-unparsed-source/,
-	);
+	assert.deepEqual(formats.all_questions.ungradableQuestionIds, ["ccnp-encor-unparsed-source"]);
 });
 
 test("recovers answer choices for an incomplete Supabase item with a unique bundled match", () => {
@@ -557,10 +558,8 @@ test("recovers a Supabase prompt with a missing middle section only when the mat
 		bankId: 7003,
 		prompt: "Refer to the exhibit. A network engineer must log in to the switch. Which credentials allow console access?",
 	};
-	assert.throws(
-		() => buildCcnpEncorExamFormats([unmatchedQuestion]),
-		/row IDs: 7003/,
-	);
+	const unmatchedFormats = buildCcnpEncorExamFormats([unmatchedQuestion]);
+	assert.equal(unmatchedFormats.all_questions, undefined);
 });
 
 test("recovers incomplete prompts from bundled latest-addition questions", () => {

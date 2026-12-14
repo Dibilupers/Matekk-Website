@@ -307,14 +307,9 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 				: fallbackQuestion.explanation,
 		});
 	});
-	const ungradableQuestions = recoveredQuestionBank.filter((question) => !isScoredQuestion(question));
-	if (ungradableQuestions.length > 0) {
-		const bankIds = ungradableQuestions.map((question) => question.bankId ?? question.id ?? "unknown");
-		throw new Error(
-			`${PROGRAM_NAME} has ${ungradableQuestions.length} ungradable question(s) in Supabase ` +
-			`(row IDs: ${bankIds.join(", ")}). Check their choices and correct answers.`,
-		);
-	}
+	const ungradableQuestionIds = recoveredQuestionBank
+		.filter((question) => !isScoredQuestion(question))
+		.map((question) => question.bankId ?? question.id ?? "unknown");
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(
 		latestAdditionQuestions.map(normalizeEncorNumberedLeftToRightQuestion),
 	);
@@ -347,7 +342,8 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 			name,
 			programName: PROGRAM_NAME,
 			requiresScoredQuestions: true,
-			subtitle: isAllQuestions ? "Every Supabase question in random order" : `${count} unique questions`,
+			ungradableQuestionIds,
+			subtitle: isAllQuestions ? "Every gradable Supabase question in random order" : `${count} unique questions`,
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
