@@ -1,15 +1,21 @@
 # Push Change Log
 
-## 2026-12-13 - main
+## 2026-12-14 - main
 
 Commits included in this push:
 
-- `0364abf` - Added editable comma-separated keyword metadata for Cisco,
-  CompTIA, and Fortinet course pages, including runtime and static page tags.
-- `0ac73e5` - Merged the latest main updates before the SEO push.
+- `0364abf` - Added editable keyword metadata for Cisco, CompTIA, and Fortinet
+  course pages.
+- `48745e7` - Recorded the SEO keyword metadata changes in the changelog.
+- `0ac73e5` - Merged main updates before the SEO changes.
+- `69125c9` - Added CCNA FAQs and page metadata, corrected the CCNA badge
+  description, updated exam matching behavior, and added ENCOR Part 8 content
+  and exhibits.
+- `adbb103` - Merged the latest main changes and combined ENCOR prompt recovery
+  with numbered matching support.
 
-Validation before push: targeted ESLint, `npm run build`, and
-`git diff --check` passed.
+Validation before push: CCNP/ENCOR test suites (149/149), targeted ESLint,
+`npm run build`, and `git diff --check` passed.
 
 ## 2026-12-13 - main
 
