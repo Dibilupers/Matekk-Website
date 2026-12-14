@@ -6,66 +6,90 @@ const PORT_PRIORITY_ANSWERS = [64, 0, 16, 32, 48, 80, 96, 112].flatMap((priority
 export const ENCOR_SWITCHING_LABS = [
 	{
 		id: "vtp-spanning-tree-span",
-		title: "VTP, Spanning Tree Features and SPAN",
+		title: "VTP, Spanning-tree features and Local SPAN",
 		summary: "Configure VTP roles, secure and prune advertisements, protect access ports, and mirror traffic with SPAN.",
 		instructions: [
-			"Set VTP domain digitaltut and version 2 on SW1 through SW4.",
-			"Set SW1 as server, SW2 as client, and SW3 and SW4 as transparent.",
-			"Set the VTP password on all switches and enable pruning on SW1.",
-			"Set SW1 VLAN 1 to 10.1.1.1/24.",
-			"Configure SW3 and SW4 FastEthernet0/1-10 as host ports and enable global PortFast BPDU Guard.",
-			"Mirror traffic from SW3 and SW4 FastEthernet0/1-10 to FastEthernet0/15 with SPAN session 1.",
+			"Set the case-sensitive VTP domain matekkcybercore on all four switches.",
+			"Set VTP version 2 on all four switches.",
+			"Configure SW1 as a VTP server so its VLAN changes are advertised.",
+			"Configure SW2 as a VTP client so it synchronizes VLAN changes but cannot change VLANs locally.",
+			"Configure SW3 and SW4 as transparent switches that forward VTP advertisements without synchronizing VLAN databases.",
+			"Set the case-sensitive VTP password CCIE$way on all four switches.",
+			"Enable VTP pruning on SW1 to restrict unnecessary flooded traffic.",
+			"Configure SW1 VLAN 1 as 10.1.1.1/24 for management access.",
+			"On SW3 and SW4, select FastEthernet0/1-10 and use switchport host to configure access ports, disable channel-group, and enable immediate STP forwarding.",
+			"Enable global PortFast BPDU Guard on SW3 and SW4 so access ports shut down if they receive BPDUs.",
+			"Mirror both directions of SW3 and SW4 FastEthernet0/1-10 traffic to FastEthernet0/15 using Local SPAN session 1.",
 			"Set SW1's default gateway to 10.1.1.254.",
 		],
 		tasks: [
 			{
-				title: "Tasks 1 and 2. VTP basics",
-				rows: [
-					{ prompt: "SW1,2,3,4(config)#", answers: ["vtp dom|ain digitaltut"] },
-					{ prompt: "SW1,2,3,4(config)#", answers: ["vtp ver|sion 2"] },
-				],
+				title: "1. VTP domain",
+				rows: [{ prompt: "SW1,2,3,4(config)#", answers: ["vtp dom|ain matekkcybercore"] }],
 			},
 			{
-				title: "Tasks 3 to 5. VTP modes",
-				rows: [
-					{ prompt: "SW1(config)#", answers: ["vtp mo|de ser|ver"] },
-					{ prompt: "SW2(config)#", answers: ["vtp mo|de cli|ent"] },
-					{ prompt: "SW3,4(config)#", answers: ["vtp mo|de tra|nsparent"] },
-				],
+				title: "2. VTP version",
+				rows: [{ prompt: "SW1,2,3,4(config)#", answers: ["vtp ver|sion 2"] }],
 			},
 			{
-				title: "Tasks 6 and 7. Security and pruning",
-				rows: [
-					{ prompt: "SW1,2,3,4(config)#", answers: ["vtp pass|word CCIE$way"] },
-					{ prompt: "SW1(config)#", answers: ["vtp pru|ning"] },
-				],
+				title: "3. SW1 creates VLANs",
+				rows: [{ prompt: "SW1(config)#", answers: ["vtp mo|de ser|ver"] }],
 			},
 			{
-				title: "Task 8. Management address",
+				title: "4. SW2 listens only",
+				rows: [{ prompt: "SW2(config)#", answers: ["vtp mo|de cl|ient"] }],
+			},
+			{
+				title: "5. SW3 and SW4 pass through",
+				rows: [{ prompt: "SW3,4(config)#", answers: ["vtp mo|de tr|ansparent"] }],
+			},
+			{
+				title: "6. VTP password",
+				rows: [{ prompt: "SW1,2,3,4(config)#", answers: ["vtp pass|word CCIE$way"] }],
+			},
+			{
+				title: "7. Restrict flooding",
+				rows: [{ prompt: "SW1(config)#", answers: ["vtp pru|ning"] }],
+			},
+			{
+				title: "8. SW1 management IP",
 				rows: [
-					{ prompt: "SW1(config)#", answers: ["int|erface vl|an 1", "int|erface vl|an1"] },
+					{ prompt: "SW1(config)#", answers: ["int|erface vlan 1"] },
 					{ prompt: "SW1(config-if)#", answers: ["ip add|ress 10.1.1.1 255.255.255.0"] },
 				],
 			},
 			{
-				title: "Tasks 9 and 10. Access ports",
+				title: "9. Access ports (single command)",
+				rows: [{ prompt: "SW3,4(config-if-range)#", answers: ["sw|itchport ho|st"] }],
+			},
+			{
+				title: "10. BPDU guard (single command)",
+				rows: [{ prompt: "SW3,4(config)#", answers: ["spa|nning-tree portf|ast bpdug|uard def|ault"] }],
+			},
+			{
+				title: "11. Local SPAN",
 				rows: [
-					{ prompt: "SW3,4(config-if-range)#", answers: ["sw|itchport ho|st"] },
-					{ prompt: "SW3,4(config)#", answers: ["spanning-t|ree portf|ast bpdug|uard def|ault"] },
+					{
+						prompt: "SW3,4(config)#",
+						answers: [
+							"mon|itor ses|sion 1 sou|rce int|erface fa|stethernet 0/1 - 10 both",
+							"mon|itor ses|sion 1 sou|rce int|erface fa|stethernet 0/1 - 10",
+							"mon|itor ses|sion 1 sou|rce int|erface fa0/1 - 10 both",
+							"mon|itor ses|sion 1 sou|rce int|erface fa0/1 - 10",
+						],
+					},
+					{
+						prompt: "SW3,4(config)#",
+						answers: [
+							"mon|itor ses|sion 1 des|tination int|erface fa|stethernet 0/15",
+							"mon|itor ses|sion 1 des|tination int|erface fa0/15",
+						],
+					},
 				],
 			},
 			{
-				title: "Task 11. Local SPAN",
-				rows: [
-					{ prompt: "SW3,4(config)#", answers: ["monitor session 1 source int|erface fa0/1-10 both", "monitor session 1 source int|erface fa0/1-10"] },
-					{ prompt: "SW3,4(config)#", answers: ["monitor session 1 destination int|erface fa0/15"] },
-				],
-			},
-			{
-				title: "Task 12. Default gateway",
-				rows: [
-					{ prompt: "SW1(config)#", answers: ["ip default-g|ateway 10.1.1.254"] },
-				],
+				title: "12. SW1 default gateway",
+				rows: [{ prompt: "SW1(config)#", answers: ["ip def|ault-gateway 10.1.1.254"] }],
 			},
 		],
 		topologyDescription: "SW1-SW4 · Trunk mesh · SW3/SW4 access ports and SPAN",
@@ -81,17 +105,24 @@ export const ENCOR_SWITCHING_LABS = [
 			],
 			startingConfiguration: ["The switch links and access ports are cabled before the worksheet begins."],
 			notes: [
-				"Use VTP domain digitaltut, version 2, and the case-sensitive password CCIE$way.",
+				"Use the exact case-sensitive VTP domain matekkcybercore, version 2, and the case-sensitive password CCIE$way.",
 				"SW1 is the VTP server, SW2 is the client, and SW3/SW4 are transparent; enable pruning on SW1.",
 				"On SW3/SW4, select FastEthernet0/1-10 before applying the access-port settings. Configure SPAN session 1 in both directions.",
 			],
 		},
 		guideTasks: [
-			"Configure VTP domain digitaltut, version 2, and the requested server, client, and transparent roles.",
-			"Set the VTP password CCIE$way on all switches and enable pruning on SW1.",
-			"Configure SW1 VLAN 1 as 10.1.1.1/24 and set its default gateway to 10.1.1.254.",
-			"Configure SW3/SW4 FastEthernet0/1-10 as host ports with global PortFast BPDU Guard.",
-			"Mirror both directions from SW3/SW4 FastEthernet0/1-10 to FastEthernet0/15 using SPAN session 1.",
+			"Set the case-sensitive VTP domain matekkcybercore on all four switches.",
+			"Set VTP version 2 on all four switches.",
+			"Configure SW1 as the VTP server so it advertises VLAN changes.",
+			"Configure SW2 as a VTP client so it synchronizes VLAN changes without creating or changing VLANs locally.",
+			"Configure SW3 and SW4 as transparent switches that forward VTP advertisements without synchronizing VLAN databases.",
+			"Set the case-sensitive VTP password CCIE$way on all four switches.",
+			"Enable VTP pruning on SW1 to restrict unnecessary flooded traffic.",
+			"Configure SW1 VLAN 1 as 10.1.1.1/24 for management access.",
+			"Select FastEthernet0/1-10 on SW3 and SW4, then use switchport host to configure access ports, disable channel-group, and enable immediate STP forwarding.",
+			"Enable global PortFast BPDU Guard on SW3 and SW4.",
+			"Mirror both directions from SW3/SW4 FastEthernet0/1-10 to FastEthernet0/15 using Local SPAN session 1.",
+			"Set SW1's default gateway to 10.1.1.254.",
 		],
 	},
 	{
@@ -109,7 +140,7 @@ export const ENCOR_SWITCHING_LABS = [
 			{
 				title: "Task 1. VLANs",
 				rows: [
-					{ prompt: "SW1,2,3,4(config)#", answers: ["vlan 10,20,30,40"] },
+					{ prompt: "SW1,2,3,4(config)#", answers: ["vlan range 10,20,30,40"] },
 				],
 			},
 			{
@@ -155,7 +186,7 @@ export const ENCOR_SWITCHING_LABS = [
 			addressing: ["This switching lab does not require Layer 3 interface addresses."],
 			startingConfiguration: ["Switch-to-switch cabling is in place; configure VLANs and spanning tree from the worksheet."],
 			notes: [
-				"Create VLANs 10, 20, 30, and 40 on each switch.",
+				"On each switch, create VLANs 10, 20, 30, and 40 with vlan range 10,20,30,40.",
 				"Map VLANs 10/20 to MST instance 1 and VLANs 30/40 to instance 2. SW1 is root for CIST and instance 1; SW2 is root for instance 2.",
 				"Select FastEthernet0/19-24, use dot1q trunking, set native VLAN 999, and allow only VLANs 10, 20, 30, and 40.",
 			],
