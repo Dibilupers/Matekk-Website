@@ -4,6 +4,17 @@
 
 Commits included in this push:
 
+- `bf895cc` - Kept CCNP ENCOR exams available when a Supabase row cannot be
+  scored, excluded ungradable rows from exams, and surfaced their IDs and
+  bank-load errors on the dashboard.
+
+Validation before push: 106 focused ENCOR tests, targeted ESLint,
+`npm run build`, and `git diff --check` passed.
+
+## 2026-12-14 - main
+
+Commits included in this push:
+
 - `816e5d8` - Recovered repeated ENCOR prompts using their part and choice
   data, rejected ungradable bank rows, and prevented review-only questions in
   v1.1 and v1.2 exam sessions.
