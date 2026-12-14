@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title description">
+  <title id="title">Static NAT between DC1 and DC2</title>
+  <desc id="description">A database in DC1 is statically translated from inside-local address 10.1.2.100 to inside-global address 10.50.250.1, which a server in DC2 can reach.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.heading{font:700 26px Arial,sans-serif;fill:#0f172a}.label{font:16px Arial,sans-serif;fill:#1f2937}.small{font:14px Arial,sans-serif;fill:#475569}.node{fill:#eff6ff;stroke:#64748b;stroke-width:2}.router{fill:#e0f2f1;stroke:#0f766e;stroke-width:2}.tag{fill:#fff;stroke:#94a3b8;stroke-width:1.5}.link{stroke:#64748b;stroke-width:3}.mapping{stroke:#0f766e;stroke-width:2;stroke-dasharray:7 5}.arrow{fill:#0f766e}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" class="arrow"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1120" height="520"/>
+  <rect class="panel" x="18" y="18" width="1084" height="484" rx="14"/>
+  <text class="heading" x="48" y="62">Static NAT communication</text>
+  <rect class="node" x="70" y="180" width="210" height="112" rx="12"/>
+  <text class="label" x="175" y="216" text-anchor="middle" font-weight="700">Database · DC1</text>
+  <text class="small" x="175" y="247" text-anchor="middle">Inside local</text>
+  <text class="label" x="175" y="273" text-anchor="middle">10.1.2.100</text>
+  <rect class="router" x="455" y="160" width="220" height="150" rx="14"/>
+  <text class="label" x="565" y="198" text-anchor="middle" font-weight="700">IDC1 NAT router</text>
+  <text class="small" x="565" y="230" text-anchor="middle">G0/0 · inside</text>
+  <text class="small" x="565" y="254" text-anchor="middle">G0/1 · outside</text>
+  <text class="small" x="565" y="284" text-anchor="middle">Static one-to-one mapping</text>
+  <rect class="node" x="840" y="180" width="210" height="112" rx="12"/>
+  <text class="label" x="945" y="216" text-anchor="middle" font-weight="700">Server · DC2</text>
+  <text class="small" x="945" y="247" text-anchor="middle">Outside network</text>
+  <text class="label" x="945" y="273" text-anchor="middle">10.50.250.0/24</text>
+  <line class="link" x1="280" y1="236" x2="455" y2="236"/>
+  <line class="link" x1="675" y1="236" x2="840" y2="236"/>
+  <rect class="tag" x="414" y="362" width="300" height="76" rx="10"/>
+  <text class="small" x="564" y="389" text-anchor="middle">Inside local ↔ inside global</text>
+  <text class="label" x="564" y="417" text-anchor="middle">10.1.2.100 ↔ 10.50.250.1</text>
+  <path class="mapping" d="M565 310 L565 356" marker-end="url(#arrow)"/>
+  <text class="small" x="72" y="330">DC1</text>
+  <text class="small" x="1018" y="330">DC2</text>
+</svg>

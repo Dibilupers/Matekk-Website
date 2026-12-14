@@ -8,6 +8,7 @@ import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions.js";
 import { CCNP_ENCOR_PART5_QUESTIONS } from "./encorPart5Questions.js";
 import { CCNP_ENCOR_PART6_QUESTIONS } from "./encorPart6Questions.js";
 import { CCNP_ENCOR_PART7_QUESTIONS } from "./encorPart7Questions.js";
+import { CCNP_ENCOR_PART8_QUESTIONS } from "./encorPart8Questions.js";
 
 const moduleQuestions = [
 	["1.0", "How does SD-WAN architecture use the control plane?"],
@@ -25,6 +26,7 @@ const bundledQuestions = [
 	...CCNP_ENCOR_PART5_QUESTIONS,
 	...CCNP_ENCOR_PART6_QUESTIONS,
 	...CCNP_ENCOR_PART7_QUESTIONS,
+	...CCNP_ENCOR_PART8_QUESTIONS,
 ];
 
 function createBank() {

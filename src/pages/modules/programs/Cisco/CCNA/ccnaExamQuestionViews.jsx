@@ -318,6 +318,9 @@ function GroupMatchInput({ question, value, onChange, disabled }) {
 	const { error: parsedError } = parseGroupCode(question, code);
 	const error = inputError || parsedError;
 	const sizes = groupSizes(question);
+	const requiredAssignments = sizes.reduce((total, size) => total + size, 0);
+	const hasUnusedItems = question.answer?.some((answer) => answer === null) ??
+		requiredAssignments < question.items.length;
 	// Worked example using this question's box sizes, e.g. "1234 means 1 and 2 go in copper, 3 and 4 in single-mode fiber"
 	const exampleGroups = sizes.map((size, g) => Array.from({ length: size }, (_, k) => k + 1 + sizes.slice(0, g).reduce((a, b) => a + b, 0)));
 	const example = exampleGroups.map((group) => group.join("")).join("");
@@ -349,7 +352,8 @@ function GroupMatchInput({ question, value, onChange, disabled }) {
 			</div>
 			<label className="block">
 				<span className="ccna-group-match-instructions block text-sm text-[#526584]">
-					Type the item numbers for each box in order from top to bottom, with each box's numbers in ascending order.
+					Please type the corresponding item numbers from the left into each box on the right, from top to bottom, with each box's numbers in ascending order.
+					{hasUnusedItems && " Leave unused items out."}
 					For example, <strong className="ccna-group-match-instructions-example font-mono text-[#263654]">{example}</strong> would mean {exampleMeaning}.
 				</span>
 				<input
@@ -375,8 +379,8 @@ function GroupMatchInput({ question, value, onChange, disabled }) {
 								nextError ||= "Each number can only be used once.";
 								continue;
 							}
-							if (next.length >= question.items.length) {
-								nextError ||= "Too many numbers.";
+							if (next.length >= requiredAssignments) {
+								nextError ||= `Use no more than ${requiredAssignments} item numbers.`;
 								continue;
 							}
 							next += digit;

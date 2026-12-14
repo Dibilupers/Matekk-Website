@@ -3,7 +3,7 @@
 //   single (default) — options: string[], answer: number            (pick one)
 //   multi            — options: string[], answer: number[]          ("Choose two")
 //   match            — items: string[], choices: string[],
-//                      answer: number[] (choice index for each item)  (drag-and-drop matching)
+//                      answer: number[] (choice index for each item; numbered mode may use null for unused items)
 
 export function questionType(question) {
 	return question?.type ?? "single";
@@ -24,11 +24,16 @@ export function isValidQuestion(question) {
 			question.answer.trim().length > 0;
 	}
 	if (isMatchingQuestion(question)) {
+		const isNumberedMatch = type === "match" && question.matchStyle === "numbers";
 		return Array.isArray(question.items) &&
 			Array.isArray(question.choices) &&
 			Array.isArray(question.answer) &&
 			question.answer.length === question.items.length &&
-			question.answer.every((a) => Number.isInteger(a) && a >= 0 && a < question.choices.length) &&
+			question.answer.every((a) =>
+				(isNumberedMatch && a === null) ||
+				(Number.isInteger(a) && a >= 0 && a < question.choices.length),
+			) &&
+			(!isNumberedMatch || (question.items.length <= 9 && question.answer.some(Number.isInteger))) &&
 			(question.type !== "click_boxes" ||
 				(question.items.length === question.choices.length &&
 					new Set(question.answer).size === question.answer.length));
@@ -58,6 +63,18 @@ export function isQuestionAnswered(question, value) {
 	if (type === "text") return typeof value === "string" && value.trim().length > 0;
 	if (type === "multi") return Array.isArray(question?.answer) && Array.isArray(value) && value.length === question.answer.length;
 	if (isMatchingQuestion(question)) {
+		if (type === "match" && question.matchStyle === "numbers") {
+			const requiredAssignments = groupSizes(question).reduce((total, size) => total + size, 0);
+			return Array.isArray(question?.items) &&
+				Array.isArray(question?.choices) &&
+				Array.isArray(value) &&
+				value.length === question.items.length &&
+				value.every((entry) =>
+					entry === null ||
+					(Number.isInteger(entry) && entry >= 0 && entry < question.choices.length),
+				) &&
+				value.filter(Number.isInteger).length === requiredAssignments;
+		}
 		return Array.isArray(question?.items) &&
 			Array.isArray(question?.choices) &&
 			Array.isArray(value) &&
@@ -103,6 +120,18 @@ export function matchMode(question) {
 	const { items, choices, answer } = question ?? {};
 	if (!Array.isArray(items) || !Array.isArray(choices)) return null;
 	if (question.matchStyle === "assign") return "assign";
+	if (question.matchStyle === "numbers") {
+		return items.length <= 9 &&
+			Array.isArray(answer) &&
+			answer.length === items.length &&
+			answer.some(Number.isInteger) &&
+			answer.every((index) =>
+				index === null ||
+				(Number.isInteger(index) && index >= 0 && index < choices.length),
+			)
+			? "group"
+			: "select";
+	}
 	if (
 		question.type === "image" &&
 		Array.isArray(question.groupSizes) &&
@@ -114,7 +143,6 @@ export function matchMode(question) {
 		answer.length !== items.length ||
 		answer.some((index) => !Number.isInteger(index) || index < 0 || index >= choices.length)
 	) return "select";
-	if (question.matchStyle === "numbers") return "group";
 	if (items.length === choices.length && new Set(answer).size === answer.length) return "assign";
 	if (choices.length < items.length && items.length <= 9) return "group";
 	return "select";
@@ -123,7 +151,15 @@ export function matchMode(question) {
 // Group mode: how many items belong in each group (shown as slots, like the original exam)
 export function groupSizes(question) {
 	// Exams from the backend send only the box sizes (the answer key stays on the server)
-	if (Array.isArray(question?.groupSizes) && question.groupSizes.length === question.choices?.length) return question.groupSizes;
+	const groupSizeTotal = Array.isArray(question?.groupSizes)
+		? question.groupSizes.reduce((total, size) => total + size, 0)
+		: null;
+	if (
+		Array.isArray(question?.groupSizes) &&
+		question.groupSizes.length === question.choices?.length &&
+		(groupSizeTotal === question.items?.length ||
+			(question.matchStyle === "numbers" && groupSizeTotal <= question.items?.length))
+	) return question.groupSizes;
 	if (!Array.isArray(question?.choices) || !Array.isArray(question?.answer)) return [];
 	return question.choices.map((_, choiceIndex) => question.answer.filter((a) => a === choiceIndex).length);
 }
@@ -141,6 +177,8 @@ export function parseGroupCode(question, code) {
 	const numbers = [...digits].map(Number);
 	if (numbers.some((n) => n < 1 || n > total)) return { value: null, error: `Use item numbers 1 to ${total}.` };
 	if (new Set(numbers).size !== numbers.length) return { value: null, error: "Each number can only be used once." };
+	const requiredAssignments = groupSizes(question).reduce((sum, size) => sum + size, 0);
+	if (numbers.length > requiredAssignments) return { value: null, error: `Use no more than ${requiredAssignments} item numbers.` };
 	const value = question.items.map(() => null);
 	let position = 0;
 	groupSizes(question).forEach((size, choiceIndex) => {

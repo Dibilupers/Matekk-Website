@@ -6,6 +6,7 @@ import { CCNP_ENCOR_PART4_QUESTIONS } from "./encorPart4Questions";
 import { CCNP_ENCOR_PART5_QUESTIONS } from "./encorPart5Questions";
 import { CCNP_ENCOR_PART6_QUESTIONS } from "./encorPart6Questions";
 import { CCNP_ENCOR_PART7_QUESTIONS } from "./encorPart7Questions";
+import { CCNP_ENCOR_PART8_QUESTIONS } from "./encorPart8Questions";
 import { buildCcnpEncorModuleQuizzes } from "./ccnpEncorQuizBuilder";
 
 export const CCNP_ENCOR_MODULE_QUIZ_DURATION_SECONDS = 20 * 60;
@@ -18,6 +19,7 @@ const BUNDLED_ENCOR_QUESTIONS = [
 	...CCNP_ENCOR_PART5_QUESTIONS,
 	...CCNP_ENCOR_PART6_QUESTIONS,
 	...CCNP_ENCOR_PART7_QUESTIONS,
+	...CCNP_ENCOR_PART8_QUESTIONS,
 ];
 
 let cachedModuleQuizzes = null;

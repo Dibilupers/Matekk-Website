@@ -598,10 +598,9 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 43,
 		"id": "ccnp-encor-part6-q43",
-		"type": "drag_drop",
-		"prompt": "Drag and drop the characteristics of PIM Sparse Mode from the left to the right. Not all options are used.",
-		"items": ["Blank 1", "Blank 2", "Blank 3"],
-		"choices": [
+		"type": "multi",
+		"prompt": "Select all characteristics of PIM Sparse Mode that apply.",
+		"options": [
 			"Builds source-based distribution trees",
 			"Uses a push model to distribute multicast traffic",
 			"Uses a pull model to distribute multicast traffic",
@@ -868,10 +867,9 @@ export const CCNP_ENCOR_PART6_QUESTIONS = [
 	{
 		"sourceQuestionNumber": 62,
 		"id": "ccnp-encor-part6-q62",
-		"type": "drag_drop",
-		"prompt": "Drag and drop the Cisco Catalyst Center (formerly DNA Center) southbound API characteristics from the left to the right. Not all options are used.",
-		"items": ["Blank 1", "Blank 2", "Blank 3"],
-		"choices": [
+		"type": "multi",
+		"prompt": "Select all characteristics of the Cisco Catalyst Center (formerly DNA Center) southbound API that apply.",
+		"options": [
 			"Uses XML exclusively",
 			"Multivendor focus",
 			"Uses JSON exclusively",

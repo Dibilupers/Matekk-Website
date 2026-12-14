@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { PAGE_SEO_OVERRIDES, SITE_ORIGIN } from "./pageSeoMetadata";
+import { DEFAULT_KEYWORDS, PAGE_KEYWORDS, PAGE_SEO_OVERRIDES, SITE_ORIGIN } from "./pageSeoMetadata";
 
 const DEFAULT_TITLE = "MATEKK Cybercore Academy | CCNA and ICT Training in Marikina";
 const DEFAULT_DESCRIPTION = "CCNA, CCNP, CompTIA and ICT training in Marikina, Metro Manila. Join face-to-face classes near Cainta or study online. Explore courses and schedules.";
@@ -72,6 +72,7 @@ export default function PageSeo() {
 		?? (courseName
 			? `Learn ${courseName} with MATEKK Cybercore Academy in Marikina, Philippines. Face-to-face near Cainta or online. Ask about schedules and enrollment.`
 			: DEFAULT_DESCRIPTION);
+	const keywords = PAGE_KEYWORDS[pathname] ?? DEFAULT_KEYWORDS;
 	const path = pathname;
 
 	useEffect(() => {
@@ -80,6 +81,9 @@ export default function PageSeo() {
 
 		const descriptionMeta = getOrCreateMeta('meta[name="description"]', { name: "description" });
 		descriptionMeta.setAttribute("content", description);
+
+		const keywordsMeta = getOrCreateMeta('meta[name="keywords"]', { name: "keywords" });
+		keywordsMeta.setAttribute("content", keywords);
 
 		const ogTitle = getOrCreateMeta('meta[property="og:title"]', { property: "og:title" });
 		ogTitle.setAttribute("content", title);
@@ -99,12 +103,13 @@ export default function PageSeo() {
 		return () => {
 			document.title = DEFAULT_TITLE;
 			descriptionMeta.setAttribute("content", DEFAULT_DESCRIPTION);
+			keywordsMeta.setAttribute("content", DEFAULT_KEYWORDS);
 			ogTitle.setAttribute("content", DEFAULT_TITLE);
 			ogDescription.setAttribute("content", DEFAULT_DESCRIPTION);
 			ogUrl.setAttribute("content", SITE_ORIGIN);
 			canonical.href = SITE_ORIGIN;
 		};
-	}, [description, path, title]);
+	}, [description, keywords, path, title]);
 
 	return null;
 }

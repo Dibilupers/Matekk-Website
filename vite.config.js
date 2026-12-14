@@ -4,12 +4,18 @@ import { basename, dirname, resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { PAGE_SEO_OVERRIDES, SITE_ORIGIN } from './src/components/seo/pageSeoMetadata.js'
+import {
+  DEFAULT_KEYWORDS,
+  PAGE_KEYWORDS,
+  PAGE_SEO_OVERRIDES,
+  SITE_ORIGIN,
+} from './src/components/seo/pageSeoMetadata.js'
 
 const serviceWorkerTemplate = readFileSync(
   new URL('./src/pwa/service-worker.js', import.meta.url),
   'utf8',
 )
+const apiProxyTarget = 'https://matekk-website1.vercel.app'
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -32,7 +38,7 @@ function staticRouteSeo() {
   return {
     name: 'matekk-static-route-seo',
     apply: 'build',
-    closeBundle() {
+    writeBundle() {
       const outputDirectory = resolve('dist')
       const template = readFileSync(resolve(outputDirectory, 'index.html'), 'utf8')
 
@@ -50,6 +56,12 @@ function staticRouteSeo() {
           /<meta\s+name="description"[\s\S]*?>/,
           `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
           'description',
+        )
+        html = replaceSeoTag(
+          html,
+          /<meta\s+name="keywords"[\s\S]*?>/,
+          `<meta name="keywords" content="${escapeHtml(PAGE_KEYWORDS[route] || DEFAULT_KEYWORDS)}" />`,
+          'keywords',
         )
         html = replaceSeoTag(
           html,
@@ -244,9 +256,14 @@ export default defineConfig({
     strictPort: false,
     proxy: {
       '/api': {
-        target: 'http://localhost:3000',
+        target: apiProxyTarget,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyRequest) => {
+            proxyRequest.removeHeader('origin')
+          })
+        },
       },
     },
     hmr: {
