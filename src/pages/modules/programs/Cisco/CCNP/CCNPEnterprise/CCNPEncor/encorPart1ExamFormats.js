@@ -370,7 +370,7 @@ export function buildCcnpEncorExamFormatsForVersion(questionBank, version) {
 		formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
 	}
 	for (const [key, format] of Object.entries(formats)) {
-		format.sessionKey = `ccnp-encor-${selectedVersion}-${key}-exam`;
+		format.sessionKey = `ccnp-encor-${selectedVersion}-bank-v2-${key}-exam`;
 	}
 	return formats;
 }

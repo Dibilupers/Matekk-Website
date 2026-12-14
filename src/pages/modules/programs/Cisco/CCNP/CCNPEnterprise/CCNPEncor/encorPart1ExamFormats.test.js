@@ -397,8 +397,8 @@ test("v1.1 and v1.2 exam formats keep their question banks and sessions separate
 	assert.equal(v12Formats.all_questions.questionCount, 51);
 	assert.ok(v11Formats.all_questions.questionBank.every((entry) => !part8Ids.has(entry.id)));
 	assert.ok(v12Formats.all_questions.questionBank.some((entry) => part8Ids.has(entry.id)));
-	assert.equal(v11Formats.all_questions.sessionKey, "ccnp-encor-v1.1-all_questions-exam");
-	assert.equal(v12Formats.all_questions.sessionKey, "ccnp-encor-v1.2-all_questions-exam");
+	assert.equal(v11Formats.all_questions.sessionKey, "ccnp-encor-v1.1-bank-v2-all_questions-exam");
+	assert.equal(v12Formats.all_questions.sessionKey, "ccnp-encor-v1.2-bank-v2-all_questions-exam");
 });
 
 test("shows all format options while only enabling supported formats", () => {
