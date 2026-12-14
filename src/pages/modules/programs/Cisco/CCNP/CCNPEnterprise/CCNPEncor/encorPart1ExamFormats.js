@@ -355,3 +355,22 @@ for (const question of recoverableQuestionSources) {
 }
 
 export const CCNP_ENCOR_EXAM_FORMATS = buildCcnpEncorExamFormats(previousPartQuestions, latestAdditionQuestions);
+
+export function normalizeCcnpEncorVersion(version) {
+	return version === "v1.1" ? "v1.1" : "v1.2";
+}
+
+export function buildCcnpEncorExamFormatsForVersion(questionBank, version) {
+	const selectedVersion = normalizeCcnpEncorVersion(version);
+	const formats = buildCcnpEncorExamFormats([
+		...questionBank,
+		...(selectedVersion === "v1.2" ? CCNP_ENCOR_PART8_QUESTIONS : []),
+	]);
+	if (selectedVersion === "v1.2" && CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
+		formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
+	}
+	for (const [key, format] of Object.entries(formats)) {
+		format.sessionKey = `ccnp-encor-${selectedVersion}-${key}-exam`;
+	}
+	return formats;
+}

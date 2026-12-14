@@ -16,7 +16,9 @@ import { CCNP_ENCOR_PART6_QUESTIONS } from "./encorPart6Questions.js";
 import { CCNP_ENCOR_PART7_QUESTIONS } from "./encorPart7Questions.js";
 import { CCNP_ENCOR_PART8_QUESTIONS } from "./encorPart8Questions.js";
 import {
+	buildCcnpEncorExamFormatsForVersion,
 	buildCcnpEncorExamFormats,
+	normalizeCcnpEncorVersion,
 	normalizeEncorNumberedLeftToRightQuestion,
 	shouldHideEncorRedundantMatchingImage,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
@@ -375,6 +377,28 @@ test("Part 1 only enables formats supported by its unique question count", () =>
 		assert.equal(questions.length, format.questionCount);
 		assert.equal(new Set(questions.map((question) => question.prompt)).size, questions.length);
 	}
+});
+
+test("v1.1 and v1.2 exam formats keep their question banks and sessions separate", () => {
+	const question = {
+		id: "encor-v11-only",
+		type: "single",
+		prompt: "Version-specific sentinel question",
+		options: ["Answer A", "Answer B"],
+		answer: 0,
+	};
+	const v11Formats = buildCcnpEncorExamFormatsForVersion([question], "v1.1");
+	const v12Formats = buildCcnpEncorExamFormatsForVersion([question], "v1.2");
+	const part8Ids = new Set(CCNP_ENCOR_PART8_QUESTIONS.map((entry) => entry.id));
+
+	assert.equal(normalizeCcnpEncorVersion("v1.1"), "v1.1");
+	assert.equal(normalizeCcnpEncorVersion("unknown"), "v1.2");
+	assert.equal(v11Formats.all_questions.questionCount, 1);
+	assert.equal(v12Formats.all_questions.questionCount, 51);
+	assert.ok(v11Formats.all_questions.questionBank.every((entry) => !part8Ids.has(entry.id)));
+	assert.ok(v12Formats.all_questions.questionBank.some((entry) => part8Ids.has(entry.id)));
+	assert.equal(v11Formats.all_questions.sessionKey, "ccnp-encor-v1.1-all_questions-exam");
+	assert.equal(v12Formats.all_questions.sessionKey, "ccnp-encor-v1.2-all_questions-exam");
 });
 
 test("shows all format options while only enabling supported formats", () => {

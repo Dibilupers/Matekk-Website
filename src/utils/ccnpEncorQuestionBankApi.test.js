@@ -92,3 +92,45 @@ test("loads only the selected Supabase CCNP ENCOR v1.2 module instead of the sha
   assert.equal(recoveredQuestion.answer, 2);
   assert.match(recoveredQuestion.exhibit, /Person#1/);
 });
+
+test("loads only the selected Supabase CCNP ENCOR v1.1 module", async () => {
+  let requestUrl;
+  globalThis.fetch = async (url) => {
+    requestUrl = String(url);
+    return {
+      ok: true,
+      json: async () => [
+        {
+          id: 7101,
+          module: "CCNP ENCOR v1.1",
+          topic: "ENCOR Part 5",
+          question_text: "Which v1.1 answer is correct?",
+          choices: JSON.stringify({ A: "Answer A", B: "Answer B" }),
+          correct_answer: "A",
+          explanation: "",
+          question_type: "single",
+          match_items: null,
+          imageUrl: null,
+        },
+        {
+          id: 7102,
+          module: "CCNP ENCOR v1.2",
+          topic: "ENCOR Part 8",
+          question_text: "This v1.2 item must not enter the v1.1 bank.",
+          choices: JSON.stringify({ A: "Answer A", B: "Answer B" }),
+          correct_answer: "A",
+          explanation: "",
+          question_type: "single",
+          match_items: null,
+          imageUrl: null,
+        },
+      ],
+    };
+  };
+
+  const bank = await loadCcnpEncorQuestionBank("CCNP ENCOR v1.1");
+
+  assert.equal(new URL(requestUrl, "http://localhost").searchParams.get("module"), "CCNP ENCOR v1.1");
+  assert.equal(bank.rowCount, 1);
+  assert.deepEqual(bank.questions.map((question) => question.bankId), [7101]);
+});

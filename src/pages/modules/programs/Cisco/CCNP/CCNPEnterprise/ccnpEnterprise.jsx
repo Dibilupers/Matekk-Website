@@ -11,11 +11,9 @@ import {
 	readProgramModuleQuizProgress,
 } from "../../../../../../utils/programModuleQuizProgress";
 import {
-	buildCcnpEncorExamFormats,
-	CCNP_ENCOR_EXAM_FORMATS,
+	buildCcnpEncorExamFormatsForVersion,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
 } from "./CCNPEncor/encorPart1ExamFormats";
-import { CCNP_ENCOR_PART8_QUESTIONS } from "./CCNPEncor/encorPart8Questions.js";
 import { loadCcnpEncorModuleQuizzes } from "./CCNPEncor/ccnpEncorModuleQuizzes";
 import { CCNP_ENCOR_CURRICULUM } from "./CCNPEncor/ccnpEncorCurriculum";
 import { readCcnpEncorTutorialProgress } from "../../../../../../utils/ccnpEncorTutorialProgress";
@@ -153,13 +151,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 		loadCcnpEncorQuestionBank(`CCNP ENCOR ${selectedEncorVersion}`)
 			.then(({ questions }) => {
 				if (!questions.length) throw new Error(`The Supabase CCNP ENCOR ${selectedEncorVersion} question bank is empty.`);
-				const formats = buildCcnpEncorExamFormats([
-					...questions,
-					...(selectedEncorVersion === "v1.2" ? CCNP_ENCOR_PART8_QUESTIONS : []),
-				]);
-				if (selectedEncorVersion === "v1.2" && CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
-					formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
-				}
+				const formats = buildCcnpEncorExamFormatsForVersion(questions, selectedEncorVersion);
 				if (active) setLiveEncorExamFormats(formats);
 			})
 			.catch((error) => {
@@ -488,7 +480,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						</header>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">
 							{liveEncorExamFormats
-								? "The first three formats randomly select a set of questions. All Questions Exam goes through every question from the Supabase bank in random order, with no time limit."
+								? "The first three formats randomly select questions. All Questions Exam includes every question available for the selected version in random order, with no time limit."
 								: !isOnline
 									? "Connect to the internet to load the CCNP ENCOR questions from Supabase."
 									: encorBankLoadError ?? "Loading questions from the Supabase CCNP ENCOR bank…"}
@@ -569,7 +561,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 								onClick={() => {
 									const exam = examFormats[selectedExamFormat];
 									setIsExamPickerOpen(false);
-									navigate(exam.path);
+									navigate(`${exam.path}?version=${selectedEncorVersion}`);
 								}}
 								className="rounded-full bg-[#005b6b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#004653] disabled:cursor-not-allowed disabled:opacity-50"
 							>
