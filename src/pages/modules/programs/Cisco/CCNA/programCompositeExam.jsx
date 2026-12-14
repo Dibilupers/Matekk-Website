@@ -14,7 +14,10 @@ import { createCcnaMockExamAttemptId, saveCcnaMockExamResult } from "../../../..
 import { getCcnaExamSessionKey } from "../../../../../utils/ccnaShortExamSession";
 import { isAnswerCorrect, isQuestionAnswered, isScoredQuestion, isValidQuestion } from "../../../../../utils/ccnaExamGrading";
 import { QuestionInput, QuestionPrompt, QuestionReview } from "./ccnaExamQuestionViews";
-import { refreshSavedExamQuestion } from "../../../../../utils/ccnaExamSession";
+import {
+	indexExamQuestionBank,
+	refreshSavedExamQuestion,
+} from "../../../../../utils/ccnaExamSession";
 import { saveGradebookAssessment } from "../../../../../utils/gradebookApi";
 import { splitPromptExhibit } from "../../../../../utils/splitPromptExhibit";
 import { ExhibitDiagram, ExhibitImage, ExhibitText } from "./ccnaExhibit";
@@ -118,10 +121,10 @@ function restoreExamSession(exam, sessionStorageKey, offlineStorageKeys = []) {
 		if (!isValid) throw new TypeError(`Saved ${exam.name} session has an invalid structure.`);
 		const isSubmitted = session.isSubmitted ||
 			(exam.durationSeconds !== null && session.deadline <= Date.now());
-		const questionBankById = new Map((exam.questionBank ?? []).map((question) => [question.id, question]));
+		const questionBankById = indexExamQuestionBank(exam.questionBank ?? []);
 		let answers = session.answers;
 		const questions = session.questions.map((question, index) => {
-			const currentBankQuestion = questionBankById.get(question.id);
+			const currentBankQuestion = questionBankById.get(question.bankId ?? question.id);
 			const { question: refreshedQuestion, questionTypeChanged } = refreshSavedExamQuestion(
 				question,
 				currentBankQuestion,

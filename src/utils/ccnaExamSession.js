@@ -1,3 +1,14 @@
+export function indexExamQuestionBank(questions) {
+	const index = new Map();
+	for (const question of questions) {
+		const questionId = question.bankId ?? question.id;
+		if (questionId !== undefined && questionId !== null) {
+			index.set(questionId, question);
+		}
+	}
+	return index;
+}
+
 export function refreshSavedExamQuestion(question, currentBankQuestion) {
 	if (!currentBankQuestion) {
 		return { question, questionTypeChanged: false };
