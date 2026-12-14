@@ -65,6 +65,36 @@ export const PAGE_SEO_OVERRIDES = {
     description:
       "Cisco CCNP Enterprise training for 350-401 ENCOR and 300-410 ENARSI in the Philippines. Hands-on labs; face-to-face in Marikina or online. Ask about schedules and fees.",
   },
+  "/training/fortinet/fortios": {
+    title: "FortiGate Training Philippines | FortiOS | MATEKK",
+    description:
+      "FortiGate firewall training in Marikina, Philippines. Explore FortiOS levels for policies, VPN, SD-WAN and troubleshooting; ask about schedules.",
+  },
+  "/training/fortinet/secure-networking": {
+    title: "Fortinet Secure Networking Training Philippines | MATEKK",
+    description:
+      "Explore FortiSwitch, secure wireless, FortiManager, FortiAnalyzer and FortiGate network architecture. Ask MATEKK about schedules in Marikina or online.",
+  },
+  "/training/fortinet/sase": {
+    title: "Fortinet SASE Training Philippines | FortiSASE | MATEKK",
+    description:
+      "Explore FortiSASE deployment, secure internet and private access, plus endpoint security courses. Ask MATEKK about schedules in Marikina or online.",
+  },
+  "/training/fortinet/cloud-security": {
+    title: "Fortinet Cloud Security Training Philippines | MATEKK",
+    description:
+      "Explore FortiWeb, FortiMail and FortiCNAPP topics. Ask MATEKK about cloud security course details and schedules in Marikina or online.",
+  },
+  "/training/fortinet/security-operations": {
+    title: "Fortinet Security Operations Training Philippines | MATEKK",
+    description:
+      "Explore FortiAnalyzer SOC operations, FortiSIEM event analysis and FortiSOAR automation. Ask MATEKK about schedules in Marikina or online.",
+  },
+  "/training/fortinet/cybersecurity-expert": {
+    title: "Fortinet Cybersecurity Expert Training Philippines | MATEKK",
+    description:
+      "Prepare for the Fortinet Cybersecurity Expert practical exam in a two-day hands-on lab with an FCX-certified instructor. Ask about upcoming schedules.",
+  },
   "/solutions/ict/smart/home": {
     title: "Smart Home Automation Services | MATEKK Cybercore Academy",
     description:
