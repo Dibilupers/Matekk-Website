@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Circle, Download, Eye, X, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, Circle, Download, Eye, X, XCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buildCcnpPacketTracerGuide } from "./ccnpPacketTracerGuide";
 import { matchesIosCommand } from "./iosCommandMatcher";
@@ -1293,12 +1293,9 @@ export default function CCNPPracticeLab({ challengeOnly = false } = {}) {
 									aria-pressed={selected}
 									aria-expanded={selected}
 									aria-controls="ccnp-practice-lab-workspace"
-									className={`group h-full rounded-2xl border-2 p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${selected ? "border-[#1775EE] bg-white shadow-md" : "border-transparent bg-[#EBF5FD] hover:border-[#c5e1f4] hover:bg-white hover:shadow-sm"}`}
+									className={`group flex h-full w-full flex-col items-start rounded-2xl border-2 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${selected ? "border-[#1775EE] bg-white shadow-md" : "border-transparent bg-[#EBF5FD] hover:border-[#c5e1f4] hover:bg-white hover:shadow-sm"}`}
 								>
-									<span className="inline-flex items-center gap-1.5 text-left font-bold text-[#005b6b]">
-										{lab.title}
-										<ArrowRight size={15} aria-hidden="true" />
-									</span>
+									<span className="font-bold text-[#005b6b]">{lab.title}</span>
 									<span className="mt-2 block text-left text-sm font-normal leading-5 text-gray-600">{lab.summary}</span>
 								</button>
 							);
