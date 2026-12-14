@@ -5,10 +5,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import {
-  DEFAULT_KEYWORDS,
-  PAGE_KEYWORDS,
+  COURSE_NAMES,
   PAGE_SEO_OVERRIDES,
   SITE_ORIGIN,
+  getPageSeoMetadata,
 } from './src/components/seo/pageSeoMetadata.js'
 
 const serviceWorkerTemplate = readFileSync(
@@ -34,6 +34,28 @@ function replaceSeoTag(html, pattern, replacement, tagName) {
   return html.replace(pattern, replacement)
 }
 
+function getSitemapRoutes() {
+  const sitemap = readFileSync(resolve('public/sitemap.xml'), 'utf8')
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, location]) => location.trim())
+
+  if (!locations.length) {
+    throw new Error('The sitemap does not contain any page URLs.')
+  }
+
+  return [...new Set(locations.map((location) => {
+    const url = new URL(location)
+    if (url.origin !== SITE_ORIGIN || url.search || url.hash) {
+      throw new Error(`Sitemap URL must be a canonical URL on ${SITE_ORIGIN}: ${location}`)
+    }
+    return url.pathname
+  }))]
+}
+
+function normalizeRouteSource(source) {
+  return source.replace(/\\\+/g, '+')
+}
+
 function staticRouteSeo() {
   return {
     name: 'matekk-static-route-seo',
@@ -41,50 +63,66 @@ function staticRouteSeo() {
     writeBundle() {
       const outputDirectory = resolve('dist')
       const template = readFileSync(resolve(outputDirectory, 'index.html'), 'utf8')
+      const vercelConfig = JSON.parse(readFileSync(resolve('vercel.json'), 'utf8'))
+      const routes = [...new Set([
+        ...getSitemapRoutes(),
+        ...Object.keys(PAGE_SEO_OVERRIDES),
+      ])]
 
-      Object.entries(PAGE_SEO_OVERRIDES).forEach(([route, metadata]) => {
-        const canonicalUrl = `${SITE_ORIGIN}${route}`
+      routes.filter((route) => route !== '/').forEach((route) => {
+        if (!COURSE_NAMES[route] && !PAGE_SEO_OVERRIDES[route]) {
+          throw new Error(`Sitemap route has no page-specific SEO title: ${route}`)
+        }
+
+        const rewrite = vercelConfig.rewrites.find((entry) =>
+          normalizeRouteSource(entry.source) === route,
+        )
+        if (rewrite?.destination !== `${route}/index.html`) {
+          throw new Error(`Vercel must rewrite ${route} to ${route}/index.html.`)
+        }
+
+        const { canonicalUrl, description, keywords, title } = getPageSeoMetadata(route)
         let html = template
         html = replaceSeoTag(
           html,
           /<title>[\s\S]*?<\/title>/,
-          `<title>${escapeHtml(metadata.title)}</title>`,
+          `<title>${escapeHtml(title)}</title>`,
           'title',
         )
         html = replaceSeoTag(
           html,
           /<meta\s+name="description"[\s\S]*?>/,
-          `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
+          `<meta name="description" content="${escapeHtml(description)}" />`,
           'description',
         )
         html = replaceSeoTag(
           html,
           /<meta\s+name="keywords"[\s\S]*?>/,
-          `<meta name="keywords" content="${escapeHtml(PAGE_KEYWORDS[route] || DEFAULT_KEYWORDS)}" />`,
+          `<meta name="keywords" content="${escapeHtml(keywords)}" />`,
           'keywords',
         )
         html = replaceSeoTag(
           html,
           /<meta\s+property="og:title"[\s\S]*?>/,
-          `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
+          `<meta property="og:title" content="${escapeHtml(title)}" />`,
           'Open Graph title',
         )
         html = replaceSeoTag(
           html,
           /<meta\s+property="og:description"[\s\S]*?>/,
-          `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
+          `<meta property="og:description" content="${escapeHtml(description)}" />`,
           'Open Graph description',
         )
         html = replaceSeoTag(
           html,
           /<meta\s+property="og:url"[\s\S]*?>/,
-          `<meta property="og:url" content="${canonicalUrl}" />`,
+          `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
           'Open Graph URL',
         )
         html = replaceSeoTag(
           html,
           /<link\s+rel="canonical"[\s\S]*?>/,
-          `<link rel="canonical" href="${canonicalUrl}" />`,
+          `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
           'canonical link',
         )
 
