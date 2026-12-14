@@ -18,12 +18,39 @@ test("ENCOR challenges have aligned task instructions and complete command rows"
 	}
 });
 
-test("VTP and MST challenge answers accept IOS abbreviations and preserve case-sensitive values", () => {
-	const [vtp, mst] = ENCOR_SWITCHING_LABS;
-	assert.equal(matchesIosCommand("vtp domain digitaltut", vtp.tasks[0].rows[0].answers[0]), true);
-	assert.equal(matchesIosCommand("vtp domain DigitalTut", vtp.tasks[0].rows[0].answers[0]), false);
-	assert.equal(matchesIosCommand("vtp password CCIE$way", vtp.tasks[2].rows[0].answers[0]), true);
-	assert.equal(matchesIosCommand("vtp password ccie$way", vtp.tasks[2].rows[0].answers[0]), false);
+test("VTP, STP features and Local SPAN lab matches the supplied tasks and exact values", () => {
+	const vtp = ENCOR_SWITCHING_LABS.find(({ id }) => id === "vtp-spanning-tree-span");
+	const mst = ENCOR_SWITCHING_LABS.find(({ id }) => id === "mst-native-allowed-vlans");
+	assert.equal(vtp.title, "VTP, Spanning-tree features and Local SPAN");
+	assert.equal(vtp.tasks.length, 12);
+	assert.equal(vtp.tasks.flatMap(({ rows }) => rows).length, 14);
+	assert.equal(vtp.guideTasks.length, 12);
+	assert.equal(matchesIosCommand("vtp domain matekkcybercore", vtp.tasks[0].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vtp domain MatekkCybercore", vtp.tasks[0].rows[0].answers[0]), false);
+	assert.equal(matchesIosCommand("vtp domain digitaltut", vtp.tasks[0].rows[0].answers[0]), false);
+	assert.equal(matchesIosCommand("vtp version 2", vtp.tasks[1].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vtp mode server", vtp.tasks[2].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vtp mode client", vtp.tasks[3].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vtp mode transparent", vtp.tasks[4].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vtp password CCIE$way", vtp.tasks[5].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vtp password ccie$way", vtp.tasks[5].rows[0].answers[0]), false);
+	assert.equal(matchesIosCommand("vtp pruning", vtp.tasks[6].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("interface vlan 1", vtp.tasks[7].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("ip address 10.1.1.1 255.255.255.0", vtp.tasks[7].rows[1].answers[0]), true);
+	assert.equal(matchesIosCommand("switchport host", vtp.tasks[8].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("spanning-tree portfast bpduguard default", vtp.tasks[9].rows[0].answers[0]), true);
+	assert.equal(vtp.tasks[10].rows[0].answers.some((answer) =>
+		matchesIosCommand("monitor session 1 source interface fa0/1 - 10 both", answer),
+	), true);
+	assert.equal(vtp.tasks[10].rows[0].answers.some((answer) =>
+		matchesIosCommand("monitor session 1 source interface fastethernet 0/1 - 10", answer),
+	), true);
+	assert.equal(vtp.tasks[10].rows[1].answers.some((answer) =>
+		matchesIosCommand("monitor session 1 destination interface fa0/15", answer),
+	), true);
+	assert.equal(matchesIosCommand("ip default-gateway 10.1.1.254", vtp.tasks[11].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vlan range 10,20,30,40", mst.tasks[0].rows[0].answers[0]), true);
+	assert.equal(matchesIosCommand("vlan 10,20,30,40", mst.tasks[0].rows[0].answers[0]), false);
 	assert.equal(matchesIosCommand("spanning-tree mst 1 root primary", mst.tasks[1].rows[6].answers[0]), true);
 });
 

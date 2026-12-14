@@ -1,43 +1,43 @@
 export const ROUTER_PASSWORD_LAB_TASKS = [
 	{
-		title: "Task 1. Privileged mode passwords",
+		title: "Task 1. Enable password and enable secret",
 		rows: [
 			{ prompt: "R1>", answers: ["en|able"] },
-			{ prompt: "R1#", answers: ["co|nfigure t|erminal"] },
-			{ prompt: "R1(config)#", answers: ["en|able pas|sword digitaltut"] },
-			{ prompt: "R1(config)#", answers: ["en|able sec|ret digitaltutSecret"] },
+			{ prompt: "R1#", answers: ["conf|igure t|erminal"] },
+			{ prompt: "R1(config)#", answers: ["ena|ble pass|word matekk"] },
+			{ prompt: "R1(config)#", answers: ["ena|ble sec|ret matekkSecret"] },
 		],
 	},
 	{
-		title: "Task 2. Console password",
+		title: "Task 2. Console line 0",
 		rows: [
-			{ prompt: "R1(config)#", answers: ["li|ne c|onsole 0"] },
-			{ prompt: "R1(config-line)#", answers: ["pas|sword cisco"] },
-			{ prompt: "R1(config-line)#", answers: ["logi|n"] },
+			{ prompt: "R1(config)#", answers: ["line con|sole 0"] },
+			{ prompt: "R1(config-line)#", answers: ["pass|word cisco"] },
+			{ prompt: "R1(config-line)#", answers: ["log|in"] },
 			{ prompt: "R1(config-line)#", answers: ["ex|it"] },
 		],
 	},
 	{
-		title: "Task 3. VTY (Telnet) password",
+		title: "Task 3. VTY lines 0 to 4",
 		rows: [
-			{ prompt: "R1(config)#", answers: ["li|ne v|ty 0 4"] },
-			{ prompt: "R1(config-line)#", answers: ["pas|sword cisco"] },
-			{ prompt: "R1(config-line)#", answers: ["logi|n"] },
+			{ prompt: "R1(config)#", answers: ["line vty 0 4"] },
+			{ prompt: "R1(config-line)#", answers: ["pass|word cisco"] },
+			{ prompt: "R1(config-line)#", answers: ["log|in"] },
 			{ prompt: "R1(config-line)#", answers: ["ex|it"] },
 		],
 	},
 	{
 		title: "Task 4. Encrypt passwords",
 		rows: [
-			{ prompt: "R1(config)#", answers: ["ser|vice password-e|ncryption"] },
+			{ prompt: "R1(config)#", answers: ["serv|ice pass|word-encryption"] },
 		],
 	},
 	{
-		title: "Task 5. Verify and save",
+		title: "Task 5. Check and save",
 		rows: [
-			{ prompt: "R1(config)#", answers: ["en|d", "ex|it", "^z", "ctrl-z"] },
+			{ prompt: "R1(config)#", answers: ["end"] },
 			{ prompt: "R1#", answers: ["sh|ow run|ning-config"] },
-			{ prompt: "R1#", answers: ["cop|y run|ning-config star|tup-config", "wr|ite", "wr|ite mem|ory"] },
+			{ prompt: "R1#", answers: ["cop|y run|ning-config sta|rtup-config", "wr|ite", "wr|ite mem|ory"] },
 		],
 	},
 ];

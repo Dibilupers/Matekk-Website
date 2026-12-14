@@ -50,7 +50,7 @@ import { ENCOR_SWITCHING_LABS, ENCOR_SWITCHING_LAB_IDS } from "./encorSwitchingL
 import CcnpTopologySandbox from "./CcnpTopologySandbox";
 
 const ROUTER_PASSWORD_INSTRUCTIONS = [
-	<>Enter privileged and global configuration mode. Set the enable password to <code>digitaltut</code> and the enable secret to <code>digitaltutSecret</code>.</>,
+	<>Enter privileged and global configuration mode. Set the enable password to <code>matekk</code> and the enable secret to <code>matekkSecret</code>.</>,
 	<>Protect console line 0 with the password <code>cisco</code> and require login.</>,
 	<>Protect VTY lines 0 to 4 with the password <code>cisco</code> and require login.</>,
 	<>Encrypt the plain-text passwords.</>,
@@ -631,7 +631,7 @@ const PRACTICE_LABS = [
 		topologyDescription: "Admin PC · Console / Telnet · R1",
 		packetTracerGuide: ROUTER_PASSWORD_LAB_GUIDE,
 		guideTasks: [
-			"Enter privileged and global configuration mode. Set the enable password to digitaltut and the enable secret to digitaltutSecret.",
+			"Enter privileged and global configuration mode. Set the enable password to matekk and the enable secret to matekkSecret.",
 			"Protect console line 0 with the password cisco and require login.",
 			"Protect VTY lines 0 to 4 with the password cisco and require login.",
 			"Encrypt the plain-text passwords.",

@@ -1,5 +1,6 @@
 const CASE_SENSITIVE_TOKENS = new Set([
 	"digitaltut",
+	"matekkcybercore",
 	"localuser",
 	"localpass",
 	"publickey",
