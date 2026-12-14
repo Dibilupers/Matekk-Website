@@ -124,18 +124,6 @@ test("loads only the selected Supabase CCNP ENCOR v1.1 module", async () => {
           match_items: null,
           imageUrl: null,
         },
-        {
-          id: 7103,
-          module: "CCNP ENCOR v1.1",
-          topic: "ENCOR Part 4",
-          question_text: "Which JSON script is properly formatted?",
-          choices: JSON.stringify({ A: "Choice A", B: "Choice B" }),
-          correct_answer: "Unavailable answer",
-          explanation: "",
-          question_type: "single",
-          match_items: null,
-          imageUrl: null,
-        },
       ],
     };
   };
@@ -143,11 +131,6 @@ test("loads only the selected Supabase CCNP ENCOR v1.1 module", async () => {
   const bank = await loadCcnpEncorQuestionBank("CCNP ENCOR v1.1");
 
   assert.equal(new URL(requestUrl, "http://localhost").searchParams.get("module"), "CCNP ENCOR v1.1");
-  assert.equal(bank.rowCount, 2);
-  assert.deepEqual(bank.questions.map((question) => question.bankId), [7101, 7103]);
-  const incompleteQuestion = bank.questions[1];
-  assert.equal(incompleteQuestion.type, "study");
-  assert.equal(incompleteQuestion.topic, "ENCOR Part 4");
-  assert.equal(incompleteQuestion.recoveryChoices, JSON.stringify({ A: "Choice A", B: "Choice B" }));
-  assert.equal(incompleteQuestion.recoveryAnswer, "Unavailable answer");
+  assert.equal(bank.rowCount, 1);
+  assert.deepEqual(bank.questions.map((question) => question.bankId), [7101]);
 });

@@ -3,7 +3,6 @@ import { test } from "node:test";
 import {
 	isAnswerCorrect,
 	isQuestionAnswered,
-	isScoredQuestion,
 	isValidQuestion,
 	matchMode,
 	parseGroupCode,
@@ -452,7 +451,7 @@ test("every live-bank format creates a complete, valid, deduplicated exam", () =
 	}
 });
 
-test("keeps exams available and reports ungradable rows without adding them", () => {
+test("places incomplete study items at the end of All Questions only", () => {
 	const completeQuestions = Array.from({ length: 150 }, (_, index) => ({
 		id: `ccnp-encor-complete-${index + 1}`,
 		type: "single",
@@ -460,36 +459,34 @@ test("keeps exams available and reports ungradable rows without adding them", ()
 		options: ["Answer A", "Answer B", "Answer C", "Answer D"],
 		answer: 0,
 	}));
-	const missingExhibitQuestion = {
-		id: "ccnp-encor-missing-exhibit",
-		type: "single",
-		prompt: "ENCOR question whose exhibit is missing",
-		options: ["Answer A", "Answer B"],
-		answer: 0,
-		allQuestionsOnly: true,
-		missingExhibit: true,
-	};
-	const ungradableQuestion = {
-		id: "ccnp-encor-unparsed-source",
-		type: "study",
-		prompt: "ENCOR source question with unparsed choices",
-		allQuestionsOnly: true,
-	};
-	const formats = buildCcnpEncorExamFormats([
-		...completeQuestions,
-		missingExhibitQuestion,
-		ungradableQuestion,
-	]);
+	const allQuestionsOnly = [
+		{
+			id: "ccnp-encor-missing-exhibit",
+			type: "single",
+			prompt: "ENCOR question whose exhibit is missing",
+			options: ["Answer A", "Answer B"],
+			answer: 0,
+			allQuestionsOnly: true,
+			missingExhibit: true,
+		},
+		{
+			id: "ccnp-encor-unparsed-source",
+			type: "study",
+			prompt: "ENCOR source question with unparsed choices",
+			allQuestionsOnly: true,
+		},
+	];
+	const formats = buildCcnpEncorExamFormats([...completeQuestions, ...allQuestionsOnly]);
 	assert.equal(formats.short.questionCount, 50);
 	assert.equal(formats.medium.questionCount, 100);
 	assert.equal(formats.long.questionCount, 150);
-	assert.equal(formats.all_questions.questionCount, 151);
+	assert.equal(formats.all_questions.questionCount, 152);
 	assert.ok(formats.short.questionBank.every((question) => !question.allQuestionsOnly));
-	assert.ok(formats.all_questions.questionBank.every(isScoredQuestion));
-	assert.ok(formats.all_questions.createQuestions().every(isScoredQuestion));
-	assert.equal(formats.all_questions.questionBank.at(-1).id, "ccnp-encor-missing-exhibit");
-	assert.equal(formats.all_questions.requiresScoredQuestions, true);
-	assert.deepEqual(formats.all_questions.ungradableQuestionIds, ["ccnp-encor-unparsed-source"]);
+	assert.deepEqual(
+		formats.all_questions.createQuestions().slice(-2).map((question) => question.id),
+		allQuestionsOnly.map((question) => question.id),
+	);
+	assert.equal(formats.all_questions.questionBank.at(-1).type, "study");
 });
 
 test("recovers answer choices for an incomplete Supabase item with a unique bundled match", () => {
@@ -506,35 +503,6 @@ test("recovers answer choices for an incomplete Supabase item with a unique bund
 	assert.equal(recoveredQuestion.type, "multi");
 	assert.equal(recoveredQuestion.options.length, 5);
 	assert.deepEqual(recoveredQuestion.answer, [1, 3]);
-	assert.equal(isValidQuestion(recoveredQuestion), true);
-});
-
-test("recovers repeated JSON prompts using their part topic and source choices", () => {
-	const candidates = CCNP_ENCOR_PART4_QUESTIONS.filter((question) =>
-		question.prompt === "Which JSON script is properly formatted?",
-	);
-	assert.ok(candidates.length > 1);
-	const expectedQuestion = candidates[1];
-	const recoveryChoices = Object.fromEntries(expectedQuestion.options.map((option, index) => [
-		String.fromCharCode(65 + index),
-		option,
-	]));
-	const incompleteQuestion = {
-		bankId: 7005,
-		type: "study",
-		topic: "ENCOR Part 4",
-		prompt: expectedQuestion.prompt,
-		recoveryChoices: JSON.stringify(recoveryChoices),
-		recoveryAnswer: String.fromCharCode(65 + expectedQuestion.answer),
-		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
-	};
-	const [recoveredQuestion] = buildCcnpEncorExamFormats([incompleteQuestion])
-		.all_questions.createQuestions();
-
-	assert.equal(recoveredQuestion.bankId, 7005);
-	assert.equal(recoveredQuestion.type, "single");
-	assert.deepEqual(recoveredQuestion.options, expectedQuestion.options);
-	assert.equal(recoveredQuestion.answer, expectedQuestion.answer);
 	assert.equal(isValidQuestion(recoveredQuestion), true);
 });
 
@@ -558,8 +526,8 @@ test("recovers a Supabase prompt with a missing middle section only when the mat
 		bankId: 7003,
 		prompt: "Refer to the exhibit. A network engineer must log in to the switch. Which credentials allow console access?",
 	};
-	const unmatchedFormats = buildCcnpEncorExamFormats([unmatchedQuestion]);
-	assert.equal(unmatchedFormats.all_questions, undefined);
+	const [unmatchedRecovery] = buildCcnpEncorExamFormats([unmatchedQuestion]).all_questions.createQuestions();
+	assert.equal(unmatchedRecovery.type, "study");
 });
 
 test("recovers incomplete prompts from bundled latest-addition questions", () => {

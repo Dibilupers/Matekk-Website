@@ -119,7 +119,6 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 			["completed", "expired"].includes(attempt.status);
 	}).length;
 	const examFormats = liveEncorExamFormats ?? {};
-	const ungradableEncorQuestionIds = examFormats.all_questions?.ungradableQuestionIds ?? [];
 	const latestAdditionFormat = examFormats.latest_addition;
 	const canPreviewLatestAddition = isEncorDashboard &&
 		Boolean(latestAdditionFormat) &&
@@ -283,14 +282,6 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 							)}
 							{isEncorDashboard && isOnline && !isEncorExamBankReady && !encorBankLoadError && (
 								<p className="basis-full text-sm text-[#71819b]">Loading CCNP ENCOR exams from Supabase…</p>
-							)}
-							{isEncorDashboard && encorBankLoadError && (
-								<p role="alert" className="basis-full text-sm text-[#b42318]">{encorBankLoadError}</p>
-							)}
-							{isEncorDashboard && ungradableEncorQuestionIds.length > 0 && (
-								<p role="status" className="basis-full text-sm text-[#8a5a00]">
-									{ungradableEncorQuestionIds.length} question(s) could not be scored and are excluded. Supabase row IDs: {ungradableEncorQuestionIds.slice(0, 8).join(", ")}{ungradableEncorQuestionIds.length > 8 ? ", …" : ""}.
-								</p>
 							)}
 							{isEncorDashboard && !isOnline && !isEncorQuizBankLoaded && (
 								<p className="basis-full text-sm text-[#71819b]">Connect to the internet to load CCNP ENCOR quizzes from Supabase.</p>
@@ -489,7 +480,7 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 						</header>
 						<p className="mt-3 text-sm leading-6 text-[#71819b]">
 							{liveEncorExamFormats
-								? "The first three formats randomly select gradable questions. All Questions Exam includes every gradable question available for the selected version in random order, with no time limit."
+								? "The first three formats randomly select questions. All Questions Exam includes every question available for the selected version in random order, with no time limit."
 								: !isOnline
 									? "Connect to the internet to load the CCNP ENCOR questions from Supabase."
 									: encorBankLoadError ?? "Loading questions from the Supabase CCNP ENCOR bank…"}

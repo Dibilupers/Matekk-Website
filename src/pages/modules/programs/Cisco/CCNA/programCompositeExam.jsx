@@ -71,12 +71,7 @@ function shouldHideQuestionExhibitImage(question, programKey) {
 
 function createExamSession(exam) {
 	const questions = exam.createQuestions();
-	if (
-		!Array.isArray(questions) ||
-		questions.length !== exam.questionCount ||
-		!questions.every(isValidQuestion) ||
-		exam.requiresScoredQuestions && !questions.every(isScoredQuestion)
-	) {
+	if (!Array.isArray(questions) || questions.length !== exam.questionCount || !questions.every(isValidQuestion)) {
 		throw new Error(`${exam.name} could not create its required set of valid questions.`);
 	}
 	const deadline = exam.durationSeconds === null
@@ -142,9 +137,6 @@ function restoreExamSession(exam, sessionStorageKey, offlineStorageKeys = []) {
 				? refreshedQuestion
 				: { ...refreshedQuestion, ...splitPromptExhibit(refreshedQuestion.prompt) };
 		});
-		if (exam.requiresScoredQuestions && !questions.every(isScoredQuestion)) {
-			throw new TypeError(`Saved ${exam.name} session contains a review-only question.`);
-		}
 		return {
 			...session,
 			// Attempts saved before router output was split out of the question text get the same clean-up

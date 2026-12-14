@@ -116,8 +116,6 @@ export function loadCcnpEncorQuestionBank(module = DEFAULT_ENCOR_MODULE) {
             prompt: String(row.question_text ?? "").trim(),
             explanation: String(row.explanation ?? "").trim(),
             type: "study",
-            recoveryChoices: row.choices,
-            recoveryAnswer: row.correct_answer,
             studyNote: "This source item could not be converted to a gradable question.",
             allQuestionsOnly: true,
             missingExhibit,
@@ -132,7 +130,7 @@ export function loadCcnpEncorQuestionBank(module = DEFAULT_ENCOR_MODULE) {
       cachedQuestions.set(encorModule, result);
       if (problems.length) {
         console.warn(
-          `ENCOR question bank: ${problems.length} question(s) could not be converted as scored items.`,
+          `ENCOR question bank: ${problems.length} question(s) could not be converted as scored items; they are included for reference in All Questions.`,
           problems,
         );
       }

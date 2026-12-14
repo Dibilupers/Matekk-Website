@@ -1,5 +1,5 @@
 import { getExamRoute } from "../../../../../../../utils/examRoutes.js";
-import { isScoredQuestion, isValidQuestion } from "../../../../../../../utils/ccnaExamGrading.js";
+import { isValidQuestion } from "../../../../../../../utils/ccnaExamGrading.js";
 import { CCNP_ENCOR_PART1_QUESTIONS } from "./encorPart1Questions.js";
 import { CCNP_ENCOR_PART2_QUESTIONS } from "./encorPart2Questions.js";
 import { CCNP_ENCOR_PART3_QUESTIONS } from "./encorPart3Questions.js";
@@ -218,85 +218,23 @@ function containsPromptWords(candidatePrompt, partialPrompt) {
 	return true;
 }
 
-function getEncorPartNumber(value) {
-	const match = String(value ?? "").match(/part[\s_-]*(\d+)/i);
-	return match ? Number(match[1]) : null;
-}
-
-function getRecoveryChoices(value) {
-	if (Array.isArray(value)) return value.every((choice) => typeof choice === "string") ? value : null;
-	if (typeof value !== "string" || !value.trim()) return null;
-
-	try {
-		const parsed = JSON.parse(value);
-		if (Array.isArray(parsed)) {
-			return parsed.every((choice) => typeof choice === "string") ? parsed : null;
-		}
-		if (parsed && typeof parsed === "object") {
-			const choices = Object.entries(parsed)
-				.sort(([left], [right]) => left.localeCompare(right))
-				.map(([, choice]) => choice);
-			return choices.length > 0 && choices.every((choice) => typeof choice === "string")
-				? choices
-				: null;
-		}
-	} catch {
-		return null;
-	}
-
-	return null;
-}
-
-function findRecoverableQuestion(sourceQuestion) {
-	const prompt = sourceQuestion.prompt;
+function findRecoverableQuestion(prompt) {
 	const exactMatches = recoverableQuestionsByPrompt.get(normalizeQuestionValue(prompt));
-	let candidates = exactMatches ? [...exactMatches.values()] : [];
+	if (exactMatches?.size === 1) return exactMatches.values().next().value;
 
-	if (candidates.length === 0) {
-		const edgeKey = getPromptEdgesKey(prompt);
-		const edgeMatches = edgeKey ? recoverableQuestionsByPromptEdges.get(edgeKey) : null;
-		if (!edgeMatches) return null;
-		candidates = [...edgeMatches.values()].filter((candidate) =>
-			containsPromptWords(candidate.prompt, prompt),
-		);
-	}
-	if (candidates.length === 0) return null;
+	const edgeKey = getPromptEdgesKey(prompt);
+	const edgeMatches = edgeKey ? recoverableQuestionsByPromptEdges.get(edgeKey) : null;
+	if (!edgeMatches || edgeMatches.size !== 1) return null;
 
-	const topicPartNumber = getEncorPartNumber(sourceQuestion.topic);
-	if (topicPartNumber !== null) {
-		candidates = candidates.filter((candidate) =>
-			getEncorPartNumber(candidate.id) === topicPartNumber,
-		);
-	}
-	if (candidates.length === 0) return null;
-
-	const sourceChoices = getRecoveryChoices(sourceQuestion.recoveryChoices);
-	if (sourceChoices) {
-		candidates = candidates.filter((candidate) => {
-			const choices = candidate.options ?? candidate.choices;
-			return Array.isArray(choices) &&
-				JSON.stringify(normalizeQuestionValue(choices)) ===
-					JSON.stringify(normalizeQuestionValue(sourceChoices));
-		});
-	}
-	if (candidates.length === 0) return null;
-
-	const answerLetter = typeof sourceQuestion.recoveryAnswer === "string"
-		? sourceQuestion.recoveryAnswer.trim().match(/^([A-H])$/i)?.[1]?.toUpperCase()
-		: null;
-	if (answerLetter && candidates.length > 1) {
-		const answerIndex = answerLetter.charCodeAt(0) - 65;
-		candidates = candidates.filter((candidate) => candidate.answer === answerIndex);
-	}
-
-	return candidates.length === 1 ? candidates[0] : null;
+	const [candidate] = edgeMatches.values();
+	return containsPromptWords(candidate.prompt, prompt) ? candidate : null;
 }
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const normalizedQuestionBank = questionBank.map(normalizeEncorNumberedLeftToRightQuestion);
 	const recoveredQuestionBank = normalizedQuestionBank.map((question) => {
 		if (question.type !== "study") return question;
-		const fallbackQuestion = findRecoverableQuestion(question);
+		const fallbackQuestion = findRecoverableQuestion(question.prompt);
 		if (!fallbackQuestion) return question;
 		return normalizeEncorNumberedLeftToRightQuestion({
 			...fallbackQuestion,
@@ -307,21 +245,17 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 				: fallbackQuestion.explanation,
 		});
 	});
-	const ungradableQuestionIds = recoveredQuestionBank
-		.filter((question) => !isScoredQuestion(question))
-		.map((question) => question.bankId ?? question.id ?? "unknown");
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(
 		latestAdditionQuestions.map(normalizeEncorNumberedLeftToRightQuestion),
 	);
-	const scoredQuestionBank = recoveredQuestionBank.filter(isScoredQuestion);
-	const completeQuestions = getUniqueQuestions(scoredQuestionBank
+	const completeQuestions = getUniqueQuestions(recoveredQuestionBank
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
-	const allQuestionsOnly = getUniqueQuestions(scoredQuestionBank.filter((question) => question.allQuestionsOnly))
+	const allQuestionsOnly = getUniqueQuestions(recoveredQuestionBank.filter((question) => question.allQuestionsOnly))
 		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
 	const allQuestionsOnlyKeys = new Set(allQuestionsOnly.map(getQuestionKey));
-	const referenceOnlyQuestions = getUniqueQuestions(scoredQuestionBank.filter((question) =>
-		question.incompleteReason,
+	const referenceOnlyQuestions = getUniqueQuestions(recoveredQuestionBank.filter((question) =>
+		question.type === "study" || question.incompleteReason,
 	).filter((question) =>
 		!completeQuestionKeys.has(getQuestionKey(question)) &&
 		!allQuestionsOnlyKeys.has(getQuestionKey(question)),
@@ -341,9 +275,7 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 		formats[key] = {
 			name,
 			programName: PROGRAM_NAME,
-			requiresScoredQuestions: true,
-			ungradableQuestionIds,
-			subtitle: isAllQuestions ? "Every gradable Supabase question in random order" : `${count} unique questions`,
+			subtitle: isAllQuestions ? "Every Supabase question in random order" : `${count} unique questions`,
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
