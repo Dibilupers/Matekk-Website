@@ -15,6 +15,7 @@ import {
 	CCNP_ENCOR_EXAM_FORMATS,
 	CCNP_ENCOR_EXAM_FORMAT_OPTIONS,
 } from "./CCNPEncor/encorPart1ExamFormats";
+import { CCNP_ENCOR_PART8_QUESTIONS } from "./CCNPEncor/encorPart8Questions.js";
 import { loadCcnpEncorModuleQuizzes } from "./CCNPEncor/ccnpEncorModuleQuizzes";
 import { CCNP_ENCOR_CURRICULUM } from "./CCNPEncor/ccnpEncorCurriculum";
 import { readCcnpEncorTutorialProgress } from "../../../../../../utils/ccnpEncorTutorialProgress";
@@ -152,7 +153,10 @@ export default function CCNPEnterpriseDashboard({ specialization }) {
 		loadCcnpEncorQuestionBank(`CCNP ENCOR ${selectedEncorVersion}`)
 			.then(({ questions }) => {
 				if (!questions.length) throw new Error(`The Supabase CCNP ENCOR ${selectedEncorVersion} question bank is empty.`);
-				const formats = buildCcnpEncorExamFormats(questions);
+				const formats = buildCcnpEncorExamFormats([
+					...questions,
+					...CCNP_ENCOR_PART8_QUESTIONS,
+				]);
 				if (CCNP_ENCOR_EXAM_FORMATS.latest_addition) {
 					formats.latest_addition = CCNP_ENCOR_EXAM_FORMATS.latest_addition;
 				}

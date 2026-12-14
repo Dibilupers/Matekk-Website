@@ -585,7 +585,7 @@ test("isolates the newest part in the review preview", () => {
 	assert.equal(formats.latest_addition.durationSeconds, null);
 });
 
-test("Parts 5-7 are reviewed and Part 8 alone is the Latest Addition preview", () => {
+test("Parts 5-8 are reviewed and included in standard exams", () => {
 	const standardFormats = Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition);
 	const standardQuestionBank = CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank;
@@ -596,13 +596,8 @@ test("Parts 5-7 are reviewed and Part 8 alone is the Latest Addition preview", (
 		.replace(/\s+/g, " ")
 		.toLowerCase();
 	const standardQuestionPrompts = new Set(standardQuestionBank.map((question) => normalizePrompt(question.prompt)));
-	const latestSourceIds = new Set(CCNP_ENCOR_PART8_QUESTIONS.map((question) => question.id));
 
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionCount, CCNP_ENCOR_PART8_QUESTIONS.length);
-	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition.isReviewPreview, true);
-	assert.ok(CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.every((question) =>
-		latestSourceIds.has(question.id),
-	));
+	assert.equal(CCNP_ENCOR_EXAM_FORMATS.latest_addition, undefined);
 	assert.ok(CCNP_ENCOR_PART4_QUESTIONS.every((question) => standardQuestionIds.has(question.id)));
 	assert.ok(CCNP_ENCOR_PART2_QUESTIONS.every((question) => standardQuestionPrompts.has(normalizePrompt(question.prompt))));
 	assert.ok(CCNP_ENCOR_PART3_QUESTIONS.every((question) => standardQuestionPrompts.has(normalizePrompt(question.prompt))));
@@ -615,7 +610,16 @@ test("Parts 5-7 are reviewed and Part 8 alone is the Latest Addition preview", (
 	assert.ok(CCNP_ENCOR_PART7_QUESTIONS.every((question) => standardQuestionPrompts.has(
 		normalizePrompt(normalizeEncorNumberedLeftToRightQuestion(question).prompt),
 	)));
-	assert.ok(CCNP_ENCOR_PART8_QUESTIONS.every((question) => !standardQuestionIds.has(question.id)));
+	assert.ok(CCNP_ENCOR_PART8_QUESTIONS.every((question) => standardQuestionIds.has(question.id)));
+
+	const liveFormats = buildCcnpEncorExamFormats([
+		...CCNP_ENCOR_PART1_QUESTIONS,
+		...CCNP_ENCOR_PART8_QUESTIONS,
+	]);
+	assert.equal(liveFormats.latest_addition, undefined);
+	assert.ok(CCNP_ENCOR_PART8_QUESTIONS.every((question) =>
+		liveFormats.all_questions.questionBank.some((entry) => entry.id === question.id),
+	));
 
 	for (const format of standardFormats) {
 		assert.ok(
@@ -669,7 +673,7 @@ test("Part 8 uses numbered matching, preserves code blanks, and redraws exhibits
 		CCNP_ENCOR_PART8_QUESTIONS.map((question) => [question.sourceQuestionNumber, question]),
 	);
 	const runtimeQuestionByNumber = new Map(
-		CCNP_ENCOR_EXAM_FORMATS.latest_addition.questionBank.map((question) => [
+		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionBank.map((question) => [
 			question.sourceQuestionNumber,
 			question,
 		]),
@@ -1169,7 +1173,7 @@ test("Part 2 question 1 remains valid and included in standard exams after revie
 	assert.equal(question.answer, 3);
 	assert.equal(
 		CCNP_ENCOR_EXAM_FORMATS.all_questions.questionCount,
-		588,
+		638,
 	);
 	assert.ok(Object.values(CCNP_ENCOR_EXAM_FORMATS)
 		.filter((format) => format !== CCNP_ENCOR_EXAM_FORMATS.latest_addition)

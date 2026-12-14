@@ -18,7 +18,7 @@ const FORMAT_DETAILS = [
 	{ key: "all_questions", name: "All Questions Exam", durationSeconds: null },
 ];
 
-// Standard formats include all parts; the newest unreviewed part also gets a review preview.
+// Reviewed parts join standard exams; unreviewed parts get a separate review preview.
 const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 2, questions: CCNP_ENCOR_PART2_QUESTIONS, reviewed: true },
 	{ partNumber: 3, questions: CCNP_ENCOR_PART3_QUESTIONS, reviewed: true },
@@ -26,7 +26,7 @@ const ADDITIONAL_QUESTION_PARTS = [
 	{ partNumber: 5, questions: CCNP_ENCOR_PART5_QUESTIONS, reviewed: true },
 	{ partNumber: 6, questions: CCNP_ENCOR_PART6_QUESTIONS, reviewed: true },
 	{ partNumber: 7, questions: CCNP_ENCOR_PART7_QUESTIONS, reviewed: true },
-	{ partNumber: 8, questions: CCNP_ENCOR_PART8_QUESTIONS, reviewed: false },
+	{ partNumber: 8, questions: CCNP_ENCOR_PART8_QUESTIONS, reviewed: true },
 ];
 
 export const CCNP_ENCOR_EXAM_FORMAT_OPTIONS = FORMAT_DETAILS.map((format) => ({ ...format }));
