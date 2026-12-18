@@ -580,6 +580,28 @@ test("recovers the truncated router-B configuration prompt to its reviewed exhib
 	assert.equal(isValidQuestion(recoveredQuestion), true);
 });
 
+test("uses choice content to recover a repeated generic JSON-question prompt", () => {
+	const question = {
+		bankId: 6869,
+		type: "study",
+		prompt: "Which JSON script is properly formatted?",
+		recoveryOptions: [
+			'{"car": [{"type": "Ford", "color": "red", "year": "1998"}]}',
+			'{"truck": [{"type": "Dodge", "color": "blue" "year": "2015"}]}',
+			'{"device": [{"type": "switch, "model": "Catalyst"}]}',
+			'{"book": ["title": "Engineering", "edition": "4"]}',
+		],
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 6869);
+	assert.equal(recoveredQuestion.id, "ccnp-encor-part1-q13");
+	assert.equal(recoveredQuestion.type, "single");
+	assert.equal(recoveredQuestion.answer, 0);
+	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
 test("recovers incomplete prompts from bundled latest-addition questions", () => {
 	const question = {
 		bankId: 7004,

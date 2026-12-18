@@ -218,36 +218,98 @@ function containsPromptWords(candidatePrompt, partialPrompt) {
 	return true;
 }
 
-function findRecoverableQuestion(prompt) {
+function getPromptCandidates(prompt) {
 	const normalizedPrompt = normalizeRecoveryPrompt(prompt);
 	const exactMatches = recoverableQuestionsByPrompt.get(normalizedPrompt);
-	if (exactMatches?.size === 1) return exactMatches.values().next().value;
+	if (exactMatches?.size === 1) return [...exactMatches.values()];
+	if (exactMatches?.size > 1) return [...exactMatches.values()];
 
 	const edgeKey = getPromptEdgesKey(normalizedPrompt);
 	const edgeMatches = edgeKey ? recoverableQuestionsByPromptEdges.get(edgeKey) : null;
 	if (edgeMatches?.size === 1) {
 		const [candidate] = edgeMatches.values();
-		if (containsPromptWords(candidate.prompt, normalizedPrompt)) return candidate;
+		if (containsPromptWords(candidate.prompt, normalizedPrompt)) return [candidate];
 	}
 
 	const partialWords = getPromptWords(normalizedPrompt);
 	if (partialWords.length < 6) return null;
 
-	const candidates = [];
+	const candidates = new Map();
 	for (const candidateMap of recoverableQuestionsByPrompt.values()) {
 		for (const candidate of candidateMap.values()) {
-			if (containsPromptWords(candidate.prompt, normalizedPrompt)) candidates.push(candidate);
+			if (containsPromptWords(candidate.prompt, normalizedPrompt)) {
+				candidates.set(getQuestionKey(candidate), candidate);
+			}
 		}
 	}
 
-	return candidates.length === 1 ? candidates[0] : null;
+	return [...candidates.values()];
+}
+
+function normalizeRecoveryOption(option) {
+	return normalizeQuestionValue(option).replace(/^(?:option\s+)?[a-d][.)]\s*/i, "");
+}
+
+function getRecoveryOptionScore(candidateOptions, recoveryOptions) {
+	if (!Array.isArray(candidateOptions) || candidateOptions.length !== recoveryOptions.length) return null;
+
+	const candidateTokens = candidateOptions.map((option) =>
+		new Set(normalizeRecoveryOption(option).match(/[a-z0-9]+/g) ?? []),
+	);
+	let matchedOptions = 0;
+	let totalScore = 0;
+
+	for (const recoveryOption of recoveryOptions) {
+		const recoveryTokens = new Set(normalizeRecoveryOption(recoveryOption).match(/[a-z0-9]+/g) ?? []);
+		if (!recoveryTokens.size) continue;
+
+		let bestScore = 0;
+		for (const optionTokens of candidateTokens) {
+			const sharedCount = [...recoveryTokens].filter((token) => optionTokens.has(token)).length;
+			const unionCount = new Set([...recoveryTokens, ...optionTokens]).size;
+			bestScore = Math.max(bestScore, unionCount ? sharedCount / unionCount : 0);
+		}
+		totalScore += bestScore;
+		if (bestScore >= 0.6) matchedOptions += 1;
+	}
+
+	return {
+		score: totalScore / recoveryOptions.length,
+		matchedOptions,
+	};
+}
+
+function findRecoverableQuestion(question) {
+	const candidates = getPromptCandidates(question.prompt);
+	if (!candidates?.length) return null;
+	if (candidates.length === 1) return candidates[0];
+
+	const recoveryOptions = question.recoveryOptions;
+	if (!Array.isArray(recoveryOptions) || recoveryOptions.length < 2) return null;
+	const rankedCandidates = candidates
+		.map((candidate) => ({
+			candidate,
+			match: getRecoveryOptionScore(candidate.options, recoveryOptions),
+		}))
+		.filter((entry) => entry.match)
+		.sort((left, right) => right.match.score - left.match.score);
+	const best = rankedCandidates[0];
+	const runnerUp = rankedCandidates[1];
+	if (
+		!best ||
+		best.match.matchedOptions < 2 ||
+		best.match.score < 0.6 ||
+		(runnerUp && best.match.score - runnerUp.match.score < 0.1)
+	) return null;
+
+	return best.candidate;
 }
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
 	const normalizedQuestionBank = questionBank.map(normalizeEncorNumberedLeftToRightQuestion);
 	const recoveredQuestionBank = normalizedQuestionBank.map((question) => {
 		if (question.type !== "study") return question;
-		const fallbackQuestion = findRecoverableQuestion(question.prompt);
+		const fallbackQuestion = findRecoverableQuestion(question);
 		if (!fallbackQuestion) return question;
 		return normalizeEncorNumberedLeftToRightQuestion({
 			...fallbackQuestion,

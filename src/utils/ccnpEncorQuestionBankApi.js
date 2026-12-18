@@ -56,6 +56,29 @@ function splitEmbeddedOptions(row) {
   };
 }
 
+function getRecoveryOptions(row) {
+  if (typeof row.choices !== "string" || !row.choices.trim()) return null;
+
+  try {
+    const parsed = JSON.parse(row.choices);
+    const entries = Array.isArray(parsed)
+      ? parsed
+      : parsed && typeof parsed === "object"
+        ? Object.values(parsed)
+        : [];
+    const options = entries.map((entry) =>
+      typeof entry === "string"
+        ? entry.trim()
+        : entry && typeof entry === "object" && typeof entry.text === "string"
+          ? entry.text.trim()
+          : "",
+    );
+    return options.length > 1 && options.every(Boolean) ? options : null;
+  } catch {
+    return null;
+  }
+}
+
 export function loadCcnpEncorQuestionBank(module = DEFAULT_ENCOR_MODULE) {
   const encorModule = String(module ?? "").trim() || DEFAULT_ENCOR_MODULE;
   if (cachedQuestions.has(encorModule)) return Promise.resolve(cachedQuestions.get(encorModule));
@@ -115,6 +138,7 @@ export function loadCcnpEncorQuestionBank(module = DEFAULT_ENCOR_MODULE) {
             topic: row.topic,
             prompt: String(row.question_text ?? "").trim(),
             explanation: String(row.explanation ?? "").trim(),
+            recoveryOptions: getRecoveryOptions(row),
             type: "study",
             studyNote: "This source item could not be converted to a gradable question.",
             allQuestionsOnly: true,

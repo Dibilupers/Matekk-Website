@@ -67,6 +67,19 @@ test("loads only the selected Supabase CCNP ENCOR v1.2 module instead of the sha
           afterExhibitText: "Person#1: First Name is Johnny",
           afterExhibitNeedsCheck: true,
         },
+        {
+          id: 7004,
+          module: "CCNP ENCOR v1.2",
+          topic: "ENCOR Part 1",
+          question_text: "Which JSON script is properly formatted?",
+          choices: JSON.stringify({
+            A: '{"car": [{"type": "Ford", "color": "red"}]}',
+            B: '{"truck": [{"type": "Dodge", "color": "blue" "year": "2015"}]}',
+          }),
+          question_type: "single",
+          match_items: null,
+          imageUrl: null,
+        },
       ],
     };
   };
@@ -75,8 +88,8 @@ test("loads only the selected Supabase CCNP ENCOR v1.2 module instead of the sha
 
   assert.equal(new URL(requestUrl, "http://localhost").pathname, "/api/questions/bank");
   assert.equal(new URL(requestUrl, "http://localhost").searchParams.get("module"), "CCNP ENCOR v1.2");
-  assert.equal(bank.rowCount, 2);
-  assert.deepEqual(bank.questions.map((question) => question.bankId), [7001, 7003]);
+  assert.equal(bank.rowCount, 3);
+  assert.deepEqual(bank.questions.map((question) => question.bankId), [7001, 7003, 7004]);
   const question = bank.questions[0];
   assert.equal(question.exhibitLabel, "Exhibit");
   assert.match(question.exhibit, /\[root@HostTime\]#ip route/);
@@ -91,6 +104,13 @@ test("loads only the selected Supabase CCNP ENCOR v1.2 module instead of the sha
   assert.match(recoveredQuestion.options[2], /'Hobbies': \['Running', 'Video games'\]/);
   assert.equal(recoveredQuestion.answer, 2);
   assert.match(recoveredQuestion.exhibit, /Person#1/);
+
+  const missingAnswerQuestion = bank.questions[2];
+  assert.equal(missingAnswerQuestion.type, "study");
+  assert.deepEqual(missingAnswerQuestion.recoveryOptions, [
+    '{"car": [{"type": "Ford", "color": "red"}]}',
+    '{"truck": [{"type": "Dodge", "color": "blue" "year": "2015"}]}',
+  ]);
 });
 
 test("loads only the selected Supabase CCNP ENCOR v1.1 module", async () => {
