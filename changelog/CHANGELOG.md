@@ -4,6 +4,18 @@
 
 Commits included in this push:
 
+- `eee50d0` - Improved CCNA and Fortinet Google search metadata for Philippines
+  searches, added FortiOS 8.0.3 metadata, and strengthened organization-level
+  location and training structured data.
+- Updated the visible FortiOS page to identify FortiOS 8 and 8.0.3.
+- Removed an unrelated CCNA FAQ block that was present in the working changes.
+
+Validation before push: `npm run build` passed.
+
+## 2026-12-18 - main
+
+Commits included in this push:
+
 - `5dfb701` - Recovered ENCOR review-only items using a unique same-part
   reviewed-question match when the live prompt is incomplete or polluted by
   exhibit text.
