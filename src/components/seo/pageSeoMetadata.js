@@ -1,11 +1,11 @@
 export const SITE_ORIGIN = "https://www.matekkcybercore.com";
 
 export const DEFAULT_KEYWORDS =
-  "IT training Philippines, computer training Marikina, networking courses, cybersecurity training";
+  "IT training Philippines, Fortinet training Philippines, Fortinet Philippines, computer training Marikina, networking courses, cybersecurity training";
 
-export const DEFAULT_TITLE = "MATEKK Cybercore Academy | CCNA and ICT Training in Marikina";
+export const DEFAULT_TITLE = "MATEKK Cybercore Academy | Fortinet, Cisco and ICT Training in Philippines";
 export const DEFAULT_DESCRIPTION =
-  "CCNA, CCNP, CompTIA and ICT training in Marikina, Metro Manila. Join face-to-face classes near Cainta or study online. Explore courses and schedules.";
+  "Fortinet, CCNA, CCNP, CompTIA and ICT training in Marikina, Philippines. Join face-to-face classes near Cainta or study online. Explore courses and schedules.";
 
 export const COURSE_NAMES = {
   "/training/cisco/ccna/ccna": "CCNA Certification Training Philippines",
@@ -56,9 +56,19 @@ export const COURSE_NAMES = {
 
 export const PAGE_SEO_OVERRIDES = {
   "/training/cisco/ccna/ccna": {
-    title: "CCNA Training Philippines | Marikina 200-301 v2.0 | MATEKK",
+    title: "CCNA Training Philippines | 200-301 CCNA | MATEKK",
     description:
-      "CCNA 200-301 v2.0 training in Marikina, Philippines, with hands-on practice using real Cisco equipment. Choose 7-day face-to-face or online classes; ask about schedules and fees.",
+      "Cisco CCNA 200-301 training for learners across the Philippines. Train face-to-face in Marikina or join online, with hands-on practice using real Cisco equipment. Ask MATEKK about schedules and fees.",
+  },
+  "/training/cisco/ccna/automation": {
+    title: "CCNA Automation Training Philippines | Cisco Automation | MATEKK",
+    description:
+      "Cisco CCNA Automation training in the Philippines with hands-on networking and automation labs. Study face-to-face in Marikina or online and ask MATEKK about schedules.",
+  },
+  "/training/cisco/ccna/cybersecurity": {
+    title: "CCNA Cybersecurity Training Philippines | Cisco | MATEKK",
+    description:
+      "Cisco CCNA Cybersecurity training in the Philippines covering networking and security fundamentals. Join face-to-face classes in Marikina or study online with MATEKK.",
   },
   "/training/cisco/ccnp/enterprise": {
     title: "CCNP Enterprise Training Philippines | ENCOR & ENARSI | MATEKK",
@@ -71,34 +81,34 @@ export const PAGE_SEO_OVERRIDES = {
       "Five-day CompTIA Network+ training in Marikina or online, covering networking, troubleshooting, cloud, security and operations. Ask MATEKK about schedules.",
   },
   "/training/fortinet/fortios": {
-    title: "FortiGate Training Philippines | FortiOS | MATEKK",
+    title: "Fortinet FortiOS 8 Training Philippines | FortiGate 8.0.3 | MATEKK",
     description:
-      "FortiGate firewall training in Marikina, Philippines. Explore FortiOS levels for policies, VPN, SD-WAN and troubleshooting; ask about schedules.",
+      "Fortinet Philippines training for FortiOS 8 and FortiGate 8.0.3 in Marikina, Metro Manila. Learn firewall policies, VPN, SD-WAN, authentication and troubleshooting through hands-on face-to-face or online classes.",
   },
   "/training/fortinet/secure-networking": {
-    title: "Fortinet Secure Networking Training Philippines | MATEKK",
+    title: "Fortinet Secure Networking Philippines | MATEKK Training",
     description:
-      "Explore FortiSwitch, secure wireless, FortiManager, FortiAnalyzer and FortiGate network architecture. Ask MATEKK about schedules in Marikina or online.",
+      "Fortinet Philippines training for FortiSwitch, secure wireless, FortiManager, FortiAnalyzer and FortiGate. Face-to-face in Marikina or online; ask MATEKK about schedules.",
   },
   "/training/fortinet/sase": {
-    title: "Fortinet SASE Training Philippines | FortiSASE | MATEKK",
+    title: "Fortinet SASE Philippines | FortiSASE Training | MATEKK",
     description:
-      "Explore FortiSASE deployment, secure internet and private access, plus endpoint security courses. Ask MATEKK about schedules in Marikina or online.",
+      "Fortinet SASE training in the Philippines for FortiSASE deployment, secure internet and private access, and endpoint security. Face-to-face in Marikina or online.",
   },
   "/training/fortinet/cloud-security": {
-    title: "Fortinet Cloud Security Training Philippines | MATEKK",
+    title: "Fortinet Cloud Security Philippines | MATEKK Training",
     description:
-      "Explore FortiWeb, FortiMail and FortiCNAPP topics. Ask MATEKK about cloud security course details and schedules in Marikina or online.",
+      "Fortinet Philippines cloud security training covering FortiWeb, FortiMail and FortiCNAPP. Join hands-on classes in Marikina or online.",
   },
   "/training/fortinet/security-operations": {
-    title: "Fortinet Security Operations Training Philippines | MATEKK",
+    title: "Fortinet Security Operations Philippines | MATEKK",
     description:
-      "Explore FortiAnalyzer SOC operations, FortiSIEM event analysis and FortiSOAR automation. Ask MATEKK about schedules in Marikina or online.",
+      "Fortinet Philippines security operations training covering FortiAnalyzer SOC operations, FortiSIEM analysis and FortiSOAR automation in Marikina or online.",
   },
   "/training/fortinet/cybersecurity-expert": {
-    title: "Fortinet Cybersecurity Expert Training Philippines | MATEKK",
+    title: "Fortinet Cybersecurity Expert Philippines | NSE 8 | MATEKK",
     description:
-      "Prepare for the Fortinet Cybersecurity Expert practical exam in a two-day hands-on lab with an FCX-certified instructor. Ask about upcoming schedules.",
+      "Prepare for the Fortinet Cybersecurity Expert and NSE 8 practical exam in the Philippines through a two-day hands-on lab with an FCX-certified instructor.",
   },
   "/solutions/ict/smart/home": {
     title: "Smart Home Automation Services | MATEKK Cybercore Academy",
@@ -110,7 +120,11 @@ export const PAGE_SEO_OVERRIDES = {
 // Edit each page's comma-separated keyword list here.
 export const PAGE_KEYWORDS = {
   "/training/cisco/ccna/ccna":
-    "CCNA training Philippines, CCNA 200-301 course, Cisco training Marikina, networking classes Philippines",
+    "CCNA Philippines, CCNA training Philippines, CCNA 200-301 training, CCNA course Philippines, Cisco training Marikina, networking training Philippines",
+  "/training/cisco/ccna/automation":
+    "CCNA Automation training Philippines, Cisco automation course, CCNA networking automation, automation training Marikina",
+  "/training/cisco/ccna/cybersecurity":
+    "CCNA Cybersecurity training Philippines, Cisco cybersecurity course, CCNA security training, cybersecurity training Marikina",
   "/training/cisco/ccnp/enterprise":
     "CCNP Enterprise training Philippines, ENCOR training, ENARSI training, Cisco certification Marikina",
   "/training/comptia/aplus":
@@ -126,17 +140,17 @@ export const PAGE_KEYWORDS = {
   "/training/comptia/linux":
     "CompTIA Linux+ training Philippines, Linux certification course, Linux administration Marikina",
   "/training/fortinet/fortios":
-    "Fortinet FortiOS training Philippines, FortiGate course, firewall administration Marikina",
+    "Fortinet Philippines, Fortinet training Philippines, FortiOS 8 training Philippines, FortiOS 8.0.3, FortiGate 8.0.3, FortiGate course Philippines, FortiGate training Marikina",
   "/training/fortinet/secure-networking":
-    "Fortinet Secure Networking training Philippines, FortiGate network security, Fortinet course Marikina",
+    "Fortinet Philippines, Fortinet training Philippines, Fortinet Secure Networking training Philippines, FortiGate network security, Fortinet course Marikina",
   "/training/fortinet/sase":
-    "Fortinet SASE training Philippines, secure access service edge course, cloud security Marikina",
+    "Fortinet Philippines, Fortinet training Philippines, Fortinet SASE training Philippines, FortiSASE course, secure access service edge Marikina",
   "/training/fortinet/cloud-security":
-    "Fortinet cloud security training Philippines, cloud protection course, Fortinet certification Marikina",
+    "Fortinet Philippines, Fortinet training Philippines, Fortinet cloud security training Philippines, FortiWeb training, FortiMail training, Fortinet certification Marikina",
   "/training/fortinet/security-operations":
-    "Fortinet Security Operations training Philippines, Fortinet SOC course, security monitoring Marikina",
+    "Fortinet Philippines, Fortinet training Philippines, Fortinet Security Operations training Philippines, FortiAnalyzer training, Fortinet SOC course Marikina",
   "/training/fortinet/cybersecurity-expert":
-    "Fortinet Cybersecurity Expert training Philippines, Fortinet certification course, network security Marikina",
+    "Fortinet Philippines, Fortinet training Philippines, Fortinet Cybersecurity Expert training Philippines, NSE 8 training Philippines, network security Marikina",
 };
 
 export function getPageSeoMetadata(pathname) {

@@ -9,11 +9,29 @@ export default function OrganizationSchema() {
 		script.type = "application/ld+json";
 		script.textContent = JSON.stringify({
 			"@context": "https://schema.org",
-			"@type": "Organization",
+			"@type": "EducationalOrganization",
 			name: "MATEKK Cybercore Academy",
 			url: "https://www.matekkcybercore.com/",
 			email: "matekkcybercore@gmail.com",
 			telephone: "+639771968226",
+			areaServed: [
+				{
+					"@type": "Country",
+					name: "Philippines",
+				},
+				{
+					"@type": "City",
+					name: "Marikina",
+				},
+			],
+			knowsAbout: [
+				"Fortinet Training",
+				"FortiGate",
+				"FortiOS",
+				"Cisco Training",
+				"CompTIA Training",
+				"Cybersecurity Training",
+			],
 			address: {
 				"@type": "PostalAddress",
 				streetAddress: "10B Kalantiao Street, Barangay Calumpang",

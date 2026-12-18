@@ -37,6 +37,10 @@ export default function PageSeo() {
 		ogDescription.setAttribute("content", description);
 		const ogUrl = getOrCreateMeta('meta[property="og:url"]', { property: "og:url" });
 		ogUrl.setAttribute("content", canonicalUrl);
+		const ogSiteName = getOrCreateMeta('meta[property="og:site_name"]', { property: "og:site_name" });
+		ogSiteName.setAttribute("content", "MATEKK Cybercore Academy");
+		const ogLocale = getOrCreateMeta('meta[property="og:locale"]', { property: "og:locale" });
+		ogLocale.setAttribute("content", "en_PH");
 
 		let canonical = document.head.querySelector('link[rel="canonical"]');
 		if (!canonical) {

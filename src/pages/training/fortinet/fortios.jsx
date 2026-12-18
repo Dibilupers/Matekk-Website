@@ -207,8 +207,8 @@ export default function FortiOS() {
       <TrainingHeroBanner
         bgImage={FortinetHero}
         category="FORTINET"
-        title="FortiOS"
-        description="FortiOS is the foundation of the Fortinet Security Fabric, spanning entry-level cybersecurity fundamentals (NSE 1–3) through hands-on FortiGate administration (NSE 4). Choose a level below to explore its details and course content."
+        title="FortiOS 8"
+        description="FortiOS 8 is the latest major Fortinet operating system release line for the Fortinet Security Fabric. Build skills from entry-level cybersecurity fundamentals (NSE 1–3) through hands-on FortiGate administration (NSE 4), including the latest 8.0.3 release."
       />
 
       {/* ==================== CONTENT SECTION ==================== */}
@@ -393,7 +393,7 @@ export default function FortiOS() {
       {/* ==================== CALL TO ACTION BANNER ==================== */}
       <TrainingTemplateFooter
         bgImage={FortinetFooter}
-        description="Advance your networking career and prepare for the Fortinet FortiOS certification exams."
+        description="Advance your networking career with FortiOS 8 and prepare for Fortinet certification exams."
       />
     </main>
   );
