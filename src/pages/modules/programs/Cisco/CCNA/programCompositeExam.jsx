@@ -213,6 +213,8 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 			: Math.max(0, Math.ceil((initialSession.deadline - Date.now()) / 1000)),
 	);
 	const [flaggedQuestions, setFlaggedQuestions] = useState({});
+	const [adminQuestionNumber, setAdminQuestionNumber] = useState("1");
+	const [adminQuestionNumberError, setAdminQuestionNumberError] = useState("");
 	const [isSubmitted, setIsSubmitted] = useState(initialSession.isSubmitted);
 	const isResultView = isSubmitted || isViewingSavedResult;
 	const [isRetakeConfirmationOpen, setIsRetakeConfirmationOpen] = useState(false);
@@ -497,21 +499,37 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 		card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 	}, [currentIndex]);
 
-	function goToQuestion(index, { skipUnanswered = false } = {}) {
+	useEffect(() => {
+		setAdminQuestionNumber(String(currentIndex + 1));
+	}, [currentIndex]);
+
+	function goToQuestion(index, { skipUnanswered = false, adminJump = false } = {}) {
 		if (index < 0 || index >= questions.length) return;
-		if (
+		if (adminJump && !isAdmin) return;
+		if (!adminJump && (
 			index < currentIndex ||
 			index > currentIndex + 1 ||
 			(index > currentIndex && (
 				(!isQuestionAnswered(questions[currentIndex], answers[currentIndex]) || lockedQuestions[currentIndex]) &&
 				!(skipUnanswered && isAdmin)
 			))
-		) return;
+		)) return;
 
-		if (index > currentIndex && isQuestionAnswered(questions[currentIndex], answers[currentIndex])) {
+		if (!adminJump && index > currentIndex && isQuestionAnswered(questions[currentIndex], answers[currentIndex])) {
 			setLockedQuestions((previous) => ({ ...previous, [currentIndex]: true }));
 		}
 		setCurrentIndex(index);
+	}
+
+	function jumpToEncorQuestion(event) {
+		event.preventDefault();
+		const questionNumber = Number(adminQuestionNumber);
+		if (!Number.isInteger(questionNumber) || questionNumber < 1 || questionNumber > questions.length) {
+			setAdminQuestionNumberError(`Enter a question number from 1 to ${questions.length}.`);
+			return;
+		}
+		setAdminQuestionNumberError("");
+		goToQuestion(questionNumber - 1, { adminJump: true });
 	}
 
 	if (!question) return null;
@@ -632,6 +650,34 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 								</button>
 								<span className={`exam-progress-badge rounded-xl px-3 py-2 ${isDark ? "bg-[#1b2947]" : "bg-[#f8fafb]"}`}>{unansweredCount} left</span>
 							</div>
+							{canFinishAllQuestionsExam && isAdmin && (
+								<form onSubmit={jumpToEncorQuestion} noValidate className="mt-4 flex flex-wrap items-center gap-2 text-sm text-[#526584]">
+									<label htmlFor="encor-admin-question-number">Go to question</label>
+									<input
+										id="encor-admin-question-number"
+										type="number"
+										min="1"
+										max={questions.length}
+										step="1"
+										value={adminQuestionNumber}
+										onChange={(event) => {
+											setAdminQuestionNumber(event.target.value);
+											setAdminQuestionNumberError("");
+										}}
+										aria-invalid={Boolean(adminQuestionNumberError)}
+										aria-describedby={adminQuestionNumberError ? "encor-admin-question-error" : undefined}
+										className="w-24 rounded-lg border border-[#c9dfe2] bg-white px-3 py-2 text-[#17233d]"
+									/>
+									<button type="submit" className="rounded-lg bg-[#e8f3f4] px-3 py-2 font-semibold text-[#005b6b] transition hover:bg-[#d8ebed]">
+										Go
+									</button>
+									{adminQuestionNumberError && (
+										<p id="encor-admin-question-error" role="alert" className="basis-full text-sm text-[#b42318]">
+											{adminQuestionNumberError}
+										</p>
+									)}
+								</form>
+							)}
 						</section>
 
 						<div className="w-full">
@@ -674,15 +720,6 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 											Skip question <ArrowRight size={18} />
 										</button>
 									)}
-									{canFinishAllQuestionsExam && (
-										<button
-											type="button"
-											onClick={() => setIsFinishConfirmationOpen(true)}
-											className="rounded-full border border-[#c9dfe2] px-6 py-3 font-semibold text-[#005b6b] transition hover:bg-[#e8f3f4]"
-										>
-											Finish exam
-										</button>
-									)}
 									<button
 										type="button"
 										onClick={() => currentIndex === questions.length - 1 ? submitExam() : goToQuestion(currentIndex + 1)}
@@ -692,6 +729,15 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										{currentIndex === questions.length - 1 ? "Submit exam" : "Next Question"}
 									</button>
 								</div>
+								{canFinishAllQuestionsExam && (
+									<button
+										type="button"
+										onClick={() => setIsFinishConfirmationOpen(true)}
+										className="mt-5 text-sm font-semibold text-[#71819b] underline decoration-[#c9dfe2] underline-offset-4 transition hover:text-[#005b6b]"
+									>
+										Finish exam and see score
+									</button>
+								)}
 							</section>
 
 						</div>
