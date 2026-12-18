@@ -225,10 +225,22 @@ function findRecoverableQuestion(prompt) {
 
 	const edgeKey = getPromptEdgesKey(normalizedPrompt);
 	const edgeMatches = edgeKey ? recoverableQuestionsByPromptEdges.get(edgeKey) : null;
-	if (!edgeMatches || edgeMatches.size !== 1) return null;
+	if (edgeMatches?.size === 1) {
+		const [candidate] = edgeMatches.values();
+		if (containsPromptWords(candidate.prompt, normalizedPrompt)) return candidate;
+	}
 
-	const [candidate] = edgeMatches.values();
-	return containsPromptWords(candidate.prompt, normalizedPrompt) ? candidate : null;
+	const partialWords = getPromptWords(normalizedPrompt);
+	if (partialWords.length < 6) return null;
+
+	const candidates = [];
+	for (const candidateMap of recoverableQuestionsByPrompt.values()) {
+		for (const candidate of candidateMap.values()) {
+			if (containsPromptWords(candidate.prompt, normalizedPrompt)) candidates.push(candidate);
+		}
+	}
+
+	return candidates.length === 1 ? candidates[0] : null;
 }
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {

@@ -563,6 +563,23 @@ test("recovers a Supabase prompt with a missing middle section only when the mat
 	assert.equal(unmatchedRecovery.type, "study");
 });
 
+test("recovers the truncated router-B configuration prompt to its reviewed exhibit question", () => {
+	const question = {
+		bankId: 6860,
+		type: "study",
+		prompt: "Refer to the exhibit. A network administrator must configure Which configuration must be applied?",
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 6860);
+	assert.equal(recoveredQuestion.id, "ccnp-encor-part1-q4");
+	assert.equal(recoveredQuestion.type, "single");
+	assert.equal(recoveredQuestion.answer, 3);
+	assert.equal(recoveredQuestion.exhibitDiagram.title, "Router B access-list topology");
+	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
 test("recovers incomplete prompts from bundled latest-addition questions", () => {
 	const question = {
 		bankId: 7004,
