@@ -602,6 +602,47 @@ test("uses choice content to recover a repeated generic JSON-question prompt", (
 	assert.equal(isValidQuestion(recoveredQuestion), true);
 });
 
+test("recovers a reviewed question when answer text is appended to its source prompt", () => {
+	const question = {
+		bankId: 7115,
+		topic: "ENCOR Part 4",
+		type: "study",
+		prompt: "High bandwidth utilization is occurring on interface Gig0/1 of a router. An engineer must identify the flows that are consuming the most bandwidth. Cisco Catalyst Center is used as a flow exporter and is configured with the IP address 192.168.23.1 and UDP port 23000. Which configuration must be applied to set NetFlow data export and capture on the router? Option A R1(config)# ip flow-export Option C R1(config)# ip flow-export version 9",
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 7115);
+	assert.equal(recoveredQuestion.id, "ccnp-encor-part4-q68");
+	assert.equal(recoveredQuestion.type, "single");
+	assert.equal(recoveredQuestion.answer, 2);
+	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
+test("uses a unique same-part choice match when an exhibit prompt is incomplete", () => {
+	const question = {
+		bankId: 6898,
+		topic: "ENCOR Part 1",
+		type: "study",
+		prompt: "Which two effects are caused by this configuration?",
+		recoveryOptions: [
+			"R1 becomes the active router",
+			"R1 becomes the standby router",
+			"If R2 goes down, R1 becomes active but reverts to standby when R2 comes back online",
+			"If R1 goes down, R2 becomes active but reverts to standby when R1 comes back online",
+			"If R1 goes down, R2 becomes active and remains the active device when R1 comes back online",
+		],
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 6898);
+	assert.equal(recoveredQuestion.id, "ccnp-encor-part1-q42");
+	assert.equal(recoveredQuestion.type, "multi");
+	assert.deepEqual(recoveredQuestion.answer, [0, 4]);
+	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
 test("recovers the Catalyst Center hostname question with its answer choices", () => {
 	const question = {
 		bankId: 6895,

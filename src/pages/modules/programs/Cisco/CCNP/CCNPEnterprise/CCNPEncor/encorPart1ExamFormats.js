@@ -246,6 +246,23 @@ function getPromptCandidates(prompt) {
 	return [...candidates.values()];
 }
 
+function getPartPromptCandidates(prompt, topic) {
+	const candidates = getPartRecoverableQuestions(topic);
+	if (!candidates.length) return [];
+	const normalizedPrompt = normalizeRecoveryPrompt(prompt);
+	return candidates.filter((candidate) =>
+		getPromptWords(candidate.prompt).length >= 6 &&
+		containsPromptWords(normalizedPrompt, candidate.prompt),
+	);
+}
+
+function getPartRecoverableQuestions(topic) {
+	const partNumber = String(topic ?? "").match(/\bpart\s*(\d+)\b/i)?.[1];
+	return partNumber
+		? [...(recoverableQuestionsByPart.get(partNumber)?.values() ?? [])]
+		: [];
+}
+
 function normalizeRecoveryOption(option) {
 	return normalizeQuestionValue(option).replace(/^(?:option\s+)?[a-d][.)]\s*/i, "");
 }
@@ -280,16 +297,31 @@ function getRecoveryOptionScore(candidateOptions, recoveryOptions) {
 }
 
 function findRecoverableQuestion(question) {
-	const candidates = getPromptCandidates(question.prompt);
-	if (!candidates?.length) return null;
-	if (candidates.length === 1) return candidates[0];
+	const promptCandidates = getPromptCandidates(question.prompt);
+	const candidates = new Map(
+		(promptCandidates ?? []).map((candidate) => [getQuestionKey(candidate), candidate]),
+	);
+	for (const candidate of getPartPromptCandidates(question.prompt, question.topic)) {
+		candidates.set(getQuestionKey(candidate), candidate);
+	}
+	const candidateList = [...candidates.values()];
+	const partCandidates = getPartRecoverableQuestions(question.topic);
+	if (!candidateList.length && !partCandidates.length) return null;
+	const questionPart = String(question.topic ?? "").match(/\bpart\s*(\d+)\b/i)?.[1];
+	const uniquePromptCandidate = candidateList.length === 1 ? candidateList[0] : null;
+	const uniqueCandidatePart = String(uniquePromptCandidate?.id ?? "")
+		.match(/ccnp-encor-part(\d+)-/i)?.[1];
+	if (
+		uniquePromptCandidate &&
+		(!questionPart || !uniqueCandidatePart || questionPart === uniqueCandidatePart)
+	) return uniquePromptCandidate;
 
 	const recoveryOptions = question.recoveryOptions;
 	if (!Array.isArray(recoveryOptions) || recoveryOptions.length < 2) return null;
-	const rankedCandidates = candidates
+	const rankedCandidates = (partCandidates.length ? partCandidates : candidateList)
 		.map((candidate) => ({
 			candidate,
-			match: getRecoveryOptionScore(candidate.options, recoveryOptions),
+			match: getRecoveryOptionScore(candidate.options ?? candidate.choices, recoveryOptions),
 		}))
 		.filter((entry) => entry.match)
 		.sort((left, right) => right.match.score - left.match.score);
@@ -430,6 +462,7 @@ const recoverableQuestionSources = [
 ];
 const recoverableQuestionsByPrompt = new Map();
 const recoverableQuestionsByPromptEdges = new Map();
+const recoverableQuestionsByPart = new Map();
 for (const question of recoverableQuestionSources) {
 	if (
 		question.type === "study" ||
@@ -444,6 +477,13 @@ for (const question of recoverableQuestionSources) {
 	const questionKey = getQuestionKey(question);
 	candidates.set(questionKey, question);
 	recoverableQuestionsByPrompt.set(prompt, candidates);
+
+	const partNumber = String(question.id ?? "").match(/ccnp-encor-part(\d+)-/i)?.[1];
+	if (partNumber) {
+		const partCandidates = recoverableQuestionsByPart.get(partNumber) ?? new Map();
+		partCandidates.set(questionKey, question);
+		recoverableQuestionsByPart.set(partNumber, partCandidates);
+	}
 
 	const edgeKey = getPromptEdgesKey(prompt);
 	if (edgeKey) {
