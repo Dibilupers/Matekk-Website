@@ -219,15 +219,16 @@ function containsPromptWords(candidatePrompt, partialPrompt) {
 }
 
 function findRecoverableQuestion(prompt) {
-	const exactMatches = recoverableQuestionsByPrompt.get(normalizeQuestionValue(prompt));
+	const normalizedPrompt = normalizeRecoveryPrompt(prompt);
+	const exactMatches = recoverableQuestionsByPrompt.get(normalizedPrompt);
 	if (exactMatches?.size === 1) return exactMatches.values().next().value;
 
-	const edgeKey = getPromptEdgesKey(prompt);
+	const edgeKey = getPromptEdgesKey(normalizedPrompt);
 	const edgeMatches = edgeKey ? recoverableQuestionsByPromptEdges.get(edgeKey) : null;
 	if (!edgeMatches || edgeMatches.size !== 1) return null;
 
 	const [candidate] = edgeMatches.values();
-	return containsPromptWords(candidate.prompt, prompt) ? candidate : null;
+	return containsPromptWords(candidate.prompt, normalizedPrompt) ? candidate : null;
 }
 
 export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTIONS, latestAdditionQuestions = []) {
@@ -305,6 +306,11 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 	return formats;
 }
 
+function normalizeRecoveryPrompt(prompt) {
+	return normalizeQuestionValue(prompt)
+		.replace(/^(?:refer to (?:the )?exhibit|see (?:the )?exhibit)\.?\s*/i, "");
+}
+
 function getQuestionKey(question) {
 	return JSON.stringify({
 		prompt: normalizeQuestionValue(question.prompt),
@@ -340,7 +346,7 @@ for (const question of recoverableQuestionSources) {
 		!isValidQuestion(question)
 	) continue;
 
-	const prompt = normalizeQuestionValue(question.prompt);
+	const prompt = normalizeRecoveryPrompt(question.prompt);
 	const candidates = recoverableQuestionsByPrompt.get(prompt) ?? new Map();
 	const questionKey = getQuestionKey(question);
 	candidates.set(questionKey, question);

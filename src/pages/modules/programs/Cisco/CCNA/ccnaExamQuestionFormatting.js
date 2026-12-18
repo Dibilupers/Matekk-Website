@@ -30,6 +30,8 @@ export function getOptionTableExhibit(prompt, { offline = false } = {}) {
 
 export function getDisplayedOption(question, option) {
 	const match = String(option ?? "").match(/^Option ([A-H])$/i);
-	if (!match) return option;
-	return parseFormattedOptions(question.prompt, { offline: question.offlineLegacy === true })?.options[match[1].toUpperCase()] ?? option;
+	if (match) {
+		return parseFormattedOptions(question.prompt, { offline: question.offlineLegacy === true })?.options[match[1].toUpperCase()] ?? option;
+	}
+	return String(option ?? "").replace(/^Option [A-H]\s*\r?\n?/i, "");
 }

@@ -170,6 +170,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 	const plainTextOptions = programKey === "comptia-security-plus";
 	const isFortinetExam = theme === "fortinet";
 	const isPracticeOnlyExam = (isFortinetExam && examKey === "all_questions") || Boolean(exam.isReviewPreview);
+	const canFinishAllQuestionsExam = programKey === "ccnp-encor" && examKey === "all_questions";
 	const dashboardPath = dashboardPathOverride ?? `/modules/programs/${programKey ?? "ccna"}`;
 	const location = useLocation();
 	const navigate = useNavigate();
@@ -215,6 +216,7 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 	const [isSubmitted, setIsSubmitted] = useState(initialSession.isSubmitted);
 	const isResultView = isSubmitted || isViewingSavedResult;
 	const [isRetakeConfirmationOpen, setIsRetakeConfirmationOpen] = useState(false);
+	const [isFinishConfirmationOpen, setIsFinishConfirmationOpen] = useState(false);
 	const [examAttempt, setExamAttempt] = useState(0);
 	const [answerFilter, setAnswerFilter] = useState("all");
 	const [isAnswerReviewVisible, setIsAnswerReviewVisible] = useState(false);
@@ -648,7 +650,6 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 										question.exhibitDiagram ||
 										((question.exhibitImage || question.imageUrl) && !hideQuestionExhibitImage)
 									)}
-									compactExhibit
 									regularWeight={isCompTIAExam && !isOnline}
 								/>
 								<QuestionNativeExhibits question={question} className="mb-6" />
@@ -671,6 +672,15 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 											className="inline-flex items-center gap-2 rounded-full border border-[#c9dfe2] bg-white px-6 py-3 font-semibold text-[#005b6b] transition hover:bg-[#e8f3f4]"
 										>
 											Skip question <ArrowRight size={18} />
+										</button>
+									)}
+									{canFinishAllQuestionsExam && (
+										<button
+											type="button"
+											onClick={() => setIsFinishConfirmationOpen(true)}
+											className="rounded-full border border-[#c9dfe2] px-6 py-3 font-semibold text-[#005b6b] transition hover:bg-[#e8f3f4]"
+										>
+											Finish exam
 										</button>
 									)}
 									<button
@@ -902,6 +912,47 @@ function CCNACompositeExamPage({ examKey = "short", programKey = null, examForma
 								className="rounded-full bg-[#005b6b] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#004653]"
 							>
 								Yes, retake exam
+							</button>
+						</div>
+					</section>
+				</div>,
+				document.body,
+			)}
+			{isFinishConfirmationOpen && createPortal(
+				<div data-theme="light" className={`fixed inset-0 z-[120] grid place-items-center bg-[#071126]/60 p-4 backdrop-blur-sm ${isCompTIAExam ? "comptia-exam-dialog" : ""} ${isFortinetExam ? "fortinet-exam-dialog" : ""}`}>
+					<section
+						role="alertdialog"
+						aria-modal="true"
+						aria-labelledby="ccna-exam-finish-title"
+						aria-describedby="ccna-exam-finish-description"
+						className="w-full max-w-md rounded-2xl border border-[#d6e5e7] bg-white p-5 text-[#17233d] shadow-2xl sm:p-8"
+					>
+						<p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#005b6b]">Finish exam</p>
+						<h2 id="ccna-exam-finish-title" className="mt-2 text-xl font-bold sm:text-2xl">
+							Are you sure you want to finish this exam?
+						</h2>
+						<p id="ccna-exam-finish-description" className="mt-3 text-sm leading-6 text-[#64748b]">
+							{unansweredCount > 0
+								? `${answeredCount} of ${questions.length} questions answered. The remaining ${unansweredCount} unanswered questions will be marked incorrect.`
+								: "You have answered every question. Your result will be submitted."}
+						</p>
+						<div className="mt-6 flex flex-wrap justify-end gap-3">
+							<button
+								type="button"
+								onClick={() => setIsFinishConfirmationOpen(false)}
+								className="rounded-full border border-[#c9dfe2] px-5 py-2.5 text-sm font-semibold text-[#42516b] transition hover:bg-[#f5f9f9]"
+							>
+								Keep working
+							</button>
+							<button
+								type="button"
+								onClick={() => {
+									setIsFinishConfirmationOpen(false);
+									submitExam();
+								}}
+								className="rounded-full bg-[#005b6b] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#004653]"
+							>
+								Yes, finish exam
 							</button>
 						</div>
 					</section>

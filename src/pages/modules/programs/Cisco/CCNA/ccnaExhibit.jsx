@@ -4411,7 +4411,7 @@ export function ExhibitImage({ src, alt = "Exhibit diagram", className = "", ima
 				<img key={src} src={src} alt={alt} loading={lazy ? "lazy" : undefined} className={`h-full w-full object-cover object-top ${imageClassName}`} />
 			</div>
 		)
-		: <img key={src} src={src} alt={alt} loading={lazy ? "lazy" : undefined} className={`block h-auto w-auto max-w-full rounded-lg object-contain ${compact ? "!max-h-[min(38vh,20rem)]" : ""} ${imageClassName}`} />;
+		: <img key={src} src={src} alt={alt} loading={lazy ? "lazy" : undefined} className={`block h-auto w-auto max-w-full rounded-lg object-contain ${compact ? "!max-h-[min(50vh,30rem)]" : ""} ${imageClassName}`} />;
 	return (
 		<div ref={wrapRef} className={`relative mx-auto ${offlineLayout ? "flex w-full max-w-full flex-col items-center gap-3 rounded-2xl border border-[#d6e5e7] bg-[#f8fafb] p-3 shadow-sm sm:p-4" : cropTop ? "w-full max-w-[36rem] rounded-xl border border-[#d6e5e7] bg-white p-2 shadow-sm sm:p-3" : "w-fit max-w-full rounded-xl border border-[#d6e5e7] bg-white p-2 shadow-sm sm:p-3"} ${className}`}>
 			{image}

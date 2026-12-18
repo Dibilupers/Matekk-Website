@@ -25,6 +25,7 @@ import {
 	CCNP_ENCOR_EXAM_FORMATS,
 } from "./encorPart1ExamFormats.js";
 import { existsSync, readFileSync } from "node:fs";
+import { looksLikeCode } from "../../../../../../../utils/answerTextStyle.js";
 
 test("Part 3 contains 77 valid source questions with its intended interactive types", () => {
 	assert.equal(CCNP_ENCOR_PART3_QUESTIONS.length, 77);
@@ -90,6 +91,21 @@ test("Part 3 guest WLAN question uses its local original exhibit", () => {
 	const exhibitPath = new URL(question.exhibitImage.slice(1), publicDirectory);
 	assert.ok(existsSync(exhibitPath));
 	assert.match(readFileSync(exhibitPath, "utf8"), /<title id="title">Customer guest WLAN peer policy<\/title>/);
+});
+
+test("EEM script answers omit option labels and render as code", () => {
+	const question = CCNP_ENCOR_PART2_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 73);
+	assert.ok(question);
+	assert.ok(question.options.every((option) => !/^Option [A-D]\b/i.test(option)));
+	assert.ok(looksLikeCode(question.options[0]));
+});
+
+test("CoPP configuration answers omit option labels and render as code", () => {
+	const question = CCNP_ENCOR_PART3_QUESTIONS.find((entry) => entry.sourceQuestionNumber === 56);
+	assert.ok(question);
+	assert.ok(question.options.every((option) => !/^Option [A-D]\b/i.test(option)));
+	assert.ok(question.options.slice(0, 2).every((option) => looksLikeCode(option)));
+	assert.ok(looksLikeCode(question.options[3]));
 });
 
 test("Part 4 contains 83 valid questions with the expected interactive types", () => {
@@ -503,6 +519,23 @@ test("recovers answer choices for an incomplete Supabase item with a unique bund
 	assert.equal(recoveredQuestion.type, "multi");
 	assert.equal(recoveredQuestion.options.length, 5);
 	assert.deepEqual(recoveredQuestion.answer, [1, 3]);
+	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
+test("recovers the ACL drag-and-drop item when the live prompt adds an exhibit lead-in", () => {
+	const question = {
+		bankId: 7005,
+		type: "study",
+		prompt: "Refer to the exhibit. Drag and drop the code snippets from the bottom onto the blanks in the code to construct a request that configures a deny rule on an access list.",
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 7005);
+	assert.equal(recoveredQuestion.id, "ccnp-encor-part1-q2");
+	assert.equal(recoveredQuestion.type, "drag_drop");
+	assert.deepEqual(recoveredQuestion.choices, ["access-list-seq-rule", "deny", "ip", "dst-any"]);
+	assert.deepEqual(recoveredQuestion.answer, [0, 1, 2, 3]);
 	assert.equal(isValidQuestion(recoveredQuestion), true);
 });
 

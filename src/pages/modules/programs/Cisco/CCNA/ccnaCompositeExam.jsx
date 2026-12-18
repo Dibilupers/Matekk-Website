@@ -923,7 +923,6 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 										hideExhibitImage={question.hideExhibitImage}
 										hideExhibitImages={hideExamExhibitImages}
 										offline={isOfflineExam}
-										compactExhibit
 										hasSeparateExhibit={Boolean(question.exhibit || question.exhibitDiagram || question.afterExhibit)}
 									/>
 								)}
@@ -935,7 +934,6 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 										imageClassName={`max-h-[32rem] ${!isOfflineExam && enlargeRouteExhibit ? "!w-[min(30rem,calc(100vw_-_3rem))]" : ""}`}
 										cropTop={question.exhibitImageCropTop}
 										offlineLayout={isOfflineExam && question.offlineLegacy === true}
-										compact
 									/>
 								)}
 								{question.exhibit && (
@@ -1099,7 +1097,6 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 														hideExhibitImage={item.hideExhibitImage}
 														hideExhibitImages={hideExamExhibitImages}
 														offline={isOfflineExam}
-														compactExhibit
 														hasSeparateExhibit={Boolean(item.exhibit || item.exhibitDiagram || item.afterExhibit)}
 													/>
 												)}
@@ -1112,7 +1109,6 @@ export default function CCNACompositeExam({ examKey = "short" }) {
 														imageClassName={`max-h-[26rem] ${!isOfflineExam && isRoutingProtocolComparisonQuestion(item) ? "!w-[min(30rem,calc(100vw_-_3rem))]" : ""}`}
 														cropTop={item.exhibitImageCropTop}
 														offlineLayout={isOfflineExam && item.offlineLegacy === true}
-														compact
 													/>
 												)}
 												{item.exhibit && (

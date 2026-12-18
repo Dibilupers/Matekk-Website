@@ -795,10 +795,10 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 		"type": "single",
 		"prompt": "Which configuration creates a CoPP policy that provides unlimited SSH access from client 10.0.0.5 and denies access from all other SSH clients?",
 		"options": [
-			"Option A\naccess-list 100 permit tcp host 10.0.0.5 any eq 22\naccess-list 100 deny tcp any any eq 22\n!\nclass-map match-all telnet_copp\n match access-group 100\n!\npolicy-map CoPP\n class telnet_copp\n  police 8000\n!\ncontrol-plane\n service-policy input CoPP",
-			"Option B\naccess-list 100 permit tcp host 10.0.0.5 any eq 22\naccess-list 100 deny tcp any any eq 22\n!\nclass-map match-all telnet_copp\n match access-group 100\n!\npolicy-map CoPP\n class telnet_copp\n  drop\n!\ncontrol-plane\n service-policy input CoPP",
-			"Option C\naccess-list 100 deny tcp host 10.0.0.5 any eq 22\naccess-list 100 permit tcp any any eq 22",
-			"Option D\naccess-list 100 permit tcp any any eq 22\naccess-list 100 deny tcp host 10.0.0.5 any eq 22\n!\nclass-map match-all telnet_copp\n match access-group 100\n!\npolicy-map CoPP\n class telnet_copp\n  drop\n!\ncontrol-plane\n service-policy input CoPP"
+			"access-list 100 permit tcp host 10.0.0.5 any eq 22\naccess-list 100 deny tcp any any eq 22\n!\nclass-map match-all telnet_copp\n match access-group 100\n!\npolicy-map CoPP\n class telnet_copp\n  police 8000\n!\ncontrol-plane\n service-policy input CoPP",
+			"access-list 100 permit tcp host 10.0.0.5 any eq 22\naccess-list 100 deny tcp any any eq 22\n!\nclass-map match-all telnet_copp\n match access-group 100\n!\npolicy-map CoPP\n class telnet_copp\n  drop\n!\ncontrol-plane\n service-policy input CoPP",
+			"access-list 100 deny tcp host 10.0.0.5 any eq 22\naccess-list 100 permit tcp any any eq 22",
+			"access-list 100 permit tcp any any eq 22\naccess-list 100 deny tcp host 10.0.0.5 any eq 22\n!\nclass-map match-all telnet_copp\n match access-group 100\n!\npolicy-map CoPP\n class telnet_copp\n  drop\n!\ncontrol-plane\n service-policy input CoPP"
 		],
 		"answer": 2
 	},
