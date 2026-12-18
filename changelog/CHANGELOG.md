@@ -4,6 +4,15 @@
 
 Commits included in this push:
 
+- `e1863db` - Enlarged the Why Choose MATEKK poster in the page and added a
+  lightbox with fit-to-screen and original-size viewing controls.
+
+Validation before push: `npm run build` passed.
+
+## 2026-12-18 - main
+
+Commits included in this push:
+
 - `4caa384` - Fixed the Why Choose MATEKK ASEAN portrait crop to preserve the
   full top and bottom of the poster with `object-contain`.
 
