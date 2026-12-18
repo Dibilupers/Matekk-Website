@@ -4,6 +4,17 @@
 
 Commits included in this push:
 
+- `5741d54` - Recovered repeated ENCOR questions by matching their choice text
+  to the unique reviewed question, instead of leaving them as review-only
+  placeholders.
+
+Validation before push: 112 targeted ENCOR and question-bank tests, targeted
+ESLint, `npm run build`, and `git diff --check` passed.
+
+## 2026-12-18 - main
+
+Commits included in this push:
+
 - `17f89b6` - Fixed truncated CCNP ENCOR exhibit prompts falling through to
   review-only placeholders by matching unique reviewed prompt fragments.
 
