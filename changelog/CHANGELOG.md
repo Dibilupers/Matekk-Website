@@ -1,5 +1,16 @@
 # Push Change Log
 
+## 2026-12-18 - main
+
+Commits included in this push:
+
+- `5ea512b` - Enlarged exam exhibits while preserving expansion, formatted
+  terminal-style choices correctly, recovered exhibit-prefixed ENCOR questions,
+  and added an early Finish Exam action for the ENCOR All Questions exam.
+
+Validation before push: 108 ENCOR tests, targeted ESLint, `npm run build`, and
+`git diff --check` passed.
+
 ## 2026-12-14 - main
 
 Commits included in this push:
