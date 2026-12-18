@@ -403,12 +403,31 @@ function getQuestionKey(question) {
 
 const latestAdditionParts = ADDITIONAL_QUESTION_PARTS.filter((part) => !part.reviewed);
 const reviewedParts = ADDITIONAL_QUESTION_PARTS.filter((part) => part.reviewed);
+const supplementalRecoveryQuestions = [
+	{
+		id: "ccnp-encor-recovery-catalyst-center-hostname",
+		type: "single",
+		prompt: "Which code displays the hostname of each network device returned by Cisco Catalyst Center?",
+		options: [
+			"print(dnac.get_devices)",
+			'for device in response.json()["response"]:\n    print(device["hostname"])',
+			'for device in response["hostname"]:\n    print(device.json())',
+			'print(response.status_code["hostname"])',
+		],
+		answer: 1,
+		explanation: "The Catalyst Center response contains a `response` list. Iterate over each device record and print its `hostname` field.",
+	},
+];
 const previousPartQuestions = [
 	...CCNP_ENCOR_PART1_QUESTIONS,
 	...reviewedParts.flatMap((part) => part.questions),
 ];
 const latestAdditionQuestions = latestAdditionParts.flatMap((part) => part.questions);
-const recoverableQuestionSources = [...previousPartQuestions, ...latestAdditionQuestions];
+const recoverableQuestionSources = [
+	...previousPartQuestions,
+	...latestAdditionQuestions,
+	...supplementalRecoveryQuestions,
+];
 const recoverableQuestionsByPrompt = new Map();
 const recoverableQuestionsByPromptEdges = new Map();
 for (const question of recoverableQuestionSources) {

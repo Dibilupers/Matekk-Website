@@ -602,6 +602,29 @@ test("uses choice content to recover a repeated generic JSON-question prompt", (
 	assert.equal(isValidQuestion(recoveredQuestion), true);
 });
 
+test("recovers the Catalyst Center hostname question with its answer choices", () => {
+	const question = {
+		bankId: 6895,
+		type: "study",
+		prompt: "Refer to the exhibit. Which code displays the hostname of each network device returned by Cisco Catalyst Center?",
+		recoveryOptions: [
+			"print(dnac.get_devices)",
+			'for device in response.json()["response"]: print(device["hostname"])',
+			'for device in response["hostname"]: print(device.json())',
+			'print(response.status_code["hostname"])',
+		],
+		incompleteReason: "The source choices or answer could not be converted into a gradable question.",
+	};
+	const [recoveredQuestion] = buildCcnpEncorExamFormats([question]).all_questions.createQuestions();
+
+	assert.equal(recoveredQuestion.bankId, 6895);
+	assert.equal(recoveredQuestion.id, "ccnp-encor-recovery-catalyst-center-hostname");
+	assert.equal(recoveredQuestion.type, "single");
+	assert.equal(recoveredQuestion.answer, 1);
+	assert.match(recoveredQuestion.options[1], /response\.json\(\)\["response"\]/);
+	assert.equal(isValidQuestion(recoveredQuestion), true);
+});
+
 test("recovers incomplete prompts from bundled latest-addition questions", () => {
 	const question = {
 		bankId: 7004,
