@@ -4,6 +4,16 @@
 
 Commits included in this push:
 
+- `67d65f7` - Replaced the Why Choose MATEKK homepage image with the
+  Engr. Mark Anthony Melendres ASEAN Philippines 2026 portrait poster and
+  updated the image alt text.
+
+Validation before push: `npm run build` passed.
+
+## 2026-12-18 - main
+
+Commits included in this push:
+
 - `eee50d0` - Improved CCNA and Fortinet Google search metadata for Philippines
   searches, added FortiOS 8.0.3 metadata, and strengthened organization-level
   location and training structured data.
