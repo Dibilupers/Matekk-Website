@@ -1,4 +1,4 @@
-import { Settings, Tag, MessageSquare, Contact } from "lucide-react";
+import { Settings, Tag, MessageSquare, Contact, X, ZoomIn, ZoomOut } from "lucide-react";
 import Partners from "../components/partners/partners";
 import { Link } from "react-router-dom";
 /* Solutions Gallery Imgs */
@@ -240,11 +240,31 @@ function ServiceCard({ card }) {
 export default function Home() {
   const [topSlide, setTopSlide] = useState(0);
   const [bottomSlide, setBottomSlide] = useState(0);
+  const [isPosterExpanded, setIsPosterExpanded] = useState(false);
+  const [isPosterZoomed, setIsPosterZoomed] = useState(false);
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
   const location = useLocation();
   const navigate = useNavigate();
   const isInitialMount = useRef(true);
   const submissionMessage = location.state?.submissionMessage ?? "";
+  useEffect(() => {
+    if (!isPosterExpanded) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsPosterExpanded(false);
+        setIsPosterZoomed(false);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isPosterExpanded]);
   /* Scroll function for when user comes form another page scrolls to home */
   useEffect(() => {
     if (location.state?.scrollTo) {
@@ -806,13 +826,20 @@ export default function Home() {
             </p>
           </div>
           {/* LEFT SIDE - IMAGE */}
-          <div className="relative max-w-xs sm:max-w-md lg:max-w-lg mx-auto">
+          <div className="relative max-w-sm sm:max-w-lg lg:max-w-xl mx-auto">
             <div className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 w-32 h-32 sm:w-40 sm:h-40 lg:w-50 lg:h-50 border-t-4 border-r-4 sm:border-t-6 sm:border-r-6 border-blue-500 rounded-tr-3xl z-0"></div>
-            <img
-              src={Handshake}
-              alt="Engr. Mark Anthony Melendres, ASEAN Philippines 2026 profile and professional credentials"
-              className="z-10 relative w-[75vw] md:w-[50vw] lg:w-full h-auto rounded-2xl sm:rounded-3xl object-contain object-center"
-            />
+            <button
+              type="button"
+              onClick={() => setIsPosterExpanded(true)}
+              aria-label="Expand Engr. Mark Anthony Melendres ASEAN Philippines 2026 poster"
+              className="relative z-10 block w-[75vw] cursor-zoom-in rounded-2xl border-0 bg-transparent p-0 md:w-[50vw] lg:w-full sm:rounded-3xl"
+            >
+              <img
+                src={Handshake}
+                alt="Engr. Mark Anthony Melendres, ASEAN Philippines 2026 profile and professional credentials"
+                className="block h-auto w-full rounded-2xl object-contain object-center sm:rounded-3xl"
+              />
+            </button>
             <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 w-32 h-32 sm:w-40 sm:h-40 lg:w-50 lg:h-50 border-b-4 border-l-4 sm:border-b-6 sm:border-l-6 border-blue-500 rounded-bl-3xl z-0"></div>
           </div>
         </div>
@@ -1825,6 +1852,53 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {isPosterExpanded && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Engr. Mark Anthony Melendres ASEAN Philippines 2026 poster"
+          className={`fixed inset-0 z-[100] overflow-auto bg-slate-950/90 p-4 ${
+            isPosterZoomed ? "block" : "flex items-center justify-center"
+          }`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setIsPosterExpanded(false);
+              setIsPosterZoomed(false);
+            }
+          }}
+        >
+          <div className="fixed right-4 top-4 z-10 flex gap-2">
+            <button
+              type="button"
+              onClick={() => setIsPosterZoomed((zoomed) => !zoomed)}
+              aria-label={isPosterZoomed ? "Fit poster to screen" : "View poster at original size"}
+              className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+            >
+              {isPosterZoomed ? <ZoomOut size={24} /> : <ZoomIn size={24} />}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPosterExpanded(false);
+                setIsPosterZoomed(false);
+              }}
+              aria-label="Close expanded poster"
+              className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+            >
+              <X size={24} />
+            </button>
+          </div>
+          <img
+            src={Handshake}
+            alt="Engr. Mark Anthony Melendres, ASEAN Philippines 2026 profile and professional credentials"
+            className={
+              isPosterZoomed
+                ? "mx-auto my-14 block h-auto w-[768px] max-w-none object-contain shadow-2xl"
+                : "max-h-[92dvh] max-w-[94vw] object-contain shadow-2xl"
+            }
+          />
+        </div>
+      )}
     </main>
   );
 }
