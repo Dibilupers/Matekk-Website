@@ -169,7 +169,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			0,
 			3
 		],
-		"exhibitImage": "/images/encor-part3/q11.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q11.svg"
 	},
 	{
 		"sourceQuestionNumber": 12,
@@ -569,7 +569,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"Apply a policy to filter OSPF packets on R2."
 		],
 		"answer": 2,
-		"exhibitImage": "/images/encor-part3/q40.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q40.svg"
 	},
 	{
 		"sourceQuestionNumber": 41,
@@ -636,7 +636,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R4(config-router)#neighbor 10.2.2.2 weight 200"
 		],
 		"answer": 0,
-		"exhibitImage": "/images/encor-part3/q45.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q45.svg"
 	},
 	{
 		"sourceQuestionNumber": 46,
@@ -827,7 +827,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"R1# username admin privilege 15 aaa authorization exec default local"
 		],
 		"answer": 1,
-		"exhibitImage": "/images/encor-part3/q58.png"
+		"exhibitImage": "/images/encor-part3/redrawn/q58.svg"
 	},
 	{
 		"sourceQuestionNumber": 59,
@@ -919,7 +919,7 @@ export const CCNP_ENCOR_PART3_QUESTIONS = [
 			"The NETCONF running datastore is currently locked."
 		],
 		"answer": 0,
-		"exhibitImage": "/images/encor-part3/q64.png"
+		"exhibit": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<data xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"/>"
 	},
 	{
 		"sourceQuestionNumber": 65,

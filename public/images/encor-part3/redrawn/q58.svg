@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="950" viewBox="0 0 1200 950" role="img" aria-labelledby="title desc">
+  <title id="title">Router R1 NETCONF login exchange</title>
+  <desc id="desc">Router R1 reaches an AAA server through a network cloud. The terminal shows an SSH NETCONF session to 192.168.20.3 on port 830, the password prompt, and a NETCONF hello response with session ID 2870.</desc>
+  <defs><style>
+    .bg{fill:#f1f5fa}.head{fill:#14253f}.panel{fill:#fff;stroke:#cbd6e5;stroke-width:2}.router{fill:#eaf3ff;stroke:#4084c5;stroke-width:3}.cloud{fill:#e9f8f6;stroke:#5aaca2;stroke-width:3}.server{fill:#fff7e6;stroke:#dda448;stroke-width:3}.term{fill:#17253c}.termbar{fill:#e6edf5}.title{font:700 30px Arial,sans-serif;fill:#fff}.sub{font:16px Arial,sans-serif;fill:#d7e5f6}.label{font:700 20px Arial,sans-serif;fill:#20324c}.small{font:15px Arial,sans-serif;fill:#526984}.mono{font:17px Consolas,monospace;fill:#e6edf7}.monoGreen{font:17px Consolas,monospace;fill:#93dfc5}.line{fill:none;stroke:#52708e;stroke-width:6}
+  </style></defs>
+  <rect class="bg" width="1200" height="950" rx="24"/><path class="head" d="M24 0h1152a24 24 0 0 1 24 24v82H0V24A24 24 0 0 1 24 0z"/>
+  <text class="title" x="44" y="50">NETCONF SSH login exhibit</text><text class="sub" x="44" y="80">Router R1 connects to the management endpoint and receives a NETCONF hello.</text>
+  <rect class="panel" x="38" y="126" width="1124" height="252" rx="18"/>
+  <path class="line" d="M214 250H402M798 250H966"/>
+  <rect class="router" x="92" y="204" width="122" height="92" rx="28"/><text class="label" x="153" y="246" text-anchor="middle">Router</text><text class="small" x="153" y="273" text-anchor="middle">R1</text>
+  <ellipse class="cloud" cx="600" cy="250" rx="196" ry="76"/><text class="label" x="600" y="244" text-anchor="middle">Network Cloud</text><text class="small" x="600" y="271" text-anchor="middle">SSH / NETCONF</text>
+  <rect class="server" x="966" y="194" width="136" height="112" rx="16"/><rect x="1002" y="212" width="64" height="48" rx="5" fill="#f9e6bf" stroke="#dda448" stroke-width="2"/><path d="M1012 226h44M1012 238h44M1012 250h30" stroke="#9b6b25" stroke-width="4"/><text class="small" x="1034" y="286" text-anchor="middle">AAA Server</text>
+  <rect class="panel" x="38" y="410" width="1124" height="500" rx="18"/><path class="termbar" d="M56 410h1088a18 18 0 0 1 18 18v45H38v-45a18 18 0 0 1 18-18z"/>
+  <circle cx="70" cy="436" r="8" fill="#f36b61"/><circle cx="96" cy="436" r="8" fill="#f6bd4f"/><circle cx="122" cy="436" r="8" fill="#52c66d"/><text class="label" x="150" y="442">Router1 — NETCONF terminal</text>
+  <rect class="term" x="58" y="478" width="1084" height="408" rx="12"/>
+  <g class="mono">
+    <text x="84" y="516">Router1# ssh -s admin@192.168.20.3 -p 830 netconf</text>
+    <text x="84" y="546">admin@192.168.20.3's password: cisco123</text>
+    <text x="84" y="594">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</text>
+    <text x="84" y="624">&lt;hello xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"&gt;</text>
+    <text x="108" y="654">&lt;capabilities&gt;</text>
+    <text x="132" y="684">&lt;capability&gt;urn:ietf:params:netconf:base:1.0&lt;/capability&gt;</text>
+    <text x="132" y="714">&lt;capability&gt;urn:ietf:params:netconf:base:1.1&lt;/capability&gt;</text>
+    <text x="132" y="744">&lt;capability&gt;urn:ietf:params:netconf:capability:writable-running:1.0&lt;/capability&gt;</text>
+    <text x="132" y="774">&lt;capability&gt;urn:ietf:params:netconf:capability:xpath:1.0&lt;/capability&gt;</text>
+    <text x="132" y="804">&lt;capability&gt;urn:ietf:params:netconf:capability:validate:1.0&lt;/capability&gt;</text>
+    <text x="132" y="834">&lt;capability&gt;urn:ietf:params:netconf:capability:rollback-on-error:1.0&lt;/capability&gt;</text>
+    <text x="108" y="864">&lt;/capabilities&gt;  &lt;session-id&gt;2870&lt;/session-id&gt;  &lt;/hello&gt;]]&gt;]]&gt;</text>
+  </g>
+</svg>

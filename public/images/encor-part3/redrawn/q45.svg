@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">BGP links between AS 100 and AS 200</title>
+  <desc id="desc">R1 and R2 belong to AS 100 and connect directly. R3 and R4 belong to AS 200 and also connect directly. Link 1 connects R1 to R3, and Link 2 connects R2 to R4. The displayed loopback addresses identify the BGP peers.</desc>
+  <defs><style>
+    .bg{fill:#f1f5fa}.head{fill:#14253f}.panel{fill:#fff;stroke:#cbd6e5;stroke-width:2}.as100{fill:#eaf3ff;stroke:#78a8d5;stroke-width:2}.as200{fill:#f1efff;stroke:#8b80c6;stroke-width:2}.router{fill:#eaf3ff;stroke:#4084c5;stroke-width:3}.link{stroke:#52708e;stroke-width:6;fill:none}.external{stroke:#168b80;stroke-width:7;fill:none}.title{font:700 30px Arial,sans-serif;fill:#fff}.sub{font:16px Arial,sans-serif;fill:#d7e5f6}.label{font:700 20px Arial,sans-serif;fill:#20324c}.small{font:16px Arial,sans-serif;fill:#526984}.tag{font:700 15px Arial,sans-serif;fill:#16776e}
+  </style></defs>
+  <rect class="bg" width="1200" height="650" rx="24"/><path class="head" d="M24 0h1152a24 24 0 0 1 24 24v82H0V24A24 24 0 0 1 24 0z"/>
+  <text class="title" x="44" y="50">BGP autonomous systems and exit links</text><text class="sub" x="44" y="80">Both paths leave AS 200 through its two border routers.</text>
+  <rect class="panel" x="32" y="128" width="1136" height="480" rx="20"/>
+  <rect class="as100" x="88" y="166" width="1024" height="174" rx="18"/><text class="label" x="600" y="200" text-anchor="middle">AS 100</text>
+  <rect class="as200" x="88" y="390" width="1024" height="174" rx="18"/><text class="label" x="600" y="424" text-anchor="middle">AS 200</text>
+  <path class="link" d="M330 278H870M330 500H870"/><path class="external" d="M330 278V500M870 278V500"/>
+  <rect class="router" x="246" y="244" width="168" height="72" rx="30"/><text class="label" x="330" y="275" text-anchor="middle">R1</text><text class="small" x="330" y="300" text-anchor="middle">10.1.1.1/32</text>
+  <rect class="router" x="786" y="244" width="168" height="72" rx="30"/><text class="label" x="870" y="275" text-anchor="middle">R2</text><text class="small" x="870" y="300" text-anchor="middle">10.2.2.2/32</text>
+  <rect class="router" x="246" y="466" width="168" height="72" rx="30"/><text class="label" x="330" y="497" text-anchor="middle">R3</text><text class="small" x="330" y="522" text-anchor="middle">10.3.3.3/32</text>
+  <rect class="router" x="786" y="466" width="168" height="72" rx="30"/><text class="label" x="870" y="497" text-anchor="middle">R4</text><text class="small" x="870" y="522" text-anchor="middle">10.4.4.4/32</text>
+  <rect x="165" y="354" width="330" height="38" rx="12" fill="#e6f4f4" stroke="#82c3bc" stroke-width="2"/><text class="tag" x="330" y="379" text-anchor="middle">Link 1 · R1 ↔ R3 · R3 address .2</text>
+  <rect x="705" y="354" width="330" height="38" rx="12" fill="#e6f4f4" stroke="#82c3bc" stroke-width="2"/><text class="tag" x="870" y="379" text-anchor="middle">Link 2 · R2 ↔ R4 · R4 address .1</text>
+</svg>
