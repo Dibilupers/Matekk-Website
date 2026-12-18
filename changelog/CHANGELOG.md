@@ -4,6 +4,15 @@
 
 Commits included in this push:
 
+- `4caa384` - Fixed the Why Choose MATEKK ASEAN portrait crop to preserve the
+  full top and bottom of the poster with `object-contain`.
+
+Validation before push: `npm run build` passed.
+
+## 2026-12-18 - main
+
+Commits included in this push:
+
 - `67d65f7` - Replaced the Why Choose MATEKK homepage image with the
   Engr. Mark Anthony Melendres ASEAN Philippines 2026 portrait poster and
   updated the image alt text.
