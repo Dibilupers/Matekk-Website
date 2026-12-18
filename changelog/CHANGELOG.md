@@ -4,6 +4,15 @@
 
 Commits included in this push:
 
+- `17f89b6` - Fixed truncated CCNP ENCOR exhibit prompts falling through to
+  review-only placeholders by matching unique reviewed prompt fragments.
+
+Validation before push: 109 targeted ENCOR tests and `npm run build` passed.
+
+## 2026-12-18 - main
+
+Commits included in this push:
+
 - `e8d9dbd` - Moved the ENCOR All Questions finish action to the low-emphasis
   link position and added admin-only direct question navigation.
 
