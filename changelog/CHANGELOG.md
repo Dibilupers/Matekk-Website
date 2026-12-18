@@ -4,6 +4,16 @@
 
 Commits included in this push:
 
+- `d89b68c` - Restored the missing Catalyst Center hostname-code question as a
+  scored, self-contained item instead of a review-only placeholder.
+
+Validation before push: 113 targeted ENCOR and question-bank tests, targeted
+ESLint, `npm run build`, and `git diff --check` passed.
+
+## 2026-12-18 - main
+
+Commits included in this push:
+
 - `5741d54` - Recovered repeated ENCOR questions by matching their choice text
   to the unique reviewed question, instead of leaving them as review-only
   placeholders.
