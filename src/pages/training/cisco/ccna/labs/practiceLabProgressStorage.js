@@ -27,3 +27,8 @@ export function writePracticeLabProgress(key, value, storage) {
 	const resolvedStorage = storage ?? window.localStorage;
 	resolvedStorage.setItem(key, JSON.stringify(value));
 }
+
+export function getPracticeLabProgressStorageKey(scope, labId, version = 1) {
+	return `matekk-ccna-practice-lab:session:v${version}:${encodeURIComponent(String(scope ?? "device"))}:${labId}`;
+}
+

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readPracticeLabProgress, writePracticeLabProgress } from "./practiceLabProgressStorage.js";
+import { getPracticeLabProgressStorageKey, readPracticeLabProgress, writePracticeLabProgress } from "./practiceLabProgressStorage.js";
 
 function createMemoryStorage(initial = {}) {
 	const values = new Map(Object.entries(initial));
@@ -47,4 +47,15 @@ test("surfaces browser storage write failures", () => {
 	};
 
 	assert.throws(() => writePracticeLabProgress("lab:7", {}, storage), /storage unavailable/);
+});
+
+test("practice lab progress keys isolate different signed-in users", () => {
+	assert.notEqual(
+		getPracticeLabProgressStorageKey("student-1", 7),
+		getPracticeLabProgressStorageKey("student-2", 7),
+	);
+	assert.equal(
+		getPracticeLabProgressStorageKey("student 1", 7),
+		"matekk-ccna-practice-lab:session:v1:student%201:7",
+	);
 });

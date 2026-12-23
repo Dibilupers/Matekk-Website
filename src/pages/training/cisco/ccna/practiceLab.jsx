@@ -7,8 +7,9 @@ import { buildPacketTracerGuide, canReach, createLabState, execute, promptFor } 
 import LabTopology from "./labs/LabTopology";
 import LabCommandWorksheet from "./labs/LabCommandWorksheet";
 import TopologySandbox from "./labs/TopologySandbox";
-import { readPracticeLabProgress, writePracticeLabProgress } from "./labs/practiceLabProgressStorage";
+import { getPracticeLabProgressStorageKey, readPracticeLabProgress, writePracticeLabProgress } from "./labs/practiceLabProgressStorage";
 import { topologyFitScale } from "../../../../utils/topologyFit";
+import { useAuth } from "../../../../context/auth-context";
 
 /* ==========================================================================
    CCNA Online Practice Labs — hands-on labs from fundamentals to routing.
@@ -297,8 +298,8 @@ function isValidLabProgress(progress, lab) {
 		&& typeof progress.submitted === "boolean";
 }
 
-function LabWorkspace({ lab, selectLab, fromDashboard, labStartRef }) {
-	const storageKey = `matekk-ccna-practice-lab:session:v${PRACTICE_LAB_PROGRESS_VERSION}:${lab.id}`;
+function LabWorkspace({ lab, selectLab, fromDashboard, labStartRef, storageScope }) {
+	const storageKey = getPracticeLabProgressStorageKey(storageScope, lab.id, PRACTICE_LAB_PROGRESS_VERSION);
 	const [restoreResult] = useState(() => {
 		const result = readPracticeLabProgress(storageKey, (progress) => isValidLabProgress(progress, lab));
 		if (result.error) console.error(`Unable to restore saved CCNA practice lab ${lab.id} progress.`, result.error);
@@ -604,7 +605,7 @@ function LabWorkspace({ lab, selectLab, fromDashboard, labStartRef }) {
 			>
 				<div className="min-h-0 overflow-hidden">
 					<div className="pt-1">
-						<TopologySandbox />
+						<TopologySandbox storageScope={storageScope} />
 					</div>
 				</div>
 			</div>
@@ -828,6 +829,8 @@ function LabWorkspace({ lab, selectLab, fromDashboard, labStartRef }) {
 // ---------- page: picks the lab from ?lab=N; each lab mounts fresh (key) ----------
 export default function CCNAPracticeLab({ fromDashboard = false }) {
 	const [params, setParams] = useSearchParams();
+	const { profile } = useAuth();
+	const storageScope = profile?.userId ?? "device";
 	const scrollToSelectedLabRef = useRef(false);
 	const labStartRef = useRef(null);
 	const requestedLab = Number(params.get("lab") || 1);
@@ -858,5 +861,12 @@ export default function CCNAPracticeLab({ fromDashboard = false }) {
 		});
 	}
 
-	return <LabWorkspace key={lab.id} lab={lab} selectLab={selectLab} fromDashboard={fromDashboard} labStartRef={labStartRef} />;
+	return <LabWorkspace
+		key={`${lab.id}:${storageScope}`}
+		lab={lab}
+		selectLab={selectLab}
+		fromDashboard={fromDashboard}
+		labStartRef={labStartRef}
+		storageScope={storageScope}
+	/>;
 }

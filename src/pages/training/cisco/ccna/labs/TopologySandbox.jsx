@@ -5,7 +5,6 @@ import LabTopology from "./LabTopology";
 import { readPracticeLabProgress, writePracticeLabProgress } from "./practiceLabProgressStorage";
 
 const PORT_COUNT = 4;
-const SANDBOX_STORAGE_KEY = "matekk-ccna-practice-lab:sandbox:v1";
 const makePorts = (kind) => kind === "pc"
 	? { fa0: { ip: "", mask: "", up: true } }
 	: Object.fromEntries(
@@ -196,9 +195,10 @@ function CommandConsole({ lab, state, setState, routers, session, setSession }) 
 	);
 }
 
-export default function TopologySandbox() {
+export default function TopologySandbox({ storageScope = "device" }) {
+	const sandboxStorageKey = `matekk-ccna-practice-lab:sandbox:v1:${encodeURIComponent(String(storageScope))}`;
 	const [restoreResult] = useState(() => {
-		const result = readPracticeLabProgress(SANDBOX_STORAGE_KEY, isValidSandboxProgress);
+		const result = readPracticeLabProgress(sandboxStorageKey, isValidSandboxProgress);
 		if (result.error) console.error("Unable to restore the saved CCNA topology sandbox.", result.error);
 		return result;
 	});
@@ -254,7 +254,7 @@ export default function TopologySandbox() {
 	useEffect(() => {
 		let nextMessage;
 		try {
-			writePracticeLabProgress(SANDBOX_STORAGE_KEY, savedProgress);
+			writePracticeLabProgress(sandboxStorageKey, savedProgress);
 			saveErrorLogged.current = false;
 			nextMessage = restoreResult.error
 				? "Current topology is saved. Previous saved topology could not be restored."
@@ -266,7 +266,7 @@ export default function TopologySandbox() {
 		}
 		const statusTimer = window.setTimeout(() => setPersistenceMessage(nextMessage), 0);
 		return () => window.clearTimeout(statusTimer);
-	}, [savedProgress, restoreResult.error]);
+	}, [sandboxStorageKey, savedProgress, restoreResult.error]);
 	const renderedLab = useMemo(() => withSandboxLayout(lab, state, nodePositions), [lab, state, nodePositions]);
 	const endpoints = Object.entries(state.devices).flatMap(([deviceName, device]) =>
 		Object.keys(device.interfaces).map((ifName) => `${deviceName}:${ifName}`),
