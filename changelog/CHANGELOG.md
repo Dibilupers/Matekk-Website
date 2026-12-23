@@ -1,5 +1,16 @@
 # Push Change Log
 
+## 2026-12-23 - main
+
+Commits included in this push:
+
+- `f148216` - Recovered ENCOR answer keys only for exact, source-verified
+  question fingerprints and hid unresolved questions from the All Questions
+  exam instead of presenting them as review-only.
+
+Validation before push: 116 targeted ENCOR and question-bank tests, targeted
+ESLint, `npm run build`, and `git diff --check` passed.
+
 ## 2026-12-18 - main
 
 Commits included in this push:
