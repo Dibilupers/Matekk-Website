@@ -5,6 +5,11 @@ import { isValidQuestion } from "./ccnaExamGrading";
 const DEFAULT_ENCOR_MODULE = "CCNP ENCOR v1.2";
 const cachedQuestions = new Map();
 const pendingQuestions = new Map();
+const VERIFIED_ANSWER_RECOVERIES = {
+  7169: { fingerprint: "d672d1a0", answer: "A,C,D" },
+  7207: { fingerprint: "2d8bf6a3", answer: "C,D" },
+  7266: { fingerprint: "dac735a7", answer: "C,D,E" },
+};
 
 function splitEmbeddedOptions(row) {
   if (row.choices?.trim() || typeof row.question_text !== "string") return row;
@@ -79,6 +84,29 @@ function getRecoveryOptions(row) {
   }
 }
 
+function getAnswerRecoveryFingerprint(row) {
+  const options = getRecoveryOptions(row);
+  if (!options) return null;
+
+  const normalize = (value) => String(value ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  const signature = [normalize(row.question_text), ...options.map(normalize)].join("\n");
+  let hash = 2166136261;
+  for (let index = 0; index < signature.length; index += 1) {
+    hash = Math.imul(hash ^ signature.charCodeAt(index), 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+function applyVerifiedAnswerRecovery(row) {
+  const recovery = VERIFIED_ANSWER_RECOVERIES[row.id];
+  const hasExistingAnswer = row.correct_answer !== undefined &&
+    row.correct_answer !== null &&
+    String(row.correct_answer).trim();
+  if (!recovery || hasExistingAnswer) return row;
+  if (getAnswerRecoveryFingerprint(row) !== recovery.fingerprint) return row;
+  return { ...row, correct_answer: recovery.answer };
+}
+
 export function loadCcnpEncorQuestionBank(module = DEFAULT_ENCOR_MODULE) {
   const encorModule = String(module ?? "").trim() || DEFAULT_ENCOR_MODULE;
   if (cachedQuestions.has(encorModule)) return Promise.resolve(cachedQuestions.get(encorModule));
@@ -93,7 +121,7 @@ export function loadCcnpEncorQuestionBank(module = DEFAULT_ENCOR_MODULE) {
       if (!Array.isArray(rows)) throw new TypeError("ENCOR question bank response was not a list.");
       const encorRows = rows.filter((row) =>
         String(row.module ?? "").trim().toLocaleLowerCase() === encorModule.toLocaleLowerCase(),
-      ).map(splitEmbeddedOptions);
+      ).map((row) => applyVerifiedAnswerRecovery(splitEmbeddedOptions(row)));
       const questions = [];
       const problems = [];
       for (let index = 0; index < encorRows.length; index += 1) {

@@ -355,19 +355,15 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 	const uniqueLatestAdditionQuestions = getUniqueQuestions(
 		latestAdditionQuestions.map(normalizeEncorNumberedLeftToRightQuestion),
 	);
-	const completeQuestions = getUniqueQuestions(recoveredQuestionBank
+	const answerableQuestions = recoveredQuestionBank.filter((question) =>
+		question.type !== "study" && !question.incompleteReason,
+	);
+	const completeQuestions = getUniqueQuestions(answerableQuestions
 		.filter((question) => !question.allQuestionsOnly));
 	const completeQuestionKeys = new Set(completeQuestions.map(getQuestionKey));
-	const allQuestionsOnly = getUniqueQuestions(recoveredQuestionBank.filter((question) => question.allQuestionsOnly))
+	const allQuestionsOnly = getUniqueQuestions(answerableQuestions.filter((question) => question.allQuestionsOnly))
 		.filter((question) => !completeQuestionKeys.has(getQuestionKey(question)));
-	const allQuestionsOnlyKeys = new Set(allQuestionsOnly.map(getQuestionKey));
-	const referenceOnlyQuestions = getUniqueQuestions(recoveredQuestionBank.filter((question) =>
-		question.type === "study" || question.incompleteReason,
-	).filter((question) =>
-		!completeQuestionKeys.has(getQuestionKey(question)) &&
-		!allQuestionsOnlyKeys.has(getQuestionKey(question)),
-	));
-	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly, ...referenceOnlyQuestions];
+	const uniqueQuestions = [...completeQuestions, ...allQuestionsOnly];
 	const formats = {};
 
 	for (const { key, name, questionCount, durationSeconds } of FORMAT_DETAILS) {
@@ -382,14 +378,14 @@ export function buildCcnpEncorExamFormats(questionBank = CCNP_ENCOR_PART1_QUESTI
 		formats[key] = {
 			name,
 			programName: PROGRAM_NAME,
-			subtitle: isAllQuestions ? "Every Supabase question in random order" : `${count} unique questions`,
+			subtitle: isAllQuestions ? "Every answerable question in random order" : `${count} unique questions`,
 			questionCount: count,
 			durationSeconds,
 			sessionKey: `ccnp-encor-part1-${key}-exam`,
 			questionBank: isAllQuestions ? uniqueQuestions : standardQuestionPool,
 			path: getExamRoute(PROGRAM_KEY, key),
 			createQuestions: () => isAllQuestions
-				? [...shuffle(completeQuestions), ...allQuestionsOnly, ...referenceOnlyQuestions]
+				? [...shuffle(completeQuestions), ...allQuestionsOnly]
 				: shuffle(standardQuestionPool).slice(0, count),
 		};
 	}

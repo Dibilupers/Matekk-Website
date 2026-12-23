@@ -467,7 +467,7 @@ test("every live-bank format creates a complete, valid, deduplicated exam", () =
 	}
 });
 
-test("places incomplete study items at the end of All Questions only", () => {
+test("keeps answerable reference items and hides unanswerable items from All Questions", () => {
 	const completeQuestions = Array.from({ length: 150 }, (_, index) => ({
 		id: `ccnp-encor-complete-${index + 1}`,
 		type: "single",
@@ -491,18 +491,32 @@ test("places incomplete study items at the end of All Questions only", () => {
 			prompt: "ENCOR source question with unparsed choices",
 			allQuestionsOnly: true,
 		},
+		{
+			id: "ccnp-encor-incomplete-answer",
+			type: "single",
+			prompt: "ENCOR source question with an incomplete answer",
+			options: ["Answer A", "Answer B"],
+			answer: 0,
+			allQuestionsOnly: true,
+			incompleteReason: "The source answer could not be verified.",
+		},
 	];
 	const formats = buildCcnpEncorExamFormats([...completeQuestions, ...allQuestionsOnly]);
 	assert.equal(formats.short.questionCount, 50);
 	assert.equal(formats.medium.questionCount, 100);
 	assert.equal(formats.long.questionCount, 150);
-	assert.equal(formats.all_questions.questionCount, 152);
+	assert.equal(formats.all_questions.questionCount, 151);
 	assert.ok(formats.short.questionBank.every((question) => !question.allQuestionsOnly));
 	assert.deepEqual(
-		formats.all_questions.createQuestions().slice(-2).map((question) => question.id),
-		allQuestionsOnly.map((question) => question.id),
+		formats.all_questions.createQuestions().slice(-1).map((question) => question.id),
+		["ccnp-encor-missing-exhibit"],
 	);
-	assert.equal(formats.all_questions.questionBank.at(-1).type, "study");
+	assert.ok(formats.all_questions.questionBank.every((question) =>
+		question.type !== "study" && !question.incompleteReason,
+	));
+
+	const unanswerableFormats = buildCcnpEncorExamFormats([allQuestionsOnly[1]]);
+	assert.equal(unanswerableFormats.all_questions, undefined);
 });
 
 test("recovers answer choices for an incomplete Supabase item with a unique bundled match", () => {
@@ -559,8 +573,8 @@ test("recovers a Supabase prompt with a missing middle section only when the mat
 		bankId: 7003,
 		prompt: "Refer to the exhibit. A network engineer must log in to the switch. Which credentials allow console access?",
 	};
-	const [unmatchedRecovery] = buildCcnpEncorExamFormats([unmatchedQuestion]).all_questions.createQuestions();
-	assert.equal(unmatchedRecovery.type, "study");
+	const unmatchedFormats = buildCcnpEncorExamFormats([unmatchedQuestion]);
+	assert.equal(unmatchedFormats.all_questions, undefined);
 });
 
 test("recovers the truncated router-B configuration prompt to its reviewed exhibit question", () => {

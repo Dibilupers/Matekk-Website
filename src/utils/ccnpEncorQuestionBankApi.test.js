@@ -154,3 +154,88 @@ test("loads only the selected Supabase CCNP ENCOR v1.1 module", async () => {
   assert.equal(bank.rowCount, 1);
   assert.deepEqual(bank.questions.map((question) => question.bankId), [7101]);
 });
+
+test("restores only source-verified answers for exact fingerprints", async () => {
+  const moduleName = "CCNP ENCOR v1.2 answer-recovery-test";
+  const northboundApiRow = {
+    id: 7169,
+    module: moduleName,
+    topic: "ENCOR Part 4",
+    question_text: "Which three of these describe DNA Center northbound API? (Choose three)",
+    choices: JSON.stringify({
+      A: "referred to as Intent API",
+      B: "uses SNMP as its only protocol",
+      C: "RESTful API based on HTTP methods",
+      D: "uses JSON exclusively",
+      E: "accepts XML over SOAP only",
+    }),
+    question_type: "single",
+    match_items: null,
+  };
+  const trustSecRow = {
+    id: 7207,
+    module: moduleName,
+    topic: "ENCOR Part 5",
+    question_text: "What are two benefits of using Cisco TrustSec? (Choose two)",
+    choices: JSON.stringify({
+      A: "advanced endpoint protection against malware",
+      B: "end-to-end traffic encryption",
+      C: "consistent network segmentation",
+      D: "simplified management of network access",
+      E: "unknown file analysis using sandboxing",
+    }),
+    question_type: "single",
+    match_items: null,
+  };
+  const southboundApiRow = {
+    id: 7266,
+    module: moduleName,
+    topic: "ENCOR Part 6",
+    question_text: "Which three of these describe Cisco DNA Center southbound API? (Choose three)",
+    choices: JSON.stringify({
+      A: "referred to as Intent API",
+      B: "uses JSON exclusively",
+      C: "multivendor focus",
+      D: "extendable by device packages",
+      E: "supports NETCONF, SSH, SNMP, and others",
+    }),
+    question_type: "single",
+    match_items: null,
+  };
+  const changedFingerprintRow = {
+    ...northboundApiRow,
+    choices: JSON.stringify({
+      A: "referred to as Intent API",
+      B: "uses SNMP as its only protocol",
+      C: "RESTful API based on HTTP methods",
+      D: "uses XML exclusively",
+      E: "accepts XML over SOAP only",
+    }),
+  };
+  globalThis.fetch = async () => ({
+    ok: true,
+    json: async () => [
+      northboundApiRow,
+      { ...northboundApiRow, correct_answer: "B" },
+      changedFingerprintRow,
+      trustSecRow,
+      southboundApiRow,
+    ],
+  });
+
+  const bank = await loadCcnpEncorQuestionBank(moduleName);
+
+  assert.equal(bank.problems.length, 1);
+  const [recoveredQuestion, existingAnswerQuestion, unverifiedQuestion] = bank.questions;
+  assert.equal(recoveredQuestion.type, "multi");
+  assert.deepEqual(recoveredQuestion.answer, [0, 2, 3]);
+  assert.equal(existingAnswerQuestion.answer, 1);
+  assert.notEqual(existingAnswerQuestion.type, "multi");
+  assert.equal(unverifiedQuestion.type, "study");
+  assert.equal(unverifiedQuestion.answer, undefined);
+  assert.ok(unverifiedQuestion.incompleteReason);
+  assert.equal(bank.questions[3].type, "multi");
+  assert.deepEqual(bank.questions[3].answer, [2, 3]);
+  assert.equal(bank.questions[4].type, "multi");
+  assert.deepEqual(bank.questions[4].answer, [2, 3, 4]);
+});
