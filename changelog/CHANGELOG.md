@@ -4,6 +4,18 @@
 
 Commits included in this push:
 
+- `5c19def` - Scoped CCNA practice-lab and topology-sandbox progress storage by
+  signed-in user so different users do not share saved local progress.
+- `c8008a4` - Removed an extra trailing blank line from the progress-storage
+  module.
+
+Validation before push: 5 practice-lab storage tests, targeted ESLint, and
+`git diff --check` passed.
+
+## 2026-12-23 - main
+
+Commits included in this push:
+
 - `f148216` - Recovered ENCOR answer keys only for exact, source-verified
   question fingerprints and hid unresolved questions from the All Questions
   exam instead of presenting them as review-only.
